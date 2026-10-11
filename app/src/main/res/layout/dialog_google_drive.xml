@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.apk.res.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#0C192C"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Ρυθμίσεις Google Drive"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="Λογαριασμός Google"
+        android:textColor="#00D2FF"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/etGoogleAccount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#00D2FF"
+        android:hint="example@gmail.com"
+        android:inputType="textEmailAddress"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#708090"
+        android:textSize="16sp" />
+
+    <CheckBox
+        android:id="@+id/cbEnableDriveSync"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        text="Ενεργοποίηση αυτόματου συγχρονισμού"
+        android:textColor="#FFFFFF"
+        android:buttonTint="#00D2FF" />
+
+    <Button
+        android:id="@+id/btnSaveGoogleDrive"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#00D2FF"
+        android:text="Αποθήκευση"
+        android:textColor="#0C192C"
+        android:textStyle="bold" />
+
+</LinearLayout>

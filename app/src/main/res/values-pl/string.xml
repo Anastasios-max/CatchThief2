@@ -1,0 +1,76 @@
+<resources>
+    <string name="app_name">CyberShield</string>
+    <string name="device_admin_label">CyberShield Admin</string>
+    <string name="device_admin_description">Wymagane do wykrywania nieudanych prób odblokowania urządzenia.</string>
+    
+    <!-- FAQ -->
+    <string name="faq_admin_title">1. Administrator Urządzenia (Device Admin)</string>
+    <string name="faq_admin_answer">Aby aplikacja mogła monitorować nieudane próby odblokowania, wymagane jest uprawnienie Administratora Urządzenia. Aktywuj je na ekranie głównym aplikacji lub w ustawieniach systemu.</string>
+    <string name="faq_camera_title">2. Aparat &amp; Lokalizacja (GPS)</string>
+    <string name="faq_camera_answer">W przypadku błędnego kodu PIN/wzoru, CyberShield po cichu wykonuje zdjęcie intruza i zapisuje dokładne współrzędne GPS, zachowując je lokalnie lub wysyłając natychmiast.</string>
+    <string name="faq_reboot_title">3. Działanie po Ponownym Uruchomieniu</string>
+    <string name="faq_reboot_answer">Ze względu na protokoły bezpieczeństwa systemu Android, po ponownym uruchomieniu urządzenie pozostaje zablokowane na poziomie systemu. Wymagane jest pierwsze pomyślne odblokowanie, aby w pełni uruchomić usługi aparatu i automatycznych powiadomień.</string>
+    <string name="faq_multi_title">4. Użycie na Wielu Urządzeniach</string>
+    <string name="faq_multi_answer">Tak. Po zakupie wersji PRO pozostaje ona aktywna i dostępna na każdym innym urządzeniu powiązanym z tym samym kontem Google w sklepie Google Play.</string>
+    <string name="faq_ios_title">5. Dostępność na iOS</string>
+    <string name="faq_ios_answer">Nie. System operacyjny iOS nie pozwala aplikacjom innych firm na wykrywanie nieudanych prób odblokowania ani działanie jako administratorzy systemu. CyberShield powstał wyłącznie dla środowiska Android.</string>
+    <string name="faq_internet_title">6. Czy Wymagane jest Połączenie z Internetem?</string>
+    <string name="faq_internet_answer">Aplikacja rejestruje próby naruszenia lokalnie nawet w trybie offline. Jednak do natychmiastowego wysyłania raportów e-mailem wymagane jest aktywne połączenie Wi-Fi lub komórkowa transmisja danych.</string>
+    <string name="faq_contact_title">7. Kontakt &amp; Wsparcie</string>
+    <string name="faq_contact_answer">W przypadku pytań, pomocy technicznej lub zgłoszeń błędów: westdragon.security@gmail.com</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">WYZWALAJĄCE</string>
+    <string name="title_failed_attempts">Nieudane odblokowanie</string>
+    <string name="title_break_in">Włamanie</string>
+    <string name="desc_break_in">Działanie po odblokowaniu po nieudanej próbie</string>
+    <string name="title_experimental">Funkcje eksperymentalne</string>
+    <string name="desc_experimental">Zablokuj menu zasilania i powiadomienia na ekranie blokady</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">PRZECHWYTYWANIE DANYCH</string>
+    <string name="title_camera_select">Wybór Aparatu</string>
+    <string name="title_record_video">Nagraj Krótkie Wideo</string>
+    <string name="desc_record_video">Nagraj 10-sekundowy klip z dźwiękiem zamiast zdjęcia</string>
+    <string name="title_gps_tracking">Współrzędne GPS</string>
+    <string name="desc_gps_tracking">Dokładna lokalizacja za pomocą FusedLocationProvider</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">DOSTARCZANIE DANYCH</string>
+    <string name="title_email_delivery">Powiadomienie E-mail</string>
+    <string name="desc_email_delivery">Wysyłaj zdjęcia i lokalizację przez SMTP</string>
+    <string name="title_recipient_email">E-mail Odbiorcy</string>
+    <string name="title_telegram_bot">Telegram Bot</string>
+    <string name="desc_telegram_bot">Błyskawiczne przesyłanie plików i wideo przez Bot API</string>
+    <string name="title_gdrive">Kopia w Google Drive</string>
+    <string name="desc_gdrive">Automatyczne przesyłanie dowodów do chmury</string>
+    <string name="title_sms_delivery">Pilny SMS (Offline)</string>
+    <string name="desc_sms_delivery">Wysyłaj współrzędne w przypadku braku internetu</string>
+    <string name="title_sim_alert">Alert Zmiany/Wyjęcia SIM</string>
+    <string name="desc_sim_alert">Wyślij SMS z nowej karty &amp; alert Telegram po wyjęciu</string>
+    <string name="title_emergency_1">Numer Alarmowy 1</string>
+    <string name="title_emergency_2">Numer Alarmowy 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">REAKCJA URZĄDZENIA</string>
+    <string name="title_alarm_sound">Alarm Dźwiękowy</string>
+    <string name="desc_alarm_sound">Odtwarzaj syrenę na maksymalnej głośności podczas włamania</string>
+    <string name="title_fake_home">Fałszywy Ekran Główny</string>
+    <string name="desc_fake_home">Wyświetl nieaktywny ekran główny, aby zmylić intruza</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">BEZPIECZEŃSTWO APLIKACJI</string>
+    <string name="title_lock_type">Blokada Aplikacji</string>
+    <string name="title_biometrics">Odcisk Palca</string>
+    <string name="desc_biometrics">Natychmiastowe odblokowanie za pomocą czytnika</string>
+    <string name="title_stealth_mode">Tryb Stealth</string>
+    <string name="desc_stealth_mode">Ukryj ikonę z menu aplikacji</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">SYSTEM &amp; INNE</string>
+    <string name="title_app_language">Język Aplikacji</string>
+    <string name="title_help_guide">Podręcznik Użytkownika &amp; FAQ</string>
+    <string name="desc_help_guide">Instrukcja obsługi, uprawnienia i rozwiązywanie problemów</string>
+    <string name="title_uninstall">Odinstaluj Aplikację</string>
+    <string name="desc_uninstall">Usuń uprawnienia administratora i odinstaluj całkowicie</string>
+</resources>

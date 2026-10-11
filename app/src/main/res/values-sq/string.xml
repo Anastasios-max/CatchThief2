@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- Triggers -->
+    <string name="title_section_triggers">SHKYÇJA DHE SINJALET</string>
+    <string name="title_failed_attempts">Kufiri i tentativave të dështuara</string>
+    <string name="title_break_in">Zbulimi i Thyerjes</string>
+    <string name="desc_break_in">Veprim në rast zhbllokimi pas përpjekjeve të gabuara</string>
+    <string name="title_experimental">Karakteristika Eksperimentale</string>
+    <string name="desc_experimental">Blloko menynë e fikjes &amp; njoftimet në ekranin e kyçur</string>
+
+    <!-- Data Capture -->
+    <string name="title_section_capture">MBLEDHJA E TË DHËNAVE</string>
+    <string name="title_camera_select">Përzgjedhja e Kamerës</string>
+    <string name="camera_front">Para (Selfie)</string>
+    <string name="camera_back">Prapa</string>
+    <string name="camera_both">Të dyja</string>
+    <string name="title_record_video">Regjistro Video të Shkurtër</string>
+    <string name="desc_record_video">Regjistro video me zë në vend të fotos</string>
+    <string name="title_gps_tracking">Koordinatat GPS</string>
+    <string name="desc_gps_tracking">Vendndodhja e saktë përmes FusedLocationProvider</string>
+
+    <!-- Data Delivery -->
+    <string name="title_section_delivery">DËRGIMI I TË DHËNAVE</string>
+    <string name="title_email_delivery">Njoftim me Email</string>
+    <string name="desc_email_delivery">Dërgo foto &amp; vendndodhjen përmes SMTP</string>
+    <string name="title_recipient_email">Email Marrësi</string>
+    <string name="title_telegram_bot">Telegram Bot</string>
+    <string name="desc_telegram_bot">Dërgim i menjëhershëm i skedarëve përmes Bot API</string>
+    <string name="title_gdrive">Rezervë Google Drive</string>
+    <string name="desc_gdrive">Ngarkim automatik i provave në Cloud</string>
+    <string name="title_sms_delivery">SMS Emergjence (Offline)</string>
+    <string name="desc_sms_delivery">Dërgo SMS nëse mungon lidhja e internetit</string>
+    <string name="title_sim_alert">Njoftim për Ndryshimin e SIM</string>
+    <string name="desc_sim_alert">Dërgo SMS nga karta e re SIM</string>
+    <string name="title_emergency_1">Numri i Emergjencës 1</string>
+    <string name="title_emergency_2">Numri i Emergjencës 2</string>
+
+    <!-- Device Response -->
+    <string name="title_section_response">PËRGJIGJA E PAJISJES</string>
+    <string name="title_alarm_sound">Alarm Akustik</string>
+    <string name="desc_alarm_sound">Luaj sirenë me volum maksimal gjatë thyerjes</string>
+    <string name="title_fake_home">Ekran Fillestar Fals</string>
+    <string name="desc_fake_home">Shfaq ekran mashtrues për të hutuar ndërhyrësin</string>
+
+    <!-- App Security -->
+    <string name="title_section_security">SIGURIA E APLIKACIONIT</string>
+    <string name="title_lock_type">Lloji i Kyçjes</string>
+    <string name="title_biometrics">Zhbllokim Biometrik</string>
+    <string name="desc_biometrics">Autentifikim i shpejtë me shenjë gishti</string>
+    <string name="title_stealth">Modaliteti Stealth</string>
+    <string name="desc_stealth">Fshih ikonën nga menyja e aplikacioneve</string>
+
+    <!-- System & Misc -->
+    <string name="title_section_system">SISTEMI &amp; TË TJERA</string>
+    <string name="title_language">Gjuha e Aplikacionit</string>
+    <string name="title_user_guide">Udhëzuesi i Përdoruesit &amp; FAQ</string>
+    <string name="desc_user_guide">Udhëzime përdorimi, lejet dhe zgjidhja e problemeve</string>
+    <string name="title_uninstall">Çinstalo CyberShield</string>
+    <string name="desc_uninstall">Hiq lejet e administratorit dhe çinstalo</string>
+    <string name="uninstall_prompt">Lejet e administratorit do të hiqen para çinstalimit. Vazhdo?</string>
+
+    <!-- Dialogs & Buttons -->
+    <string name="btn_ok">Në rregull</string>
+    <string name="btn_cancel">Anulo</string>
+    <string name="not_set">E papërcaktuar</string>
+    <string name="toast_saved">U ruajt</string>
+</resources>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- Triggers -->
+    <string name="title_section_triggers">TETİKLEYİCİLER</string>
+    <string name="title_failed_attempts">Başarısız Deneme Sınırı</string>
+    <string name="title_break_in">İhlal Tespiti</string>
+    <string name="desc_break_in">Hatalı denemelerden sonra kilit açıldığında işlem yap</string>
+    <string name="title_experimental">Deneysel Özellikler</string>
+    <string name="desc_experimental">Kilit ekranında kapatma menüsünü &amp; bildirimleri engelle</string>
+
+    <!-- Data Capture -->
+    <string name="title_section_capture">VERİ TOPLAMA</string>
+    <string name="title_camera_select">Kamera Seçimi</string>
+    <string name="camera_front">Ön (Selfie)</string>
+    <string name="camera_back">Arka</string>
+    <string name="camera_both">Her İkisi</string>
+    <string name="title_record_video">Kısa Video Kaydet</string>
+    <string name="desc_record_video">Fotoğraf yerine sesli kısa video klip kaydet</string>
+    <string name="title_gps_tracking">GPS Koordinatları</string>
+    <string name="desc_gps_tracking">FusedLocationProvider ile hassas konum tespiti</string>
+
+    <!-- Data Delivery -->
+    <string name="title_section_delivery">VERİ GÖNDERİMİ</string>
+    <string name="title_email_delivery">E-posta Bildirimi</string>
+    <string name="desc_email_delivery">Fotoğraf &amp; konumu SMTP ile gönder</string>
+    <string name="title_recipient_email">Alıcı E-posta</string>
+    <string name="title_telegram_bot">Telegram Botu</string>
+    <string name="desc_telegram_bot">Bot API ile anlık dosya iletimi</string>
+    <string name="title_gdrive">Google Drive Yedekleme</string>
+    <string name="desc_gdrive">Kanıtların buluta otomatik yüklenmesi</string>
+    <string name="title_sms_delivery">Acil Durum SMS\'i (Çevrimdışı)</string>
+    <string name="desc_sms_delivery">İnternet bağlantısı yoksa SMS gönder</string>
+    <string name="title_sim_alert">SIM Kart Değişiklik Uyarısı</string>
+    <string name="desc_sim_alert">Yeni SIM karttan SMS bildirimi gönder</string>
+    <string name="title_emergency_1">Acil Durum Numarası 1</string>
+    <string name="title_emergency_2">Acil Durum Numarası 2</string>
+
+    <!-- Device Response -->
+    <string name="title_section_response">CİHAZ TEPKİSİ</string>
+    <string name="title_alarm_sound">Sesli Alarm</string>
+    <string name="desc_alarm_sound">İhlal anında en yüksek ses seviyesinde siren çal</string>
+    <string name="title_fake_home">Sahte Ana Ekran</string>
+    <string name="desc_fake_home">Davetsiz misafiri yanıltmak için sahte ekran göster</string>
+
+    <!-- App Security -->
+    <string name="title_section_security">UYGULAMA GÜVENLİĞİ</string>
+    <string name="title_lock_type">Kilit Türü</string>
+    <string name="title_biometrics">Biyometrik Kilit Açma</string>
+    <string name="desc_biometrics">Parmak izi ile anında kimlik doğrulama</string>
+    <string name="title_stealth">Gizli Mod (Stealth)</string>
+    <string name="desc_stealth">Uygulama simgesini menüden gizle</string>
+
+    <!-- System & Misc -->
+    <string name="title_section_system">SİSTEM &amp; DİĞER</string>
+    <string name="title_language">Uygulama Dili</string>
+    <string name="title_user_guide">Kullanım Kılavuzu &amp; SSS</string>
+    <string name="desc_user_guide">Kullanım talimatları, izinler ve sorun giderme</string>
+    <string name="title_uninstall">CyberShield\'i Kaldır</string>
+    <string name="desc_uninstall">Cihaz yöneticisi izinlerini kaldır ve uygulamayı sil</string>
+    <string name="uninstall_prompt">Kaldırma işleminden önce cihaz yöneticisi yetkileri iptal edilecek. Devam edilsin mi?</string>
+
+    <!-- Dialogs & Buttons -->
+    <string name="btn_ok">Tamam</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="not_set">Ayarlanmadı</string>
+    <string name="toast_saved">Kaydedildi</string>
+</resources>

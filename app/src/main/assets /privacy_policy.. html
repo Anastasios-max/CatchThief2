@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Πολιτική Απορρήτου - WeZdRaGoN Security PRO</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #0F1215;
+            color: #CFD8DC;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        .navbar {
+            background-color: #161B22;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            border-bottom: 1px solid #263238;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #FFFFFF;
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+        .nav-brand img {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-get-app {
+            background-color: #00E5FF;
+            color: #000000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: opacity 0.2s;
+        }
+        .btn-get-app:hover {
+            opacity: 0.9;
+        }
+        .menu-btn {
+            background: none;
+            border: none;
+            color: #00E5FF;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .nav-menu {
+            display: none;
+            background-color: #161B22;
+            border-bottom: 1px solid #263238;
+            padding: 10px 18px;
+        }
+        .nav-menu.show {
+            display: block;
+        }
+        .nav-menu a {
+            display: block;
+            color: #ECEFF1;
+            text-decoration: none;
+            padding: 8px 0;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #21262D;
+        }
+        .nav-menu a:last-child {
+            border-bottom: none;
+        }
+        .container {
+            max-width: 740px;
+            margin: 24px auto;
+            padding: 0 16px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: rgba(0, 229, 255, 0.12);
+            color: #00E5FF;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid #00E5FF;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        h1 {
+            color: #FFFFFF;
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+        }
+        .intro {
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            color: #B0BEC5;
+        }
+        .section-card {
+            background-color: #161B22;
+            border: 1px solid #263238;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+        .section-card h2 {
+            color: #00E5FF;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-card p, .section-card li {
+            font-size: 0.92rem;
+            color: #B0BEC5;
+        }
+        .section-card ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+        .section-card li {
+            margin-bottom: 6px;
+        }
+        a.email-link {
+            color: #00E5FF;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a.email-link:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #78909C;
+            margin-top: 30px;
+            padding-top: 16px;
+            border-top: 1px solid #263238;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="#" class="nav-brand">
+            <span>🛡️</span>
+            <span>WeZdRaGoN PRO</span>
+        </a>
+        <div class="nav-actions">
+            <a href="https://play.google.com/store/apps" class="btn-get-app">Get the app</a>
+            <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
+        </div>
+    </header>
+    <nav id="navMenu" class="nav-menu">
+        <a href="#">Guides &amp; Tutorials</a>
+        <a href="#">Help &amp; FAQ</a>
+        <a href="terms_use.html">Όροι Χρήσης</a>
+    </nav>
+    <main class="container">
+        <span class="badge">LEGAL</span>
+        <h1>Πολιτική Απορρήτου</h1>
+        <p class="intro">Το WeZdRaGoN Security PRO έχει σχεδιαστεί με απόλυτο σεβασμό στην ιδιωτικότητά σας. Εδώ αναλύεται διεξοδικά πώς διαχειριζόμαστε τα δεδομένα σας με ασφάλεια.</p>
+
+        <section class="section-card">
+            <h2>📷 Άδεια Κάμερας (Camera)</h2>
+            <ul>
+                <li>Η εφαρμογή χρησιμοποιεί την κάμερα για λήψη φωτογραφιών μόνο όταν πληκτρολογηθεί λανθασμένος κωδικός πρόσβασης, PIN ή μοτίβο ξεκλειδώματος.</li>
+                <li>Δεν καταγράφεται κανένα υλικό σε οποιαδήποτε άλλη στιγμή χωρίς δική σας εντολή.</li>
+                <li>Οι φωτογραφίες αποθηκεύονται αποκλειστικά τοπικά στη συσκευή σας και αποστέλλονται κατευθείαν στο δικό σας email.</li>
+            </ul>
+        </section>
+        <section class="section-card">
+            <h2>📍 Τοποθεσία (Location)</h2>
+            <ul>
+                <li>Εφόσον ενεργοποιηθεί, η τοποθεσία καταγράφεται αποκλειστικά κατά την αποτυχημένη προσπάθεια ξεκλειδώματος.</li>
+                <li>Η τοποθεσία συνδέεται με τη φωτογραφία και αποστέλλεται με email.</li>
+                <li>Δεν υπάρχει συνεχής παρακολούθηση τοποθεσίας στο παρασκήνιο ούτε διαμοιρασμός σε τρίτους.</li>
+            </ul>
+        </section>
+        <section class="section-card">
+            <h2>🎙️ Μικρόφωνο (Microphone)</h2>
+            <ul>
+                <li>Η πρόσβαση στο μικρόφωνο χρησιμοποιείται αυστηρά και μόνο εάν ενεργοποιήσετε την επιλογή εγγραφής σύντομου ήχου/video κατά το περιστατικό παραβίασης.</li>
+            </ul>
+        </section>
+        <section class="section-card">
+            <h2>✉️ Ηλεκτρονικό Ταχυδρομείο (Email)</h2>
+            <ul>
+                <li>Τα email με τις ειδοποιήσεις ασφαλείας αποστέλλονται αποκλειστικά στη διεύθυνση παραλήπτη που έχετε ορίσει εσείς στις ρυθμίσεις.</li>
+                <li>Η διεύθυνσή σας παραμένει ιδιωτική και δεν κοινοποιείται σε τρίτους.</li>
+            </ul>
+        </section>
+        <section class="section-card">
+            <h2>🔒 Ασφάλεια &amp; Μη Κοινοποίηση Δεδομένων</h2>
+            <p><strong>Κανένα προσωπικό σας δεδομένο δεν πωλείται, δεν μεταβιβάζεται και δεν αποθηκεύεται σε εξωτερικούς διακομιστές. Όλα τα δεδομένα ανήκουν αποκλειστικά σε εσάς.</strong></p>
+        </section>
+        <section class="section-card">
+            <h2>📬 Επικοινωνία &amp; Υποστήριξη</h2>
+            <p>Για οποιαδήποτε απορία ή τεχνική υποστήριξη, επικοινωνήστε απευθείας μαζί μας στο:</p>
+            <p style="margin-top: 8px;">
+                <a class="email-link" href="mailto:wezdragon.security@gmail.com">wezdragon.security@gmail.com</a>
+            </p>
+        </section>
+        <footer class="footer">
+            <p>&copy; 2026 WeZdRaGoN Security PRO. Με επιφύλαξη παντός δικαιώματος.</p>
+        </footer>
+    </main>
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("navMenu");
+            menu.classList.toggle("show");
+        }
+    </script>
+</body>
+</html>

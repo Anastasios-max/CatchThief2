@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#121824">
+
+    <ImageView
+        android:id="@+id/iv_admin_icon"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:src="@drawable/bg_cyber_shield"
+        android:layout_marginBottom="24dp"
+        android:contentDescription="@null" />
+
+    <TextView
+        android:id="@+id/tv_admin_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Διαχειριστής συσκευής"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/tv_admin_desc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Η πρόσβαση διαχειριστή συσκευής επιτρέπει στο CyberShield να ανιχνεύει αποτυχημένες προσπάθειες ξεκλειδώματος και να ενεργεί άμεσα."
+        android:textColor="#B0BEC5"
+        android:textSize="16sp"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/btn_continue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ΣΥΝΕΧΕΙΑ"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:backgroundTint="#00C853"
+        android:paddingVertical="12dp" />
+
+</LinearLayout>

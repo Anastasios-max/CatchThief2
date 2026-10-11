@@ -1,0 +1,8 @@
+<resources>
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/cyber_dark_bg</item>
+        <item name="colorPrimary">@color/cyber_cyan_glow</item>
+        <item name="colorSecondary">@color/cyber_cyan_glow</item>
+        <item name="android:statusBarColor">@color/cyber_dark_bg</item>
+    </style>
+</resources>

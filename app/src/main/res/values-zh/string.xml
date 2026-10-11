@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- Triggers -->
+    <string name="title_section_triggers">触发器</string>
+    <string name="title_failed_attempts">错误尝试次数上限</string>
+    <string name="title_break_in">入侵检测</string>
+    <string name="desc_break_in">密码错误解锁后触发保护机制</string>
+    <string name="title_experimental">实验性功能</string>
+    <string name="desc_experimental">在锁屏上阻止关机菜单与通知栏</string>
+
+    <!-- Data Capture -->
+    <string name="title_section_capture">数据采集</string>
+    <string name="title_camera_select">相机选择</string>
+    <string name="camera_front">前置摄像头</string>
+    <string name="camera_back">后置摄像头</string>
+    <string name="camera_both">前后双摄</string>
+    <string name="title_record_video">录制简短视频</string>
+    <string name="desc_record_video">录制带有音频的数秒短视频替代照片</string>
+    <string name="title_gps_tracking">GPS 定位坐标</string>
+    <string name="desc_gps_tracking">使用 FusedLocationProvider 获取精准位置</string>
+
+    <!-- Data Delivery -->
+    <string name="title_section_delivery">数据发送</string>
+    <string name="title_email_delivery">邮件通知</string>
+    <string name="desc_email_delivery">通过 SMTP 发送照片与定位信息</string>
+    <string name="title_recipient_email">接收者邮箱</string>
+    <string name="title_telegram_bot">Telegram 机器人</string>
+    <string name="desc_telegram_bot">通过 Bot API 实时发送取证文件</string>
+    <string name="title_gdrive">Google Drive 云端备份</string>
+    <string name="desc_gdrive">自动将取证证据上传至云端</string>
+    <string name="title_sms_delivery">紧急短信 (离线模式)</string>
+    <string name="desc_sms_delivery">在无网络连接时发送紧急短信</string>
+    <string name="title_sim_alert">更换 SIM 卡提醒</string>
+    <string name="desc_sim_alert">在更换新 SIM 卡时自动发送短信报警</string>
+    <string name="title_emergency_1">紧急联系号码 1</string>
+    <string name="title_emergency_2">紧急联系号码 2</string>
+
+    <!-- Device Response -->
+    <string name="title_section_response">设备响应</string>
+    <string name="title_alarm_sound">警报警笛</string>
+    <string name="desc_alarm_sound">在检测到入侵时以最大音量播放警报</string>
+    <string name="title_fake_home">伪装主屏幕</string>
+    <string name="desc_fake_home">显示假桌面以迷惑入侵者</string>
+
+    <!-- App Security -->
+    <string name="title_section_security">应用安全</string>
+    <string name="title_lock_type">锁定类型</string>
+    <string name="title_biometrics">生物识别解锁</string>
+    <string name="desc_biometrics">指纹快速验证进入</string>
+    <string name="title_stealth">隐形模式 (Stealth)</string>
+    <string name="desc_stealth">在应用抽屉中隐藏图标</string>
+
+    <!-- System & Misc -->
+    <string name="title_section_system">系统与其他</string>
+    <string name="title_language">应用语言</string>
+    <string name="title_user_guide">使用指南与常见问题</string>
+    <string name="desc_user_guide">使用手册、权限说明及故障排除</string>
+    <string name="title_uninstall">卸载 CyberShield</string>
+    <string name="desc_uninstall">取消设备管理员权限并完整卸载</string>
+    <string name="uninstall_prompt">卸载前需停用设备管理员权限。是否继续？</string>
+
+    <!-- Dialogs & Buttons -->
+    <string name="btn_ok">确定</string>
+    <string name="btn_cancel">取消</string>
+    <string name="not_set">未设置</string>
+    <string name="toast_saved">已保存</string>
+</resources>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- Triggers -->
+    <string name="title_section_triggers">ТРИГГЕРЫ</string>
+    <string name="title_failed_attempts">Лимит неверных попыток</string>
+    <string name="title_break_in">Обнаружение взлома</string>
+    <string name="desc_break_in">Действие при разблокировке после неверных попыток</string>
+    <string name="title_experimental">Экспериментальные функции</string>
+    <string name="desc_experimental">Блокировка меню выключения и шторки уведомлений</string>
+
+    <!-- Data Capture -->
+    <string name="title_section_capture">СБОР ДАННЫХ</string>
+    <string name="title_camera_select">Выбор камеры</string>
+    <string name="camera_front">Фронтальная (Селфи)</string>
+    <string name="camera_back">Основная</string>
+    <string name="camera_both">Обе камеры</string>
+    <string name="title_record_video">Запись короткого видео</string>
+    <string name="desc_record_video">Запись короткого видеоролика со звуком вместо фото</string>
+    <string name="title_gps_tracking">Координаты GPS</string>
+    <string name="desc_gps_tracking">Точное местоположение через FusedLocationProvider</string>
+
+    <!-- Data Delivery -->
+    <string name="title_section_delivery">ОТПРАВКА ДАННЫХ</string>
+    <string name="title_email_delivery">Оповещение по Email</string>
+    <string name="desc_email_delivery">Отправка фото и координат через SMTP</string>
+    <string name="title_recipient_email">Email получателя</string>
+    <string name="title_telegram_bot">Telegram-бот</string>
+    <string name="desc_telegram_bot">Мгновенная доставка файлов через Bot API</string>
+    <string name="title_gdrive">Резервная копия Google Drive</string>
+    <string name="desc_gdrive">Автоматическая загрузка улик в облако</string>
+    <string name="title_sms_delivery">Экстренное SMS (Офлайн)</string>
+    <string name="desc_sms_delivery">Отправка SMS при отсутствии подключения к сети</string>
+    <string name="title_sim_alert">Оповещение о смене SIM-карты</string>
+    <string name="desc_sim_alert">Отправка SMS с новой SIM-карты при краже</string>
+    <string name="title_emergency_1">Экстренный номер 1</string>
+    <string name="title_emergency_2">Экстренный номер 2</string>
+
+    <!-- Device Response -->
+    <string name="title_section_response">РЕАКЦИЯ УСТРОЙСТВА</string>
+    <string name="title_alarm_sound">Звуковая сирена</string>
+    <string name="desc_alarm_sound">Включение сирены на максимальной громкости при тревоге</string>
+    <string name="title_fake_home">Фальшивый рабочий стол</string>
+    <string name="desc_fake_home">Отображение ложного экрана для дезориентации злоумышленника</string>
+
+    <!-- App Security -->
+    <string name="title_section_security">БЕЗОПАСНОСТЬ ПРИЛОЖЕНИЯ</string>
+    <string name="title_lock_type">Тип блокировки</string>
+    <string name="title_biometrics">Биометрическая разблокировка</string>
+    <string name="desc_biometrics">Быстрый вход по отпечатку пальца</string>
+    <string name="title_stealth">Скрытый режим (Stealth)</string>
+    <string name="desc_stealth">Скрыть иконку приложения из общего меню</string>
+
+    <!-- System & Misc -->
+    <string name="title_section_system">СИСТЕМА И ПРОЧЕЕ</string>
+    <string name="title_language">Язык приложения</string>
+    <string name="title_user_guide">Руководство и FAQ</string>
+    <string name="desc_user_guide">Инструкции по настройке, разрешения и устранение ошибок</string>
+    <string name="title_uninstall">Удалить CyberShield</string>
+    <string name="desc_uninstall">Отключение прав администратора и полное удаление</string>
+    <string name="uninstall_prompt">Права администратора устройства будут отозваны перед удалением. Продолжить?</string>
+
+    <!-- Dialogs & Buttons -->
+    <string name="btn_ok">ОК</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="not_set">Не задано</string>
+    <string name="toast_saved">Сохранено</string>
+</resources>

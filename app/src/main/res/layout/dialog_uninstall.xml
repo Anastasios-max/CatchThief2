@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#161B26">
+
+    <!-- Τίτλος & Υπότιτλος -->
+    <TextView
+        android:id="@+id/tvUninstallTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/uninstall_title"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF" />
+
+    <TextView
+        android:id="@+id/tvUninstallSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/uninstall_subtitle"
+        android:textSize="14sp"
+        android:textColor="#B0BEC5" />
+
+    <!-- Επιλογές / Αιτίες Απεγκατάστασης -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="16dp">
+
+        <CheckBox
+            android:id="@+id/cbReason1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/uninstall_reason_not_needed"
+            android:textColor="#ECEFF1"
+            android:buttonTint="#00E5FF" />
+
+        <CheckBox
+            android:id="@+id/cbReason2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/uninstall_reason_expensive"
+            android:textColor="#ECEFF1"
+            android:buttonTint="#00E5FF" />
+
+        <CheckBox
+            android:id="@+id/cbReason3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/uninstall_reason_ads"
+            android:textColor="#ECEFF1"
+            android:buttonTint="#00E5FF" />
+
+        <CheckBox
+            android:id="@+id/cbReason4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/uninstall_reason_not_working"
+            android:textColor="#ECEFF1"
+            android:buttonTint="#00E5FF" />
+
+        <CheckBox
+            android:id="@+id/cbReason5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/uninstall_reason_other"
+            android:textColor="#ECEFF1"
+            android:buttonTint="#00E5FF" />
+    </LinearLayout>
+
+    <!-- Πεδίο Σχολίων -->
+    <EditText
+        android:id="@+id/etUninstallFeedback"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:minLines="2"
+        android:gravity="top"
+        android:background="#0A0E17"
+        android:padding="10dp"
+        android:hint="@string/uninstall_feedback_hint"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#78909C"
+        android:textSize="13sp" />
+
+    <!-- Πληροφορίες Βοήθειας & Ευχαριστίες -->
+    <TextView
+        android:id="@+id/tvSupportInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/uninstall_support_info"
+        android:textSize="12sp"
+        android:textColor="#90A4AE" />
+
+    <TextView
+        android:id="@+id/tvThanksInfo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/uninstall_thanks"
+        android:textSize="12sp"
+        android:textColor="#90A4AE" />
+
+    <TextView
+        android:id="@+id/tvKeepGrinding"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/uninstall_keep_grinding"
+        android:textSize="12sp"
+        android:textColor="#00E5FF" />
+
+    <!-- Κουμπιά Ενεργειών -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:layout_marginTop="16dp">
+
+        <Button
+            android:id="@+id/btnCancelUninstall"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/uninstall_btn_cancel"
+            android:textColor="#00E5FF"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnConfirmUninstall"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/uninstall_btn_confirm"
+            android:textColor="#78909C"
+            android:textStyle="bold"
+            android:enabled="false" />
+    </LinearLayout>
+</LinearLayout>

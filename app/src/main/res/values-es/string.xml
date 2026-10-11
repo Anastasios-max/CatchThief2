@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- Triggers -->
+    <string name="title_section_triggers">DISPARADORES</string>
+    <string name="title_failed_attempts">Límite de intentos fallidos</string>
+    <string name="title_break_in">Detección de Intrusión</string>
+    <string name="desc_break_in">Acción al desbloquear tras varios intentos fallidos</string>
+    <string name="title_experimental">Funciones Experimentales</string>
+    <string name="desc_experimental">Bloquear menú de apagado y notificaciones en pantalla de bloqueo</string>
+
+    <!-- Data Capture -->
+    <string name="title_section_capture">CAPTURA DE DATOS</string>
+    <string name="title_camera_select">Selección de Cámara</string>
+    <string name="camera_front">Frontal (Selfie)</string>
+    <string name="camera_back">Trasera</string>
+    <string name="camera_both">Ambas</string>
+    <string name="title_record_video">Grabar Video Corto</string>
+    <string name="desc_record_video">Grabar un clip con audio en lugar de foto</string>
+    <string name="title_gps_tracking">Coordenadas GPS</string>
+    <string name="desc_gps_tracking">Ubicación precisa mediante FusedLocationProvider</string>
+
+    <!-- Data Delivery -->
+    <string name="title_section_delivery">ENVÍO DE DATOS</string>
+    <string name="title_email_delivery">Notificación por Correo</string>
+    <string name="desc_email_delivery">Enviar foto y ubicación a través de SMTP</string>
+    <string name="title_recipient_email">Correo Destinatario</string>
+    <string name="title_telegram_bot">Bot de Telegram</string>
+    <string name="desc_telegram_bot">Envío instantáneo de archivos mediante Bot API</string>
+    <string name="title_gdrive">Copia en Google Drive</string>
+    <string name="desc_gdrive">Subida automática de evidencias a la nube</string>
+    <string name="title_sms_delivery">SMS de Emergencia (Offline)</string>
+    <string name="desc_sms_delivery">Enviar SMS si no hay conexión a internet</string>
+    <string name="title_sim_alert">Alerta de Cambio de SIM</string>
+    <string name="desc_sim_alert">Enviar SMS desde la nueva tarjeta SIM</string>
+    <string name="title_emergency_1">Número de Emergencia 1</string>
+    <string name="title_emergency_2">Número de Emergencia 2</string>
+
+    <!-- Device Response -->
+    <string name="title_section_response">RESPUESTA DEL DISPOSITIVO</string>
+    <string name="title_alarm_sound">Alarma Sonora</string>
+    <string name="desc_alarm_sound">Reproducir sirena al volumen máximo durante la intrusión</string>
+    <string name="title_fake_home">Pantalla de Inicio Falsa</string>
+    <string name="desc_fake_home">Mostrar pantalla engañosa para despistar al intruso</string>
+
+    <!-- App Security -->
+    <string name="title_section_security">SEGURIDAD DE LA APP</string>
+    <string name="title_lock_type">Tipo de Bloqueo</string>
+    <string name="title_biometrics">Desbloqueo Biométrico</string>
+    <string name="desc_biometrics">Autenticación rápida mediante huella digital</string>
+    <string name="title_stealth">Modo Oculto</string>
+    <string name="desc_stealth">Ocultar el icono de la lista de aplicaciones</string>
+
+    <!-- System & Misc -->
+    <string name="title_section_system">SISTEMA Y OTROS</string>
+    <string name="title_language">Idioma de la App</string>
+    <string name="title_user_guide">Guía de Usuario y FAQ</string>
+    <string name="desc_user_guide">Instrucciones, permisos y solución de problemas</string>
+    <string name="title_uninstall">Desinstalar CyberShield</string>
+    <string name="desc_uninstall">Revocar permisos de administrador y desinstalar</string>
+    <string name="uninstall_prompt">Los permisos de administrador se revocarán antes de desinstalar. ¿Continuar?</string>
+
+    <!-- Dialogs & Buttons -->
+    <string name="btn_ok">Aceptar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="not_set">No configurado</string>
+    <string name="toast_saved">Guardado</string>
+</resources>

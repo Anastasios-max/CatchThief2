@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- 1. Κουμπί Επιστροφής -->
+    <ImageView
+        android:id="@+id/btnBackHelp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Back"
+        android:src="@android:drawable/ic_menu_revert" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 2. Βοήθεια Πληρωμών -->
+            <Button
+                android:id="@+id/btnPaymentHelp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Βοήθεια Πληρωμών Google Play" />
+
+            <!-- 3. DontKillMyApp -->
+            <Button
+                android:id="@+id/btnDontKillMyApp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Ρυθμίσεις Μπαταρίας (DontKillMyApp)" />
+
+            <!-- 4. Ρυθμίσεις Κλειδώματος -->
+            <Button
+                android:id="@+id/btnOpenLockSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Ρυθμίσεις Κλειδώματος Οθόνης" />
+
+            <!-- 5. Ρυθμίσεις Google -->
+            <Button
+                android:id="@+id/btnRevokeGoogle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Ρυθμίσεις Λογαριασμού Google" />
+
+            <!-- 6. Υποστήριξη Email -->
+            <Button
+                android:id="@+id/btnContactSupport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Επικοινωνία με Υποστήριξη" />
+
+            <!-- 7. Billing ID & Αντιγραφή -->
+            <TextView
+                android:id="@+id/tvBillingId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="CS-BILLING-ID-001"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/btnCopyBillingId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Αντιγραφή ID Χρέωσης" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

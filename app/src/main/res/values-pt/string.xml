@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- Triggers -->
+    <string name="title_section_triggers">GATILHOS</string>
+    <string name="title_failed_attempts">Limite de tentativas falhadas</string>
+    <string name="title_break_in">Deteção de Intrusão</string>
+    <string name="desc_break_in">Ação ao desbloquear após tentativas incorretas</string>
+    <string name="title_experimental">Funcionalidades Experimentais</string>
+    <string name="desc_experimental">Bloquear menu de desligar &amp; notificações no ecrã de bloqueio</string>
+
+    <!-- Data Capture -->
+    <string name="title_section_capture">CAPTURA DE DADOS</string>
+    <string name="title_camera_select">Seleção de Câmara</string>
+    <string name="camera_front">Frontal (Selfie)</string>
+    <string name="camera_back">Traseira</string>
+    <string name="camera_both">Ambas</string>
+    <string name="title_record_video">Gravar Vídeo Curto</string>
+    <string name="desc_record_video">Gravar um vídeo curto com áudio em vez de foto</string>
+    <string name="title_gps_tracking">Coordenadas GPS</string>
+    <string name="desc_gps_tracking">Localização precisa através do FusedLocationProvider</string>
+
+    <!-- Data Delivery -->
+    <string name="title_section_delivery">ENVIO DE DADOS</string>
+    <string name="title_email_delivery">Notificação por E-mail</string>
+    <string name="desc_email_delivery">Enviar foto &amp; localização via SMTP</string>
+    <string name="title_recipient_email">E-mail do Destinatário</string>
+    <string name="title_telegram_bot">Bot do Telegram</string>
+    <string name="desc_telegram_bot">Envio imediato de ficheiros via API do Bot</string>
+    <string name="title_gdrive">Cópia no Google Drive</string>
+    <string name="desc_gdrive">Envio automático de provas para a Nuvem</string>
+    <string name="title_sms_delivery">SMS de Emergência (Offline)</string>
+    <string name="desc_sms_delivery">Enviar SMS caso não haja ligação à internet</string>
+    <string name="title_sim_alert">Alerta de Troca de SIM</string>
+    <string name="desc_sim_alert">Enviar SMS do novo cartão SIM</string>
+    <string name="title_emergency_1">Contacto de Emergência 1</string>
+    <string name="title_emergency_2">Contacto de Emergência 2</string>
+
+    <!-- Device Response -->
+    <string name="title_section_response">RESPOSTA DO DISPOSITIVO</string>
+    <string name="title_alarm_sound">Alarme Sonoro</string>
+    <string name="desc_alarm_sound">Tocar sirene no volume máximo durante a invasão</string>
+    <string name="title_fake_home">Ecrã Inicial Falso</string>
+    <string name="desc_fake_home">Apresentar ecrã falso para enganar o intruso</string>
+
+    <!-- App Security -->
+    <string name="title_section_security">SEGURANÇA DA APP</string>
+    <string name="title_lock_type">Tipo de Bloqueio</string>
+    <string name="title_biometrics">Desbloqueio Biométrico</string>
+    <string name="desc_biometrics">Autenticação rápida por impressão digital</string>
+    <string name="title_stealth">Modo Stealth</string>
+    <string name="desc_stealth">Ocultar ícone do menu de aplicações</string>
+
+    <!-- System & Misc -->
+    <string name="title_section_system">SISTEMA &amp; OUTROS</string>
+    <string name="title_language">Idioma da Aplicação</string>
+    <string name="title_user_guide">Guia do Utilizador &amp; FAQ</string>
+    <string name="desc_user_guide">Manual de operação, permissões e resolução de problemas</string>
+    <string name="title_uninstall">Desinstalar CyberShield</string>
+    <string name="desc_uninstall">Remover privilégios de administrador e desinstalar</string>
+    <string name="uninstall_prompt">As permissões de administrador serão revogadas antes de desinstalar. Continuar?</string>
+
+    <!-- Dialogs & Buttons -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="not_set">Não definido</string>
+    <string name="toast_saved">Guardado</string>
+</resources>

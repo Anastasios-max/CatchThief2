@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- Triggers -->
+    <string name="title_section_triggers">DÉCLENCHEURS</string>
+    <string name="title_failed_attempts">Limite de tentatives échouées</string>
+    <string name="title_break_in">Détection d\'Intrusion</string>
+    <string name="desc_break_in">Action en cas de déverrouillage après échecs</string>
+    <string name="title_experimental">Fonctions Expérimentales</string>
+    <string name="desc_experimental">Bloquer le menu d\'arrêt &amp; notifications sur l\'écran de verrouillage</string>
+
+    <!-- Data Capture -->
+    <string name="title_section_capture">CAPTURE DE DONNÉES</string>
+    <string name="title_camera_select">Sélection de Caméra</string>
+    <string name="camera_front">Avant (Selfie)</string>
+    <string name="camera_back">Arrière</string>
+    <string name="camera_both">Les deux</string>
+    <string name="title_record_video">Enregistrer une Courte Vidéo</string>
+    <string name="desc_record_video">Enregistrer un clip avec audio au lieu d\'une photo</string>
+    <string name="title_gps_tracking">Coordonnées GPS</string>
+    <string name="desc_gps_tracking">Position précise via FusedLocationProvider</string>
+
+    <!-- Data Delivery -->
+    <string name="title_section_delivery">ENVOI DE DONNÉES</string>
+    <string name="title_email_delivery">Alerte par E-mail</string>
+    <string name="desc_email_delivery">Envoyer photo &amp; position via SMTP</string>
+    <string name="title_recipient_email">E-mail du Destinataire</string>
+    <string name="title_telegram_bot">Bot Telegram</string>
+    <string name="desc_telegram_bot">Envoi instantané de fichiers via Bot API</string>
+    <string name="title_gdrive">Sauvegarde Google Drive</string>
+    <string name="desc_gdrive">Téléversement automatique des preuves dans le Cloud</string>
+    <string name="title_sms_delivery">SMS d\'Urgence (Hors ligne)</string>
+    <string name="desc_sms_delivery">Envoyer un SMS en cas d\'absence de connexion</string>
+    <string name="title_sim_alert">Alerte Changement de Carte SIM</string>
+    <string name="desc_sim_alert">Envoyer un SMS depuis la nouvelle carte SIM</string>
+    <string name="title_emergency_1">Numéro d\'Urgence 1</string>
+    <string name="title_emergency_2">Numéro d\'Urgence 2</string>
+
+    <!-- Device Response -->
+    <string name="title_section_response">RÉPONSE DE L\'APPAREIL</string>
+    <string name="title_alarm_sound">Alarme Sonore</string>
+    <string name="desc_alarm_sound">Jouer la sirène au volume maximal lors de l\'intrusion</string>
+    <string name="title_fake_home">Faux Écran d\'Accueil</string>
+    <string name="desc_fake_home">Afficher un faux écran pour tromper l\'intrus</string>
+
+    <!-- App Security -->
+    <string name="title_section_security">SÉCURITÉ DE L\'APPLICATION</string>
+    <string name="title_lock_type">Type de Verrouillage</string>
+    <string name="title_biometrics">Déverrouillage Biométrique</string>
+    <string name="desc_biometrics">Authentification rapide par empreinte digitale</string>
+    <string name="title_stealth">Mode Furtif</string>
+    <string name="desc_stealth">Masquer l\'icône dans la liste des applications</string>
+
+    <!-- System & Misc -->
+    <string name="title_section_system">SYSTÈME &amp; DIVERS</string>
+    <string name="title_language">Langue de l\'App</string>
+    <string name="title_user_guide">Guide d\'Utilisation &amp; FAQ</string>
+    <string name="desc_user_guide">Manuel d\'utilisation, autorisations et dépannage</string>
+    <string name="title_uninstall">Désinstaller CyberShield</string>
+    <string name="desc_uninstall">Révoquer les droits d\'administrateur et désinstaller</string>
+    <string name="uninstall_prompt">Les droits d\'administrateur seront supprimés avant la désinstallation. Continuer ?</string>
+
+    <!-- Dialogs & Buttons -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="not_set">Non défini</string>
+    <string name="toast_saved">Enregistré</string>
+</resources>

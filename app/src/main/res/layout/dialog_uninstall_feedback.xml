@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#1E1E1E"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Α, εντάξει 🥺"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Γιατί θέλετε να απεγκαταστήσετε;"
+        android:textColor="#B0BEC5"
+        android:textSize="14sp"
+        android:layout_marginBottom="14dp" />
+
+    <CheckBox
+        android:id="@+id/cbNotNeeded"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Δεν το χρειάζομαι πλέον"
+        android:textColor="#ECEFF1"
+        android:buttonTint="#E53935"
+        android:layout_marginBottom="6dp" />
+
+    <CheckBox
+        android:id="@+id/cbTooExpensive"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Το Pro είναι πολύ ακριβό"
+        android:textColor="#ECEFF1"
+        android:buttonTint="#E53935"
+        android:layout_marginBottom="6dp" />
+
+    <CheckBox
+        android:id="@+id/cbTooManyAds"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Πάρα πολλές διαφημίσεις"
+        android:textColor="#ECEFF1"
+        android:buttonTint="#E53935"
+        android:layout_marginBottom="6dp" />
+
+    <CheckBox
+        android:id="@+id/cbNotWorking"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Δεν λειτουργεί σωστά"
+        android:textColor="#ECEFF1"
+        android:buttonTint="#E53935"
+        android:layout_marginBottom="6dp" />
+
+    <CheckBox
+        android:id="@+id/cbNotExpected"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Δεν ήταν αυτό που περίμενα"
+        android:textColor="#ECEFF1"
+        android:buttonTint="#E53935"
+        android:layout_marginBottom="6dp" />
+
+    <CheckBox
+        android:id="@+id/cbOther"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Άλλο"
+        android:textColor="#ECEFF1"
+        android:buttonTint="#E53935"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Έξτρα ενότητα που εμφανίζεται όταν πατηθεί το "Άλλο" -->
+    <LinearLayout
+        android:id="@+id/layoutOtherFeedback"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:layout_marginBottom="12dp">
+
+        <EditText
+            android:id="@+id/etFeedbackComment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Μη διστάσετε να αφήσετε ένα σχόλιο..."
+            android:textColorHint="#78909C"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:background="#2C2C2C"
+            android:padding="10dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:id="@+id/tvSupportHelp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Χρειάζεστε βοήθεια; Στείλτε μας email στο wezdragon.security@gmail.com"
+            android:textColor="#90A4AE"
+            android:textSize="12sp"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:id="@+id/tvThankYou"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ευχαριστούμε που δοκιμάσατε το CyberShield! ✌️"
+            android:textColor="#CFD8DC"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Κουμπιά Ενεργειών -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/btnCancelUninstall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ΑΚΥΡΟ"
+            android:background="?android:attr/selectableItemBackground"
+            android:textColor="#B0BEC5"
+            android:textStyle="bold"
+            android:layout_marginEnd="12dp" />
+
+        <Button
+            android:id="@+id/btnConfirmUninstall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ΑΠΕΓΚΑΤΑΣΤΑΣΗ"
+            android:background="?android:attr/selectableItemBackground"
+            android:textColor="#555555"
+            android:textStyle="bold"
+            android:enabled="false" />
+    </LinearLayout>
+
+</LinearLayout>

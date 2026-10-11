@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Device Admin -->
+    <string name="app_name">CyberShield</string>
+    <string name="device_admin_label">CyberShield Admin</string>
+    <string name="device_admin_description">Required to detect failed device unlock attempts.</string>
+    <string name="admin_explanation">Device admin activation is required to protect the device.</string>
+    <string name="admin_disable_warning">Are you sure you want to deactivate device admin protection?</string>
+
+    <!-- Status & Logs UI -->
+    <string name="status_disabled">Disabled</string>
+    <string name="status_enabled">Enabled</string>
+    <string name="btn_help">Help</string>
+    <string name="btn_about">About</string>
+    <string name="btn_uninstall_app">Uninstall CyberShield</string>
+    <string name="btn_clear_logs">CLEAR LOGS</string>
+    <string name="empty_logs_state">No recorded attempts</string>
+    <string name="logs_show_toggle">Show logs</string>
+
+    <!-- About Activity Strings -->
+    <string name="about_rate_app">Rate this app</string>
+    <string name="about_share_app">Share this app</string>
+    <string name="about_terms">Terms of Service</string>
+    <string name="about_privacy_policy">Privacy Policy</string>
+    <string name="about_open_source">Open source libraries</string>
+
+    <!-- FAQ & General Help -->
+    <string name="faq_admin_title">1. Device Admin</string>
+    <string name="faq_admin_answer">For the app to monitor failed unlock attempts, Device Administrator permission is required. Enable it via the app home screen or system settings.</string>
+    <string name="faq_camera_title">2. Camera &amp; Location (GPS)</string>
+    <string name="faq_camera_answer">In case of an incorrect PIN/pattern, CyberShield silently captures an intruder photo and the exact GPS coordinates, saving them locally or sending them immediately.</string>
+    <string name="faq_reboot_title">3. Post-Reboot Behavior</string>
+    <string name="faq_reboot_answer">Due to Android security protocols, after a restart the device remains encrypted at the system level. A first successful unlock is required to fully launch camera and alert background services.</string>
+    <string name="faq_multi_title">4. Multi-Device Usage</string>
+    <string name="faq_multi_answer">Yes. Once you purchase the PRO version, it stays active and available on any other device linked with the same Google Play account.</string>
+    <string name="faq_ios_title">5. iOS Availability</string>
+    <string name="faq_ios_answer">No. iOS does not allow third-party apps to detect unlock attempts or act as system administrators. CyberShield is built exclusively for Android.</string>
+    <string name="faq_internet_title">6. Is Internet Connection Required?</string>
+    <string name="faq_internet_answer">The app logs break-in attempts locally even offline. However, sending reports via email requires an active Wi-Fi or mobile data connection.</string>
+    <string name="faq_contact_title">7. Contact &amp; Support</string>
+    <string name="faq_contact_answer">For inquiries, technical support, or bug reports: westdragon.security@gmail.com</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">TRIGGERS</string>
+    <string name="title_failed_attempts">Failed Unlock</string>
+    <string name="title_break_in">Break-in</string>
+    <string name="desc_break_in">Action upon unlock after a failed attempt</string>
+    <string name="title_experimental">Experimental features</string>
+    <string name="desc_experimental">Block power menu and notification shade on lock screen</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">DATA CAPTURE</string>
+    <string name="title_camera_select">Camera Selection</string>
+    <string name="title_record_video">Record Short Video</string>
+    <string name="desc_record_video">Capture a 10-second clip with audio instead of a simple photo</string>
+    <string name="title_gps_tracking">GPS Coordinates</string>
+    <string name="desc_gps_tracking">Precise location coordinates via FusedLocationProvider</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">DATA DELIVERY</string>
+    <string name="title_email_delivery">Email Notification</string>
+    <string name="desc_email_delivery">Send photos and location via SMTP</string>
+    <string name="title_recipient_email">Recipient Email</string>
+    <string name="title_telegram_bot">Telegram Bot</string>
+    <string name="desc_telegram_bot">Instant file and video delivery via Bot API</string>
+    <string name="title_gdrive">Google Drive Backup</string>
+    <string name="desc_gdrive">Automatic upload of evidence to Cloud</string>
+    <string name="title_sms_delivery">Emergency SMS (Offline)</string>
+    <string name="desc_sms_delivery">Send coordinates when offline</string>
+    <string name="title_sim_alert">SIM Change/Removal Alert</string>
+    <string name="desc_sim_alert">Send SMS from new SIM &amp; Telegram alert upon removal</string>
+    <string name="title_emergency_1">Emergency Number 1</string>
+    <string name="title_emergency_2">Emergency Number 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">DEVICE RESPONSE</string>
+    <string name="title_alarm_sound">Audible Alarm</string>
+    <string name="desc_alarm_sound">Play siren at maximum volume during break-in</string>
+    <string name="title_fake_home">Fake Home Screen</string>
+    <string name="desc_fake_home">Display inactive home screen to deceive intruder</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">APP SECURITY</string>
+    <string name="title_lock_type">App Lock</string>
+    <string name="title_biometrics">Fingerprint</string>
+    <string name="desc_biometrics">Instant unlocking via biometric sensor</string>
+    <string name="title_stealth_mode">Stealth Mode</string>
+    <string name="desc_stealth_mode">Hide app icon from launcher</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">SYSTEM &amp; MISC</string>
+    <string name="title_app_language">App Language</string>
+    <string name="title_help_guide">User Guide &amp; FAQ</string>
+    <string name="desc_help_guide">Operation guide, permissions, and troubleshooting</string>
+    <string name="title_uninstall">Uninstall App</string>
+    <string name="desc_uninstall">Remove admin privileges and fully uninstall</string>
+
+    <!-- Uninstall Dialog Feedback -->
+    <string name="uninstall_reason_1">I don\'t need it anymore</string>
+    <string name="uninstall_reason_2">PRO is too expensive</string>
+    <string name="uninstall_reason_3">Too many ads</string>
+    <string name="uninstall_reason_4">Not working properly</string>
+    <string name="uninstall_reason_5">Other</string>
+    <string name="uninstall_support_note">Need help? Email us at westdragon.security@gmail.com\n\nThank you for trying CyberShield.</string>
+
+    <!-- About & Sharing -->
+    <string name="copied_to_clipboard">Support ID copied to clipboard</string>
+    <string name="share_text_prefix">Protect your phone with CyberShield!</string>
+    <string name="share_via">Share via</string>
+
+    <!-- Help Activity Detailed Strings -->
+    <string name="help_screen_title">Help Center &amp; Guidelines</string>
+    <string name="help_pattern_lock_title">Pattern Lock &amp; PIN</string>
+    <string name="help_pattern_lock_desc">Ensure the failed attempts threshold is set properly to prevent accidental alarms.</string>
+    <string name="help_revoke_google_title">How to revoke Google access?</string>
+    <string name="help_revoke_google_desc">Open Google Account Settings > Security > Third-party connected apps and remove access.</string>
+    <string name="btn_google_settings">Google Settings</string>
+    <string name="help_battery_opt_desc">Due to system battery saver policies, please disable battery optimization for CyberShield.</string>
+    <string name="btn_open_dontkillmyapp">Open dontkillmyapp.com</string>
+    <string name="help_forgot_pass_title">Forgot my passcode, what should I do?</string>
+    <string name="help_forgot_pass_desc">The lock screen and passcode are managed by Android. Use the manufacturer\'s official recovery methods.</string>
+    <string name="help_delete_data_title">Will my device data be deleted?</string>
+    <string name="help_delete_data_desc">No. CyberShield never deletes your personal files or applications.</string>
+    <string name="help_contact_title">Contact</string>
+    <string name="help_contact_subtitle">If you have questions or problems, email us:</string>
+    <string name="help_user_id_title">Anonymous User ID</string>
+    <string name="help_user_id_subtitle">If you encounter problems, include this ID in support:</string>
+    <string name="btn_copy">Copy</string>
+</resources>

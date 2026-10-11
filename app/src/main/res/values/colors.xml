@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CyberShield Brand Colors -->
+    <color name="cyber_dark_bg">#0A0E17</color>
+    <color name="cyber_surface">#161F30</color>
+    <color name="cyber_surface_stroke">#1F2E47</color>
+    <color name="cyber_cyan_glow">#00F2FE</color>
+    <color name="cyber_neon_green">#00E676</color>
+    <color name="cyber_danger_red">#FF1744</color>
+    <color name="cyber_text_primary">#FFFFFF</color>
+    <color name="cyber_text_secondary">#7C92A6</color>
+
+    <!-- Backward Compatibility Aliases -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="dark_red">#B71C1C</color>
+<color name="dialog_accent_red">#E53935</color>
+<color name="dialog_bg_dark">#1A1C23</color>
+
+</resources>
+

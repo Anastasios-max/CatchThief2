@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Σκούφος (Beanie) -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M12,2 C7.5,2 5,5.5 5,9 L19,9 C19,5.5 16.5,2 12,2 Z" />
+
+    <!-- Πρόσωπο -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M5.5,9.5 L5.5,15 C5.5,18.5 8.5,21.5 12,22 C15.5,21.5 18.5,18.5 18.5,15 L18.5,9.5 Z" />
+
+    <!-- Κλασική Μάσκα Κλέφτη (Μαύρη) -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M4,12 C4,10.5 7,10.5 9,12 C10.5,13 13.5,13 15,12 C17,10.5 20,10.5 20,12 C20,14.5 17.5,15.5 15,14.5 C13.5,14 10.5,14 9,14.5 C6.5,15.5 4,14.5 4,12 Z" />
+
+    <!-- Αριστερό Μάτι (Λευκό) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M7,12 A1.5,1.5 0 1,0 10,12 A1.5,1.5 0 1,0 7,12 Z" />
+
+    <!-- Δεξί Μάτι (Λευκό) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14,12 A1.5,1.5 0 1,0 17,12 A1.5,1.5 0 1,0 14,12 Z" />
+
+    <!-- Χαμόγελο / Στόμα -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M9.5,18 C11,19.5 13,19.5 14.5,18 L14.5,19 C13,20.5 11,20.5 9.5,19 Z" />
+
+</vector>

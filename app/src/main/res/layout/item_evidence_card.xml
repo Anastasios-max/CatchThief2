@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="[http://schemas.android.com/apk/res/android](http://schemas.android.com/apk/res/android)"
+    xmlns:app="[http://schemas.android.com/apk/res-auto](http://schemas.android.com/apk/res-auto)"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    app:cardBackgroundColor="#131B2B"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="2dp">
+
+    <LinearLayout android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical" android:padding="10dp">
+
+        <!-- Header Κάρτας: Ώρα, Τοποθεσία, Είδος Συμβάντος -->
+        <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="horizontal">
+
+            <LinearLayout android:layout_height="wrap_content" android:layout_weight="1" android:layout_width="0dp" android:orientation="vertical">
+
+                <TextView android:id="@+id/tvIncidentDate" android:layout_height="wrap_content" android:layout_width="wrap_content" android:text="Σήμερα, 14:22" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold"/>
+
+                <TextView android:id="@+id/tvIncidentLocation" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:layout_width="wrap_content" android:text="Κιλκίς, Ελλάδα" android:textColor="#80FFFFFF" android:textSize="12sp"/>
+            </LinearLayout>
+
+            <!-- Badge Αιτίας (π.χ. Διάρρηξη, Αποτυχία) -->
+            <TextView android:background="#1A00E5FF" android:id="@+id/tvIncidentBadge" android:layout_height="wrap_content" android:layout_width="wrap_content" android:paddingHorizontal="8dp" android:paddingVertical="4dp" android:text="Αποτυχία ξεκλειδώματος" android:textColor="#00E5FF" android:textSize="11sp" android:textStyle="bold"/>
+        </LinearLayout>
+
+        <!-- Εσωτερικό Πλέγμα Πολυμέσων για το συγκεκριμένο συμβάν -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMediaGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:nestedScrollingEnabled="false" />
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>
