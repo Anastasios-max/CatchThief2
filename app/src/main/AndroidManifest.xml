@@ -47,6 +47,11 @@
             android:name=".AboutActivity"
             android:exported="false" />
 
+        <!-- Open Source Libraries Activity -->
+        <activity
+            android:name=".OpenSourceActivity"
+            android:exported="false" />
+
         <!-- Device Admin Receiver -->
         <receiver
             android:name=".MyAdminReceiver"

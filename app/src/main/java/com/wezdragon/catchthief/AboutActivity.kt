@@ -4,7 +4,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 
 class AboutActivity : AppCompatActivity() {
@@ -53,19 +52,10 @@ class AboutActivity : AppCompatActivity() {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(privacyUrl)))
         }
 
-        // 6. Βιβλιοθήκες Ανοιχτού Κώδικα
+        // 6. Βιβλιοθήκες Ανοιχτού Κώδικα (Άνοιγμα της νέας OpenSourceActivity)
         findViewById<TextView>(R.id.itemLicenses).setOnClickListener {
-            val licensesText = """
-                • AndroidX Jetpack Components (Apache 2.0)
-                • Kotlin Coroutines (Apache 2.0)
-                • Google Material Components (Apache 2.0)
-            """.trimIndent()
-
-            AlertDialog.Builder(this)
-                .setTitle("Βιβλιοθήκες Ανοιχτού Κώδικα")
-                .setMessage(licensesText)
-                .setPositiveButton("ΚΛΕΙΣΙΜΟ", null)
-                .show()
+            val intent = Intent(this, OpenSourceActivity::class.java)
+            startActivity(intent)
         }
     }
 }
