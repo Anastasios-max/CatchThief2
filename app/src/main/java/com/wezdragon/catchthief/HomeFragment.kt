@@ -14,30 +14,20 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.Window
-import android.view.WindowManager
-import android.widget.Button
-import android.widget.CheckBox
-import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.widget.SwitchCompat
 import androidx.fragment.app.Fragment
 
 class HomeFragment : Fragment() {
 
-    private lateinit var devicePolicyManager: DevicePolicyManager
+    private lateinit var dpm: DevicePolicyManager
     private lateinit var compName: ComponentName
-
-    private var tvAdminStatus: TextView? = null
-    private var ivAdminSwitch: ImageView? = null
-    private var tvUninstallApp: TextView? = null
-    private var layoutUninstallAction: View? = null
-    private var tvHelp: TextView? = null
-    private var tvAbout: TextView? = null
+    private lateinit var adminSwitch: SwitchCompat
+    private lateinit var adminStatusText: TextView
+    private var isUpdatingUI = false
 
     companion object {
-        private const val ADMIN_INTENT_REQ_CODE = 4782
-        private const val PREFS_NAME = "CyberShield_Prefs"
-        private const val KEY_DONT_SHOW_IMPORTANT = "dont_show_important"
+        const val REQUEST_CODE_ENABLE_ADMIN = 1001
     }
 
     override fun onCreateView(
@@ -45,216 +35,157 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val view = inflater.inflate(R.layout.fragment_home, container, false)
+        val root = inflater.inflate(R.layout.fragment_home, container, false)
+        val ctx = requireContext()
 
-        devicePolicyManager = requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        compName = ComponentName(requireContext(), MyAdminReceiver::class.java)
+        adminSwitch = root.findViewById(R.id.ivAdminSwitch)
+        adminStatusText = root.findViewById(R.id.tvAdminStatus)
+        dpm = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        compName = ComponentName(ctx, MyAdminReceiver::class.java)
 
-        // Σύνδεση στοιχείων Admin
-        tvAdminStatus = view.findViewById(R.id.tvAdminStatus)
-        ivAdminSwitch = view.findViewById(R.id.ivAdminSwitch)
+        val tvHelp: TextView = root.findViewById(R.id.tvHelp)
+        val tvAbout: TextView = root.findViewById(R.id.tvAbout)
+        val layoutUninstall: View = root.findViewById(R.id.layoutUninstallAction)
 
-        // Σύνδεση στοιχείων Απεγκατάστασης
-        tvUninstallApp = view.findViewById(R.id.tvUninstallApp)
-        layoutUninstallAction = view.findViewById(R.id.layoutUninstallAction)
+        adminSwitch.setOnClickListener {
+            if (isUpdatingUI) return@setOnClickListener
 
-        // Σύνδεση κουμπιού Βοήθειας
-        tvHelp = view.findViewById(R.id.tvHelp)
-        tvHelp?.setOnClickListener {
-            val intent = Intent(requireContext(), HelpActivity::class.java)
-            startActivity(intent)
-        }
+            val isActiveInSystem = dpm.isAdminActive(compName)
 
-        // Σύνδεση κουμπιού Σχετικά
-        tvAbout = view.findViewById(R.id.tvAbout)
-        tvAbout?.setOnClickListener {
-            val intent = Intent(requireContext(), AboutActivity::class.java)
-            startActivity(intent)
-        }
-
-        updateAdminStatusUI()
-
-        // Κλικ ΑΠΟΚΛΕΙΣΤΙΚΑ στον διακόπτη
-        ivAdminSwitch?.setOnClickListener {
-            if (devicePolicyManager.isAdminActive(compName)) {
-                tvAdminStatus?.text = "Απενεργοποιήθηκε"
-                tvAdminStatus?.setTextColor(Color.parseColor("#B71C1C"))
-                ivAdminSwitch?.setImageResource(R.drawable.ic_switch_off)
-
-                devicePolicyManager.removeActiveAdmin(compName)
-
-                Handler(Looper.getMainLooper()).postDelayed({
-                    updateAdminStatusUI()
-                }, 1000)
+            if (!isActiveInSystem) {
+                adminSwitch.isChecked = false
+                showInitialDialog(ctx)
             } else {
-                showAdminPromptDialog()
+                // Απενεργοποίηση: Αλλάζουμε αμέσως το UI οπτικά για να μη φαίνεται κολλημένο
+                isUpdatingUI = true
+                adminSwitch.isChecked = false
+                adminStatusText.setText(R.string.device_admin_inactive)
+                adminStatusText.setTextColor(Color.parseColor("#BC171C"))
+                isUpdatingUI = false
+
+                dpm.removeActiveAdmin(compName)
+
+                // Μικρή χρονοκαθυστέρηση ασφαλείας για να προλάβει το σύστημα να ολοκληρώσει το αφαίρεμα
+                Handler(Looper.getMainLooper()).postDelayed({
+                    updateUIState()
+                }, 300)
             }
         }
 
-        // Κλικ στην Απεγκατάσταση
-        val uninstallClickListener = View.OnClickListener {
-            showUninstallFeedbackDialog()
+        tvHelp.setOnClickListener {
+            val intent = Intent(ctx, HelpActivity::class.java)
+            startActivity(intent)
         }
-        layoutUninstallAction?.setOnClickListener(uninstallClickListener)
-        tvUninstallApp?.setOnClickListener(uninstallClickListener)
 
-        return view
+        tvAbout.setOnClickListener {
+            val intent = Intent(ctx, AboutActivity::class.java)
+            startActivity(intent)
+        }
+
+        layoutUninstall.setOnClickListener {
+            uninstallApp(ctx)
+        }
+
+        return root
+    }
+
+    private fun showInitialDialog(context: Context) {
+        val dialog = Dialog(context)
+        dialog.setContentView(R.layout.dialog_cyber_security)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog.setCancelable(false)
+
+        val btnCancel = dialog.findViewById<TextView>(R.id.btnCyberCancel)
+        val btnContinue = dialog.findViewById<TextView>(R.id.btnCyberContinue)
+
+        btnCancel?.setOnClickListener {
+            dialog.dismiss()
+            updateUIState()
+        }
+
+        btnContinue.setOnClickListener {
+            dialog.dismiss()
+            requestDeviceAdmin()
+        }
+
+        dialog.show()
+    }
+
+    private fun showSecondDialog(context: Context) {
+        val dialog = Dialog(context)
+        dialog.setContentView(R.layout.dialog_cyber_shield_pro)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        dialog.setCancelable(false)
+
+        val tvMessage = dialog.findViewById<TextView>(R.id.tvDialog2Message)
+        tvMessage?.text = "Η ενεργοποίηση ολοκληρώθηκε. Τώρα το σύστημά σας είναι πλήρως προστατευμένο από μη εξουσιοδοτημένες προσπάθειες.\n\nΑν θέλετε αργότερα να απεγκαταστήσετε το CyberShield πρέπει πρώτα να το απενεργοποιήσετε."
+
+        val btnContinue = dialog.findViewById<TextView>(R.id.btnDialog2Continue)
+
+        btnContinue.setOnClickListener {
+            dialog.dismiss()
+            updateUIState()
+        }
+
+        dialog.show()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        updateUIState()
     }
 
     override fun onResume() {
         super.onResume()
-        updateAdminStatusUI()
+        updateUIState()
     }
 
-    private fun updateAdminStatusUI() {
-        if (!::devicePolicyManager.isInitialized || !::compName.isInitialized) return
+    private fun updateUIState() {
+        isUpdatingUI = true
+        val isAdminActive = dpm.isAdminActive(compName)
+        adminSwitch.isChecked = isAdminActive
 
-        val isActive = devicePolicyManager.isAdminActive(compName)
-        if (isActive) {
-            tvAdminStatus?.text = "Ενεργοποιήθηκε"
-            tvAdminStatus?.setTextColor(Color.parseColor("#00E676"))
-            ivAdminSwitch?.setImageResource(R.drawable.ic_switch_on)
+        if (isAdminActive) {
+            adminStatusText.setText(R.string.device_admin_active)
+            adminStatusText.setTextColor(Color.parseColor("#00E676"))
         } else {
-            tvAdminStatus?.text = "Απενεργοποιήθηκε"
-            tvAdminStatus?.setTextColor(Color.parseColor("#B71C1C"))
-            ivAdminSwitch?.setImageResource(R.drawable.ic_switch_off)
+            adminStatusText.setText(R.string.device_admin_inactive)
+            adminStatusText.setTextColor(Color.parseColor("#BC171C"))
         }
+        isUpdatingUI = false
     }
 
-    private fun showAdminPromptDialog() {
-        val dialog = Dialog(requireContext())
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setContentView(R.layout.dialog_admin_prompt)
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-
-        dialog.window?.setLayout(
-            (resources.displayMetrics.widthPixels * 0.90).toInt(),
-            WindowManager.LayoutParams.WRAP_CONTENT
-        )
-
-        val btnContinue = dialog.findViewById<Button>(R.id.btnContinueAdmin)
-        btnContinue?.setOnClickListener {
-            dialog.dismiss()
-            val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
-                putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, compName)
-                putExtra(
-                    DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                    "Η πρόσβαση διαχειριστή συσκευής επιτρέπει στο CyberShield να ανιχνεύει αποτυχημένες προσπάθειες ξεκλειδώματος."
-                )
-            }
-            startActivityForResult(intent, ADMIN_INTENT_REQ_CODE)
+    private fun requestDeviceAdmin() {
+        val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
+            putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, compName)
+            putExtra(
+                DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                getString(R.string.device_admin_desc)
+            )
         }
-        dialog.show()
-    }
-
-    private fun showImportantNoticeDialog() {
-        val prefs = requireContext().getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        if (prefs.getBoolean(KEY_DONT_SHOW_IMPORTANT, false)) {
-            return
-        }
-
-        val dialog = Dialog(requireContext())
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setContentView(R.layout.dialog_important_notice)
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-
-        dialog.window?.setLayout(
-            (resources.displayMetrics.widthPixels * 0.90).toInt(),
-            WindowManager.LayoutParams.WRAP_CONTENT
-        )
-
-        val btnClose = dialog.findViewById<ImageView>(R.id.btnCloseImportant)
-        val cbDoNotShow = dialog.findViewById<CheckBox>(R.id.cbDoNotShowAgain)
-
-        btnClose?.setOnClickListener {
-            if (cbDoNotShow?.isChecked == true) {
-                prefs.edit().putBoolean(KEY_DONT_SHOW_IMPORTANT, true).apply()
-            }
-            dialog.dismiss()
-        }
-        dialog.show()
-    }
-
-    private fun showUninstallFeedbackDialog() {
-        val dialog = Dialog(requireContext())
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setContentView(R.layout.dialog_uninstall_feedback)
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-
-        dialog.window?.setLayout(
-            (resources.displayMetrics.widthPixels * 0.92).toInt(),
-            WindowManager.LayoutParams.WRAP_CONTENT
-        )
-
-        val btnCancel = dialog.findViewById<Button>(R.id.btnCancelUninstall)
-        val btnConfirm = dialog.findViewById<Button>(R.id.btnConfirmUninstall)
-
-        val cbNotNeeded = dialog.findViewById<CheckBox>(R.id.cbNotNeeded)
-        val cbTooExpensive = dialog.findViewById<CheckBox>(R.id.cbTooExpensive)
-        val cbTooManyAds = dialog.findViewById<CheckBox>(R.id.cbTooManyAds)
-        val cbNotWorking = dialog.findViewById<CheckBox>(R.id.cbNotWorking)
-        val cbNotExpected = dialog.findViewById<CheckBox>(R.id.cbNotExpected)
-        val cbOther = dialog.findViewById<CheckBox>(R.id.cbOther)
-        val layoutOther = dialog.findViewById<View>(R.id.layoutOtherFeedback)
-        val tvSupportHelp = dialog.findViewById<TextView>(R.id.tvSupportHelp)
-
-        val checkBoxes = listOf(cbNotNeeded, cbTooExpensive, cbTooManyAds, cbNotWorking, cbNotExpected, cbOther)
-
-        fun updateButtonState() {
-            val isAnyChecked = checkBoxes.any { it?.isChecked == true }
-            btnConfirm?.isEnabled = isAnyChecked
-            if (isAnyChecked) {
-                btnConfirm?.setTextColor(Color.parseColor("#B71C1C"))
-            } else {
-                btnConfirm?.setTextColor(Color.parseColor("#555555"))
-            }
-        }
-
-        checkBoxes.forEach { cb ->
-            cb?.setOnCheckedChangeListener { _, _ ->
-                layoutOther?.visibility = if (cbOther?.isChecked == true) View.VISIBLE else View.GONE
-                updateButtonState()
-            }
-        }
-
-        tvSupportHelp?.setOnClickListener {
-            val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
-                data = Uri.parse("mailto:wezdragon.security@gmail.com")
-                putExtra(Intent.EXTRA_SUBJECT, "Υποστήριξη CyberShield")
-            }
-            try {
-                startActivity(emailIntent)
-            } catch (e: Exception) {
-            }
-        }
-
-        btnCancel?.setOnClickListener {
-            dialog.dismiss()
-        }
-
-        btnConfirm?.setOnClickListener {
-            dialog.dismiss()
-
-            if (devicePolicyManager.isAdminActive(compName)) {
-                devicePolicyManager.removeActiveAdmin(compName)
-            }
-
-            val uninstallIntent = Intent(Intent.ACTION_DELETE).apply {
-                data = Uri.parse("package:" + requireContext().packageName)
-            }
-            startActivity(uninstallIntent)
-        }
-
-        dialog.show()
+        startActivityForResult(intent, REQUEST_CODE_ENABLE_ADMIN)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == ADMIN_INTENT_REQ_CODE) {
-            updateAdminStatusUI()
-            if (devicePolicyManager.isAdminActive(compName)) {
-                showImportantNoticeDialog()
+        if (requestCode == REQUEST_CODE_ENABLE_ADMIN) {
+            if (dpm.isAdminActive(compName)) {
+                showSecondDialog(requireContext())
+            } else {
+                updateUIState()
             }
         }
+    }
+
+    private fun uninstallApp(context: Context) {
+        if (dpm.isAdminActive(compName)) {
+            dpm.removeActiveAdmin(compName)
+        }
+
+        val packageUri = Uri.parse("package:" + context.packageName)
+        val uninstallIntent = Intent(Intent.ACTION_UNINSTALL_PACKAGE, packageUri).apply {
+            putExtra(Intent.EXTRA_RETURN_RESULT, true)
+        }
+        startActivity(uninstallIntent)
     }
 }

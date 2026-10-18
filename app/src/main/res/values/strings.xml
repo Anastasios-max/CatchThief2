@@ -172,4 +172,8 @@
     <string name="faq_contact_answer">Χρειάζεστε βοήθεια; Στείλτε μας μήνυμα στο wezdragon.security@gmail.com</string>
     <string name="help_user_id_title">Αναγνωριστικό Χρήστη (User ID)</string>
     <string name="help_user_id_subtitle">Χρησιμοποιήστε αυτό το αναγνωριστικό για επικοινωνία με την τεχνική υποστήριξη.</string>
+    <string name="device_admin_active">ΕΝΕΡΓΟΠΟΙΗΜΕΝΟ</string>
+    <string name="device_admin_inactive">ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΟ</string>
+    <string name="device_admin_desc">Προστασία κατά της κλοπής και απομακρυσμένες εντολές ασφαλείας.</string>
+
 </resources>

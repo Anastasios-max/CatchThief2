@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/dialog_cyber_bg"
+    android:orientation="vertical"
+    android:paddingStart="14dp"
+    android:paddingTop="18dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="16dp">
+
+    <!-- Τίτλος CyberShield PRO -->
+    <TextView
+        android:id="@+id/tvDialog2Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CyberShield PRO"
+        android:textColor="#BC171C"
+        android:textSize="20sp"
+        android:textStyle="bold|italic" />
+
+    <!-- Κείμενο επιτυχίας -->
+    <TextView
+        android:id="@+id/tvDialog2Message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:lineSpacingExtra="3dp"
+        android:text="Η ενεργοποίηση ολοκληρώθηκε. Τώρα το σύστημά σας είναι πλήρως προστατευμένο από μη εξουσιοδοτημένες προσπάθειες.\n\nΑν θέλετε αργότερα να απεγκαταστήσετε το CyberShield πρέπει πρώτα να το απενεργοποιήσετε."
+        android:textColor="#FFFFFF"
+        android:textSize="15sp" />
+
+    <!-- Κουμπί ΣΥΝΕΧΕΙΑ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnDialog2Continue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="8dp"
+            android:text="ΣΥΝΕΧΕΙΑ"
+            android:textColor="#BC171C"
+            android:textSize="16sp"
+            android:textStyle="bold|italic" />
+    </LinearLayout>
+
+</LinearLayout>
