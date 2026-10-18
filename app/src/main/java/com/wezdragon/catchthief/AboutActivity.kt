@@ -1,10 +1,10 @@
 package com.wezdragon.catchthief
 
-import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 
 class AboutActivity : AppCompatActivity() {
@@ -41,18 +41,15 @@ class AboutActivity : AppCompatActivity() {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         }
 
-        // 4. Όροι Χρήσης
+        // 4. Όροι Χρήσης (Άνοιγμα εξωτερικού συνδέσμου terms_use.html)
         findViewById<TextView>(R.id.itemTerms).setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle("Όροι Χρήσης")
-                .setMessage("Η εφαρμογή CyberShield παρέχει υπηρεσίες προστασίας συσκευής. Η χρήση της υπόκειται στην τήρηση των κανόνων ασφαλείας του λειτουργικού συστήματος Android.")
-                .setPositiveButton("ΕΝΤΑΞΕΙ", null)
-                .show()
+            val termsUrl = "https://anastasios-max.github.io/security-legal/terms_use.html"
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(termsUrl)))
         }
 
-        // 5. Πολιτική Απορρήτου
+        // 5. Πολιτική Απορρήτου (Άνοιγμα εξωτερικού συνδέσμου privacy_policy.html)
         findViewById<TextView>(R.id.itemPrivacy).setOnClickListener {
-            val privacyUrl = "https://anastasios-max.github.io/security-legal/#"
+            val privacyUrl = "https://anastasios-max.github.io/security-legal/privacy_policy.html"
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(privacyUrl)))
         }
 

@@ -6,15 +6,16 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <!-- Header / Τίτλος -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
         android:layout_marginBottom="16dp"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
-            android:id="@+id/btnBackAbout"
+            android:id="@+id/btnBackHelp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:padding="4dp"
@@ -24,11 +25,10 @@
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/txtHeaderTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:text="ΣΧΕΤΙΚΑ ΜΕ ΤΗΝ ΕΦΑΡΜΟΓΗ"
+            android:text="ΒΟΗΘΕΙΑ &amp; ΥΠΟΣΤΗΡΙΞΗ"
             android:textColor="#00E5FF"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -44,118 +44,217 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <LinearLayout
-                android:id="@+id/cardAppInfo"
+            <!-- Αντιγραφή ID -->
+            <TextView
+                android:id="@+id/btnCopyBillingId"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
-                android:gravity="center_vertical"
+                android:padding="16dp"
+                android:text="📋   ΑΝΤΙΓΡΑΦΗ ID ΧΡΗΣΗΣ (Billing ID)"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp" />
+
+            <!-- 1. Google Play Συνδρομές -->
+            <TextView
+                android:id="@+id/itemGooglePlayBilling"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/dialog_cyber_bg"
+                android:padding="16dp"
+                android:text="💳   ΣΥΝΔΡΟΜΕΣ &amp; ΠΛΗΡΩΜΕΣ GOOGLE PLAY"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp" />
+
+            <!-- 2. Ρυθμίσεις Μπαταρίας -->
+            <TextView
+                android:id="@+id/itemBatteryOptimization"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/dialog_cyber_bg"
+                android:padding="16dp"
+                android:text="🔋   ΡΥΘΜΙΣΕΙΣ ΜΠΑΤΑΡΙΑΣ (DontKillMyApp)"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp" />
+
+            <!-- 3. Ρυθμίσεις Ασφάλειας -->
+            <TextView
+                android:id="@+id/itemLockScreenSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/dialog_cyber_bg"
+                android:padding="16dp"
+                android:text="🔒   ΡΥΘΜΙΣΕΙΣ ΑΣΦΑΛΕΙΑΣ &amp; ΟΘΟΝΗΣ"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp" />
+
+            <!-- 4. Λογαριασμός Google -->
+            <TextView
+                android:id="@+id/itemGoogleAccountSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/dialog_cyber_bg"
+                android:padding="16dp"
+                android:text="🌐   ΣΥΝΔΕΔΕΜΕΝΕΣ ΕΦΑΡΜΟΓΕΣ GOOGLE"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp" />
+
+            <!-- 5. Επικοινωνία -->
+            <TextView
+                android:id="@+id/itemContactSupport"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/dialog_cyber_bg"
+                android:padding="16dp"
+                android:text="✉️   ΕΠΙΚΟΙΝΩΝΙΑ ΜΕ ΥΠΟΣΤΗΡΙΞΗ"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp" />
+
+            <!-- Ενότητα: Συχνές Ερωτήσεις & Απαντήσεις -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:orientation="horizontal"
-                android:padding="16dp">
+                android:text="❓ ΣΥΧΝΕΣ ΕΡΩΤΗΣΕΙΣ &amp; ΑΠΑΝΤΗΣΕΙΣ"
+                android:textColor="#00E5FF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-                <ImageView
-                    android:id="@+id/imgAppLogo"
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:contentDescription="CyberShield Logo"
-                    android:src="@drawable/ic_launcher" />
+            <!-- Q&A 1 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/dialog_cyber_bg"
+                android:orientation="vertical"
+                android:padding="14dp">
 
-                <LinearLayout
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:orientation="vertical">
+                    android:layout_marginBottom="6dp"
+                    android:text="❓ Είναι το CyberShield συμβατό με iOS;"
+                    android:textColor="#00E5FF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/txtAppName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="CyberShield PRO 5.0"
-                        android:textColor="#FFFFFF"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/txtAppVersion"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="v136 (2026)"
-                        android:textColor="#FFFFFF"
-                        android:textSize="13sp" />
-                </LinearLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Το CyberShield έχει κατασκευαστεί αποκλειστικά για περιβάλλον Android, αξιοποιώντας τα ειδικά χαρακτηριστικά και τις ρυθμίσεις του λειτουργικού συστήματος."
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
             </LinearLayout>
 
-            <Space
-                android:layout_width="match_parent"
-                android:layout_height="16dp" />
-
-            <TextView
-                android:id="@+id/itemRateApp"
+            <!-- Q&A 2 -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="10dp"
                 android:background="@drawable/dialog_cyber_bg"
-                android:padding="16dp"
-                android:text="★   ΑΞΙΟΛΟΓΗΣΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
+                android:orientation="vertical"
+                android:padding="14dp">
 
-            <TextView
-                android:id="@+id/itemShareApp"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="❓ Μπορεί να κλείσει η συσκευή σε κλείδωμα;"
+                    android:textColor="#00E5FF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Το CyberShield αποτρέπει τη μη εξουσιοδοτημένη πρόσβαση στο μενού ισχύος και στην επέκταση της γραμμής ειδοποιήσεων κατά το κλείδωμα."
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Q&A 3 -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="10dp"
                 android:background="@drawable/dialog_cyber_bg"
-                android:padding="16dp"
-                android:text="🔗   ΚΟΙΝΟΠΟΙΗΣΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
+                android:orientation="vertical"
+                android:padding="14dp">
 
-            <TextView
-                android:id="@+id/itemWebsite"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="❓ Πώς γίνεται η ασφαλής απεγκατάσταση;"
+                    android:textColor="#00E5FF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Η εφαρμογή απαιτεί πρώτα την απενεργοποίηση των δικαιωμάτων διαχειριστή στις ρυθμίσεις για την κατάργησή της."
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Q&A 4 -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="10dp"
                 android:background="@drawable/dialog_cyber_bg"
-                android:padding="16dp"
-                android:text="🌐   ΕΠΙΣΚΕΦΘΕΙΤΕ ΤΗΝ ΙΣΤΟΣΕΛΙΔΑ"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
+                android:orientation="vertical"
+                android:padding="14dp">
 
-            <TextView
-                android:id="@+id/itemTerms"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="❓ Πώς επηρεάζει η εφαρμογή την μπαταρία;"
+                    android:textColor="#00E5FF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Η εφαρμογή εκτελείται στο παρασκήνιο με χαμηλή κατανάλωση ενέργειας, διατηρώντας τη συσκευή σας προστατευμένη χωρίς να εξαντλεί την μπαταρία της."
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Q&A 5 -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="10dp"
                 android:background="@drawable/dialog_cyber_bg"
-                android:padding="16dp"
-                android:text="📄   ΟΡΟΙ ΧΡΗΣΗΣ"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
+                android:orientation="vertical"
+                android:padding="14dp">
 
-            <TextView
-                android:id="@+id/itemPrivacy"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/dialog_cyber_bg"
-                android:padding="16dp"
-                android:text="🛡️   ΠΟΛΙΤΙΚΗ ΑΠΟΡΡΗΤΟΥ"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="❓ Τι συμβαίνει αν βάλω λανθασμένο κωδικό ή μοτίβο;"
+                    android:textColor="#00E5FF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/itemLicenses"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/dialog_cyber_bg"
-                android:padding="16dp"
-                android:text="📦   ΒΙΒΛΙΟΘΗΚΕΣ ΑΝΟΙΧΤΟΥ ΚΩΔΙΚΑ"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Η εφαρμογή καταγράφει κάθε λανθασμένη προσπάθεια και ενεργοποιεί άμεσα τα πρωτόκολλα ασφαλείας, στέλνοντας ειδοποιήσεις με τα στοιχεία που έχουν οριστεί."
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+            </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
