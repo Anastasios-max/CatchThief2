@@ -19,8 +19,9 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="dark_red">#B71C1C</color>
-<color name="dialog_accent_red">#E53935</color>
-<color name="dialog_bg_dark">#1A1C23</color>
+    <color name="dialog_accent_red">#E53935</color>
+    
 
+    <!-- Shield Glow Color -->
+    <color name="shield_cyan">#80F5FF</color>
 </resources>
-

@@ -1,86 +1,186 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:background="#070B11">
 
-    <!-- 1. Κουμπί Επιστροφής -->
-    <ImageView
-        android:id="@+id/btnBackHelp"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:contentDescription="Back"
-        android:src="@android:drawable/ic_menu_revert" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#122436"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+
+        <ImageView
+            android:id="@+id/btnBackHelp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/ic_back"
+            app:tint="#00E5FF"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:text="Βοήθεια"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <!-- 2. Βοήθεια Πληρωμών -->
+            <!-- App Info Header χωρίς εξωτερικό πλαίσιο -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="12dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:src="@mipmap/ic_launcher" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginStart="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CyberShield PRO 5.0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold|italic" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="v136 (2026)"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="italic" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="24dp"
+                android:text="Copyright (C) WeZdRaGoN Security, 2026."
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold|italic" />
+
+            <!-- Option 1: Βοήθεια Πληρωμών -->
             <Button
                 android:id="@+id/btnPaymentHelp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Βοήθεια Πληρωμών Google Play" />
+                android:layout_height="50dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_button_translucent"
+                app:backgroundTint="@null"
+                android:text="ΒΟΗΘΕΙΑ ΠΛΗΡΩΜΩΝ GOOGLE PLAY"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-            <!-- 3. DontKillMyApp -->
+            <!-- Option 2: Ρυθμίσεις Μπαταρίας -->
             <Button
                 android:id="@+id/btnDontKillMyApp"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Ρυθμίσεις Μπαταρίας (DontKillMyApp)" />
+                android:layout_height="50dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_button_translucent"
+                app:backgroundTint="@null"
+                android:text="ΡΥΘΜΙΣΕΙΣ ΜΠΑΤΑΡΙΑΣ"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-            <!-- 4. Ρυθμίσεις Κλειδώματος -->
+            <!-- Option 3: Κλείδωμα Οθόνης -->
             <Button
                 android:id="@+id/btnOpenLockSettings"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Ρυθμίσεις Κλειδώματος Οθόνης" />
+                android:layout_height="50dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_button_translucent"
+                app:backgroundTint="@null"
+                android:text="ΡΥΘΜΙΣΕΙΣ ΚΛΕΙΔΩΜΑΤΟΣ ΟΘΟΝΗΣ"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-            <!-- 5. Ρυθμίσεις Google -->
+            <!-- Option 4: Λογαριασμός Google -->
             <Button
                 android:id="@+id/btnRevokeGoogle"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Ρυθμίσεις Λογαριασμού Google" />
+                android:layout_height="50dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_button_translucent"
+                app:backgroundTint="@null"
+                android:text="ΡΥΘΜΙΣΕΙΣ ΛΟΓΑΡΙΑΣΜΟΥ GOOGLE"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-            <!-- 6. Υποστήριξη Email -->
+            <!-- Option 5: Επικοινωνία -->
             <Button
                 android:id="@+id/btnContactSupport"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Επικοινωνία με Υποστήριξη" />
+                android:layout_height="50dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_button_translucent"
+                app:backgroundTint="@null"
+                android:text="ΕΠΙΚΟΙΝΩΝΙΑ ΜΕ ΥΠΟΣΤΗΡΙΞΗ"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
-            <!-- 7. Billing ID & Αντιγραφή -->
+            <!-- Billing ID Label -->
             <TextView
                 android:id="@+id/tvBillingId"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="8dp"
                 android:gravity="center"
                 android:text="CS-BILLING-ID-001"
-                android:textSize="16sp" />
+                android:textColor="#00E5FF"
+                android:textSize="14sp"
+                android:textStyle="bold|italic" />
 
+            <!-- Copy ID Button -->
             <Button
                 android:id="@+id/btnCopyBillingId"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Αντιγραφή ID Χρέωσης" />
+                android:layout_height="50dp"
+                android:background="@drawable/bg_button_translucent"
+                app:backgroundTint="@null"
+                android:text="ΑΝΤΙΓΡΑΦΗ ID ΧΡΕΩΣΗΣ"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
     </ScrollView>
-
 </LinearLayout>

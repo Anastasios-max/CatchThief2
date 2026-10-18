@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Highlight όταν πατιέται -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#1A00E5FF" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+
+    <!-- Κανονικό: Ίδιο ακριβώς χρώμα με το About -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#070B11" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</selector>
