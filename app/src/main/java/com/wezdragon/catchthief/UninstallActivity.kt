@@ -110,14 +110,16 @@ class UninstallActivity : BaseActivity() {
 
     private fun sendFeedbackToEmail() {
         val selectedReasons = StringBuilder()
-        if (cbReason1.isChecked) selectedReasons.append("• ").append(getString(R.string.uninstall_reason_1)).append("\n")
-        if (cbReason2.isChecked) selectedReasons.append("• ").append(getString(R.string.uninstall_reason_2)).append("\n")
-        if (cbReason3.isChecked) selectedReasons.append("• ").append(getString(R.string.uninstall_reason_3)).append("\n")
-        if (cbReason4.isChecked) selectedReasons.append("• ").append(getString(R.string.uninstall_reason_4)).append("\n")
+        if (cbReason1.isChecked) selectedReasons.append("• ").append(cbReason1.text).append("\n")
+        if (cbReason2.isChecked) selectedReasons.append("• ").append(cbReason2.text).append("\n")
+        if (cbReason3.isChecked) selectedReasons.append("• ").append(cbReason3.text).append("\n")
+        if (cbReason4.isChecked) selectedReasons.append("• ").append(cbReason4.text).append("\n")
         if (cbReason5.isChecked) {
             val extraFeedback = etUninstallFeedback.text.toString().trim()
             if (extraFeedback.isNotEmpty()) {
-                selectedReasons.append("• ").append(getString(R.string.uninstall_reason_5)).append(": ").append(extraFeedback).append("\n")
+                selectedReasons.append("• ").append(cbReason5.text).append(": ").append(extraFeedback).append("\n")
+            } else {
+                selectedReasons.append("• ").append(cbReason5.text).append("\n")
             }
         }
 
@@ -142,7 +144,6 @@ class UninstallActivity : BaseActivity() {
     }
 
     private fun proceedWithUninstall() {
-        // 1. Απενεργοποίηση δικαιωμάτων διαχειριστή (Device Admin)
         try {
             val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
             val adminComponent = ComponentName(this, MyAdminReceiver::class.java)
@@ -153,7 +154,6 @@ class UninstallActivity : BaseActivity() {
             e.printStackTrace()
         }
 
-        // 2. Κλήση της οθόνης διαγραφής της εφαρμογής
         val intent = Intent(Intent.ACTION_DELETE).apply {
             data = Uri.parse("package:$packageName")
         }

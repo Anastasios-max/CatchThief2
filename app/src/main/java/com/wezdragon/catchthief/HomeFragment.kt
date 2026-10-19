@@ -35,12 +35,12 @@ class HomeFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         val root = inflater.inflate(R.layout.fragment_home, container, false)
-        val ctx = requireContext()
+        val act = requireActivity()
 
         adminSwitch = root.findViewById(R.id.ivAdminSwitch)
         adminStatusText = root.findViewById(R.id.tvAdminStatus)
-        dpm = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
-        compName = ComponentName(ctx, MyAdminReceiver::class.java)
+        dpm = act.getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        compName = ComponentName(act, MyAdminReceiver::class.java)
 
         val tvHelp: TextView = root.findViewById(R.id.tvHelp)
         val tvAbout: TextView = root.findViewById(R.id.tvAbout)
@@ -53,7 +53,7 @@ class HomeFragment : Fragment() {
 
             if (!isActiveInSystem) {
                 adminSwitch.isChecked = false
-                showInitialDialog(ctx)
+                showInitialDialog()
             } else {
                 isUpdatingUI = true
                 adminSwitch.isChecked = false
@@ -70,26 +70,28 @@ class HomeFragment : Fragment() {
         }
 
         tvHelp.setOnClickListener {
-            val intent = Intent(ctx, HelpActivity::class.java)
+            val intent = Intent(act, HelpActivity::class.java)
             startActivity(intent)
         }
 
         tvAbout.setOnClickListener {
-            val intent = Intent(ctx, AboutActivity::class.java)
+            val intent = Intent(act, AboutActivity::class.java)
             startActivity(intent)
         }
 
         layoutUninstall.setOnClickListener {
-            val intent = Intent(ctx, UninstallActivity::class.java)
+            val intent = Intent(act, UninstallActivity::class.java)
             startActivity(intent)
         }
 
         return root
     }
 
-    private fun showInitialDialog(context: Context) {
-        val dialog = Dialog(context)
-        dialog.setContentView(R.layout.dialog_cyber_security)
+    private fun showInitialDialog() {
+        val act = requireActivity()
+        val dialog = Dialog(act)
+        val dialogView = LayoutInflater.from(act).inflate(R.layout.dialog_cyber_security, null)
+        dialog.setContentView(dialogView)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.setCancelable(false)
 
@@ -109,9 +111,11 @@ class HomeFragment : Fragment() {
         dialog.show()
     }
 
-    private fun showSecondDialog(context: Context) {
-        val dialog = Dialog(context)
-        dialog.setContentView(R.layout.dialog_cyber_shield_pro)
+    private fun showSecondDialog() {
+        val act = requireActivity()
+        val dialog = Dialog(act)
+        val dialogView = LayoutInflater.from(act).inflate(R.layout.dialog_cyber_shield_pro, null)
+        dialog.setContentView(dialogView)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.setCancelable(false)
 
@@ -158,7 +162,7 @@ class HomeFragment : Fragment() {
             putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, compName)
             putExtra(
                 DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                getString(R.string.device_admin_desc)
+                requireActivity().getString(R.string.device_admin_desc)
             )
         }
         startActivityForResult(intent, REQUEST_CODE_ENABLE_ADMIN)
@@ -168,7 +172,7 @@ class HomeFragment : Fragment() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == REQUEST_CODE_ENABLE_ADMIN) {
             if (dpm.isAdminActive(compName)) {
-                showSecondDialog(requireContext())
+                showSecondDialog()
             } else {
                 updateUIState()
             }
