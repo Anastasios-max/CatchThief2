@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">ОК</string>
+    <string name="btn_cancel">Скасувати</string>
+    <string name="btn_copy">Копіювати</string>
+    <string name="btn_clear_logs">Очистити</string>
+    <string name="not_set">Не встановлено</string>
+    <string name="toast_saved">Збережено</string>
+    <string name="copied_to_clipboard">Скопійовано в буфер обміну</string>
+    <string name="share_via">Поділитися через</string>
+    <string name="share_text">Захистіть свій пристрій за допомогою CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Захистіть свій пристрій з CyberShield: </string>
+    <string name="msg_device_monitored">Пристрій знаходиться під захистом і моніторингом!</string>
+
+    <!-- Device Admin Receiver -->
+    <string name="device_admin_label">Адміністратор CyberShield</string>
+    <string name="device_admin_description">Увімкнення прав адміністратора для виявлення невдалих спроб розблокування.</string>
+    <string name="device_admin_active">УВІМКНЕНО</string>
+    <string name="device_admin_inactive">ВИМКНЕНО</string>
+    <string name="device_admin_desc">Захист від крадіжки та віддалені команди безпеки.</string>
+    <string name="dialog_admin_enabled_msg">Активацію завершено. Система повністю захищена від несанкціонованих дій.\n\nЯкщо ви захочете видалити CyberShield пізніше, спочатку необхідно вимкнути ці права.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Увімкнено</string>
+    <string name="status_disabled">Вимкнено</string>
+    <string name="btn_help">Допомога</string>
+    <string name="btn_uninstall_app">Видалити CyberShield</string>
+    <string name="admin_explanation">Права адміністратора пристрою необхідні для забезпечення безпеки.</string>
+    <string name="admin_disable_warning">Вимкнення прав адміністратора призупинить активний захист.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">Журнали подій відсутні</string>
+    <string name="logs_show_toggle">Показати журнали</string>
+    <string name="column_single">1 Колонка</string>
+    <string name="columns_multiple">%d Колонки</string>
+    <string name="title_layout_selection">Макет перегляду</string>
+
+    <!-- Uninstall Dialog & Feedback -->
+    <string name="uninstall_title">Шкода, що ви йдете 🥺</string>
+    <string name="uninstall_subtitle">Чому ви бажаєте видалити додаток?</string>
+    <string name="uninstall_reason_prompt">Чому ви вирішили відмовитися від захисту CyberShield?</string>
+    <string name="uninstall_feedback_prompt">Розкажіть, як ми можемо покращити захист вашого цифрового світу:</string>
+    <string name="uninstall_reason_1">Більше не потрібно</string>
+    <string name="uninstall_reason_2">PRO версія занадто дорога</string>
+    <string name="uninstall_reason_3">Забагато реклами</string>
+    <string name="uninstall_reason_4">Працює некоректно</string>
+    <string name="uninstall_reason_5">Інша причина</string>
+    
+    <string name="uninstall_reason_not_needed">Більше не потрібно</string>
+    <string name="uninstall_reason_expensive">PRO версія занадто дорога</string>
+    <string name="uninstall_reason_ads">Забагато реклами</string>
+    <string name="uninstall_reason_not_working">Працює некоректно</string>
+    <string name="uninstall_reason_other">Інша причина</string>
+    <string name="uninstall_support_note">Потрібна допомога? Напишіть нам: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">Обмежене використання пристрою 📱</string>
+    <string name="uninstall_reason_alt_method">Віддаю перевагу іншому методу захисту 🔐</string>
+    <string name="uninstall_reason_incompatibility">Несумісність із системними налаштуваннями</string>
+    <string name="uninstall_reason_needs_changed">Змінилися вимоги до безпеки 🔄</string>
+    <string name="uninstall_reason_other_custom">Інша причина 📝</string>
+    <string name="uninstall_feedback_hint">Будемо вдячні за ваш коментар…</string>
+    <string name="uninstall_hint_write_reason">Напишіть причину тут…</string>
+    <string name="uninstall_support_info">Потрібна допомога? Напишіть нам: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">Дякуємо, що спробували CyberShield.</string>
+    <string name="uninstall_keep_grinding">Успіхів! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">СКАСУВАТИ</string>
+    <string name="uninstall_btn_confirm">ВИДАЛИТИ</string>
+    <string name="uninstall_footer_note">Нам прикро прощатися. Для нас було честю захищати ваш цифровий світ. Бережіть себе, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">ТРИГЕРИ ТА ВИЯВЛЕННЯ</string>
+    <string name="title_failed_attempts">Ліміт невдалих спроб</string>
+    <string name="title_break_in">Виявлення злому</string>
+    <string name="desc_break_in">Дія при розблокуванні після помилкових спроб введення</string>
+    <string name="title_experimental">Експериментальні функції</string>
+    <string name="desc_experimental">Блокування меню живлення та шторки сповіщень на екрані блокування</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">ЗБІР ДАНИХ</string>
+    <string name="title_camera_select">Вибір камери</string>
+    <string name="camera_front">Фронтальна (Селфі)</string>
+    <string name="camera_back">Основна (Задня)</string>
+    <string name="camera_both">Обидві камери</string>
+    <string name="title_record_video">Запис короткого відео</string>
+    <string name="desc_record_video">Запис відео на кілька секунд зі звуком замість фото</string>
+    <string name="title_gps_tracking">Координати GPS</string>
+    <string name="desc_gps_tracking">Точне місцезнаходження за допомогою FusedLocationProvider</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">ПЕРЕДАЧА ДАНИХ</string>
+    <string name="title_email_delivery">Сповіщення на Email</string>
+    <string name="desc_email_delivery">Надсилання фото та координат через протокол SMTP</string>
+    <string name="title_recipient_email">Email одержувача</string>
+    <string name="title_telegram_bot">Telegram Бот</string>
+    <string name="desc_telegram_bot">Миттєва доставка фото та відео через Bot API</string>
+    <string name="title_gdrive">Резервна копія на Google Диск</string>
+    <string name="desc_gdrive">Автоматичне завантаження доказів у хмару</string>
+    <string name="title_sms_delivery">Екстрені SMS (Офлайн)</string>
+    <string name="desc_sms_delivery">Надсилання координат за відсутності інтернету</string>
+    <string name="title_sim_alert">Сповіщення про зміну або виймання SIM</string>
+    <string name="desc_sim_alert">Надсилання SMS з нової SIM-картки та тривога в Telegram</string>
+    <string name="title_emergency_1">Екстрений номер 1</string>
+    <string name="title_emergency_2">Екстрений номер 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">РЕАКЦІЯ ПРИСТРОЮ</string>
+    <string name="title_alarm_sound">Звукова сирена</string>
+    <string name="desc_alarm_sound">Відтворення гучної сирени на максимальній гучності при зломі</string>
+    <string name="title_fake_home">Фейковий головний екран</string>
+    <string name="desc_fake_home">Показ фальшивого екрана для дезорієнтації зловмисника</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">БЕЗПЕКА ДОДАТКА</string>
+    <string name="title_lock_type">Тип блокування</string>
+    <string name="title_biometrics">Біометричне розблокування</string>
+    <string name="desc_biometrics">Миттєве розблокування за допомогою сканера відбитків пальців</string>
+    <string name="title_stealth">Режим «Невидимка»</string>
+    <string name="desc_stealth">Приховати значок додатка зі списку програм</string>
+    <string name="title_stealth_mode">Режим «Невидимка»</string>
+    <string name="desc_stealth_mode">Приховати значок додатка зі списку програм</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">СИСТЕМА ТА ІНШЕ</string>
+    <string name="title_language">Мова додатка</string>
+    <string name="title_app_language">Мова додатка</string>
+    <string name="title_user_guide">Інструкція користувача та FAQ</string>
+    <string name="desc_user_guide">Посібник користувача, налаштування дозволів та усунення проблем</string>
+    <string name="title_help_guide">Інструкція користувача та FAQ</string>
+    <string name="desc_help_guide">Посібник користувача, налаштування дозволів та усунення проблем</string>
+    <string name="title_uninstall">Видалити CyberShield</string>
+    <string name="desc_uninstall">Скасування прав адміністратора та повне видалення додатка</string>
+    <string name="uninstall_prompt">Перед видаленням права адміністратора пристрою буде скасовано. Продовжити?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">Про додаток</string>
+    <string name="about_rate_app">Оцінити додаток</string>
+    <string name="about_share_app">Поділитися додатком</string>
+    <string name="about_terms">Умови використання</string>
+    <string name="about_privacy_policy">Політика конфіденційності</string>
+    <string name="about_open_source">Ліцензії відкритого коду</string>
+    <string name="btn_about_rate">★   ОЦІНИТИ ДОДАТОК</string>
+    <string name="btn_about_share">🔗   ПОДІЛИТИСЯ ДОДАТКОМ</string>
+    <string name="btn_about_website">🌐   ВІДВІДАТИ САЙТ</string>
+    <string name="btn_about_terms">📄   УМОВИ ВИКОРИСТАННЯ</string>
+    <string name="btn_about_privacy">🛡️   ПОЛІТИКА КОНФІДЕНЦІЙНОСТІ</string>
+    <string name="btn_about_open_source">📦   БІБЛІОТЕКИ ВІДКРИТОГО КОДУ</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Назад</string>
+    <string name="exp_toolbar_title">Експериментальні функції</string>
+    <string name="exp_warning_title">Увага</string>
+    <string name="exp_warning_desc">Ці функції можуть вимагати спеціальних дозволів Спеціальних можливостей (Accessibility).</string>
+    <string name="exp_block_power_title">Блокування меню вимкнення</string>
+    <string name="exp_block_power_desc">Запобігання вимкненню пристрою на заблокованому екрані</string>
+    <string name="exp_block_qs_title">Блокування швидких налаштувань</string>
+    <string name="exp_block_qs_desc">Запобігання доступу до шторки сповіщень та перемикачів</string>
+    <string name="msg_protection_disabled">Захист вимкнено</string>
+    <string name="msg_blocking_disabled">Блокування вимкнено</string>
+    <string name="msg_auth_failed">Помилка автентифікації</string>
+    <string name="dialog_accessibility_title">Потрібні спеціальні можливості</string>
+    <string name="dialog_accessibility_desc">Будь ласка, увімкніть службу CyberShield у налаштуваннях доступності пристрою.</string>
+    <string name="btn_goto_settings">Налаштування</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">Допомога та підтримка</string>
+    <string name="help_screen_title">❓ ЧАСТІ ЗАПИТАННЯ ТА ВІДПОВІДІ</string>
+    <string name="help_contact_title">Зв\'язок зі службою підтримки</string>
+    <string name="help_contact_subtitle">Потрібна допомога? Напишіть нам: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Навіщо потрібні права адміністратора?</string>
+    <string name="faq_admin_answer">Потрібні для фіксації невдалих спроб введення пароля та негайного блокування екрана.</string>
+    <string name="faq_camera_title">❓ Як це впливає на витрату батареї?</string>
+    <string name="faq_camera_answer">Додаток працює у фоновому режимі з мінімальним енергоспоживанням, не розряджаючи акумулятор.</string>
+    <string name="faq_multi_title">❓ Що станеться, якщо ввести неправильний пароль або графічний ключ?</string>
+    <string name="faq_multi_answer">Додаток зафіксує спробу, активує протоколи захисту та надішле зібрані докази.</string>
+    <string name="help_pattern_lock_title">Налаштування безпеки та екрана</string>
+    <string name="help_pattern_lock_desc">🔒   НАЛАШТУВАННЯ БЕЗПЕКИ ТА ЕКРАНА</string>
+    <string name="help_revoke_google_title">Підключені додатки Google</string>
+    <string name="help_revoke_google_desc">🌐   ПІДКЛЮЧЕНІ ДОДАТКИ GOOGLE</string>
+    <string name="btn_google_settings">💳   ПІДПИСКИ GOOGLE PLAY</string>
+    <string name="faq_reboot_title">❓ Чи можна вимкнути заблокований телефон?</string>
+    <string name="faq_reboot_answer">CyberShield запобігає несанкціонованому відкриттю меню живлення та шторки сповіщень.</string>
+    <string name="help_battery_opt_desc">🔋   НАЛАШТУВАННЯ БАТАРЕЇ (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Що робити, якщо забули пароль?</string>
+    <string name="help_forgot_pass_desc">Скористайтеся кодом відновлення або підтвердженим резервним email.</string>
+    <string name="help_delete_data_title">Видалення даних та конфіденційність</string>
+    <string name="help_delete_data_desc">Усі логи та фото зберігаються виключно локально на вашому пристрої.</string>
+    <string name="faq_internet_title">Чи потрібне інтернет-з\'єднання?</string>
+    <string name="faq_internet_answer">Ні, базовий захист, фіксація спроб та локальні журнали працюють повністю офлайн.</string>
+    <string name="faq_ios_title">❓ Чи є CyberShield на iOS?</string>
+    <string name="faq_ios_answer">CyberShield розроблено виключно для системи Android з використанням її глибоких системних можливостей.</string>
+    <string name="faq_contact_title">✉️   СЛУЖБА ПІДТРИМКИ</string>
+    <string name="faq_contact_answer">Маєте запитання? Напишіть нам: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   СКОПІЮВАТИ ID КОРИСТУВАЧА (Billing ID)</string>
+    <string name="help_user_id_subtitle">Використовуйте цей ідентифікатор при зверненні до служби підтримки.</string>
+    <string name="err_no_email_app">Додаток електронної пошти не знайдено</string>
+    <string name="err_no_browser_app">Браузер не знайдено</string>
+    <string name="toast_billing_copied">Платіжний ID скопійовано!</string>
+    <string name="email_uninstall_subject">CyberShield Feedback - Видалення додатку</string>
+    <string name="email_uninstall_body_intro">Причини видалення, зазначені користувачем:</string>
+    <string name="email_support_subject">Підтримка CyberShield [%1$s]</string>
+    <string name="website_label">Вебсайт</string>
+    <string name="faq_uninstall_title">❓ Як безпечно видалити додаток?</string>
+    <string name="faq_uninstall_answer">Перед видаленням обов\'язково вимкніть права адміністратора в налаштуваннях додатка.</string>
+</resources>

@@ -1,142 +1,204 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:background="#0B0F19"
+    android:layout_height="match_parent"
+    android:background="#B3000000"
+    android:gravity="center"
     android:padding="20dp">
 
-    <!-- Τίτλος -->
-    <TextView
-        android:id="@+id/tvUninstallTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="🛡️ Απεγκατάσταση CyberShield 🛡️"
-        android:textColor="#FFFFFF"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="12dp" />
-
-    <!-- Υπότιτλος -->
-    <TextView
-        android:id="@+id/tvUninstallSubtitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Πείτε μας πώς μπορούμε να βελτιώσουμε τη θωράκιση του ψηφιακού σας κόσμου:\n\nΓιατί θέλετε να αφαιρέσετε την προστασία του CyberShield;"
-        android:textColor="#E0E0E0"
-        android:textSize="14sp"
-        android:layout_marginBottom="16dp" />
-
-    <!-- Επιλογές / Checkboxes -->
+    <!-- Ημιδιαφανές Κεντρικό Πλαίσιο -->
     <LinearLayout
+        android:id="@+id/cardUninstallLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_marginBottom="12dp">
+        android:background="@drawable/bg_dialog_glass"
+        android:padding="22dp">
 
+        <!-- Εικονίδιο / Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="🥺"
+            android:textSize="32sp"
+            android:layout_marginBottom="6dp" />
+
+        <!-- Τίτλος: Απεγκατάσταση επάνω, CyberShield από κάτω -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:layout_marginBottom="18dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🛡️ "
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/tvUninstallTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/title_uninstall"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" 🛡️"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvAppName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+
+        <!-- 1ο Μήνυμα: Γιατί θέλετε να αφαιρέσετε... -->
+        <TextView
+            android:id="@+id/tvReasonPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/uninstall_reason_prompt"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <!-- 2ο Μήνυμα: Πείτε μας πώς μπορούμε να βελτιώσουμε... -->
+        <TextView
+            android:id="@+id/tvFeedbackPrompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/uninstall_feedback_prompt"
+            android:textColor="#D1D5DB"
+            android:textSize="13sp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Λίστα Επιλογών -->
         <CheckBox
             android:id="@+id/cbReason1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=" Περιορισμένη χρήση της συσκευής 📱"
-            android:textColor="#ECEFF1"
-            android:buttonTint="#00E5FF"
+            android:text="@string/uninstall_reason_device_use"
+            android:textColor="#FFFFFF"
+            android:button="?android:attr/listChoiceIndicatorSingle"
+            android:buttonTint="#FFFFFF"
             android:layout_marginBottom="6dp" />
 
         <CheckBox
             android:id="@+id/cbReason2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=" Προτιμώ εναλλακτική μέθοδο ασφαλείας 🔐"
-            android:textColor="#ECEFF1"
-            android:buttonTint="#00E5FF"
+            android:text="@string/uninstall_reason_alt_method"
+            android:textColor="#FFFFFF"
+            android:button="?android:attr/listChoiceIndicatorSingle"
+            android:buttonTint="#FFFFFF"
             android:layout_marginBottom="6dp" />
 
         <CheckBox
             android:id="@+id/cbReason3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=" Ασυμβατότητα με τις ρυθμίσεις συστήματος"
-            android:textColor="#ECEFF1"
-            android:buttonTint="#00E5FF"
+            android:text="@string/uninstall_reason_incompatibility"
+            android:textColor="#FFFFFF"
+            android:button="?android:attr/listChoiceIndicatorSingle"
+            android:buttonTint="#FFFFFF"
             android:layout_marginBottom="6dp" />
 
         <CheckBox
             android:id="@+id/cbReason4"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=" Αλλαγή των αναγκών προστασίας μου 🔄"
-            android:textColor="#ECEFF1"
-            android:buttonTint="#00E5FF"
+            android:text="@string/uninstall_reason_needs_changed"
+            android:textColor="#FFFFFF"
+            android:button="?android:attr/listChoiceIndicatorSingle"
+            android:buttonTint="#FFFFFF"
             android:layout_marginBottom="6dp" />
 
         <CheckBox
             android:id="@+id/cbReason5"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=" Άλλος λόγος 📝"
-            android:textColor="#ECEFF1"
-            android:buttonTint="#00E5FF"
-            android:layout_marginBottom="8dp" />
-    </LinearLayout>
-
-    <!-- Πεδίο Σχολίων για τον Άλλο Λόγο (Εμφανίζεται δυναμικά) -->
-    <EditText
-        android:id="@+id/etUninstallFeedback"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Γράψτε τον λόγο εδώ..."
-        android:textColorHint="#78909C"
-        android:textColor="#FFFFFF"
-        android:textSize="13sp"
-        android:background="#161B26"
-        android:padding="10dp"
-        android:visibility="gone"
-        android:layout_marginBottom="12dp" />
-
-    <!-- Μήνυμα αποχαιρετισμού -->
-    <TextView
-        android:id="@+id/tvFarewell"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Λυπούμαστε που αποχωρείτε. Ήταν προνόμιό μας να θωρακίσουμε τον ψηφιακό σας κόσμο. Παραμείνετε ασφαλείς, WeZdRaGoN. 😎🛡️"
-        android:textColor="#B0BEC5"
-        android:textSize="12sp"
-        android:textStyle="italic"
-        android:layout_marginBottom="20dp" />
-
-    <!-- Κουμπιά Ενεργειών (Ακύρωση & Κατάργηση) -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:weightSum="2">
-
-        <Button
-            android:id="@+id/btnCancelUninstall"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:backgroundTint="#D32F2F"
-            android:text="ΑΚΥΡΩΣΗ"
+            android:text="@string/uninstall_reason_other_custom"
             android:textColor="#FFFFFF"
-            android:textStyle="bold" />
+            android:button="?android:attr/listChoiceIndicatorSingle"
+            android:buttonTint="#FFFFFF"
+            android:layout_marginBottom="6dp" />
 
-        <Button
-            android:id="@+id/btnConfirmUninstall"
-            android:layout_width="0dp"
+        <!-- Πεδίο Κειμένου -->
+        <EditText
+            android:id="@+id/etUninstallFeedback"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:enabled="false"
-            android:text="ΚΑΤΑΡΓΗΣΗ"
+            android:hint="@string/uninstall_hint_write_reason"
+            android:textColorHint="#708090"
             android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-    </LinearLayout>
+            android:backgroundTint="#00D2FF"
+            android:visibility="gone"
+            android:textSize="14sp"
+            android:singleLine="true"
+            android:maxLines="1"
+            android:inputType="text"
+            android:imeOptions="actionSend"
+            android:layout_marginBottom="12dp" />
 
-</LinearLayout>
+        <!-- Footer κείμενο -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/uninstall_footer_note"
+            android:textColor="#9E9E9E"
+            android:textSize="11sp"
+            android:gravity="center"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Κουμπιά -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnCancelUninstall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/btn_cancel"
+                android:textColor="#FF2A2A"
+                android:textStyle="bold"
+                android:background="?android:attr/selectableItemBackground" />
+
+            <Button
+                android:id="@+id/btnConfirmUninstall"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/uninstall_btn_confirm"
+                android:textColor="#555555"
+                android:textStyle="bold"
+                android:enabled="false"
+                android:background="?android:attr/selectableItemBackground" />
+        </LinearLayout>
+
+    </LinearLayout>
+</RelativeLayout>

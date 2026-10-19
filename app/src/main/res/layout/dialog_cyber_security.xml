@@ -28,7 +28,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="CyberShield PRO"
+                android:text="@string/app_name"
                 android:textColor="#BC171C"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -37,7 +37,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.15"
-                android:text="ADMIN ACCESS PROTOCOL"
+                android:text="@string/device_admin_label"
                 android:textColor="#00E5FF"
                 android:textSize="10sp" />
         </LinearLayout>
@@ -53,7 +53,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:lineSpacingExtra="5dp"
-        android:text="Απαιτούνται δικαιώματα διαχειριστή συσκευής για την ενεργοποίηση της πλήρους προστασίας και αποτροπής μη εξουσιοδοτημένης πρόσβασης."
+        android:text="@string/admin_explanation"
         android:textColor="#CBD5E1"
         android:textSize="14sp" />
 
@@ -63,7 +63,7 @@
         android:layout_marginTop="12dp"
         android:background="#33004D66"
         android:padding="10dp"
-        android:text="🛡️ Η πρόσβαση αυτή διασφαλίζει την άμεση θωράκιση της συσκευής σας."
+        android:text="@string/device_admin_desc"
         android:textColor="#38BDF8"
         android:textSize="12sp" />
 
@@ -80,7 +80,7 @@
             android:layout_height="wrap_content"
             android:paddingHorizontal="14dp"
             android:paddingVertical="8dp"
-            android:text="ΑΚΥΡΟ"
+            android:text="@string/btn_cancel"
             android:textColor="#64748B"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -93,7 +93,7 @@
             android:background="@drawable/btn_cyber_glow"
             android:paddingHorizontal="18dp"
             android:paddingVertical="9dp"
-            android:text="ΣΥΝΕΧΕΙΑ"
+            android:text="@string/btn_ok"
             android:textColor="#BC171C"
             android:textSize="13sp"
             android:textStyle="bold" />

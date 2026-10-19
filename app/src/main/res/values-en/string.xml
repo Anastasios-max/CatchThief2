@@ -1,129 +1,196 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- App & Device Admin -->
     <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_copy">Copy</string>
+    <string name="btn_clear_logs">Clear</string>
+    <string name="not_set">Not set</string>
+    <string name="toast_saved">Saved</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="share_via">Share via</string>
+    <string name="share_text">Protect your device with CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Protect your device with CyberShield: </string>
+    <string name="msg_device_monitored">Device is being monitored!</string>
+
+    <!-- Device Admin Receiver -->
     <string name="device_admin_label">CyberShield Admin</string>
-    <string name="device_admin_description">Required to detect failed device unlock attempts.</string>
-    <string name="admin_explanation">Device admin activation is required to protect the device.</string>
-    <string name="admin_disable_warning">Are you sure you want to deactivate device admin protection?</string>
+    <string name="device_admin_description">Enable admin permissions to detect failed unlock attempts.</string>
+    <string name="device_admin_active">ACTIVATED</string>
+    <string name="device_admin_inactive">DEACTIVATED</string>
+    <string name="device_admin_desc">Anti-theft protection and remote security commands.</string>
+    <string name="dialog_admin_enabled_msg">Activation complete. Your system is now fully protected against unauthorized attempts.\n\nIf you wish to uninstall CyberShield later, you must deactivate it first.</string>
 
-    <!-- Status & Logs UI -->
-    <string name="status_disabled">Disabled</string>
-    <string name="status_enabled">Enabled</string>
+    <!-- Status Fragment -->
+    <string name="status_enabled">Activated</string>
+    <string name="status_disabled">Deactivated</string>
     <string name="btn_help">Help</string>
-    <string name="btn_about">About</string>
     <string name="btn_uninstall_app">Uninstall CyberShield</string>
-    <string name="btn_clear_logs">CLEAR LOGS</string>
-    <string name="empty_logs_state">No recorded attempts</string>
-    <string name="logs_show_toggle">Show logs</string>
+    <string name="admin_explanation">Device admin permissions are required for protection.</string>
+    <string name="admin_disable_warning">Disabling device admin permissions will suspend protection.</string>
 
-    <!-- About Activity Strings -->
-    <string name="about_rate_app">Rate this app</string>
-    <string name="about_share_app">Share this app</string>
-    <string name="about_terms">Terms of Service</string>
-    <string name="about_privacy_policy">Privacy Policy</string>
-    <string name="about_open_source">Open source libraries</string>
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">No event logs found</string>
+    <string name="logs_show_toggle">Show Logs</string>
+    <string name="column_single">1 Column</string>
+    <string name="columns_multiple">%d Columns</string>
+    <string name="title_layout_selection">Display Layout</string>
 
-    <!-- FAQ & General Help -->
-    <string name="faq_admin_title">1. Device Admin</string>
-    <string name="faq_admin_answer">For the app to monitor failed unlock attempts, Device Administrator permission is required. Enable it via the app home screen or system settings.</string>
-    <string name="faq_camera_title">2. Camera &amp; Location (GPS)</string>
-    <string name="faq_camera_answer">In case of an incorrect PIN/pattern, CyberShield silently captures an intruder photo and the exact GPS coordinates, saving them locally or sending them immediately.</string>
-    <string name="faq_reboot_title">3. Post-Reboot Behavior</string>
-    <string name="faq_reboot_answer">Due to Android security protocols, after a restart the device remains encrypted at the system level. A first successful unlock is required to fully launch camera and alert background services.</string>
-    <string name="faq_multi_title">4. Multi-Device Usage</string>
-    <string name="faq_multi_answer">Yes. Once you purchase the PRO version, it stays active and available on any other device linked with the same Google Play account.</string>
-    <string name="faq_ios_title">5. iOS Availability</string>
-    <string name="faq_ios_answer">No. iOS does not allow third-party apps to detect unlock attempts or act as system administrators. CyberShield is built exclusively for Android.</string>
-    <string name="faq_internet_title">6. Is Internet Connection Required?</string>
-    <string name="faq_internet_answer">The app logs break-in attempts locally even offline. However, sending reports via email requires an active Wi-Fi or mobile data connection.</string>
-    <string name="faq_contact_title">7. Contact &amp; Support</string>
-    <string name="faq_contact_answer">For inquiries, technical support, or bug reports: westdragon.security@gmail.com</string>
+    <!-- Uninstall Dialog -->
+    <string name="uninstall_title">Oh, okay 🥺</string>
+    <string name="uninstall_subtitle">Why do you want to uninstall?</string>
+    <string name="uninstall_reason_1">I do not need it anymore</string>
+    <string name="uninstall_reason_2">PRO version is too expensive</string>
+    <string name="uninstall_reason_3">Too many ads</string>
+    <string name="uninstall_reason_4">It does not work properly</string>
+    <string name="uninstall_reason_5">Other reason</string>
+    <string name="uninstall_feedback_hint">Feel free to leave a comment…</string>
+    <string name="uninstall_support_info">Need help? Email us at: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">Thank you for trying CyberShield.</string>
+    <string name="uninstall_keep_grinding">Stay strong! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">CANCEL</string>
+    <string name="uninstall_btn_confirm">UNINSTALL</string>
 
     <!-- Settings: Triggers -->
     <string name="title_section_triggers">TRIGGERS</string>
-    <string name="title_failed_attempts">Failed Unlock</string>
-    <string name="title_break_in">Break-in</string>
-    <string name="desc_break_in">Action upon unlock after a failed attempt</string>
-    <string name="title_experimental">Experimental features</string>
-    <string name="desc_experimental">Block power menu and notification shade on lock screen</string>
+    <string name="title_failed_attempts">Failed unlock attempts threshold</string>
+    <string name="title_break_in">Break-in Detection</string>
+    <string name="desc_break_in">Trigger action if device is unlocked after failed attempts</string>
+    <string name="title_experimental">Experimental Features</string>
+    <string name="desc_experimental">Block power menu &amp; notification shade on lock screen</string>
 
     <!-- Settings: Data Capture -->
     <string name="title_section_capture">DATA CAPTURE</string>
     <string name="title_camera_select">Camera Selection</string>
+    <string name="camera_front">Front (Selfie)</string>
+    <string name="camera_back">Back</string>
+    <string name="camera_both">Both</string>
     <string name="title_record_video">Record Short Video</string>
-    <string name="desc_record_video">Capture a 10-second clip with audio instead of a simple photo</string>
+    <string name="desc_record_video">Record a short clip with audio instead of a photo</string>
     <string name="title_gps_tracking">GPS Coordinates</string>
-    <string name="desc_gps_tracking">Precise location coordinates via FusedLocationProvider</string>
+    <string name="desc_gps_tracking">Precise location via FusedLocationProvider</string>
 
     <!-- Settings: Data Delivery -->
     <string name="title_section_delivery">DATA DELIVERY</string>
     <string name="title_email_delivery">Email Notification</string>
-    <string name="desc_email_delivery">Send photos and location via SMTP</string>
+    <string name="desc_email_delivery">Send photo &amp; coordinates via SMTP</string>
     <string name="title_recipient_email">Recipient Email</string>
     <string name="title_telegram_bot">Telegram Bot</string>
-    <string name="desc_telegram_bot">Instant file and video delivery via Bot API</string>
+    <string name="desc_telegram_bot">Instant photo &amp; video delivery via Bot API</string>
     <string name="title_gdrive">Google Drive Backup</string>
-    <string name="desc_gdrive">Automatic upload of evidence to Cloud</string>
+    <string name="desc_gdrive">Automatic cloud upload of evidence</string>
     <string name="title_sms_delivery">Emergency SMS (Offline)</string>
-    <string name="desc_sms_delivery">Send coordinates when offline</string>
+    <string name="desc_sms_delivery">Send coordinates when no internet connection is available</string>
     <string name="title_sim_alert">SIM Change/Removal Alert</string>
-    <string name="desc_sim_alert">Send SMS from new SIM &amp; Telegram alert upon removal</string>
+    <string name="desc_sim_alert">Send SMS from new SIM &amp; Telegram alarm</string>
     <string name="title_emergency_1">Emergency Number 1</string>
     <string name="title_emergency_2">Emergency Number 2</string>
 
     <!-- Settings: Device Response -->
     <string name="title_section_response">DEVICE RESPONSE</string>
-    <string name="title_alarm_sound">Audible Alarm</string>
-    <string name="desc_alarm_sound">Play siren at maximum volume during break-in</string>
+    <string name="title_alarm_sound">Sound Alarm</string>
+    <string name="desc_alarm_sound">Play siren at maximum volume upon intrusion</string>
     <string name="title_fake_home">Fake Home Screen</string>
-    <string name="desc_fake_home">Display inactive home screen to deceive intruder</string>
+    <string name="desc_fake_home">Display a decoy screen to confuse the intruder</string>
 
     <!-- Settings: App Security -->
     <string name="title_section_security">APP SECURITY</string>
-    <string name="title_lock_type">App Lock</string>
-    <string name="title_biometrics">Fingerprint</string>
-    <string name="desc_biometrics">Instant unlocking via biometric sensor</string>
-    <string name="title_stealth_mode">Stealth Mode</string>
-    <string name="desc_stealth_mode">Hide app icon from launcher</string>
+    <string name="title_lock_type">Lock Type</string>
+    <string name="title_biometrics">Biometric Unlock</string>
+    <string name="desc_biometrics">Instant unlock using fingerprint sensor</string>
+    <string name="title_stealth">Stealth Mode</string>
+    <string name="desc_stealth">Hide icon from the app drawer</string>
 
     <!-- Settings: System & Misc -->
-    <string name="title_section_system">SYSTEM &amp; MISC</string>
-    <string name="title_app_language">App Language</string>
-    <string name="title_help_guide">User Guide &amp; FAQ</string>
-    <string name="desc_help_guide">Operation guide, permissions, and troubleshooting</string>
-    <string name="title_uninstall">Uninstall App</string>
-    <string name="desc_uninstall">Remove admin privileges and fully uninstall</string>
+    <string name="title_section_system">SYSTEM &amp; OTHER</string>
+    <string name="title_language">App Language</string>
+    <string name="title_user_guide">User Guide &amp; FAQ</string>
+    <string name="desc_user_guide">Usage instructions, permissions, and troubleshooting</string>
+    <string name="title_uninstall">Uninstall CyberShield</string>
+    <string name="desc_uninstall">Revoke admin privileges and completely remove app</string>
+    <string name="uninstall_prompt">Device admin rights will be deactivated before uninstalling. Proceed?</string>
 
-    <!-- Uninstall Dialog Feedback -->
-    <string name="uninstall_reason_1">I don\'t need it anymore</string>
-    <string name="uninstall_reason_2">PRO is too expensive</string>
-    <string name="uninstall_reason_3">Too many ads</string>
-    <string name="uninstall_reason_4">Not working properly</string>
-    <string name="uninstall_reason_5">Other</string>
-    <string name="uninstall_support_note">Need help? Email us at westdragon.security@gmail.com\n\nThank you for trying CyberShield.</string>
+    <!-- About Activity -->
+    <string name="btn_about">About</string>
+    <string name="about_rate_app">Rate the app</string>
+    <string name="about_share_app">Share app</string>
+    <string name="about_terms">Terms of Service</string>
+    <string name="about_privacy_policy">Privacy Policy</string>
+    <string name="about_open_source">Open Source Licenses</string>
+    <!-- Aliases for XML layout compatibility -->
+    <string name="btn_about_rate">★   RATE THIS APP</string>
+    <string name="btn_about_share">🔗   SHARE THIS APP</string>
+    <string name="btn_about_website">🌐   VISIT WEBSITE</string>
+    <string name="btn_about_terms">📄   TERMS OF SERVICE</string>
+    <string name="btn_about_privacy">🛡️   PRIVACY POLICY</string>
+    <string name="btn_about_open_source">📦   OPEN SOURCE LIBRARIES</string>
 
-    <!-- About & Sharing -->
-    <string name="copied_to_clipboard">Support ID copied to clipboard</string>
-    <string name="share_text_prefix">Protect your phone with CyberShield!</string>
-    <string name="share_via">Share via</string>
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Back</string>
+    <string name="exp_toolbar_title">Experimental Features</string>
+    <string name="exp_warning_title">Attention</string>
+    <string name="exp_warning_desc">These features may require special Accessibility permissions.</string>
+    <string name="exp_block_power_title">Block Power Menu</string>
+    <string name="exp_block_power_desc">Prevent turning off the device on lock screen</string>
+    <string name="exp_block_qs_title">Block Quick Settings</string>
+    <string name="exp_block_qs_desc">Prevent pull-down notification shade and shortcuts</string>
+    <string name="msg_protection_disabled">Protection disabled</string>
+    <string name="msg_blocking_disabled">Blocking disabled</string>
+    <string name="msg_auth_failed">Authentication failed</string>
+    <string name="dialog_accessibility_title">Accessibility Required</string>
+    <string name="dialog_accessibility_desc">Enable CyberShield in system accessibility settings.</string>
+    <string name="btn_goto_settings">Settings</string>
 
-    <!-- Help Activity Detailed Strings -->
-    <string name="help_screen_title">Help Center &amp; Guidelines</string>
-    <string name="help_pattern_lock_title">Pattern Lock &amp; PIN</string>
-    <string name="help_pattern_lock_desc">Ensure the failed attempts threshold is set properly to prevent accidental alarms.</string>
-    <string name="help_revoke_google_title">How to revoke Google access?</string>
-    <string name="help_revoke_google_desc">Open Google Account Settings > Security > Third-party connected apps and remove access.</string>
-    <string name="btn_google_settings">Google Settings</string>
-    <string name="help_battery_opt_desc">Due to system battery saver policies, please disable battery optimization for CyberShield.</string>
-    <string name="btn_open_dontkillmyapp">Open dontkillmyapp.com</string>
-    <string name="help_forgot_pass_title">Forgot my passcode, what should I do?</string>
-    <string name="help_forgot_pass_desc">The lock screen and passcode are managed by Android. Use the manufacturer\'s official recovery methods.</string>
-    <string name="help_delete_data_title">Will my device data be deleted?</string>
-    <string name="help_delete_data_desc">No. CyberShield never deletes your personal files or applications.</string>
-    <string name="help_contact_title">Contact</string>
-    <string name="help_contact_subtitle">If you have questions or problems, email us:</string>
-    <string name="help_user_id_title">Anonymous User ID</string>
-    <string name="help_user_id_subtitle">If you encounter problems, include this ID in support:</string>
-    <string name="btn_copy">Copy</string>
+    <!-- Help Activity -->
+    <string name="help_title">Help &amp; Support</string>
+    <string name="help_screen_title">❓ FREQUENTLY ASKED QUESTIONS</string>
+    <string name="faq_admin_title">❓ Why are Device Admin rights required?</string>
+    <string name="faq_admin_answer">Required to monitor failed attempts and lock the device immediately.</string>
+    <string name="faq_camera_title">❓ How does it affect battery life?</string>
+    <string name="faq_camera_answer">The app runs efficiently in the background with minimal power consumption.</string>
+    <string name="faq_multi_title">❓ What happens on wrong pattern/PIN?</string>
+    <string name="faq_multi_answer">The app records every failed attempt and triggers security protocols to send evidence.</string>
+    <string name="help_pattern_lock_title">Security &amp; Screen Settings</string>
+    <string name="help_pattern_lock_desc">🔒   SECURITY &amp; SCREEN SETTINGS</string>
+    <string name="help_revoke_google_title">Connected Google Apps</string>
+    <string name="help_revoke_google_desc">🌐   CONNECTED GOOGLE APPS</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY SUBSCRIPTIONS</string>
+    <string name="faq_reboot_title">❓ Can the device be powered off when locked?</string>
+    <string name="faq_reboot_answer">CyberShield prevents unauthorized access to the power menu and notification shade when locked.</string>
+    <string name="help_battery_opt_desc">🔋   BATTERY OPTIMIZATION (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">What if I forget my password?</string>
+    <string name="help_forgot_pass_desc">Use the recovery key or your confirmed email address.</string>
+    <string name="help_delete_data_title">Data Deletion &amp; Privacy</string>
+    <string name="help_delete_data_desc">All intruder logs and pictures stay strictly on your local device.</string>
+    <string name="faq_internet_title">Is an Internet connection required?</string>
+    <string name="faq_internet_answer">No, essential protection and local logging work fully offline.</string>
+    <string name="faq_ios_title">❓ Is there an iOS version?</string>
+    <string name="faq_ios_answer">No, due to iOS security limitations, CyberShield is exclusive to Android.</string>
+    <string name="faq_contact_title">✉️   CONTACT SUPPORT</string>
+    <string name="faq_contact_answer">Need help? Contact us at wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   COPY USER ID (Billing ID)</string>
+    <string name="help_user_id_subtitle">Provide this ID when contacting customer support.</string>
+    <string name="err_no_email_app">No email app found</string>
+    <string name="err_no_browser_app">No web browser app found</string>
+    <string name="toast_billing_copied">Billing ID copied!</string>
+    <string name="email_uninstall_subject">CyberShield Feedback - Uninstall</string>
+    <string name="email_uninstall_body_intro">User uninstall reasons:</string>
+    <string name="email_support_subject">CyberShield Support [%1$s]</string>
+    <string name="website_label">Website</string>
+    <string name="uninstall_reason_prompt">Why do you want to remove CyberShield protection?</string>
+    <string name="uninstall_feedback_prompt">Tell us how we can improve protecting your digital world:</string>
+    <string name="uninstall_reason_device_use">Limited device usage 📱</string>
+    <string name="uninstall_reason_alt_method">I prefer an alternative security method 🔐</string>
+    <string name="uninstall_reason_incompatibility">Incompatibility with system settings</string>
+    <string name="uninstall_reason_needs_changed">My security needs have changed 🔄</string>
+    <string name="uninstall_reason_other_custom">Other reason 📝</string>
+    <string name="uninstall_hint_write_reason">Write the reason here…</string>
+    <string name="uninstall_footer_note">We are sorry to see you go. It was our privilege to secure your digital world. Stay safe, WeZdRaGoN. 😎🛡️</string>
+    <string name="faq_uninstall_title">❓ How to safely uninstall?</string>
+    <string name="faq_uninstall_answer">The app requires you to first deactivate device admin rights in settings before removing it.</string>
+
+	
 </resources>

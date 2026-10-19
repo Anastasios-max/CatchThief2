@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Tühista</string>
+    <string name="btn_copy">Kopeeri</string>
+    <string name="btn_clear_logs">Tühjenda logid</string>
+    <string name="not_set">Määramata</string>
+    <string name="toast_saved">Salvestatud</string>
+    <string name="copied_to_clipboard">Kopeeritud lõikelauale</string>
+    <string name="share_via">Jaga kaudu</string>
+    <string name="share_text">Kaitske oma seadet CyberShieldiga: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Kaitske oma seadet CyberShieldiga: </string>
+    <string name="msg_device_monitored">Seade on kaitstud ja jälgimise all!</string>
+
+    <!-- Device Admin Receiver -->
+    <string name="device_admin_label">CyberShieldi Administraator</string>
+    <string name="device_admin_description">Administraatori õiguste lubamine ebaõnnestunud avamiskatsete tuvastamiseks.</string>
+    <string name="device_admin_active">LUBATUD</string>
+    <string name="device_admin_inactive">KEELATUD</string>
+    <string name="device_admin_desc">Vargusvastane kaitse ja kaugjuhtimise turvakäsud.</string>
+    <string name="dialog_admin_enabled_msg">Aktiveerimine on lõpetatud. Teie süsteem on nüüd täielikult kaitstud volitamata katsete eest.\n\nKui soovite hiljem CyberShieldi desinstallida, peate selle õiguse esmalt keelama.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Lubatud</string>
+    <string name="status_disabled">Keelatud</string>
+    <string name="btn_help">Abi</string>
+    <string name="btn_uninstall_app">Desinstalli CyberShield</string>
+    <string name="admin_explanation">Täieliku turvalisuse tagamiseks on vaja seadme administraatori õigusi.</string>
+    <string name="admin_disable_warning">Administraatori õiguste keelamine peatab aktiivse kaitse.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">Sündmuste logisid ei leitud</string>
+    <string name="logs_show_toggle">Näita logisid</string>
+    <string name="column_single">1 Veerg</string>
+    <string name="columns_multiple">%d Veergu</string>
+    <string name="title_layout_selection">Kuva paigutus</string>
+
+    <!-- Uninstall Dialog & Feedback -->
+    <string name="uninstall_title">Kahju, et lahkute 🥺</string>
+    <string name="uninstall_subtitle">Miks soovite rakenduse desinstallida?</string>
+    <string name="uninstall_reason_prompt">Miks soovite CyberShieldi kaitse eemaldada?</string>
+    <string name="uninstall_feedback_prompt">Andke teada, kuidas saaksime teie digimaailma kaitset parandada:</string>
+    <string name="uninstall_reason_1">Ma ei vaja seda enam</string>
+    <string name="uninstall_reason_2">PRO versioon on liiga kallis</string>
+    <string name="uninstall_reason_3">Liiga palju reklaame</string>
+    <string name="uninstall_reason_4">Ei tööta korralikult</string>
+    <string name="uninstall_reason_5">Muu põhjus</string>
+    
+    <string name="uninstall_reason_not_needed">Ma ei vaja seda enam</string>
+    <string name="uninstall_reason_expensive">PRO versioon on liiga kallis</string>
+    <string name="uninstall_reason_ads">Liiga palju reklaame</string>
+    <string name="uninstall_reason_not_working">Ei tööta korralikult</string>
+    <string name="uninstall_reason_other">Muu põhjus</string>
+    <string name="uninstall_support_note">Vajate abi? Võtke ühendust: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">Piiratud seadmekasutus 📱</string>
+    <string name="uninstall_reason_alt_method">Eelistan alternatiivset turvameetodit 🔐</string>
+    <string name="uninstall_reason_incompatibility">Sobimatus süsteemisätetega</string>
+    <string name="uninstall_reason_needs_changed">Minu turvavajadused on muutunud 🔄</string>
+    <string name="uninstall_reason_other_custom">Muu põhjus 📝</string>
+    <string name="uninstall_feedback_hint">Jätke julgelt oma kommentaar…</string>
+    <string name="uninstall_hint_write_reason">Kirjutage põhjus siia…</string>
+    <string name="uninstall_support_info">Vajate abi? E-post: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">Täname, et proovisite CyberShieldi.</string>
+    <string name="uninstall_keep_grinding">Kõike head edaspidiseks! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">TÜHISTA</string>
+    <string name="uninstall_btn_confirm">DESINSTALLI</string>
+    <string name="uninstall_footer_note">Meil on kahju teie lahkumise pärast. Oli au teie digimaailma turvata. Olge kaitstud, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">PÄÄSTIKUD JA TUVASTAMINE</string>
+    <string name="title_failed_attempts">Ebaõnnestunud katsete limiit</string>
+    <string name="title_break_in">Sissetungi tuvastamine</string>
+    <string name="desc_break_in">Toiming avamisel pärast varasemaid valeandmetega katseid</string>
+    <string name="title_experimental">Eksperimentaalsed funktsioonid</string>
+    <string name="desc_experimental">Blokeeri toitemenüü ja teavitusriba lukustuskuval</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">ANDMETE KOGUMINE</string>
+    <string name="title_camera_select">Kaamera valik</string>
+    <string name="camera_front">Esikaamera (Selfie)</string>
+    <string name="camera_back">Tagakaamera</string>
+    <string name="camera_both">Mõlemad kaamerad</string>
+    <string name="title_record_video">Salvesta lühike video</string>
+    <string name="desc_record_video">Salvestage foto asemel mõnesekundiline heliga videoklipp</string>
+    <string name="title_gps_tracking">GPS-koordinaadid</string>
+    <string name="desc_gps_tracking">Täpne asukoht FusedLocationProvideri kaudu</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">ANDMETE EDASTAMINE</string>
+    <string name="title_email_delivery">E-posti teavitus</string>
+    <string name="desc_email_delivery">Foto ja asukoha saatmine SMTP-protokolli kaudu</string>
+    <string name="title_recipient_email">Saaja e-post</string>
+    <string name="title_telegram_bot">Telegrami bot</string>
+    <string name="desc_telegram_bot">Failide ja videote kohene kättetoimetamine Bot API kaudu</string>
+    <string name="title_gdrive">Google Drive\'i varukoopia</string>
+    <string name="desc_gdrive">Tõendite automaatne üleslaadimine pilve</string>
+    <string name="title_sms_delivery">Hädaabi-SMS (Võrguühenduseta)</string>
+    <string name="desc_sms_delivery">Saada koordinaadid internetiühenduse puudumisel</string>
+    <string name="title_sim_alert">Hoiatus SIM-kaardi vahetuse/eemaldamise kohta</string>
+    <string name="desc_sim_alert">SMS-i saatmine uuelt SIM-kaardilt ja häire Telegramis</string>
+    <string name="title_emergency_1">Hädaabinumber 1</string>
+    <string name="title_emergency_2">Hädaabinumber 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">SEADME REAKTSIOON</string>
+    <string name="title_alarm_sound">Helialarm</string>
+    <string name="desc_alarm_sound">Sireeni esitamine maksimaalsel helitugevusel sissetungi korral</string>
+    <string name="title_fake_home">Vale avakuva</string>
+    <string name="desc_fake_home">Valekuvari kuvamine sissetungija eksitamiseks</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">RAKENDUSE TURVALISUS</string>
+    <string name="title_lock_type">Lukustuse tüüp</string>
+    <string name="title_biometrics">Biomeetriline avamine</string>
+    <string name="desc_biometrics">Kohene avamine sõrmejäljeanduri abil</string>
+    <string name="title_stealth">Nähtamatu (Stealth) režiim</string>
+    <string name="desc_stealth">Peida rakenduse ikoon rakenduste loendist</string>
+    <string name="title_stealth_mode">Nähtamatu (Stealth) režiim</string>
+    <string name="desc_stealth_mode">Peida rakenduse ikoon rakenduste loendist</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">SÜSTEEM JA MUU</string>
+    <string name="title_language">Rakenduse keel</string>
+    <string name="title_app_language">Rakenduse keel</string>
+    <string name="title_user_guide">Kasutusjuhend ja KKK</string>
+    <string name="desc_user_guide">Kasutusjuhised, load ja tõrkeotsing</string>
+    <string name="title_help_guide">Kasutusjuhend ja KKK</string>
+    <string name="desc_help_guide">Kasutusjuhised, load ja tõrkeotsing</string>
+    <string name="title_uninstall">Desinstalli CyberShield</string>
+    <string name="desc_uninstall">Tühista administraatori õigused ja eemalda rakendus täielikult</string>
+    <string name="uninstall_prompt">Seadme administraatori õigused keelatakse enne desinstallimist. Kas jätkata?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">Teave</string>
+    <string name="about_rate_app">Hinda rakendust</string>
+    <string name="about_share_app">Jaga rakendust</string>
+    <string name="about_terms">Kasutustingimused</string>
+    <string name="about_privacy_policy">Privaatsuspoliitika</string>
+    <string name="about_open_source">Avatud lähtekoodiga litsentsid</string>
+    <string name="btn_about_rate">★   HINDA RAKENDUST</string>
+    <string name="btn_about_share">🔗   JAGA RAKENDUST</string>
+    <string name="btn_about_website">🌐   KÜLASTA VEEBILEHTE</string>
+    <string name="btn_about_terms">📄   KASUTUSTINGIMUSED</string>
+    <string name="btn_about_privacy">🛡️   PRIVAATSUSPOLIITIKA</string>
+    <string name="btn_about_open_source">📦   AVATUD LÄHTEKOODIGA TEEKID</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Tagasi</string>
+    <string name="exp_toolbar_title">Eksperimentaalsed funktsioonid</string>
+    <string name="exp_warning_title">Tähelepanu</string>
+    <string name="exp_warning_desc">Need funktsioonid võivad nõuda spetsiaalseid Juurdepääsetavuse (Accessibility) õigusi.</string>
+    <string name="exp_block_power_title">Blokeeri toitemenüü</string>
+    <string name="exp_block_power_desc">Väldi seadme väljalülitamist lukustuskuval</string>
+    <string name="exp_block_qs_title">Blokeeri kiirsätted</string>
+    <string name="exp_block_qs_desc">Väldi juurdepääsu teavitusribale ja otseteedele</string>
+    <string name="msg_protection_disabled">Kaitse on keelatud</string>
+    <string name="msg_blocking_disabled">Blokeerimine on keelatud</string>
+    <string name="msg_auth_failed">Autentimine ebaõnnestus</string>
+    <string name="dialog_accessibility_title">Vajalik juurdepääsetavus</string>
+    <string name="dialog_accessibility_desc">Palun lubage seadme juurdepääsetavuse seadetes teenus CyberShield.</string>
+    <string name="btn_goto_settings">Seaded</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">Abi ja tugi</string>
+    <string name="help_screen_title">❓ KORDUMA KIPPUVAD KÜSIMUSED</string>
+    <string name="help_contact_title">Võta ühendust toega</string>
+    <string name="help_contact_subtitle">Vajate abi? Kirjutage meile: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Miks on vaja administraatori õigusi?</string>
+    <string name="faq_admin_answer">Vajalik vale koodi sisestamiskatsete tuvastamiseks ja seadme koheseks lukustamiseks.</string>
+    <string name="faq_camera_title">❓ Kuidas see mõjutab aku kasutusaega?</string>
+    <string name="faq_camera_answer">Töötab taustal äärmiselt madala energiatarbega ega tühjenda akut.</string>
+    <string name="faq_multi_title">❓ Mis juhtub vale parooli või mustri sisestamisel?</string>
+    <string name="faq_multi_answer">Rakendus logib iga katse, aktiveerib turvaprotokollid ja saadab tõendid kohe teele.</string>
+    <string name="help_pattern_lock_title">Turvalisus ja ekraanisätted</string>
+    <string name="help_pattern_lock_desc">🔒   TURVALISUS JA EKRAANISÄTTED</string>
+    <string name="help_revoke_google_title">Ühendatud Google\'i rakendused</string>
+    <string name="help_revoke_google_desc">🌐   ÜHENDATUD GOOGLE\'I RAKENDUSED</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY TELLIMUSED</string>
+    <string name="faq_reboot_title">❓ Kas seadet saab lukustatult välja lülitada?</string>
+    <string name="faq_reboot_answer">CyberShield hoiab ära volitamata juurdepääsu toitenupu menüüle ja teavitusribale lukus olekus.</string>
+    <string name="help_battery_opt_desc">🔋   AKU OPTIMEERIMINE (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Mida teha, kui unustan parooli?</string>
+    <string name="help_forgot_pass_desc">Kasutage taastekoodi või registreeritud kinnitusmeiliaadressi.</string>
+    <string name="help_delete_data_title">Andmete kustutamine ja privaatsus</string>
+    <string name="help_delete_data_desc">Kõik logiandmed ja jäädvustatud fotod salvestatakse ainult kohapeal teie seadmesse.</string>
+    <string name="faq_internet_title">Kas internetiühendus on nõutav?</string>
+    <string name="faq_internet_answer">Ei, baaskaitse, sissetungi tuvastamine ja kohalik logimine toimivad täielikult võrguühenduseta.</string>
+    <string name="faq_ios_title">❓ Kas CyberShield on saadaval iOS-ile?</string>
+    <string name="faq_ios_answer">CyberShield on välja töötatud spetsiaalselt Androidile, et kasutada ära selle süsteemitaseme võimalusi.</string>
+    <string name="faq_contact_title">✉️   VÕTA ÜHENDUST TOEGA</string>
+    <string name="faq_contact_answer">Küsimusi? Kirjutage aadressil wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   KOPEERI KASUTAJA ID (Billing ID)</string>
+    <string name="help_user_id_subtitle">Kasutage seda identifikaatorit tehnilise toega ühendust võtmisel.</string>
+    <string name="err_no_email_app">E-posti rakendust ei leitud</string>
+    <string name="err_no_browser_app">Veebibrauserit ei leitud</string>
+    <string name="toast_billing_copied">Arveldus-ID kopeeritud!</string>
+    <string name="email_uninstall_subject">CyberShield Tagasiside - Desinstallimine</string>
+    <string name="email_uninstall_body_intro">Kasutaja valitud desinstallimise põhjused:</string>
+    <string name="email_support_subject">CyberShield Tugi [%1$s]</string>
+    <string name="website_label">Veebileht</string>
+    <string name="faq_uninstall_title">❓ Kuidas rakendust turvaliselt desinstallida?</string>
+    <string name="faq_uninstall_answer">Enne eemaldamist peate rakenduse seadetes esmalt keelama seadme administraatori õigused.</string>
+</resources>

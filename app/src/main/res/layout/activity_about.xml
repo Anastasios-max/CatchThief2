@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:text="ΣΧΕΤΙΚΑ ΜΕ ΤΗΝ ΕΦΑΡΜΟΓΗ"
+            android:text="@string/btn_about"
             android:textColor="#00E5FF"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -51,7 +51,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="★   ΑΞΙΟΛΟΓΗΣΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ"
+                android:text="@string/btn_about_rate"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -62,7 +62,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="🔗   ΚΟΙΝΟΠΟΙΗΣΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ"
+                android:text="@string/btn_about_share"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -73,7 +73,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="🌐   ΕΠΙΣΚΕΦΘΕΙΤΕ ΤΗΝ ΙΣΤΟΣΕΛΙΔΑ"
+                android:text="@string/btn_about_website"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -84,7 +84,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="📄   ΟΡΟΙ ΧΡΗΣΗΣ"
+                android:text="@string/btn_about_terms"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -95,7 +95,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="🛡️   ΠΟΛΙΤΙΚΗ ΑΠΟΡΡΗΤΟΥ"
+                android:text="@string/btn_about_privacy"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -106,7 +106,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="📦   ΒΙΒΛΙΟΘΗΚΕΣ ΑΝΟΙΧΤΟΥ ΚΩΔΙΚΑ"
+                android:text="@string/btn_about_open_source"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 

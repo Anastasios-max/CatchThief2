@@ -5,13 +5,12 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
     private lateinit var viewPager: ViewPager2
     private lateinit var btnNavHome: LinearLayout
@@ -56,23 +55,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateIndicator(position: Int) {
-        // Διαχείριση ορατότητας γραμμής
         lineHome.visibility = if (position == 0) View.VISIBLE else View.INVISIBLE
         lineSettings.visibility = if (position == 1) View.VISIBLE else View.INVISIBLE
         lineLogs.visibility = if (position == 2) View.VISIBLE else View.INVISIBLE
 
-        // Ανάκτηση των ImageView από το κάθε κουμπί
         val iconHome = btnNavHome.getChildAt(0) as? ImageView
         val iconSettings = btnNavSettings.getChildAt(0) as? ImageView
         val iconLogs = btnNavLogs.getChildAt(0) as? ImageView
 
-        // Ενημέρωση χρώματος για Home και Settings
         iconHome?.setColorFilter(if (position == 0) colorActive else colorInactive)
         iconSettings?.setColorFilter(if (position == 1) colorActive else colorInactive)
 
-        // Ειδικός χειρισμός για το εικονίδιο του κλέφτη:
-        // Όταν είναι ενεργό (position == 2), καθαρίζουμε το filter για να φανούν μάσκα, μάτια κλπ.
-        // Όταν είναι ανενεργό, γίνεται λευκό.
         if (position == 2) {
             iconLogs?.clearColorFilter()
         } else {

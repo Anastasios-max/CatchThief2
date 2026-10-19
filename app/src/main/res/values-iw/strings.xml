@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">אישור</string>
+    <string name="btn_cancel">ביטול</string>
+    <string name="btn_copy">העתק</string>
+    <string name="btn_clear_logs">נקה יומנים</string>
+    <string name="not_set">לא הוגדר</string>
+    <string name="toast_saved">נשמר בהצלחה</string>
+    <string name="copied_to_clipboard">הועתק ללוח</string>
+    <string name="share_via">שתף באמצעות</string>
+    <string name="share_text">הגן על המכשיר שלך באמצעות CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">הגן על המכשיר שלך באמצעות CyberShield: </string>
+    <string name="msg_device_monitored">המכשיר מנוטר ומוגן באופן מאובטח!</string>
+
+    <!-- Device Admin Receiver -->
+    <string name="device_admin_label">מנהל CyberShield</string>
+    <string name="device_admin_description">הפעלת הרשאות מנהל לזיהוי ניסיונות פתיחה כושלים של המכשיר.</string>
+    <string name="device_admin_active">מופעל</string>
+    <string name="device_admin_inactive">מושבת</string>
+    <string name="device_admin_desc">הגנה מפני גניבה ופקודות אבטחה מרחוק.</string>
+    <string name="dialog_admin_enabled_msg">ההפעלה הושלמה. המערכת שלך מוגנת כעת לחלוטין מפני ניסיונות בלתי מורשים.\n\nאם תרצה להסיר את CyberShield מאוחר יותר, עליך להשבית הרשאה זו תחילה.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">מופעל</string>
+    <string name="status_disabled">מושבת</string>
+    <string name="btn_help">עזרה</string>
+    <string name="btn_uninstall_app">הסר את CyberShield</string>
+    <string name="admin_explanation">נדרשות הרשאות מנהל מכשיר לצורך אבטחה מלאה.</string>
+    <string name="admin_disable_warning">השבתת הרשאות מנהל תפסיק את ההגנה הפעילה.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">לא נמצאו יומני אירועים</string>
+    <string name="logs_show_toggle">הצג יומנים</string>
+    <string name="column_single">עמודה 1</string>
+    <string name="columns_multiple">%d עמודות</string>
+    <string name="title_layout_selection">פריסת תצוגה</string>
+
+    <!-- Uninstall Dialog & Feedback -->
+    <string name="uninstall_title">חבל שאתה עוזב 🥺</string>
+    <string name="uninstall_subtitle">מדוע ברצונך להסיר את ההתקנה?</string>
+    <string name="uninstall_reason_prompt">מדוע ברצונך להסיר את ההגנה של CyberShield?</string>
+    <string name="uninstall_feedback_prompt">ספר לנו כיצד נוכל לשפר את ההגנה על העולם הדיגיטלי שלך:</string>
+    <string name="uninstall_reason_1">אינני זקוק לו עוד</string>
+    <string name="uninstall_reason_2">גרסת ה-PRO יקרה מדי</string>
+    <string name="uninstall_reason_3">יותר מדי פרסומות</string>
+    <string name="uninstall_reason_4">לא פועל כראוי</string>
+    <string name="uninstall_reason_5">סיבה אחרת</string>
+    
+    <string name="uninstall_reason_not_needed">אינני זקוק לו עוד</string>
+    <string name="uninstall_reason_expensive">גרסת ה-PRO יקרה מדי</string>
+    <string name="uninstall_reason_ads">יותר מדי פרסומות</string>
+    <string name="uninstall_reason_not_working">לא פועל כראוי</string>
+    <string name="uninstall_reason_other">סיבה אחרת</string>
+    <string name="uninstall_support_note">זקוק לעזרה? פנה אלינו: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">שימוש מוגבל במכשיר 📱</string>
+    <string name="uninstall_reason_alt_method">מעדיף שיטת אבטחה חלופית 🔐</string>
+    <string name="uninstall_reason_incompatibility">אי-התאמה להגדרות המערכת</string>
+    <string name="uninstall_reason_needs_changed">צורכי האבטחה שלי השתנו 🔄</string>
+    <string name="uninstall_reason_other_custom">סיבה אחרת 📝</string>
+    <string name="uninstall_feedback_hint">אל תהסס להשאיר תגובה…</string>
+    <string name="uninstall_hint_write_reason">כתוב את הסיבה כאן…</string>
+    <string name="uninstall_support_info">זקוק לעזרה? אימייל: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">תודה שניסית את CyberShield.</string>
+    <string name="uninstall_keep_grinding">בהצלחה בהמשך הדרך! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">ביטול</string>
+    <string name="uninstall_btn_confirm">הסר התקנה</string>
+    <string name="uninstall_footer_note">אנו מצטערים לראותך עוזב. הייתה לנו זכות לאבטח את עולמך הדיגיטלי. שמור על עצמך, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">טריגרים וזיהוי</string>
+    <string name="title_failed_attempts">הגבלת ניסיונות כושלים</string>
+    <string name="title_break_in">זיהוי פריצה</string>
+    <string name="desc_break_in">פעולה בעת ביטול נעילה לאחר ניסיונות שגויים</string>
+    <string name="title_experimental">תכונות ניסיוניות</string>
+    <string name="desc_experimental">חסימת תפריט הכיבוי ווילון ההתראות במסך הנעילה</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">איסוף נתונים</string>
+    <string name="title_camera_select">בחירת מצלמה</string>
+    <string name="camera_front">קדמית (סלפי)</string>
+    <string name="camera_back">אחורית</string>
+    <string name="camera_both">שתי המצלמות</string>
+    <string name="title_record_video">הקלטת סרטון קצר</string>
+    <string name="desc_record_video">הקלט סרטון של כמה שניות עם שמע במקום צילום תמונה בלבד</string>
+    <string name="title_gps_tracking">קואורדינטות GPS</string>
+    <string name="desc_gps_tracking">מיקום מדויק באמצעות FusedLocationProvider</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">שליחת נתונים</string>
+    <string name="title_email_delivery">התראה באימייל</string>
+    <string name="desc_email_delivery">שליחת תמונה ומיקום באמצעות פרוטוקול SMTP</string>
+    <string name="title_recipient_email">אימייל הנמען</string>
+    <string name="title_telegram_bot">בוט Telegram</string>
+    <string name="desc_telegram_bot">העברת קבצים וסרטונים מיידית דרך Bot API</string>
+    <string name="title_gdrive">גיבוי ב-Google Drive</string>
+    <string name="desc_gdrive">העלאה אוטומטית של ראיות לענן</string>
+    <string name="title_sms_delivery">SMS חירום (לא מקוון)</string>
+    <string name="desc_sms_delivery">שליחת קואורדינטות במידה ואין חיבור לאינטרנט</string>
+    <string name="title_sim_alert">התראת החלפת/הסרת כרטיס SIM</string>
+    <string name="desc_sim_alert">שליחת SMS מה-SIM החדש ואזעקה בטלגרם</string>
+    <string name="title_emergency_1">מספר חירום 1</string>
+    <string name="title_emergency_2">מספר חירום 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">תגובת המכשיר</string>
+    <string name="title_alarm_sound">אזעקה קולית</string>
+    <string name="desc_alarm_sound">השמעת סירנה בעוצמה מקסימלית בעת חדירה</string>
+    <string name="title_fake_home">מסך בית מדומה</string>
+    <string name="desc_fake_home">הצגת מסך מזויף כדי לבלבל את הפולש</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">אבטחת האפליקציה</string>
+    <string name="title_lock_type">סוג נעילה</string>
+    <string name="title_biometrics">פתיחה ביומטרית</string>
+    <string name="desc_biometrics">פתיחה מיידית באמצעות חיישן טביעת אצבע</string>
+    <string name="title_stealth">מצב הסוואה (Stealth)</string>
+    <string name="desc_stealth">הסתרת סמל האפליקציה מרשימת היישומים</string>
+    <string name="title_stealth_mode">מצב הסוואה (Stealth)</string>
+    <string name="desc_stealth_mode">הסתרת סמל האפליקציה מרשימת היישומים</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">מערכת ושונות</string>
+    <string name="title_language">שפת האפליקציה</string>
+    <string name="title_app_language">שפת האפליקציה</string>
+    <string name="title_user_guide">מדריך למשתמש ושאלות נפוצות</string>
+    <string name="desc_user_guide">הוראות שימוש, הרשאות ופתרון בעיות</string>
+    <string name="title_help_guide">מדריך למשתמש ושאלות נפוצות</string>
+    <string name="desc_help_guide">הוראות שימוש, הרשאות ופתרון בעיות</string>
+    <string name="title_uninstall">הסר את CyberShield</string>
+    <string name="desc_uninstall">ביטול הרשאות מנהל והסרת האפליקציה לחלוטין</string>
+    <string name="uninstall_prompt">הרשאות מנהל המכשיר יושבתו לפני ההסרה. האם להמשיך?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">אודות</string>
+    <string name="about_rate_app">דרג את האפליקציה</string>
+    <string name="about_share_app">שתף את האפליקציה</string>
+    <string name="about_terms">תנאי שימוש</string>
+    <string name="about_privacy_policy">מדיניות פרטיות</string>
+    <string name="about_open_source">רישיונות קוד פתוח</string>
+    <string name="btn_about_rate">★   דרג את האפליקציה</string>
+    <string name="btn_about_share">🔗   שתף את האפליקציה</string>
+    <string name="btn_about_website">🌐   בקר באתר האינטרנט</string>
+    <string name="btn_about_terms">📄   תנאי שימוש</string>
+    <string name="btn_about_privacy">🛡️   מדיניות פרטיות</string>
+    <string name="btn_about_open_source">📦   ספריות קוד פתוח</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">חזור</string>
+    <string name="exp_toolbar_title">תכונות ניסיוניות</string>
+    <string name="exp_warning_title">שים לב</string>
+    <string name="exp_warning_desc">תכונות אלו עשויות לדרוש הרשאות נגישות (Accessibility) מיוחדות.</string>
+    <string name="exp_block_power_title">חסימת תפריט הכיבוי</string>
+    <string name="exp_block_power_desc">מניעת כיבוי המכשיר במסך הנעילה</string>
+    <string name="exp_block_qs_title">חסימת הגדרות מהירות</string>
+    <string name="exp_block_qs_desc">מניעת גישה לווילון ההתראות ולמתגים מהירים</string>
+    <string name="msg_protection_disabled">ההגנה הושבתה</string>
+    <string name="msg_blocking_disabled">החסימה בוטלה</string>
+    <string name="msg_auth_failed">האימות נכשל</string>
+    <string name="dialog_accessibility_title">נדרשת הרשאת נגישות</string>
+    <string name="dialog_accessibility_desc">אנא הפעל את שירות CyberShield בהגדרות הנגישות של המכשיר.</string>
+    <string name="btn_goto_settings">הגדרות</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">עזרה ותמיכה</string>
+    <string name="help_screen_title">❓ שאלות ותשובות נפוצות</string>
+    <string name="help_contact_title">צור קשר עם התמיכה</string>
+    <string name="help_contact_subtitle">זקוק לעזרה? שלח אימייל ל: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ מדוע נדרשות הרשאות מנהל?</string>
+    <string name="faq_admin_answer">נדרש לצורך זיהוי ניסיונות שגויים לפתיחת הנעילה ונעילת המכשיר באופן מיידי.</string>
+    <string name="faq_camera_title">❓ כיצד זה משפיע על הסוללה?</string>
+    <string name="faq_camera_answer">האפליקציה פועלת ברקע בצריכת אנרגיה נמוכה במיוחד מבלי לרוקן את הסוללה.</string>
+    <string name="faq_multi_title">❓ מה קורה אם מוזן קוד או דפוס שגוי?</string>
+    <string name="faq_multi_answer">האפליקציה מתעדת כל ניסיון, מפעילה פרוטוקולי אבטחה ושולחת ראיות באופן מיידי.</string>
+    <string name="help_pattern_lock_title">הגדרות אבטחה ומסך</string>
+    <string name="help_pattern_lock_desc">🔒   הגדרות אבטחה ומסך</string>
+    <string name="help_revoke_google_title">אפליקציות Google מקושרות</string>
+    <string name="help_revoke_google_desc">🌐   אפליקציות Google מקושרות</string>
+    <string name="btn_google_settings">💳   מינויי Google Play</string>
+    <string name="faq_reboot_title">❓ האם ניתן לכבות את המכשיר כשהוא נעול?</string>
+    <string name="faq_reboot_answer">CyberShield מונעת גישה לא מורשית לתפריט הכיבוי ולווילון ההתראות בזמן נעילה.</string>
+    <string name="help_battery_opt_desc">🔋   מיטוב סוללה (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">מה לעשות אם שכחתי את הסיסמה?</string>
+    <string name="help_forgot_pass_desc">השתמש בקוד השחזור או בכתובת האימייל המאומתת שלך.</string>
+    <string name="help_delete_data_title">מחיקת נתונים ופרטיות</string>
+    <string name="help_delete_data_desc">כל נתוני היומנים והתמונות נשמרים אך ורק באופן מקומי ומאובטח במכשירך.</string>
+    <string name="faq_internet_title">האם נדרש חיבור לאינטרנט?</string>
+    <string name="faq_internet_answer">לא, ההגנה הבסיסית, זיהוי הפריצה והיומנים המקומיים פועלים במצב לא מקוון לחלוטין.</string>
+    <string name="faq_ios_title">❓ האם CyberShield זמינה ל-iOS?</string>
+    <string name="faq_ios_answer">CyberShield נבנתה באופן בלעדי עבור אנדרואיד כדי לנצל את הרשאות המערכת העמוקות שלה.</string>
+    <string name="faq_contact_title">✉️   יצירת קשר עם התמיכה</string>
+    <string name="faq_contact_answer">יש שאלות? כתוב לנו לכתובת wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   העתק מזהה משתמש (Billing ID)</string>
+    <string name="help_user_id_subtitle">השתמש במזהה זה בעת פנייה לתמיכה הטכנית.</string>
+    <string name="err_no_email_app">לא נמצאה אפליקציית דוא\"ל</string>
+    <string name="err_no_browser_app">לא נמצא דפדפן אינטרנט</string>
+    <string name="toast_billing_copied">מזהה החיוב הועתק!</string>
+    <string name="email_uninstall_subject">משוב CyberShield - הסרת התקנה</string>
+    <string name="email_uninstall_body_intro">סיבות להסרה שנבחרו על ידי המשתמש:</string>
+    <string name="email_support_subject">תמיכת CyberShield [%1$s]</string>
+    <string name="website_label">אתר אינטרנט</string>
+    <string name="faq_uninstall_title">❓ כיצד להסיר את האפליקציה בבטחה?</string>
+    <string name="faq_uninstall_answer">עליך לבטל תחילה את הרשאות מנהל המכשיר בהגדרות האפליקציה לפני ההסרה.</string>
+</resources>

@@ -1,15 +1,23 @@
 package com.wezdragon.catchthief
 
+import android.app.admin.DevicePolicyManager
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
-import androidx.appcompat.app.AppCompatActivity
+import android.widget.Toast
 
-class UninstallActivity : AppCompatActivity() {
+class UninstallActivity : BaseActivity() {
 
     private lateinit var cbReason1: CheckBox
     private lateinit var cbReason2: CheckBox
@@ -24,7 +32,6 @@ class UninstallActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_uninstall)
 
-        // Σύνδεση των Views με τα IDs του layout
         cbReason1 = findViewById(R.id.cbReason1)
         cbReason2 = findViewById(R.id.cbReason2)
         cbReason3 = findViewById(R.id.cbReason3)
@@ -34,35 +41,35 @@ class UninstallActivity : AppCompatActivity() {
         btnConfirmUninstall = findViewById(R.id.btnConfirmUninstall)
         btnCancelUninstall = findViewById(R.id.btnCancelUninstall)
 
-        // Λίστα με τα checkboxes για εύκολο έλεγχο
         val checkboxes = listOf(cbReason1, cbReason2, cbReason3, cbReason4, cbReason5)
 
-        // Συνάρτηση ελέγχου για το πότε θα ενεργοποιηθεί το κουμπί κατάργησης
-        val updateButtonState = {
-            val anyChecked = checkboxes.any { it.isChecked }
-            btnConfirmUninstall.isEnabled = anyChecked
-            
-            // Αλλαγή χρώματος ανάλογα με το αν είναι ενεργό ή όχι (γκρι / κανονικό χρώμα)
-            if (anyChecked) {
-                btnConfirmUninstall.setBackgroundColor(android.graphics.Color.parseColor("#D32F2F")) // Κόκκινο/Ζωντανό
-                btnConfirmUninstall.setTextColor(android.graphics.Color.WHITE)
+        fun updateButtonState() {
+            val isOtherSelected = cbReason5.isChecked
+            val hasCustomText = etUninstallFeedback.text.toString().trim().isNotEmpty()
+
+            val shouldEnable = cbReason1.isChecked || cbReason2.isChecked ||
+                               cbReason3.isChecked || cbReason4.isChecked ||
+                               (isOtherSelected && hasCustomText)
+
+            btnConfirmUninstall.isEnabled = shouldEnable
+
+            if (shouldEnable) {
+                btnConfirmUninstall.setTextColor(Color.parseColor("#FF2A2A"))
             } else {
-                btnConfirmUninstall.setBackgroundColor(android.graphics.Color.parseColor("#333333")) // Σκούρο γκρι
-                btnConfirmUninstall.setTextColor(android.graphics.Color.parseColor("#78909C"))
+                btnConfirmUninstall.setTextColor(Color.parseColor("#555555"))
             }
         }
 
-        // Ακρόαση αλλαγών στα checkboxes
         for (cb in checkboxes) {
-            cb.setOnCheckedChangeListener { _, _ ->
-                updateButtonState()
-            }
+            cb.setOnCheckedChangeListener { _, _ -> updateButtonState() }
         }
 
-        // Ειδικός έλεγχος για την επιλογή "Άλλος λόγος" (εμφάνιση/απόκρυψη του EditText)
         cbReason5.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
                 etUninstallFeedback.visibility = View.VISIBLE
+                etUninstallFeedback.requestFocus()
+                val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+                imm?.showSoftInput(etUninstallFeedback, InputMethodManager.SHOW_IMPLICIT)
             } else {
                 etUninstallFeedback.visibility = View.GONE
                 etUninstallFeedback.text.clear()
@@ -70,18 +77,87 @@ class UninstallActivity : AppCompatActivity() {
             updateButtonState()
         }
 
-        // Κμπί Ακύρωσης: Κλείνει την οθόνη
-        btnCancelUninstall.setOnClickListener {
-            finish()
+        etUninstallFeedback.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                updateButtonState()
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        etUninstallFeedback.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEND || actionId == EditorInfo.IME_ACTION_DONE) {
+                val text = etUninstallFeedback.text.toString().trim()
+                if (text.isNotEmpty()) {
+                    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+                    imm?.hideSoftInputFromWindow(etUninstallFeedback.windowToken, 0)
+                    executeFeedbackAndUninstall()
+                    true
+                } else false
+            } else false
         }
 
-        // Κουμπί Κατάργησης Εγκατάστασης: Καλεί το σύστημα Android για απεγκατάσταση
-        btnConfirmUninstall.setOnClickListener {
-            val packageName = packageName
-            val intent = Intent(Intent.ACTION_DELETE).apply {
-                data = Uri.parse("package:$packageName")
+        btnCancelUninstall.setOnClickListener { finish() }
+        btnConfirmUninstall.setOnClickListener { executeFeedbackAndUninstall() }
+
+        updateButtonState()
+    }
+
+    private fun executeFeedbackAndUninstall() {
+        sendFeedbackToEmail()
+        proceedWithUninstall()
+    }
+
+    private fun sendFeedbackToEmail() {
+        val selectedReasons = StringBuilder()
+        if (cbReason1.isChecked) selectedReasons.append("• ").append(getString(R.string.uninstall_reason_1)).append("\n")
+        if (cbReason2.isChecked) selectedReasons.append("• ").append(getString(R.string.uninstall_reason_2)).append("\n")
+        if (cbReason3.isChecked) selectedReasons.append("• ").append(getString(R.string.uninstall_reason_3)).append("\n")
+        if (cbReason4.isChecked) selectedReasons.append("• ").append(getString(R.string.uninstall_reason_4)).append("\n")
+        if (cbReason5.isChecked) {
+            val extraFeedback = etUninstallFeedback.text.toString().trim()
+            if (extraFeedback.isNotEmpty()) {
+                selectedReasons.append("• ").append(getString(R.string.uninstall_reason_5)).append(": ").append(extraFeedback).append("\n")
             }
-            startActivity(intent)
         }
+
+        val recipient = "wezdragon.security@gmail.com"
+        val subject = getString(R.string.email_uninstall_subject)
+        val body = "${getString(R.string.email_uninstall_body_intro)}\n\n$selectedReasons"
+
+        val uriString = "mailto:$recipient?subject=" + Uri.encode(subject) + "&body=" + Uri.encode(body)
+
+        val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
+            data = Uri.parse(uriString)
+            putExtra(Intent.EXTRA_EMAIL, arrayOf(recipient))
+            putExtra(Intent.EXTRA_SUBJECT, subject)
+            putExtra(Intent.EXTRA_TEXT, body)
+        }
+
+        try {
+            startActivity(emailIntent)
+        } catch (_: Exception) {
+            Toast.makeText(this, getString(R.string.err_no_email_app), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun proceedWithUninstall() {
+        // 1. Απενεργοποίηση δικαιωμάτων διαχειριστή (Device Admin)
+        try {
+            val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+            val adminComponent = ComponentName(this, MyAdminReceiver::class.java)
+            if (dpm.isAdminActive(adminComponent)) {
+                dpm.removeActiveAdmin(adminComponent)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        // 2. Κλήση της οθόνης διαγραφής της εφαρμογής
+        val intent = Intent(Intent.ACTION_DELETE).apply {
+            data = Uri.parse("package:$packageName")
+        }
+        startActivity(intent)
+        finish()
     }
 }

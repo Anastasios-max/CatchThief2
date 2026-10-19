@@ -4,9 +4,8 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 
-class AboutActivity : AppCompatActivity() {
+class AboutActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,14 +23,15 @@ class AboutActivity : AppCompatActivity() {
             }
         }
 
-        // 2. Κοινοποίηση εφαρμογής
+        // 2. Κοινοποίηση εφαρμογής (δυναμικό κείμενο από strings)
         findViewById<TextView>(R.id.itemShareApp).setOnClickListener {
+            val shareText = getString(R.string.share_text, packageName)
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, "CyberShield Security")
-                putExtra(Intent.EXTRA_TEXT, "Προστάτεψε τη συσκευή σου με το CyberShield: https://play.google.com/store/apps/details?id=$packageName")
+                putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name))
+                putExtra(Intent.EXTRA_TEXT, shareText)
             }
-            startActivity(Intent.createChooser(shareIntent, "Κοινοποίηση μέσω"))
+            startActivity(Intent.createChooser(shareIntent, getString(R.string.share_via)))
         }
 
         // 3. Επίσημη Ιστοσελίδα
@@ -40,19 +40,19 @@ class AboutActivity : AppCompatActivity() {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
         }
 
-        // 4. Όροι Χρήσης (Άνοιγμα εξωτερικού συνδέσμου terms_use.html)
+        // 4. Όροι Χρήσης
         findViewById<TextView>(R.id.itemTerms).setOnClickListener {
             val termsUrl = "https://anastasios-max.github.io/security-legal/terms_use.html"
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(termsUrl)))
         }
 
-        // 5. Πολιτική Απορρήτου (Άνοιγμα εξωτερικού συνδέσμου privacy_policy.html)
+        // 5. Πολιτική Απορρήτου
         findViewById<TextView>(R.id.itemPrivacy).setOnClickListener {
             val privacyUrl = "https://anastasios-max.github.io/security-legal/privacy_policy.html"
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(privacyUrl)))
         }
 
-        // 6. Βιβλιοθήκες Ανοιχτού Κώδικα (Άνοιγμα της νέας OpenSourceActivity)
+        // 6. Βιβλιοθήκες Ανοιχτού Κώδικα
         findViewById<TextView>(R.id.itemLicenses).setOnClickListener {
             val intent = Intent(this, OpenSourceActivity::class.java)
             startActivity(intent)

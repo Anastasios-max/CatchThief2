@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Mégse</string>
+    <string name="btn_copy">Másolás</string>
+    <string name="btn_clear_logs">Naplók törlése</string>
+    <string name="not_set">Nincs megadva</string>
+    <string name="toast_saved">Mentve</string>
+    <string name="copied_to_clipboard">Vágólapra másolva</string>
+    <string name="share_via">Megosztás ezzel</string>
+    <string name="share_text">Védje meg készülékét a CyberShield segítségével: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Védje meg készülékét a CyberShield segítségével: </string>
+    <string name="msg_device_monitored">Az eszköz felügyelet alatt áll és védett!</string>
+
+    <!-- Device Admin Receiver -->
+    <string name="device_admin_label">CyberShield Rendszergazda</string>
+    <string name="device_admin_description">Rendszergazdai jogosultságok engedélyezése a sikertelen feloldási kísérletek észleléséhez.</string>
+    <string name="device_admin_active">ENGEDÉLYEZVE</string>
+    <string name="device_admin_inactive">LETILTVA</string>
+    <string name="device_admin_desc">Lopás elleni védelem és távoli biztonsági parancsok.</string>
+    <string name="dialog_admin_enabled_msg">Az aktiválás befejeződött. Rendszere mostantól teljes védelmet élvez az illetéktelen kísérletek ellen.\n\nHa később el szeretné távolítani a CyberShieldet, először vissza kell vonnia ezt a jogosultságot.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Engedélyezve</string>
+    <string name="status_disabled">Letiltva</string>
+    <string name="btn_help">Súgó</string>
+    <string name="btn_uninstall_app">CyberShield eltávolítása</string>
+    <string name="admin_explanation">A teljes biztonsághoz eszközadminisztrátori jogosultság szükséges.</string>
+    <string name="admin_disable_warning">A rendszergazdai jogosultság letiltása felfüggeszti az aktív védelmet.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">Nincsenek eseménynaplók</string>
+    <string name="logs_show_toggle">Naplók megjelenítése</string>
+    <string name="column_single">1 Oszlop</string>
+    <string name="columns_multiple">%d Oszlop</string>
+    <string name="title_layout_selection">Megjelenítési elrendezés</string>
+
+    <!-- Uninstall Dialog & Feedback -->
+    <string name="uninstall_title">Sajnáljuk, hogy távozik 🥺</string>
+    <string name="uninstall_subtitle">Miért szeretné eltávolítani az alkalmazást?</string>
+    <string name="uninstall_reason_prompt">Miért szeretné megszüntetni a CyberShield védelmét?</string>
+    <string name="uninstall_feedback_prompt">Mondja el, hogyan tehetnénk jobbá digitális világa védelmét:</string>
+    <string name="uninstall_reason_1">Már nincs rá szükségem</string>
+    <string name="uninstall_reason_2">A PRO verzió túl drága</string>
+    <string name="uninstall_reason_3">Túl sok hirdetés</string>
+    <string name="uninstall_reason_4">Nem működik megfelelően</string>
+    <string name="uninstall_reason_5">Egyéb ok</string>
+    
+    <string name="uninstall_reason_not_needed">Már nincs rá szükségem</string>
+    <string name="uninstall_reason_expensive">A PRO verzió túl drága</string>
+    <string name="uninstall_reason_ads">Túl sok hirdetés</string>
+    <string name="uninstall_reason_not_working">Nem működik megfelelően</string>
+    <string name="uninstall_reason_other">Egyéb ok</string>
+    <string name="uninstall_support_note">Segítségre van szüksége? Írjon nekünk: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">Korlátozott készülékhasználat 📱</string>
+    <string name="uninstall_reason_alt_method">Más biztonsági módszert részesítek előnyben 🔐</string>
+    <string name="uninstall_reason_incompatibility">Összeférhetetlenség a rendszerbeállításokkal</string>
+    <string name="uninstall_reason_needs_changed">Megváltoztak a védelmi igényeim 🔄</string>
+    <string name="uninstall_reason_other_custom">Egyéb ok 📝</string>
+    <string name="uninstall_feedback_hint">Nyugodtan hagyjon megjegyzést…</string>
+    <string name="uninstall_hint_write_reason">Írja ide az indokot…</string>
+    <string name="uninstall_support_info">Segítségre van szüksége? E-mail: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">Köszönjük, hogy kipróbálta a CyberShieldet.</string>
+    <string name="uninstall_keep_grinding">Minden jót kívánunk! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">MÉGSE</string>
+    <string name="uninstall_btn_confirm">ELTÁVOLÍTÁS</string>
+    <string name="uninstall_footer_note">Sajnáljuk, hogy elhagy minket. Megtiszteltetés volt megvédeni digitális világát. Vigyázzon magára, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">KIVÁLTÓK ÉS ÉSZLELÉS</string>
+    <string name="title_failed_attempts">Sikertelen kísérletek korlátja</string>
+    <string name="title_break_in">Behatolás észlelése</string>
+    <string name="desc_break_in">Művelet feloldáskor korábbi hibás kísérletek után</string>
+    <string name="title_experimental">Kísérleti funkciók</string>
+    <string name="desc_experimental">A bekapcsológomb menüjének és az értesítési sávnak a letiltása a zárképernyőn</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">ADATGYŰJTÉS</string>
+    <string name="title_camera_select">Kameraválasztás</string>
+    <string name="camera_front">Előlapi (Szelfi)</string>
+    <string name="camera_back">Hátlapi</string>
+    <string name="camera_both">Mindkét kamera</string>
+    <string name="title_record_video">Rövid videó rögzítése</string>
+    <string name="desc_record_video">Néhány másodperces videoklip rögzítése hanggal puszta fotó helyett</string>
+    <string name="title_gps_tracking">GPS koordináták</string>
+    <string name="desc_gps_tracking">Pontos helymeghatározás a FusedLocationProvider segítségével</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">ADATTOVÁBBÍTÁS</string>
+    <string name="title_email_delivery">E-mail értesítés</string>
+    <string name="desc_email_delivery">Fotó és helyadatok elküldése SMTP protokollon keresztül</string>
+    <string name="title_recipient_email">Címzett e-mail címe</string>
+    <string name="title_telegram_bot">Telegram Bot</string>
+    <string name="desc_telegram_bot">Azonnali fájl- és videóküldés a Bot API-n keresztül</string>
+    <string name="title_gdrive">Google Drive biztonsági mentés</string>
+    <string name="desc_gdrive">Bizonyítékok automatikus feltöltése a felhőbe</string>
+    <string name="title_sms_delivery">Vészhelyzeti SMS (Kapcsolat nélkül)</string>
+    <string name="desc_sms_delivery">Koordináták elküldése internetkapcsolat hiányában</string>
+    <string name="title_sim_alert">Figyelmeztetés SIM-kártya cseréjére/eltávolítására</string>
+    <string name="desc_sim_alert">SMS küldése az új SIM-ről és riasztás Telegramon</string>
+    <string name="title_emergency_1">Vészhelyzeti telefonszám 1</string>
+    <string name="title_emergency_2">Vészhelyzeti telefonszám 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">KÉSZÜLÉKVÁLASZ</string>
+    <string name="title_alarm_sound">Hangriasztás</string>
+    <string name="desc_alarm_sound">Sziréna lejátszása maximális hangerőn behatolás esetén</string>
+    <string name="title_fake_home">Hamis kezdőképernyő</string>
+    <string name="desc_fake_home">Hamis képernyő megjelenítése a behatoló megtévesztésére</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">ALKALMAZÁS BIZTONSÁG</string>
+    <string name="title_lock_type">Zártípus</string>
+    <string name="title_biometrics">Biometrikus feloldás</string>
+    <string name="desc_biometrics">Azonnali feloldás ujjlenyomat-érzékelővel</string>
+    <string name="title_stealth">Láthatatlan (Stealth) mód</string>
+    <string name="desc_stealth">Alkalmazásikon elrejtése az alkalmazáslistából</string>
+    <string name="title_stealth_mode">Láthatatlan (Stealth) mód</string>
+    <string name="desc_stealth_mode">Alkalmazásikon elrejtése az alkalmazáslistából</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">RENDSZER ÉS EGYEBEK</string>
+    <string name="title_language">Alkalmazás nyelve</string>
+    <string name="title_app_language">Alkalmazás nyelve</string>
+    <string name="title_user_guide">Felhasználói kézikönyv és GYIK</string>
+    <string name="desc_user_guide">Használati útmutató, engedélyek és hibaelhárítás</string>
+    <string name="title_help_guide">Felhasználói kézikönyv és GYIK</string>
+    <string name="desc_help_guide">Használati útmutató, engedélyek és hibaelhárítás</string>
+    <string name="title_uninstall">CyberShield eltávolítása</string>
+    <string name="desc_uninstall">Rendszergazdai jogok visszavonása és az app teljes törlése</string>
+    <string name="uninstall_prompt">Az eszközadminisztrátori jogok letiltásra kerülnek az eltávolítás előtt. Folytatja?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">Névjegy</string>
+    <string name="about_rate_app">Alkalmazás értékelése</string>
+    <string name="about_share_app">Alkalmazás megosztása</string>
+    <string name="about_terms">Felhasználási feltételek</string>
+    <string name="about_privacy_policy">Adatvédelmi irányelvek</string>
+    <string name="about_open_source">Nyílt forráskódú licencek</string>
+    <string name="btn_about_rate">★   ALKALMAZÁS ÉRTÉKELÉSE</string>
+    <string name="btn_about_share">🔗   ALKALMAZÁS MEGOSZTÁSA</string>
+    <string name="btn_about_website">🌐   WEBOLDAL MEGTEKINTÉSE</string>
+    <string name="btn_about_terms">📄   FELHASZNÁLÁSI FELTÉTELEK</string>
+    <string name="btn_about_privacy">🛡️   ADATVÉDELMI IRÁNYELVEK</string>
+    <string name="btn_about_open_source">📦   NYÍLT FORRÁSKÓDÚ KÖNYVTÁRAK</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Vissza</string>
+    <string name="exp_toolbar_title">Kísérleti funkciók</string>
+    <string name="exp_warning_title">Figyelem</string>
+    <string name="exp_warning_desc">Ezek a funkciók különleges Kisegítő lehetőségek (Accessibility) engedélyt igényelhetnek.</string>
+    <string name="exp_block_power_title">Kikapcsolási menü letiltása</string>
+    <string name="exp_block_power_desc">A készülék kikapcsolásának megakadályozása a zárképernyőn</string>
+    <string name="exp_block_qs_title">Gyorsbeállítások letiltása</string>
+    <string name="exp_block_qs_desc">Hozzáférés megakadályozása az értesítési felülethez és a gyorskapcsolókhoz</string>
+    <string name="msg_protection_disabled">Védelem kikapcsolva</string>
+    <string name="msg_blocking_disabled">Blokkolás kikapcsolva</string>
+    <string name="msg_auth_failed">Hitelesítés sikertelen</string>
+    <string name="dialog_accessibility_title">Kisegítő lehetőség szükséges</string>
+    <string name="dialog_accessibility_desc">Kérjük, engedélyezze a CyberShield szolgáltatást az eszköz kisegítő lehetőségeinek beállításaiban.</string>
+    <string name="btn_goto_settings">Beállítások</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">Súgó és támogatás</string>
+    <string name="help_screen_title">❓ GYAKRAN ISMÉTELT KÉRDÉSEK</string>
+    <string name="help_contact_title">Kapcsolatfelvétel a támogatással</string>
+    <string name="help_contact_subtitle">Segítségre van szüksége? Írjon nekünk: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Miért szükségesek a rendszergazdai jogok?</string>
+    <string name="faq_admin_answer">A sikertelen feloldási kísérletek észleléséhez és az eszköz azonnali lezárásához szükséges.</string>
+    <string name="faq_camera_title">❓ Hogyan befolyásolja az akkumulátor élettartamát?</string>
+    <string name="faq_camera_answer">Minimális energiafogyasztással fut a háttérben anélkül, hogy lemerítené a készüléket.</string>
+    <string name="faq_multi_title">❓ Mi történik, ha helytelen kódot vagy mintát adnak meg?</string>
+    <string name="faq_multi_answer">Az app rögzít minden próbálkozást, elindítja a biztonsági protokollt és bizonyítékokat küld.</string>
+    <string name="help_pattern_lock_title">Biztonsági és képernyőbeállítások</string>
+    <string name="help_pattern_lock_desc">🔒   BIZTONSÁGI ÉS KÉPERNYŐBEÁLLÍTÁSOK</string>
+    <string name="help_revoke_google_title">Csatlakoztatott Google-alkalmazások</string>
+    <string name="help_revoke_google_desc">🌐   CSATLAKOZTATOTT GOOGLE-ALKALMAZÁSOK</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY ELŐFIZETÉSEK</string>
+    <string name="faq_reboot_title">❓ Kikapcsolható a készülék zárolt állapotban?</string>
+    <string name="faq_reboot_answer">A CyberShield meggátolja a bekapcsológomb menüjének és az értesítési felületnek az elérését.</string>
+    <string name="help_battery_opt_desc">🔋   AKKUMULÁTOR-OPTIMALIZÁLÁS (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Mi történik, ha elfelejtem a jelszavam?</string>
+    <string name="help_forgot_pass_desc">Használja a helyreállítási kódot vagy a regisztrált ellenőrző e-mail címet.</string>
+    <string name="help_delete_data_title">Adattörlés és adatvédelem</string>
+    <string name="help_delete_data_desc">Minden naplóadat és rögzített fénykép kizárólag helyben, a saját készülékén tárolódik.</string>
+    <string name="faq_internet_title">Szükséges internetkapcsolat?</string>
+    <string name="faq_internet_answer">Nem, az alapvető védelem, a behatolásészlelés és a helyi naplózás teljesen kapcsolat nélkül működik.</string>
+    <string name="faq_ios_title">❓ Elérhető a CyberShield iOS-re?</string>
+    <string name="faq_ios_answer">A CyberShield kizárólag Androidra készült, kihasználva a rendszer mélyreható jogosultsági szintjeit.</string>
+    <string name="faq_contact_title">✉️   KAPCSOLAT A TÁMOGATÁSSAL</string>
+    <string name="faq_contact_answer">Kérdése van? Írjon a wezdragon.security@gmail.com címre</string>
+    <string name="help_user_id_title">📋   FELHASZNÁLÓI AZONOSÍTÓ MÁSOLÁSA (Billing ID)</string>
+    <string name="help_user_id_subtitle">Ezt az azonosítót használja, amikor kapcsolatba lép technikai támogatásunkkal.</string>
+    <string name="err_no_email_app">Nem található e-mail alkalmazás</string>
+    <string name="err_no_browser_app">Nem található böngésző</string>
+    <string name="toast_billing_copied">Számlázási azonosító kimásolva!</string>
+    <string name="email_uninstall_subject">CyberShield Visszajelzés - Eltávolítás</string>
+    <string name="email_uninstall_body_intro">A felhasználó által választott eltávolítási okok:</string>
+    <string name="email_support_subject">CyberShield Támogatás [%1$s]</string>
+    <string name="website_label">Weboldal</string>
+    <string name="faq_uninstall_title">❓ Hogyan távolítható el biztonságosan az alkalmazás?</string>
+    <string name="faq_uninstall_answer">Eltávolítás előtt az alkalmazás beállításaiban először vissza kell vonni az eszközadminisztrátori jogokat.</string>
+</resources>

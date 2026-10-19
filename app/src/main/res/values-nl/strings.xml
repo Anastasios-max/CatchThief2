@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Annuleren</string>
+    <string name="btn_copy">Kopiëren</string>
+    <string name="btn_clear_logs">Wissen</string>
+    <string name="not_set">Niet ingesteld</string>
+    <string name="toast_saved">Opgeslagen</string>
+    <string name="copied_to_clipboard">Gekopieerd naar klembord</string>
+    <string name="share_via">Delen via</string>
+    <string name="share_text">Bescherm je apparaat met CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Bescherm je apparaat met CyberShield: </string>
+    <string name="msg_device_monitored">Apparaat wordt beveiligd en bewaakt!</string>
+
+    <!-- Device Admin Receiver -->
+    <string name="device_admin_label">CyberShield Beheerder</string>
+    <string name="device_admin_description">Schakel beheerder in om mislukte ontgrendelpogingen te detecteren.</string>
+    <string name="device_admin_active">INGESCHAKELD</string>
+    <string name="device_admin_inactive">UITGESCHAKELD</string>
+    <string name="device_admin_desc">Anti-diefstalbescherming en externe beveiligingsopdrachten.</string>
+    <string name="dialog_admin_enabled_msg">Activering voltooid. Uw systeem is nu volledig beschermd tegen onbevoegde toegang.\n\nAls u CyberShield later wilt verwijderen, moet u deze rechten eerst uitschakelen.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Ingeschakeld</string>
+    <string name="status_disabled">Uitgeschakeld</string>
+    <string name="btn_help">Help</string>
+    <string name="btn_uninstall_app">CyberShield Verwijderen</string>
+    <string name="admin_explanation">Apparaatbeheerdersrechten zijn vereist voor volledige beveiliging.</string>
+    <string name="admin_disable_warning">Het uitschakelen van beheerdersrechten stopt de actieve bescherming.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">Geen logboeken gevonden</string>
+    <string name="logs_show_toggle">Logboeken weergeven</string>
+    <string name="column_single">1 Kolom</string>
+    <string name="columns_multiple">%d Kolommen</string>
+    <string name="title_layout_selection">Weergave-indeling</string>
+
+    <!-- Uninstall Dialog & Feedback -->
+    <string name="uninstall_title">Wat jammer 🥺</string>
+    <string name="uninstall_subtitle">Waarom wilt u de app verwijderen?</string>
+    <string name="uninstall_reason_prompt">Waarom wilt u de beveiliging van CyberShield verwijderen?</string>
+    <string name="uninstall_feedback_prompt">Laat ons weten hoe we uw digitale bescherming kunnen verbeteren:</string>
+    <string name="uninstall_reason_1">Niet meer nodig</string>
+    <string name="uninstall_reason_2">PRO is te duur</string>
+    <string name="uninstall_reason_3">Te veel advertenties</string>
+    <string name="uninstall_reason_4">Werkt niet naar behoren</string>
+    <string name="uninstall_reason_5">Andere reden</string>
+    
+    <string name="uninstall_reason_not_needed">Niet meer nodig</string>
+    <string name="uninstall_reason_expensive">PRO is te duur</string>
+    <string name="uninstall_reason_ads">Te veel advertenties</string>
+    <string name="uninstall_reason_not_working">Werkt niet naar behoren</string>
+    <string name="uninstall_reason_other">Andere reden</string>
+    <string name="uninstall_support_note">Hulp nodig? Neem contact op: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">Beperkt gebruik van apparaat 📱</string>
+    <string name="uninstall_reason_alt_method">Voorkeur voor alternatieve methode 🔐</string>
+    <string name="uninstall_reason_incompatibility">Incompatibel met systeeminstellingen</string>
+    <string name="uninstall_reason_needs_changed">Beveiligingsbehoeften veranderd 🔄</string>
+    <string name="uninstall_reason_other_custom">Andere reden 📝</string>
+    <string name="uninstall_feedback_hint">Laat gerust een opmerking achter…</string>
+    <string name="uninstall_hint_write_reason">Typ hier de reden…</string>
+    <string name="uninstall_support_info">Hulp nodig? Neem contact op: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">Bedankt voor het uitproberen van CyberShield.</string>
+    <string name="uninstall_keep_grinding">Veel succes! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">ANNULEREN</string>
+    <string name="uninstall_btn_confirm">VERWIJDEREN</string>
+    <string name="uninstall_footer_note">Jammer dat u weggaat. Het was een eer om uw digitale wereld te beveiligen. Blijf veilig, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">TRIGGERS &amp; DETECTIE</string>
+    <string name="title_failed_attempts">Drempelwaarde mislukte pogingen</string>
+    <string name="title_break_in">Inbraakdetectie</string>
+    <string name="desc_break_in">Actie bij ontgrendeling na eerdere foute pogingen</string>
+    <string name="title_experimental">Experimentele Functies</string>
+    <string name="desc_experimental">Blokkeer powermenu en meldingenpaneel op vergrendelscherm</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">GEGEVENSVERZAMELING</string>
+    <string name="title_camera_select">Cameraselectie</string>
+    <string name="camera_front">Voorkant (Selfie)</string>
+    <string name="camera_back">Achterkant</string>
+    <string name="camera_both">Beide camera\'s</string>
+    <string name="title_record_video">Korte video opnemen</string>
+    <string name="desc_record_video">Neem een clip van enkele seconden op met audio in plaats van foto</string>
+    <string name="title_gps_tracking">GPS-coördinaten</string>
+    <string name="desc_gps_tracking">Nauwkeurige locatie via FusedLocationProvider</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">GEGEVENSOVERDRACHT</string>
+    <string name="title_email_delivery">E-mailmelding</string>
+    <string name="desc_email_delivery">Foto en locatie direct verzenden via SMTP</string>
+    <string name="title_recipient_email">E-mailadres ontvanger</string>
+    <string name="title_telegram_bot">Telegram Bot</string>
+    <string name="desc_telegram_bot">Directe levering van foto\'s en video\'s via Bot API</string>
+    <string name="title_gdrive">Google Drive Back-up</string>
+    <string name="desc_gdrive">Automatische upload van bewijsmateriaal naar Cloud</string>
+    <string name="title_sms_delivery">Nood-SMS (Offline)</string>
+    <string name="desc_sms_delivery">Coördinaten verzenden als er geen internetverbinding is</string>
+    <string name="title_sim_alert">Waarschuwing bij SIM-wissel</string>
+    <string name="desc_sim_alert">SMS vanaf nieuwe SIM en alarmmelding op Telegram</string>
+    <string name="title_emergency_1">Noodnummer 1</string>
+    <string name="title_emergency_2">Noodnummer 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">APPARAATREACTIE</string>
+    <string name="title_alarm_sound">Geluidsalarm</string>
+    <string name="desc_alarm_sound">Sirene afspelen op maximaal volume bij inbraak</string>
+    <string name="title_fake_home">Nep Startscherm</string>
+    <string name="desc_fake_home">Toon een nep-scherm om de indringer te misleiden</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">APP-BEVEILIGING</string>
+    <string name="title_lock_type">Vergrendelingstype</string>
+    <string name="title_biometrics">Biometrische Ontgrendeling</string>
+    <string name="desc_biometrics">Directe ontgrendeling via vingerafdruksensor</string>
+    <string name="title_stealth">Stealth-modus</string>
+    <string name="desc_stealth">Verberg app-pictogram in het applicatiemenu</string>
+    <string name="title_stealth_mode">Stealth-modus</string>
+    <string name="desc_stealth_mode">Verberg app-pictogram in het applicatiemenu</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">SYSTEEM &amp; OVERIG</string>
+    <string name="title_language">App-taal</string>
+    <string name="title_app_language">App-taal</string>
+    <string name="title_user_guide">Handleiding &amp; FAQ</string>
+    <string name="desc_user_guide">Instructies, vereiste machtigingen en probleemoplossing</string>
+    <string name="title_help_guide">Handleiding &amp; FAQ</string>
+    <string name="desc_help_guide">Instructies, vereiste machtigingen en probleemoplossing</string>
+    <string name="title_uninstall">CyberShield Verwijderen</string>
+    <string name="desc_uninstall">Beheerdersrechten intrekken en app volledig wissen</string>
+    <string name="uninstall_prompt">Beheerdersrechten worden uitgeschakeld vóór verwijdering. Doorgaan?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">Over de app</string>
+    <string name="about_rate_app">Beoordeel de app</string>
+    <string name="about_share_app">App delen</string>
+    <string name="about_terms">Gebruiksvoorwaarden</string>
+    <string name="about_privacy_policy">Privacybeleid</string>
+    <string name="about_open_source">Open-sourcelicenties</string>
+    <string name="btn_about_rate">★   BEOORDEEL DE APP</string>
+    <string name="btn_about_share">🔗   DEEL DE APP</string>
+    <string name="btn_about_website">🌐   BEZOEK ONZE WEBSITE</string>
+    <string name="btn_about_terms">📄   GEBRUIKSVOORWAARDEN</string>
+    <string name="btn_about_privacy">🛡️   PRIVACYBELEID</string>
+    <string name="btn_about_open_source">📦   OPEN SOURCE BIBLIOTHEKEN</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Terug</string>
+    <string name="exp_toolbar_title">Experimentele Functies</string>
+    <string name="exp_warning_title">Let op</string>
+    <string name="exp_warning_desc">Deze functies vereisen mogelijk speciale Toegankelijkheid-machtigingen.</string>
+    <string name="exp_block_power_title">Powermenu Blokkeren</string>
+    <string name="exp_block_power_desc">Voorkom dat het apparaat wordt uitgeschakeld op vergrendelscherm</string>
+    <string name="exp_block_qs_title">Snelle Instellingen Blokkeren</string>
+    <string name="exp_block_qs_desc">Voorkom toegang tot het meldingenpaneel en snelkoppelingen</string>
+    <string name="msg_protection_disabled">Bescherming uitgeschakeld</string>
+    <string name="msg_blocking_disabled">Blokkering uitgeschakeld</string>
+    <string name="msg_auth_failed">Verificatie mislukt</string>
+    <string name="dialog_accessibility_title">Toegankelijkheid Vereist</string>
+    <string name="dialog_accessibility_desc">Schakel de CyberShield-service in bij de toegankelijkheidsinstellingen van uw apparaat.</string>
+    <string name="btn_goto_settings">Instellingen</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">Hulp &amp; Ondersteuning</string>
+    <string name="help_screen_title">❓ VEELGESTELDE VRAGEN &amp; ANTWOORDEN</string>
+    <string name="help_contact_title">Contact met Support</string>
+    <string name="help_contact_subtitle">Hulp nodig? Mail ons: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Waarom zijn Beheerdersrechten nodig?</string>
+    <string name="faq_admin_answer">Nodig om foute inlogpogingen te detecteren en het apparaat direct te vergrendelen.</string>
+    <string name="faq_camera_title">❓ Wat is de impact op de batterij?</string>
+    <string name="faq_camera_answer">Draait op de achtergrond met minimaal verbruik zonder de batterij leeg te trekken.</string>
+    <string name="faq_multi_title">❓ Wat gebeurt er bij een verkeerde code of patroon?</string>
+    <string name="faq_multi_answer">Elke foute poging wordt geregistreerd, beveiligingsacties starten direct en bewijs wordt verstuurd.</string>
+    <string name="help_pattern_lock_title">Beveiliging &amp; Scherminstellingen</string>
+    <string name="help_pattern_lock_desc">🔒   BEVEILIGING &amp; SCHERMINSTELLINGEN</string>
+    <string name="help_revoke_google_title">Gekoppelde Google-apps</string>
+    <string name="help_revoke_google_desc">🌐   GEKOPPELDE GOOGLE-APPS</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY ABONNEMENTEN</string>
+    <string name="faq_reboot_title">❓ Kan het apparaat vergrendeld worden uitgeschakeld?</string>
+    <string name="faq_reboot_answer">CyberShield voorkomt ongeoorloofde toegang tot het powermenu en meldingspaneel.</string>
+    <string name="help_battery_opt_desc">🔋   BATTERIJ-OPTIMALISATIE (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Wat als ik de toegangscode vergeet?</string>
+    <string name="help_forgot_pass_desc">Gebruik uw herstelcode of het geregistreerde verificatie-e-mailadres.</string>
+    <string name="help_delete_data_title">Gegevensverwijdering &amp; Privacy</string>
+    <string name="help_delete_data_desc">Alle logboeken en fotogegevens blijven uitsluitend lokaal op uw apparaat bewaard.</string>
+    <string name="faq_internet_title">Is een internetverbinding verplicht?</string>
+    <string name="faq_internet_answer">Nee, basisbescherming, inbraakdetectie en lokale logboeken werken volledig offline.</string>
+    <string name="faq_ios_title">❓ Is CyberShield beschikbaar voor iOS?</string>
+    <string name="faq_ios_answer">CyberShield is exclusief gebouwd voor Android om gebruik te maken van diepe systeemrechten.</string>
+    <string name="faq_contact_title">✉️   CONTACT MET ONDERSTEUNING</string>
+    <string name="faq_contact_answer">Vragen of opmerkingen? Mail naar wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   GEBRUIKERS-ID KOPIËREN (Billing ID)</string>
+    <string name="help_user_id_subtitle">Gebruik deze unieke ID bij communicatie met onze helpdesk.</string>
+    <string name="err_no_email_app">Geen e-mailapp gevonden</string>
+    <string name="err_no_browser_app">Geen browser gevonden</string>
+    <string name="toast_billing_copied">Facturerings-ID gekopieerd!</string>
+    <string name="email_uninstall_subject">CyberShield Feedback - Verwijdering</string>
+    <string name="email_uninstall_body_intro">Redenen voor verwijdering gekozen door gebruiker:</string>
+    <string name="email_support_subject">CyberShield Ondersteuning [%1$s]</string>
+    <string name="website_label">Website</string>
+    <string name="faq_uninstall_title">❓ Hoe verwijder ik de app veilig?</string>
+    <string name="faq_uninstall_answer">U dient eerst de apparaatbeheerdersrechten uit te schakelen via de instellingen in de app.</string>
+</resources>

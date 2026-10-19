@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Το ImageView παραμένει για να μην κρασάρει ο κώδικας Kotlin -->
+    <!-- Φόντο -->
     <ImageView
         android:id="@+id/ivCabBackground"
         android:layout_width="0dp"
@@ -14,14 +14,14 @@
         android:scaleType="centerCrop"
         android:scaleX="1.08"
         android:scaleY="1.08"
-        android:translationY="36dp"
         android:src="@drawable/bg_cyber_shield"
+        android:translationY="36dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- ScrollView με διαφανές φόντο -->
+    <!-- ScrollView -->
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -39,14 +39,14 @@
             android:padding="16dp">
 
             <!-- ========================================== -->
-            <!-- TRIGGERS -->
+            <!-- 1. TRIGGERS -->
             <!-- ========================================== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.1"
-                android:text="TRIGGERS"
+                android:text="@string/title_section_triggers"
                 android:textColor="#00D2FF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -65,7 +65,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Failed unlock"
+                    android:text="@string/title_failed_attempts"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -75,7 +75,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Take action after 1 failed attempt"
+                    android:text="1"
                     android:textColor="#B0BEC5"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -106,8 +106,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Break in"
-                        android:textColor="#333333"
+                        android:text="@string/title_break_in"
+                        android:textColor="#FFFFFF"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -115,11 +115,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Take action if device gets unlocked after 1 failed attempt"
+                        android:text="@string/desc_break_in"
                         android:textColor="#80BEC5"
                         android:textSize="13sp" />
                 </LinearLayout>
-
             </LinearLayout>
 
             <!-- Experimental features -->
@@ -136,7 +135,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Experimental features"
+                    android:text="@string/title_experimental"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -145,7 +144,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Power menu and notification shade blocking (discontinued)"
+                    android:text="@string/desc_experimental"
                     android:textColor="#B0BEC5"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -157,14 +156,14 @@
                 android:background="#1A334E" />
 
             <!-- ========================================== -->
-            <!-- DATA CAPTURE -->
+            <!-- 2. DATA CAPTURE -->
             <!-- ========================================== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.1"
-                android:text="DATA CAPTURE"
+                android:text="@string/title_section_capture"
                 android:textColor="#00D2FF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -183,7 +182,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Pictures"
+                    android:text="@string/title_camera_select"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -193,7 +192,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="2 front"
+                    android:text="@string/camera_front"
                     android:textColor="#B0BEC5"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -212,7 +211,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Video"
+                    android:text="@string/title_record_video"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -222,7 +221,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Off"
+                    android:text="@string/not_set"
                     android:textColor="#B0BEC5"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -245,7 +244,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Location"
+                        android:text="@string/title_gps_tracking"
                         android:textColor="#FFFFFF"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -254,7 +253,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="GPS tracking"
+                        android:text="@string/desc_gps_tracking"
                         android:textColor="#B0BEC5"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -274,14 +273,14 @@
                 android:background="#1A334E" />
 
             <!-- ========================================== -->
-            <!-- DATA DELIVERY -->
+            <!-- 3. DATA DELIVERY -->
             <!-- ========================================== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.1"
-                android:text="DATA DELIVERY"
+                android:text="@string/title_section_delivery"
                 android:textColor="#00D2FF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -300,7 +299,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Email"
+                    android:text="@string/title_email_delivery"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -310,7 +309,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Off"
+                    android:text="@string/not_set"
                     android:textColor="#B0BEC5"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -329,7 +328,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Google Drive"
+                    android:text="@string/title_gdrive"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -339,7 +338,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Off"
+                    android:text="@string/not_set"
                     android:textColor="#B0BEC5"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -351,46 +350,17 @@
                 android:background="#1A334E" />
 
             <!-- ========================================== -->
-            <!-- DEVICE RESPONSE -->
+            <!-- 4. DEVICE RESPONSE -->
             <!-- ========================================== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.1"
-                android:text="DEVICE RESPONSE"
+                android:text="@string/title_section_response"
                 android:textColor="#00D2FF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
-
-            <!-- Device notifications -->
-            <LinearLayout
-                android:id="@+id/rowDeviceNotifications"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:orientation="vertical"
-                android:paddingVertical="10dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Device notifications"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvDeviceNotificationsSummary"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Hide from lock screen"
-                    android:textColor="#B0BEC5"
-                    android:textSize="13sp" />
-            </LinearLayout>
 
             <!-- Sound alarm -->
             <LinearLayout
@@ -406,7 +376,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sound alarm"
+                    android:text="@string/title_alarm_sound"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -416,36 +386,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Off"
-                    android:textColor="#B0BEC5"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- Show message -->
-            <LinearLayout
-                android:id="@+id/rowShowMessage"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:orientation="vertical"
-                android:paddingVertical="10dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Show message"
-                    android:textColor="#FFFFFF"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvShowMessageSummary"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Off"
+                    android:text="@string/not_set"
                     android:textColor="#B0BEC5"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -464,7 +405,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Show fake home screen"
+                    android:text="@string/title_fake_home"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -474,32 +415,33 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Off"
+                    android:text="@string/desc_fake_home"
                     android:textColor="#B0BEC5"
                     android:textSize="13sp" />
             </LinearLayout>
 
+            <!-- ========================================== -->
+            <!-- 5. SYSTEM & OTHER -->
+            <!-- ========================================== -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginVertical="12dp"
                 android:background="#1A334E" />
 
-            <!-- ========================================== -->
-            <!-- APP MANAGEMENT / UNINSTALL -->
-            <!-- ========================================== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.1"
-                android:text="APP MANAGEMENT"
+                android:text="@string/title_section_system"
                 android:textColor="#00D2FF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
+            <!-- Κουμπί Επιλογής Γλώσσας -->
             <LinearLayout
-                android:id="@+id/layoutUninstallSettings"
+                android:id="@+id/btnSelectLanguage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackground"
@@ -511,7 +453,37 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🗑️ Απεγκατάσταση CyberShield"
+                    android:text="@string/title_language"
+                    android:textColor="#FFFFFF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvLanguageSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Ελληνικά 🇬🇷"
+                    android:textColor="#B0BEC5"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Κουμπί Απεγκατάστασης -->
+            <LinearLayout
+                android:id="@+id/rowUninstall"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:paddingVertical="10dp">
+
+                <TextView
+                    android:id="@+id/tvUninstallLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_uninstall_app"
                     android:textColor="#FF5252"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -520,12 +492,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Ασφαλής κατάργηση εφαρμογής με ερωτηματολόγιο"
+                    android:text="@string/desc_uninstall"
                     android:textColor="#B0BEC5"
                     android:textSize="13sp" />
             </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

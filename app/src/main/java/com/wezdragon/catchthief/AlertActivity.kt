@@ -1,10 +1,11 @@
 package com.wezdragon.catchthief
 
+import android.graphics.Color
 import android.os.Bundle
+import android.view.Gravity
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 
-class AlertActivity : AppCompatActivity() {
+class AlertActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -13,10 +14,10 @@ class AlertActivity : AppCompatActivity() {
         setTurnScreenOn(true)
 
         val textView = TextView(this).apply {
-            text = "Η συσκευή παρακολουθείται!"
+            setText(R.string.msg_device_monitored)
             textSize = 28f
-            setTextColor(android.graphics.Color.RED)
-            gravity = android.view.Gravity.CENTER
+            setTextColor(Color.RED)
+            gravity = Gravity.CENTER
         }
         
         setContentView(textView)

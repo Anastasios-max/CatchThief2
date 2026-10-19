@@ -2,68 +2,177 @@
 <resources>
     <string name="app_name">CyberShield</string>
 
-    <!-- Triggers -->
-    <string name="title_section_triggers">TETİKLEYİCİLER</string>
-    <string name="title_failed_attempts">Başarısız Deneme Sınırı</string>
-    <string name="title_break_in">İhlal Tespiti</string>
-    <string name="desc_break_in">Hatalı denemelerden sonra kilit açıldığında işlem yap</string>
-    <string name="title_experimental">Deneysel Özellikler</string>
-    <string name="desc_experimental">Kilit ekranında kapatma menüsünü &amp; bildirimleri engelle</string>
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">Tamam</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="btn_copy">Kopyala</string>
+    <string name="btn_clear_logs">Temizle</string>
+    <string name="not_set">Ayarlanmadı</string>
+    <string name="toast_saved">Kaydedildi</string>
+    <string name="copied_to_clipboard">Panoya kopyalandı</string>
+    <string name="share_text_prefix">Cihazınızı CyberShield ile koruyun: </string>
+    <string name="share_via">Şununla paylaş</string>
 
-    <!-- Data Capture -->
-    <string name="title_section_capture">VERİ TOPLAMA</string>
+    <!-- Device Admin Receiver -->
+    <string name="device_admin_label">CyberShield Yöneticisi</string>
+    <string name="device_admin_description">Başarısız kilit açma girişimlerini tespit etmek için cihaz yöneticisi izinlerini etkinleştirin.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Etkinleştirildi</string>
+    <string name="status_disabled">Devre dışı</string>
+    <string name="btn_help">Yardım</string>
+    <string name="btn_uninstall_app">CyberShield\'i Kaldır</string>
+    <string name="admin_explanation">Cihaz güvenliği için cihaz yöneticisi izinleri gereklidir.</string>
+    <string name="admin_disable_warning">Yönetici izinlerinin devre dışı bırakılması korumayı durdurur.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">Olay kaydı bulunamadı</string>
+    <string name="logs_show_toggle">Kayıtları Göster</string>
+    <string name="column_single">1 Sütun</string>
+    <string name="columns_multiple">%d Sütun</string>
+    <string name="title_layout_selection">Görünüm Düzeni</string>
+
+    <!-- Uninstall Dialog -->
+    <string name="uninstall_title">Peki, anlaşıldı 🥺</string>
+    <string name="uninstall_subtitle">Neden kaldırmak istiyorsunuz?</string>
+    <string name="uninstall_reason_1">Artık ihtiyacım yok</string>
+    <string name="uninstall_reason_2">PRO sürüm çok pahalı</string>
+    <string name="uninstall_reason_3">Çok fazla reklam var</string>
+    <string name="uninstall_reason_4">Düzgün çalışmıyor</string>
+    <string name="uninstall_reason_5">Diğer neden</string>
+    <string name="uninstall_reason_not_needed">Artık ihtiyacım yok</string>
+    <string name="uninstall_reason_expensive">PRO sürüm çok pahalı</string>
+    <string name="uninstall_reason_ads">Çok fazla reklam var</string>
+    <string name="uninstall_reason_not_working">Düzgün çalışmıyor</string>
+    <string name="uninstall_reason_other">Diğer neden</string>
+    <string name="uninstall_feedback_hint">Geri bildirim bırakmaktan çekinmeyin…</string>
+    <string name="uninstall_support_info">Yardıma mı ihtiyacınız var? Bize yazın: wezdragon.security@gmail.com</string>
+    <string name="uninstall_support_note">Yardıma mı ihtiyacınız var? Bize yazın: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">CyberShield\'i denediğiniz için teşekkür ederiz.</string>
+    <string name="uninstall_keep_grinding">Başarılar! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">İPTAL</string>
+    <string name="uninstall_btn_confirm">KALDIR</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">TETİKLEYİCİLER</string>
+    <string name="title_failed_attempts">Başarısız deneme eşiği</string>
+    <string name="title_break_in">Yetkisiz Giriş Algılama</string>
+    <string name="desc_break_in">Başarısız denemelerden sonra kilit açılırsa eylem başlat</string>
+    <string name="title_experimental">Deneysel Özellikler</string>
+    <string name="desc_experimental">Kilit ekranında güç menüsünü ve bildirim panelini engelle</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">VERİ YAKALAMA</string>
     <string name="title_camera_select">Kamera Seçimi</string>
     <string name="camera_front">Ön (Selfie)</string>
     <string name="camera_back">Arka</string>
     <string name="camera_both">Her İkisi</string>
     <string name="title_record_video">Kısa Video Kaydet</string>
     <string name="desc_record_video">Fotoğraf yerine sesli kısa video klip kaydet</string>
-    <string name="title_gps_tracking">GPS Koordinatları</string>
-    <string name="desc_gps_tracking">FusedLocationProvider ile hassas konum tespiti</string>
+    <string name="title_gps_tracking">GPS Konumu</string>
+    <string name="desc_gps_tracking">FusedLocationProvider ile hassas konum</string>
 
-    <!-- Data Delivery -->
-    <string name="title_section_delivery">VERİ GÖNDERİMİ</string>
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">VERİ İLETİMİ</string>
     <string name="title_email_delivery">E-posta Bildirimi</string>
-    <string name="desc_email_delivery">Fotoğraf &amp; konumu SMTP ile gönder</string>
-    <string name="title_recipient_email">Alıcı E-posta</string>
+    <string name="desc_email_delivery">SMTP ile fotoğraf ve konum gönder</string>
+    <string name="title_recipient_email">Alıcı E-postası</string>
     <string name="title_telegram_bot">Telegram Botu</string>
-    <string name="desc_telegram_bot">Bot API ile anlık dosya iletimi</string>
-    <string name="title_gdrive">Google Drive Yedekleme</string>
-    <string name="desc_gdrive">Kanıtların buluta otomatik yüklenmesi</string>
-    <string name="title_sms_delivery">Acil Durum SMS\'i (Çevrimdışı)</string>
-    <string name="desc_sms_delivery">İnternet bağlantısı yoksa SMS gönder</string>
-    <string name="title_sim_alert">SIM Kart Değişiklik Uyarısı</string>
-    <string name="desc_sim_alert">Yeni SIM karttan SMS bildirimi gönder</string>
+    <string name="desc_telegram_bot">Bot API üzerinden anında fotoğraf ve video teslimi</string>
+    <string name="title_gdrive">Google Drive Yedeklemesi</string>
+    <string name="desc_gdrive">Kanıtları otomatik olarak buluta yükle</string>
+    <string name="title_sms_delivery">Acil Durum SMS (Çevrimdışı)</string>
+    <string name="desc_sms_delivery">İnternet bağlantısı yoksa konum koordinatlarını gönder</string>
+    <string name="title_sim_alert">SIM Değişikliği/Çıkarılması Uyarısı</string>
+    <string name="desc_sim_alert">Yeni SIM\'den SMS gönder ve Telegram\'da alarm çal</string>
     <string name="title_emergency_1">Acil Durum Numarası 1</string>
     <string name="title_emergency_2">Acil Durum Numarası 2</string>
 
-    <!-- Device Response -->
+    <!-- Settings: Device Response -->
     <string name="title_section_response">CİHAZ TEPKİSİ</string>
     <string name="title_alarm_sound">Sesli Alarm</string>
-    <string name="desc_alarm_sound">İhlal anında en yüksek ses seviyesinde siren çal</string>
+    <string name="desc_alarm_sound">İzinsiz girişte azami ses seviyesinde siren çal</string>
     <string name="title_fake_home">Sahte Ana Ekran</string>
     <string name="desc_fake_home">Davetsiz misafiri yanıltmak için sahte ekran göster</string>
 
-    <!-- App Security -->
+    <!-- Settings: App Security -->
     <string name="title_section_security">UYGULAMA GÜVENLİĞİ</string>
     <string name="title_lock_type">Kilit Türü</string>
     <string name="title_biometrics">Biyometrik Kilit Açma</string>
-    <string name="desc_biometrics">Parmak izi ile anında kimlik doğrulama</string>
-    <string name="title_stealth">Gizli Mod (Stealth)</string>
-    <string name="desc_stealth">Uygulama simgesini menüden gizle</string>
+    <string name="desc_biometrics">Parmak izi sensörüyle anında kilit açma</string>
+    <string name="title_stealth">Gizli Mod</string>
+    <string name="desc_stealth">Simgeyi uygulama çekmecesinden gizle</string>
+    <string name="title_stealth_mode">Gizli Mod</string>
+    <string name="desc_stealth_mode">Simgeyi uygulama çekmecesinden gizle</string>
 
-    <!-- System & Misc -->
-    <string name="title_section_system">SİSTEM &amp; DİĞER</string>
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">SİSTEM VE DİĞER</string>
     <string name="title_language">Uygulama Dili</string>
-    <string name="title_user_guide">Kullanım Kılavuzu &amp; SSS</string>
-    <string name="desc_user_guide">Kullanım talimatları, izinler ve sorun giderme</string>
+    <string name="title_app_language">Uygulama Dili</string>
+    <string name="title_user_guide">Kullanım Kılavuzu ve SSS</string>
+    <string name="desc_user_guide">Yönergeler, izinler ve sorun giderme</string>
+    <string name="title_help_guide">Kullanım Kılavuzu ve SSS</string>
+    <string name="desc_help_guide">Yönergeler, izinler ve sorun giderme</string>
     <string name="title_uninstall">CyberShield\'i Kaldır</string>
-    <string name="desc_uninstall">Cihaz yöneticisi izinlerini kaldır ve uygulamayı sil</string>
-    <string name="uninstall_prompt">Kaldırma işleminden önce cihaz yöneticisi yetkileri iptal edilecek. Devam edilsin mi?</string>
+    <string name="desc_uninstall">Yönetici izinlerini iptal et ve uygulamayı tamamen kaldır</string>
+    <string name="uninstall_prompt">Kaldırma işleminden önce cihaz yöneticisi izinleri devre dışı bırakılacak. Devam edilsin mi?</string>
 
-    <!-- Dialogs & Buttons -->
-    <string name="btn_ok">Tamam</string>
-    <string name="btn_cancel">İptal</string>
-    <string name="not_set">Ayarlanmadı</string>
-    <string name="toast_saved">Kaydedildi</string>
+    <!-- About Activity -->
+    <string name="btn_about">Hakkında</string>
+    <string name="about_rate_app">Uygulamayı değerlendir</string>
+    <string name="about_share_app">Uygulamayı paylaş</string>
+    <string name="about_terms">Kullanım Şartları</string>
+    <string name="about_privacy_policy">Gizlilik Politikası</string>
+    <string name="about_open_source">Açık Kaynak Lisansları</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Geri</string>
+    <string name="exp_toolbar_title">Deneysel Özellikler</string>
+    <string name="exp_warning_title">Dikkat</string>
+    <string name="exp_warning_desc">Bu özellikler özel Erişilebilirlik (Accessibility) izinleri gerektirebilir.</string>
+    <string name="exp_block_power_title">Güç Menüsünü Engelle</string>
+    <string name="exp_block_power_desc">Kilit ekranında cihazın kapatılmasını önle</string>
+    <string name="exp_block_qs_title">Hızlı Ayarları Engelle</string>
+    <string name="exp_block_qs_desc">Bildirim panelinin ve kısayolların açılmasını önle</string>
+    <string name="msg_protection_disabled">Koruma devre dışı bırakıldı</string>
+    <string name="msg_blocking_disabled">Engelleme devre dışı bırakıldı</string>
+    <string name="msg_auth_failed">Kimlik doğrulama başarısız</string>
+    <string name="dialog_accessibility_title">Erişilebilirlik Gerekli</string>
+    <string name="dialog_accessibility_desc">Erişilebilirlik ayarlarında CyberShield hizmetini etkinleştirin.</string>
+    <string name="btn_goto_settings">Ayarlar</string>
+
+    <!-- Help Activity -->
+    <string name="help_screen_title">Yardım ve SSS</string>
+    <string name="faq_admin_title">Neden Cihaz Yöneticisi izinleri gerekiyor?</string>
+    <string name="faq_admin_answer">Başarısız denemeleri izlemek ve cihazı anında kilitlemek için gereklidir.</string>
+    <string name="faq_camera_title">Fotoğraf çekimi nasıl çalışır?</string>
+    <string name="faq_camera_answer">Hatalı deneme sınırına ulaşıldığında davetsiz misafirin fotoğrafı sessizce çekilir.</string>
+    <string name="faq_multi_title">Çoklu fotoğraf</string>
+    <string name="faq_multi_answer">Uygulama, ön ve arka kamerayı kullanarak art arda fotoğraflar çekebilir.</string>
+    <string name="help_pattern_lock_title">Desen Kilidi ve PIN</string>
+    <string name="help_pattern_lock_desc">Bazı cihazlarda Android, yalnızca en az 4 noktalı desenleri hatalı deneme olarak kaydeder.</string>
+    <string name="help_revoke_google_title">Google Drive Erişimini İptal Et</string>
+    <string name="help_revoke_google_desc">Erişimi Google Hesap ayarlarınızdan yönetebilir veya kaldırabilirsiniz.</string>
+    <string name="btn_google_settings">Google Ayarları</string>
+    <string name="faq_reboot_title">Pil Optimizasyonu ve Yeniden Başlatma</string>
+    <string name="faq_reboot_answer">Arka plan servisinin durdurulmaması için pil optimizasyonunu devre dışı bırakın.</string>
+    <string name="help_battery_opt_desc">CyberShield\'in kesintisiz çalışması için pil tasarrufunu kapatın.</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Şifremi unutursam ne yapmalıyım?</string>
+    <string name="help_forgot_pass_desc">Kurtarma anahtarını veya onaylanmış e-posta adresinizi kullanın.</string>
+    <string name="help_delete_data_title">Veri Silme ve Gizlilik</string>
+    <string name="help_delete_data_desc">Tüm olay kayıtları ve fotoğraflar yalnızca cihazınızda yerel olarak saklanır.</string>
+    <string name="faq_internet_title">İnternet bağlantısı gerekli mi?</string>
+    <string name="faq_internet_answer">Hayır, temel koruma ve yerel kayıtlar tamamen çevrimdışı çalışır.</string>
+    <string name="faq_ios_title">iOS sürümü var mı?</string>
+    <string name="faq_ios_answer">Hayır, iOS güvenlik kısıtlamaları nedeniyle uygulama yalnızca Android içindir.</string>
+    <string name="help_contact_title">İletişim ve Destek</string>
+    <string name="help_contact_subtitle">Yardıma mı ihtiyacınız var? Bize yazın: wezdragon.security@gmail.com</string>
+    <string name="faq_contact_title">İletişim ve Destek</string>
+    <string name="faq_contact_answer">Yardıma mı ihtiyacınız var? Bize yazın: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">Kullanıcı Kimliği (User ID)</string>
+    <string name="help_user_id_subtitle">Teknik destekle iletişime geçerken bu kimliği kullanın.</string>
+    <string name="device_admin_active">ETKİN</string>
+    <string name="device_admin_inactive">DEVRE DIŞI</string>
+    <string name="device_admin_desc">Hırsızlığa karşı koruma ve uzaktan güvenlik komutları.</string>
 </resources>

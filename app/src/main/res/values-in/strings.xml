@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_copy">Salin</string>
+    <string name="btn_clear_logs">Hapus Log</string>
+    <string name="not_set">Belum diatur</string>
+    <string name="toast_saved">Tersimpan</string>
+    <string name="copied_to_clipboard">Disalin ke papan klip</string>
+    <string name="share_via">Bagikan melalui</string>
+    <string name="share_text">Lindungi perangkat Anda dengan CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Lindungi perangkat Anda dengan CyberShield: </string>
+    <string name="msg_device_monitored">Perangkat dipantau dan terlindungi dengan aman!</string>
+
+    <!-- Device Admin Receiver -->
+    <string name="device_admin_label">Admin CyberShield</string>
+    <string name="device_admin_description">Aktifkan izin admin untuk mendeteksi upaya pembukaan kunci yang gagal.</string>
+    <string name="device_admin_active">AKTIF</string>
+    <string name="device_admin_inactive">NONAKTIF</string>
+    <string name="device_admin_desc">Perlindungan anti-maling dan perintah keamanan jarak jauh.</string>
+    <string name="dialog_admin_enabled_msg">Aktivasi selesai. Sistem Anda sekarang sepenuhnya terlindungi dari upaya yang tidak sah.\n\nJika Anda ingin mencopot pemasangan CyberShield nanti, Anda harus menonaktifkannya terlebih dahulu.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Diaktifkan</string>
+    <string name="status_disabled">Dinonaktifkan</string>
+    <string name="btn_help">Bantuan</string>
+    <string name="btn_uninstall_app">Copot Pemasangan CyberShield</string>
+    <string name="admin_explanation">Izin admin perangkat diperlukan untuk memastikan keamanan menyeluruh.</string>
+    <string name="admin_disable_warning">Menonaktifkan izin admin akan menghentikan perlindungan aktif.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">Tidak ada log kejadian yang ditemukan</string>
+    <string name="logs_show_toggle">Tampilkan Log</string>
+    <string name="column_single">1 Kolom</string>
+    <string name="columns_multiple">%d Kolom</string>
+    <string name="title_layout_selection">Tata Letak Tampilan</string>
+
+    <!-- Uninstall Dialog & Feedback -->
+    <string name="uninstall_title">Sayang sekali 🥺</string>
+    <string name="uninstall_subtitle">Mengapa Anda ingin mencopot pemasangan?</string>
+    <string name="uninstall_reason_prompt">Mengapa Anda ingin menghapus perlindungan CyberShield?</string>
+    <string name="uninstall_feedback_prompt">Beri tahu kami cara meningkatkan perlindungan dunia digital Anda:</string>
+    <string name="uninstall_reason_1">Saya tidak membutuhkannya lagi</string>
+    <string name="uninstall_reason_2">Versi PRO terlalu mahal</string>
+    <string name="uninstall_reason_3">Terlalu banyak iklan</string>
+    <string name="uninstall_reason_4">Aplikasi tidak berfungsi dengan benar</string>
+    <string name="uninstall_reason_5">Alasan lain</string>
+    
+    <string name="uninstall_reason_not_needed">Saya tidak membutuhkannya lagi</string>
+    <string name="uninstall_reason_expensive">Versi PRO terlalu mahal</string>
+    <string name="uninstall_reason_ads">Terlalu banyak iklan</string>
+    <string name="uninstall_reason_not_working">Aplikasi tidak berfungsi dengan benar</string>
+    <string name="uninstall_reason_other">Alasan lain</string>
+    <string name="uninstall_support_note">Butuh bantuan? Hubungi kami: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">Penggunaan perangkat terbatas 📱</string>
+    <string name="uninstall_reason_alt_method">Lebih suka metode keamanan alternatif 🔐</string>
+    <string name="uninstall_reason_incompatibility">Ketidakcocokan dengan pengaturan sistem</string>
+    <string name="uninstall_reason_needs_changed">Kebutuhan perlindungan saya telah berubah 🔄</string>
+    <string name="uninstall_reason_other_custom">Alasan lain 📝</string>
+    <string name="uninstall_feedback_hint">Jangan ragu untuk meninggalkan komentar…</string>
+    <string name="uninstall_hint_write_reason">Tulis alasannya di sini…</string>
+    <string name="uninstall_support_info">Butuh bantuan? Email: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">Terima kasih telah mencoba CyberShield.</string>
+    <string name="uninstall_keep_grinding">Semoga sukses selalu! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">BATAL</string>
+    <string name="uninstall_btn_confirm">COPOT PEMASANGAN</string>
+    <string name="uninstall_footer_note">Kami sedih melihat Anda pergi. Merupakan suatu kehormatan untuk mengamankan dunia digital Anda. Tetap aman, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">PEMICU &amp; DETEKSI</string>
+    <string name="title_failed_attempts">Batas percobaan buka kunci yang gagal</string>
+    <string name="title_break_in">Deteksi Pembobolan</string>
+    <string name="desc_break_in">Tindakan saat dibuka setelah upaya salah sebelumnya</string>
+    <string name="title_experimental">Fitur Eksperimental</string>
+    <string name="desc_experimental">Blokir menu daya &amp; panel notifikasi di layar kunci</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">PENGAMBILAN DATA</string>
+    <string name="title_camera_select">Pilihan Kamera</string>
+    <string name="camera_front">Depan (Selfie)</string>
+    <string name="camera_back">Belakang</string>
+    <string name="camera_both">Kedua kamera</string>
+    <string name="title_record_video">Rekam Video Pendek</string>
+    <string name="desc_record_video">Rekam klip beberapa detik dengan suara sebagai ganti foto</string>
+    <string name="title_gps_tracking">Koordinat GPS</string>
+    <string name="desc_gps_tracking">Lokasi akurat melalui FusedLocationProvider</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">PENGIRIMAN DATA</string>
+    <string name="title_email_delivery">Pemberitahuan Email</string>
+    <string name="desc_email_delivery">Kirim foto &amp; lokasi secara otomatis melalui SMTP</string>
+    <string name="title_recipient_email">Email Penerima</string>
+    <string name="title_telegram_bot">Bot Telegram</string>
+    <string name="desc_telegram_bot">Pengiriman file &amp; video instan melalui Bot API</string>
+    <string name="title_gdrive">Cadangan Google Drive</string>
+    <string name="desc_gdrive">Unggah bukti otomatis ke penyimpanan Cloud</string>
+    <string name="title_sms_delivery">SMS Darurat (Offline)</string>
+    <string name="desc_sms_delivery">Kirim koordinat jika tidak ada koneksi internet</string>
+    <string name="title_sim_alert">Peringatan Penggantian/Pelepasan SIM</string>
+    <string name="desc_sim_alert">Kirim SMS dari SIM baru &amp; alarm darurat di Telegram</string>
+    <string name="title_emergency_1">Nomor Darurat 1</string>
+    <string name="title_emergency_2">Nomor Darurat 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">RESPON PERANGKAT</string>
+    <string name="title_alarm_sound">Alarm Suara</string>
+    <string name="desc_alarm_sound">Putar sirene dengan volume maksimal saat pembobolan terjadi</string>
+    <string name="title_fake_home">Layar Utama Palsu</string>
+    <string name="desc_fake_home">Tampilkan layar tiruan untuk mengecoh penyusup</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">KEAMANAN APLIKASI</string>
+    <string name="title_lock_type">Tipe Kunci</string>
+    <string name="title_biometrics">Buka Kunci Biometrik</string>
+    <string name="desc_biometrics">Buka kunci instan menggunakan sensor sidik jari</string>
+    <string name="title_stealth">Mode Stealth</string>
+    <string name="desc_stealth">Sembunyikan ikon aplikasi dari menu aplikasi</string>
+    <string name="title_stealth_mode">Mode Stealth</string>
+    <string name="desc_stealth_mode">Sembunyikan ikon aplikasi dari menu aplikasi</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">SISTEM &amp; LAINNYA</string>
+    <string name="title_language">Bahasa Aplikasi</string>
+    <string name="title_app_language">Bahasa Aplikasi</string>
+    <string name="title_user_guide">Panduan Pengguna &amp; FAQ</string>
+    <string name="desc_user_guide">Instruksi penggunaan, perizinan, dan pemecahan masalah</string>
+    <string name="title_help_guide">Panduan Pengguna &amp; FAQ</string>
+    <string name="desc_help_guide">Instruksi penggunaan, perizinan, dan pemecahan masalah</string>
+    <string name="title_uninstall">Copot Pemasangan CyberShield</string>
+    <string name="desc_uninstall">Cabut hak admin dan hapus aplikasi secara keseluruhan</string>
+    <string name="uninstall_prompt">Hak admin perangkat akan dinonaktifkan sebelum pencopotan. Lanjutkan?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">Tentang</string>
+    <string name="about_rate_app">Beri Nilai Aplikasi</string>
+    <string name="about_share_app">Bagikan Aplikasi</string>
+    <string name="about_terms">Ketentuan Layanan</string>
+    <string name="about_privacy_policy">Kebijakan Privasi</string>
+    <string name="about_open_source">Lisensi Sumber Terbuka</string>
+    <string name="btn_about_rate">★   BERI NILAI APLIKASI</string>
+    <string name="btn_about_share">🔗   BAGIKAN APLIKASI</string>
+    <string name="btn_about_website">🌐   KUNJUNGI SITUS WEB</string>
+    <string name="btn_about_terms">📄   KETENTUAN LAYANAN</string>
+    <string name="btn_about_privacy">🛡️   KEBIJAKAN PRIVASI</string>
+    <string name="btn_about_open_source">📦   PUSTAKA SUMBER TERBUKA</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Kembali</string>
+    <string name="exp_toolbar_title">Fitur Eksperimental</string>
+    <string name="exp_warning_title">Perhatian</string>
+    <string name="exp_warning_desc">Fitur-fitur ini mungkin memerlukan izin Aksesibilitas (Accessibility) khusus.</string>
+    <string name="exp_block_power_title">Blokir Menu Daya</string>
+    <string name="exp_block_power_desc">Cegah mematikan perangkat saat berada di layar kunci</string>
+    <string name="exp_block_qs_title">Blokir Pengaturan Cepat</string>
+    <string name="exp_block_qs_desc">Cegah akses ke pintasan dan bilah notifikasi</string>
+    <string name="msg_protection_disabled">Perlindungan dinonaktifkan</string>
+    <string name="msg_blocking_disabled">Pemblokiran dinonaktifkan</string>
+    <string name="msg_auth_failed">Autentikasi gagal</string>
+    <string name="dialog_accessibility_title">Aksesibilitas Diperlukan</string>
+    <string name="dialog_accessibility_desc">Harap aktifkan layanan CyberShield di pengaturan aksesibilitas perangkat Anda.</string>
+    <string name="btn_goto_settings">Pengaturan</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">Bantuan &amp; Dukungan</string>
+    <string name="help_screen_title">❓ PERTANYAAN UMUM &amp; JAWABAN</string>
+    <string name="help_contact_title">Hubungi Dukungan</string>
+    <string name="help_contact_subtitle">Butuh bantuan? Kirim email: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Mengapa Izin Admin Diperlukan?</string>
+    <string name="faq_admin_answer">Diperlukan untuk mendeteksi upaya pembukaan kunci yang salah dan mengunci perangkat seketika.</string>
+    <string name="faq_camera_title">❓ Bagaimana pengaruhnya terhadap baterai?</string>
+    <string name="faq_camera_answer">Berjalan di latar belakang dengan konsumsi daya sangat rendah tanpa menguras baterai.</string>
+    <string name="faq_multi_title">❓ Apa yang terjadi jika PIN atau pola salah dimasukkan?</string>
+    <string name="faq_multi_answer">Aplikasi mencatat setiap upaya, memicu protokol keamanan, dan mengirimkan bukti seketika.</string>
+    <string name="help_pattern_lock_title">Pengaturan Keamanan &amp; Layar</string>
+    <string name="help_pattern_lock_desc">🔒   PENGATURAN KEAMANAN &amp; LAYAR</string>
+    <string name="help_revoke_google_title">Aplikasi Google Terhubung</string>
+    <string name="help_revoke_google_desc">🌐   APLIKASI GOOGLE TERHUBUNG</string>
+    <string name="btn_google_settings">💳   LANGGANAN GOOGLE PLAY</string>
+    <string name="faq_reboot_title">❓ Bisakah perangkat dimatikan saat terkunci?</string>
+    <string name="faq_reboot_answer">CyberShield mencegah akses tidak sah ke menu tombol daya dan bilah notifikasi saat terkunci.</string>
+    <string name="help_battery_opt_desc">🔋   PENGATURAN BATERAI (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Bagaimana jika saya lupa kata sandi?</string>
+    <string name="help_forgot_pass_desc">Gunakan kode pemulihan atau email verifikasi yang terdaftar di akun Anda.</string>
+    <string name="help_delete_data_title">Penghapusan Data &amp; Privasi</string>
+    <string name="help_delete_data_desc">Semua log data dan hasil tangkapan foto hanya disimpan secara lokal di perangkat Anda.</string>
+    <string name="faq_internet_title">Apakah koneksi Internet wajib?</string>
+    <string name="faq_internet_answer">Tidak, perlindungan dasar dan pencatatan log penyusup berjalan sepenuhnya secara offline.</string>
+    <string name="faq_ios_title">❓ Apakah CyberShield tersedia di iOS?</string>
+    <string name="faq_ios_answer">CyberShield dibangun secara eksklusif untuk Android guna memanfaatkan izin sistem tingkat lanjut.</string>
+    <string name="faq_contact_title">✉️   HUBUNGI DUKUNGAN</string>
+    <string name="faq_contact_answer">Ada pertanyaan? Kirim pesan ke wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   SALIN ID PENGGUNA (Billing ID)</string>
+    <string name="help_user_id_subtitle">Gunakan tanda pengenal ini saat menghubungi dukungan teknis.</string>
+    <string name="err_no_email_app">Aplikasi email tidak ditemukan</string>
+    <string name="err_no_browser_app">Aplikasi peramban web tidak ditemukan</string>
+    <string name="toast_billing_copied">ID Penagihan disalin!</string>
+    <string name="email_uninstall_subject">Umpan Balik CyberShield - Pencopotan</string>
+    <string name="email_uninstall_body_intro">Alasan pencopotan yang dipilih oleh pengguna:</string>
+    <string name="email_support_subject">Dukungan CyberShield [%1$s]</string>
+    <string name="website_label">Situs Web</string>
+    <string name="faq_uninstall_title">❓ Cara mencopot pemasangan dengan aman?</string>
+    <string name="faq_uninstall_answer">Anda harus menonaktifkan hak admin perangkat terlebih dahulu di pengaturan aplikasi.</string>
+</resources>

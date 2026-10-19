@@ -9,28 +9,25 @@
     android:paddingEnd="14dp"
     android:paddingBottom="16dp">
 
-    <!-- Τίτλος CyberShield PRO -->
     <TextView
         android:id="@+id/tvDialog2Title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="CyberShield PRO"
+        android:text="@string/app_name"
         android:textColor="#BC171C"
         android:textSize="20sp"
         android:textStyle="bold|italic" />
 
-    <!-- Κείμενο επιτυχίας -->
     <TextView
         android:id="@+id/tvDialog2Message"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:lineSpacingExtra="3dp"
-        android:text="Η ενεργοποίηση ολοκληρώθηκε. Τώρα το σύστημά σας είναι πλήρως προστατευμένο από μη εξουσιοδοτημένες προσπάθειες.\n\nΑν θέλετε αργότερα να απεγκαταστήσετε το CyberShield πρέπει πρώτα να το απενεργοποιήσετε."
+        android:text="@string/dialog_admin_enabled_msg"
         android:textColor="#FFFFFF"
         android:textSize="15sp" />
 
-    <!-- Κουμπί ΣΥΝΕΧΕΙΑ -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -47,7 +44,7 @@
             android:paddingTop="8dp"
             android:paddingEnd="6dp"
             android:paddingBottom="8dp"
-            android:text="ΣΥΝΕΧΕΙΑ"
+            android:text="@string/btn_ok"
             android:textColor="#BC171C"
             android:textSize="16sp"
             android:textStyle="bold|italic" />

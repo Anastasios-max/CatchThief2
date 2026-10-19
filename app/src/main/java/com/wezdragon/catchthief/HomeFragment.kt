@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -56,7 +55,6 @@ class HomeFragment : Fragment() {
                 adminSwitch.isChecked = false
                 showInitialDialog(ctx)
             } else {
-                // Απενεργοποίηση: Αλλάζουμε αμέσως το UI οπτικά για να μη φαίνεται κολλημένο
                 isUpdatingUI = true
                 adminSwitch.isChecked = false
                 adminStatusText.setText(R.string.device_admin_inactive)
@@ -65,7 +63,6 @@ class HomeFragment : Fragment() {
 
                 dpm.removeActiveAdmin(compName)
 
-                // Μικρή χρονοκαθυστέρηση ασφαλείας για να προλάβει το σύστημα να ολοκληρώσει το αφαίρεμα
                 Handler(Looper.getMainLooper()).postDelayed({
                     updateUIState()
                 }, 300)
@@ -82,7 +79,6 @@ class HomeFragment : Fragment() {
             startActivity(intent)
         }
 
-        // Σύνδεση με τη νέα οθόνη απεγκατάστασης UninstallActivity
         layoutUninstall.setOnClickListener {
             val intent = Intent(ctx, UninstallActivity::class.java)
             startActivity(intent)
@@ -117,11 +113,10 @@ class HomeFragment : Fragment() {
         val dialog = Dialog(context)
         dialog.setContentView(R.layout.dialog_cyber_shield_pro)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-
         dialog.setCancelable(false)
 
         val tvMessage = dialog.findViewById<TextView>(R.id.tvDialog2Message)
-        tvMessage?.text = "Η ενεργοποίηση ολοκληρώθηκε. Τώρα το σύστημά σας είναι πλήρως προστατευμένο από μη εξουσιοδοτημένες προσπάθειες.\n\nΑν θέλετε αργότερα να απεγκαταστήσετε το CyberShield πρέπει πρώτα να το απενεργοποιήσετε."
+        tvMessage?.setText(R.string.dialog_admin_enabled_msg)
 
         val btnContinue = dialog.findViewById<TextView>(R.id.btnDialog2Continue)
 

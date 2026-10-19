@@ -14,22 +14,27 @@ object LocaleHelper {
     private const val PREFS_NAME = "CyberShieldSettings"
     private const val KEY_APP_LANGUAGE = "system_app_language"
 
-    fun onAttach(context: Context): Context {
-        val lang = getPersistedData(context, Locale.getDefault().language)
-        return setLocale(context, lang)
-    }
-
     fun getLanguage(context: Context): String {
-        return getPersistedData(context, Locale.getDefault().language)
+        return getPersistedData(context, "system")
     }
 
     fun setLocale(context: Context, language: String): Context {
         persist(context, language)
+        return applyLocale(context, language)
+    }
+
+    // Χρησιμοποιείται στο BaseActivity χωρίς να ξαναγράφει στο SharedPreferences
+    fun applyLocale(context: Context, language: String): Context {
+        val targetLocale = if (language == "system") {
+            Resources.getSystem().configuration.locales[0]
+        } else {
+            Locale(language)
+        }
 
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            updateResources(context, language)
+            updateResources(context, targetLocale)
         } else {
-            updateResourcesLegacy(context, language)
+            updateResourcesLegacy(context, targetLocale)
         }
     }
 
@@ -44,11 +49,10 @@ object LocaleHelper {
     }
 
     @TargetApi(Build.VERSION_CODES.N)
-    private fun updateResources(context: Context, language: String): Context {
-        val locale = Locale(language)
+    private fun updateResources(context: Context, locale: Locale): Context {
         Locale.setDefault(locale)
 
-        val configuration = context.resources.configuration
+        val configuration = Configuration(context.resources.configuration)
         val localeList = LocaleList(locale)
         LocaleList.setDefault(localeList)
         configuration.setLocales(localeList)
@@ -58,8 +62,7 @@ object LocaleHelper {
     }
 
     @Suppress("DEPRECATION")
-    private fun updateResourcesLegacy(context: Context, language: String): Context {
-        val locale = Locale(language)
+    private fun updateResourcesLegacy(context: Context, locale: Locale): Context {
         Locale.setDefault(locale)
 
         val resources: Resources = context.resources

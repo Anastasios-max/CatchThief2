@@ -21,7 +21,7 @@
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:singleLine="true"
-        android:text="CyberShield"
+        android:text="@string/app_name"
         android:textColor="@color/shield_cyan"
         android:textSize="50sp"
         android:textStyle="bold" />
@@ -50,7 +50,7 @@
                 android:layout_centerVertical="true"
                 android:paddingStart="0dp"
                 android:singleLine="true"
-                android:text="Απενεργοποιήθηκε"
+                android:text="@string/status_disabled"
                 android:textColor="#BC171C"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -81,7 +81,7 @@
                 android:layout_marginEnd="6dp"
                 android:background="@drawable/bg_button_translucent"
                 android:gravity="center"
-                android:text="Βοήθεια"
+                android:text="@string/btn_help"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -93,7 +93,7 @@
                 android:layout_marginStart="6dp"
                 android:background="@drawable/bg_button_translucent"
                 android:gravity="center"
-                android:text="Σχετικά"
+                android:text="@string/btn_about"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
         </LinearLayout>
@@ -112,7 +112,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true"
-                android:text="Απεγκατάσταση CyberShield"
+                android:text="@string/btn_uninstall_app"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
         </RelativeLayout>

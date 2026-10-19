@@ -10,7 +10,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:text="Απόκρυψη Εφαρμογής"
+        android:text="@string/title_stealth"
         android:textColor="#FFFFFF"
         android:textSize="18sp"
         android:textStyle="bold" />
@@ -19,7 +19,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:text="Επιλογή μεταμφίεσης"
+        android:text="@string/desc_stealth"
         android:textColor="#00D2FF"
         android:textSize="14sp"
         android:textStyle="bold" />
@@ -36,7 +36,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:backgroundTint="#00D2FF"
-        android:text="Αποθήκευση"
+        android:text="@string/toast_saved"
         android:textColor="#0C192C"
         android:textStyle="bold" />
 

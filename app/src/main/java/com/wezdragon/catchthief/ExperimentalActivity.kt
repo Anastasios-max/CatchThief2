@@ -8,10 +8,9 @@ import android.provider.Settings
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
 
-class ExperimentalActivity : AppCompatActivity() {
+class ExperimentalActivity : BaseActivity() {
 
     private lateinit var btnBack: ImageView
     private lateinit var switchBlockPower: SwitchCompat
@@ -24,11 +23,6 @@ class ExperimentalActivity : AppCompatActivity() {
         const val KEY_BLOCK_NOTIFICATIONS = "exp_block_notifications"
     }
 
-    override fun attachBaseContext(newBase: Context) {
-        // Εφαρμόζει δυναμικά την επιλεγμένη γλώσσα στο Activity και στο Layout XML
-        super.attachBaseContext(LocaleHelper.onAttach(newBase))
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_experimental)
@@ -39,15 +33,11 @@ class ExperimentalActivity : AppCompatActivity() {
         switchBlockPower = findViewById(R.id.switchBlockPower)
         switchBlockNotifications = findViewById(R.id.switchBlockNotifications)
 
-        btnBack.setOnClickListener {
-            finish()
-        }
+        btnBack.setOnClickListener { finish() }
 
-        // Φόρτωση προηγούμενων επιλογών
         switchBlockPower.isChecked = prefs.getBoolean(KEY_BLOCK_POWER, false)
         switchBlockNotifications.isChecked = prefs.getBoolean(KEY_BLOCK_NOTIFICATIONS, false)
 
-        // 1. Αποτροπή Τερματισμού (Power Menu)
         switchBlockPower.setOnClickListener {
             val targetState = switchBlockPower.isChecked
             if (targetState) {
@@ -67,7 +57,6 @@ class ExperimentalActivity : AppCompatActivity() {
             }
         }
 
-        // 2. Μπλοκάρισμα Quick Settings / Notifications
         switchBlockNotifications.setOnClickListener {
             val targetState = switchBlockNotifications.isChecked
             if (targetState) {
@@ -103,11 +92,7 @@ class ExperimentalActivity : AppCompatActivity() {
     private fun requestBiometricAuth(onSuccessAction: () -> Unit) {
         val bioManager = BiometricsManager(
             context = this,
-            onSuccess = {
-                runOnUiThread {
-                    onSuccessAction()
-                }
-            },
+            onSuccess = { runOnUiThread { onSuccessAction() } },
             onError = { _, errString ->
                 runOnUiThread {
                     Toast.makeText(
@@ -136,8 +121,7 @@ class ExperimentalActivity : AppCompatActivity() {
             .setTitle(getString(R.string.dialog_accessibility_title))
             .setMessage(getString(R.string.dialog_accessibility_desc))
             .setPositiveButton(getString(R.string.btn_goto_settings)) { _, _ ->
-                val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-                startActivity(intent)
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
             }
             .setNegativeButton(getString(R.string.btn_cancel), null)
             .show()

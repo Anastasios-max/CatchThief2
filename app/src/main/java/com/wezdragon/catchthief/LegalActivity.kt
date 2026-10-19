@@ -3,9 +3,8 @@ package com.wezdragon.catchthief
 import android.os.Bundle
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.appcompat.app.AppCompatActivity
 
-class LegalActivity : AppCompatActivity() {
+class LegalActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

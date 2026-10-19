@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Avbryt</string>
+    <string name="btn_copy">Kopier</string>
+    <string name="btn_clear_logs">Tøm logger</string>
+    <string name="not_set">Ikke angitt</string>
+    <string name="toast_saved">Lagret</string>
+    <string name="copied_to_clipboard">Kopiert til utklippstavle</string>
+    <string name="share_via">Del via</string>
+    <string name="share_text">Beskytt enheten din med CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Beskytt enheten din med CyberShield: </string>
+    <string name="msg_device_monitored">Enheten overvåkes og er beskyttet!</string>
+
+    <!-- Device Admin Receiver -->
+    <string name="device_admin_label">CyberShield Administrator</string>
+    <string name="device_admin_description">Aktiver administratorrettigheter for å oppdage mislykkede opplåsingsforsøk.</string>
+    <string name="device_admin_active">AKTIVERT</string>
+    <string name="device_admin_inactive">DEAKTIVERT</string>
+    <string name="device_admin_desc">Tyveribeskyttelse og eksterne sikkerhetskommandoer.</string>
+    <string name="dialog_admin_enabled_msg">Aktivering fullført. Systemet ditt er nå fullt beskyttet mot uautoriserte forsøk.\n\nHvis du vil avinstallere CyberShield senere, må du først deaktivere denne tillatelsen.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Aktivert</string>
+    <string name="status_disabled">Deaktivert</string>
+    <string name="btn_help">Hjelp</string>
+    <string name="btn_uninstall_app">Avinstaller CyberShield</string>
+    <string name="admin_explanation">Enhetsadministratorrettigheter kreves for fullstendig sikkerhet.</string>
+    <string name="admin_disable_warning">Deaktivering av administratorrettigheter vil stanse den aktive beskyttelsen.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">Ingen hendelseslogger funnet</string>
+    <string name="logs_show_toggle">Vis logger</string>
+    <string name="column_single">1 Kolonne</string>
+    <string name="columns_multiple">%d Kolonner</string>
+    <string name="title_layout_selection">Visningsoppsett</string>
+
+    <!-- Uninstall Dialog & Feedback -->
+    <string name="uninstall_title">Trist at du forlater oss 🥺</string>
+    <string name="uninstall_subtitle">Hvorfor ønsker du å avinstallere?</string>
+    <string name="uninstall_reason_prompt">Hvorfor vil du fjerne beskyttelsen fra CyberShield?</string>
+    <string name="uninstall_feedback_prompt">Fortell oss hvordan vi kan forbedre beskyttelsen av din digitale verden:</string>
+    <string name="uninstall_reason_1">Jeg trenger den ikke lenger</string>
+    <string name="uninstall_reason_2">PRO-versjonen er for dyr</string>
+    <string name="uninstall_reason_3">For mange annonser</string>
+    <string name="uninstall_reason_4">Fungerer ikke som den skal</string>
+    <string name="uninstall_reason_5">Annen grunn</string>
+    
+    <string name="uninstall_reason_not_needed">Jeg trenger den ikke lenger</string>
+    <string name="uninstall_reason_expensive">PRO-versjonen er for dyr</string>
+    <string name="uninstall_reason_ads">For mange annonser</string>
+    <string name="uninstall_reason_not_working">Fungerer ikke som den skal</string>
+    <string name="uninstall_reason_other">Annen grunn</string>
+    <string name="uninstall_support_note">Trenger du hjelp? Kontakt oss: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">Begrenset enhetsbruk 📱</string>
+    <string name="uninstall_reason_alt_method">Foretrekker en alternativ sikkerhetsmetode 🔐</string>
+    <string name="uninstall_reason_incompatibility">Inkompatibel med systeminnstillingene</string>
+    <string name="uninstall_reason_needs_changed">Mine sikkerhetsbehov har endret seg 🔄</string>
+    <string name="uninstall_reason_other_custom">Annen grunn 📝</string>
+    <string name="uninstall_feedback_hint">Legg gjerne igjen en kommentar…</string>
+    <string name="uninstall_hint_write_reason">Skriv årsaken her…</string>
+    <string name="uninstall_support_info">Trenger du hjelp? E-post: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">Takk for at du prøvde CyberShield.</string>
+    <string name="uninstall_keep_grinding">Lykke til videre! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">AVBRYT</string>
+    <string name="uninstall_btn_confirm">AVINSTALLER</string>
+    <string name="uninstall_footer_note">Vi beklager at du drar. Det har vært et privilegium å sikre din digitale verden. Vær trygg, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">UTLØSERE &amp; OPPDAGELSE</string>
+    <string name="title_failed_attempts">Grense for mislykkede forsøk</string>
+    <string name="title_break_in">Innbruddsdeteksjon</string>
+    <string name="desc_break_in">Handling ved opplåsing etter tidligere feilaktige forsøk</string>
+    <string name="title_experimental">Eksperimentelle funksjoner</string>
+    <string name="desc_experimental">Blokker strømmenyen og varslingspanelet på låseskjermen</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">DATAINNSAMLING</string>
+    <string name="title_camera_select">Kameravalg</string>
+    <string name="camera_front">Foran (Selfie)</string>
+    <string name="camera_back">Bak</string>
+    <string name="camera_both">Begge kameraer</string>
+    <string name="title_record_video">Ta opp kort video</string>
+    <string name="desc_record_video">Ta opp et videoklipp på noen sekunder med lyd i stedet for kun bilde</string>
+    <string name="title_gps_tracking">GPS-koordinater</string>
+    <string name="desc_gps_tracking">Nøyaktig posisjon via FusedLocationProvider</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">DATAOVERFØRING</string>
+    <string name="title_email_delivery">E-postvarsel</string>
+    <string name="desc_email_delivery">Send bilde og posisjon automatisk via SMTP-protokollen</string>
+    <string name="title_recipient_email">Mottakers e-post</string>
+    <string name="title_telegram_bot">Telegram-bot</string>
+    <string name="desc_telegram_bot">Umiddelbar levering av filer og video via Bot API</string>
+    <string name="title_gdrive">Google Disk-sikkerhetskopi</string>
+    <string name="desc_gdrive">Automatisk opplasting av bevis til skyen</string>
+    <string name="title_sms_delivery">Nød-SMS (Frakoblet)</string>
+    <string name="desc_sms_delivery">Send koordinater hvis internettforbindelse mangler</string>
+    <string name="title_sim_alert">Varsel om bytte/fjerning av SIM-kort</string>
+    <string name="desc_sim_alert">Send SMS fra nytt SIM-kort og alarm til Telegram</string>
+    <string name="title_emergency_1">Nødnummer 1</string>
+    <string name="title_emergency_2">Nødnummer 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">ENHETSREAKSJON</string>
+    <string name="title_alarm_sound">Lydalarm</string>
+    <string name="desc_alarm_sound">Spill sirene på maksimalt volum ved innbrudd</string>
+    <string name="title_fake_home">Falsk startskjerm</string>
+    <string name="desc_fake_home">Vis en dummy-skjerm for å forvirre inntrengeren</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">APPSIKKERHET</string>
+    <string name="title_lock_type">Låsetype</string>
+    <string name="title_biometrics">Biometrisk opplåsing</string>
+    <string name="desc_biometrics">Rask opplåsing via fingeravtrykkssensor</string>
+    <string name="title_stealth">Skjult modus (Stealth)</string>
+    <string name="desc_stealth">Skjul appikonet fra programlisten</string>
+    <string name="title_stealth_mode">Skjult modus (Stealth)</string>
+    <string name="desc_stealth_mode">Skjul appikonet fra programlisten</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">SYSTEM &amp; ANNET</string>
+    <string name="title_language">Appspråk</string>
+    <string name="title_app_language">Appspråk</string>
+    <string name="title_user_guide">Brukerveiledning &amp; FAQ</string>
+    <string name="desc_user_guide">Bruksanvisning, tillatelser og feilsøking</string>
+    <string name="title_help_guide">Brukerveiledning &amp; FAQ</string>
+    <string name="desc_help_guide">Bruksanvisning, tillatelser og feilsøking</string>
+    <string name="title_uninstall">Avinstaller CyberShield</string>
+    <string name="desc_uninstall">Tilbakekall administratorrettigheter og slett appen fullstendig</string>
+    <string name="uninstall_prompt">Enhetsadministratorrettigheter deaktiveres før avinstallering. Vil du fortsette?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">Om</string>
+    <string name="about_rate_app">Vurder appen</string>
+    <string name="about_share_app">Del appen</string>
+    <string name="about_terms">Vilkår for bruk</string>
+    <string name="about_privacy_policy">Personvernerklæring</string>
+    <string name="about_open_source">Open source-lisenser</string>
+    <string name="btn_about_rate">★   VURDER APPEN</string>
+    <string name="btn_about_share">🔗   DEL APPEN</string>
+    <string name="btn_about_website">🌐   BESØK NETTSTEDET</string>
+    <string name="btn_about_terms">📄   VILKÅR FOR BRUK</string>
+    <string name="btn_about_privacy">🛡️   PERSONVERNERKLÆRING</string>
+    <string name="btn_about_open_source">📦   OPEN SOURCE-BIBLIOTEKER</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Tilbake</string>
+    <string name="exp_toolbar_title">Eksperimentelle funksjoner</string>
+    <string name="exp_warning_title">Forsiktig</string>
+    <string name="exp_warning_desc">Disse funksjonene kan kreve spesielle Tilgjengelighetstillatelser (Accessibility).</string>
+    <string name="exp_block_power_title">Blokker strømmenyen</string>
+    <string name="exp_block_power_desc">Hindre at enheten slås av på låseskjermen</string>
+    <string name="exp_block_qs_title">Blokker hurtiginnstillinger</string>
+    <string name="exp_block_qs_desc">Hindre tilgang til varslingspanelet og snarveier</string>
+    <string name="msg_protection_disabled">Beskyttelse deaktivert</string>
+    <string name="msg_blocking_disabled">Blokkering deaktivert</string>
+    <string name="msg_auth_failed">Godkjenning mislyktes</string>
+    <string name="dialog_accessibility_title">Tilgjengelighet kreves</string>
+    <string name="dialog_accessibility_desc">Vennligst aktiver CyberShield-tjenesten under enhetens tilgjengelighetsinnstillinger.</string>
+    <string name="btn_goto_settings">Innstillinger</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">Hjelp &amp; Brukerstøtte</string>
+    <string name="help_screen_title">❓ OFTE STILTE SPØRSMÅL</string>
+    <string name="help_contact_title">Kontakt brukerstøtte</string>
+    <string name="help_contact_subtitle">Trenger du hjelp? Skriv til: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Hvorfor kreves administratorrettigheter?</string>
+    <string name="faq_admin_answer">Det er nødvendig for å oppdage feil opplåsingskoder og låse enheten umiddelbart.</string>
+    <string name="faq_camera_title">❓ Hvordan påvirker det batteriforbruket?</string>
+    <string name="faq_camera_answer">Kjører i bakgrunnen med minimalt strømforbruk uten å tappe batteriet.</string>
+    <string name="faq_multi_title">❓ Hva skjer hvis feil passord eller mønster oppgis?</string>
+    <string name="faq_multi_answer">Appen logger hvert forsøk, starter sikkerhetsprotokoller og sender bevis umiddelbart.</string>
+    <string name="help_pattern_lock_title">Sikkerhets- &amp; Skjerminnstillinger</string>
+    <string name="help_pattern_lock_desc">🔒   SIKKERHETS- &amp; SKJERMINNSTILLINGER</string>
+    <string name="help_revoke_google_title">Tilknyttede Google-apper</string>
+    <string name="help_revoke_google_desc">🌐   TILKNYTTEDE GOOGLE-APPER</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY-ABONNEMENTER</string>
+    <string name="faq_reboot_title">❓ Kan enheten slås av mens den er låst?</string>
+    <string name="faq_reboot_answer">CyberShield forhindrer uautorisert tilgang til strømmenyen og varslingsfeltet under lås.</string>
+    <string name="help_battery_opt_desc">🔋   BATTERIOPTIMERING (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Hva gjør jeg hvis jeg glemmer passordet?</string>
+    <string name="help_forgot_pass_desc">Bruk gjenopprettingskoden eller den registrerte bekreftelses-e-posten.</string>
+    <string name="help_delete_data_title">Datasletting &amp; Personvern</string>
+    <string name="help_delete_data_desc">Alle loggdata og bilder lagres utelukkende lokalt og trygt på din enhet.</string>
+    <string name="faq_internet_title">Er internettforbindelse påkrevd?</string>
+    <string name="faq_internet_answer">Nei, grunnleggende beskyttelse, deteksjon og lokal logging fungerer helt offline.</string>
+    <string name="faq_ios_title">❓ Er CyberShield tilgjengelig for iOS?</string>
+    <string name="faq_ios_answer">CyberShield er bygget eksklusivt for Android for å utnytte dype systemtillatelser.</string>
+    <string name="faq_contact_title">✉️   KONTAKT BRUKERSTØTTE</string>
+    <string name="faq_contact_answer">Har du spørsmål? Send en e-post til wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   KOPIER BRUKER-ID (Billing ID)</string>
+    <string name="help_user_id_subtitle">Bruk denne ID-en når du kontakter teknisk brukerstøtte.</string>
+    <string name="err_no_email_app">Ingen e-postapp funnet</string>
+    <string name="err_no_browser_app">Ingen nettleser funnet</string>
+    <string name="toast_billing_copied">Fakturerings-ID kopiert!</string>
+    <string name="email_uninstall_subject">CyberShield Tilbakemelding - Avinstallering</string>
+    <string name="email_uninstall_body_intro">Årsaker til avinstallering valgt av brukeren:</string>
+    <string name="email_support_subject">CyberShield Brukerstøtte [%1$s]</string>
+    <string name="website_label">Nettsted</string>
+    <string name="faq_uninstall_title">❓ Hvordan avinstallerer jeg trygt?</string>
+    <string name="faq_uninstall_answer">Du må først deaktivere enhetsadministratorrettigheter i appinnstillingene før du sletter den.</string>
+</resources>

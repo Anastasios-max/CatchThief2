@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">موافق</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="btn_copy">نسخ</string>
+    <string name="btn_clear_logs">مسح</string>
+    <string name="not_set">لم يتم التحديد</string>
+    <string name="toast_saved">تم الحفظ</string>
+    <string name="copied_to_clipboard">تم النسخ إلى الحافظة</string>
+    <string name="share_via">مشاركة عبر</string>
+    <string name="share_text">احمِ جهازك باستخدام CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">احمِ جهازك باستخدام CyberShield: </string>
+    <string name="msg_device_monitored">الجهاز قيد المراقبة والحماية!</string>
+
+    <!-- Device Admin Receiver -->
+    <string name="device_admin_label">مسؤول CyberShield</string>
+    <string name="device_admin_description">تمكين أذونات المسؤول لاكتشاف محاولات تسجيل الدخول الفاشلة.</string>
+    <string name="device_admin_active">مفعل</string>
+    <string name="device_admin_inactive">معطل</string>
+    <string name="device_admin_desc">الحماية من السرقة وأوامر الأمان عن بُعد.</string>
+    <string name="dialog_admin_enabled_msg">اكتمل التفعيل. نظامك الآن محمي بالكامل من المحاولات غير المصرح بها.\n\nإذا كنت ترغب لاحقاً في إلغاء تثبيت CyberShield، يجب عليك أولاً تعطيل هذه الصلاحية.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">مفعل</string>
+    <string name="status_disabled">معطل</string>
+    <string name="btn_help">مساعدة</string>
+    <string name="btn_uninstall_app">إلغاء تثبيت CyberShield</string>
+    <string name="admin_explanation">أذونات مسؤول الجهاز مطلوبة لضمان الأمان الكامل.</string>
+    <string name="admin_disable_warning">تعطيل صلاحيات المسؤول سيؤدي إلى إيقاف الحماية النشطة.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">لم يتم العثور على سجلات أحداث</string>
+    <string name="logs_show_toggle">عرض السجلات</string>
+    <string name="column_single">عمود واحد</string>
+    <string name="columns_multiple">%d أعمدة</string>
+    <string name="title_layout_selection">تخطيط العرض</string>
+
+    <!-- Uninstall Dialog & Feedback -->
+    <string name="uninstall_title">حسناً، فهمنا 🥺</string>
+    <string name="uninstall_subtitle">لماذا ترغب في إلغاء التثبيت؟</string>
+    <string name="uninstall_reason_prompt">لماذا ترغب في إزالة حماية CyberShield؟</string>
+    <string name="uninstall_feedback_prompt">أخبرنا كيف يمكننا تحسين حماية عالمك الرقمي:</string>
+    <string name="uninstall_reason_1">لم أعد بحاجة إليه</string>
+    <string name="uninstall_reason_2">إصدار PRO مكلف للغاية</string>
+    <string name="uninstall_reason_3">إعلانات كثيرة جداً</string>
+    <string name="uninstall_reason_4">لا يعمل بشكل صحيح</string>
+    <string name="uninstall_reason_5">سبب آخر</string>
+    
+    <string name="uninstall_reason_not_needed">لم أعد بحاجة إليه</string>
+    <string name="uninstall_reason_expensive">إصدار PRO مكلف للغاية</string>
+    <string name="uninstall_reason_ads">إعلانات كثيرة جداً</string>
+    <string name="uninstall_reason_not_working">لا يعمل بشكل صحيح</string>
+    <string name="uninstall_reason_other">سبب آخر</string>
+    <string name="uninstall_support_note">هل تحتاج إلى مساعدة؟ راسلنا على: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">استخدام محدود للجهاز 📱</string>
+    <string name="uninstall_reason_alt_method">أفضل طريقة أمان بديلة 🔐</string>
+    <string name="uninstall_reason_incompatibility">عدم التوافق مع إعدادات النظام</string>
+    <string name="uninstall_reason_needs_changed">تغيرت احتياجات الأمان الخاصة بي 🔄</string>
+    <string name="uninstall_reason_other_custom">سبب آخر 📝</string>
+    <string name="uninstall_feedback_hint">لا تتردد في ترك تعليق…</string>
+    <string name="uninstall_hint_write_reason">اكتب السبب هنا…</string>
+    <string name="uninstall_support_info">هل تحتاج إلى مساعدة؟ راسلنا على: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">شكراً لتجربتك CyberShield.</string>
+    <string name="uninstall_keep_grinding">نتمنى لك كل التوفيق! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">إلغاء</string>
+    <string name="uninstall_btn_confirm">إلغاء التثبيت</string>
+    <string name="uninstall_footer_note">نأسف لرحيلك. كان شرفاً لنا تأمين عالمك الرقمي. ابقَ آمناً، WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">المشغلات والتنبيهات</string>
+    <string name="title_failed_attempts">حد محاولات الدخول الفاشلة</string>
+    <string name="title_break_in">كشف الاختراق</string>
+    <string name="desc_break_in">إجراء فوري عند فتح القفل بعد محاولات خاطئة</string>
+    <string name="title_experimental">الميزات التجريبية</string>
+    <string name="desc_experimental">حظر قائمة إيقاف التشغيل وشريط الإشعارات على شاشة القفل</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">جمع البيانات واللقطات</string>
+    <string name="title_camera_select">اختيار الكاميرا</string>
+    <string name="camera_front">الأمامية (سيلفي)</string>
+    <string name="camera_back">الخلفية</string>
+    <string name="camera_both">كلا الكاميرتين</string>
+    <string name="title_record_video">تسجيل فيديو قصير</string>
+    <string name="desc_record_video">تسجيل فيديو لبضع ثوانٍ مع الصوت بدلاً من الصورة فقط</string>
+    <string name="title_gps_tracking">إحداثيات GPS</string>
+    <string name="desc_gps_tracking">الموقع الدقيق عبر موفر FusedLocationProvider</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">إرسال واستلام البيانات</string>
+    <string name="title_email_delivery">إشعار عبر البريد الإلكتروني</string>
+    <string name="desc_email_delivery">إرسال الصور والموقع عبر خادم SMTP</string>
+    <string name="title_recipient_email">بريد المستلم</string>
+    <string name="title_telegram_bot">بوت Telegram</string>
+    <string name="desc_telegram_bot">تسليم فوري للملفات والفيديوهات عبر Bot API</string>
+    <string name="title_gdrive">نسخ احتياطي على Google Drive</string>
+    <string name="desc_gdrive">رفع تلقائي للأدلة والملفات إلى السحابة</string>
+    <string name="title_sms_delivery">رسائل SMS للطوارئ (بدون إنترنت)</string>
+    <string name="desc_sms_delivery">إرسال الإحداثيات عند عدم توفر اتصال بالإنترنت</string>
+    <string name="title_sim_alert">تنبيه تغيير أو إزالة شريحة SIM</string>
+    <string name="desc_sim_alert">إرسال SMS من الشريحة الجديدة وإنذار على Telegram</string>
+    <string name="title_emergency_1">رقم الطوارئ 1</string>
+    <string name="title_emergency_2">رقم الطوارئ 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">استجابة الجهاز</string>
+    <string name="title_alarm_sound">صوت الإنذار</string>
+    <string name="desc_alarm_sound">تشغيل صفارة إنذار بأعلى صوت عند حدوث اختراق</string>
+    <string name="title_fake_home">شاشة رئيسية وهمية</string>
+    <string name="desc_fake_home">عرض شاشة وهمية لتضليل المتسلل</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">أمان التطبيق</string>
+    <string name="title_lock_type">نوع القفل</string>
+    <string name="title_biometrics">إلغاء القفل بالبصمة</string>
+    <string name="desc_biometrics">فتح فوري باستخدام مستشعر بصمة الإصبع</string>
+    <string name="title_stealth">وضع التخفي</string>
+    <string name="desc_stealth">إخفاء أيقونة التطبيق من قائمة التطبيقات</string>
+    <string name="title_stealth_mode">وضع التخفي</string>
+    <string name="desc_stealth_mode">إخفاء أيقونة التطبيق من قائمة التطبيقات</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">النظام والإعدادات العامة</string>
+    <string name="title_language">لغة التطبيق</string>
+    <string name="title_app_language">لغة التطبيق</string>
+    <string name="title_user_guide">دليل المستخدم والأسئلة الشائعة</string>
+    <string name="desc_user_guide">تعليمات الاستخدام، الصلاحيات واستكشاف الأخطاء</string>
+    <string name="title_help_guide">دليل المستخدم والأسئلة الشائعة</string>
+    <string name="desc_help_guide">تعليمات الاستخدام، الصلاحيات واستكشاف الأخطاء</string>
+    <string name="title_uninstall">إلغاء تثبيت CyberShield</string>
+    <string name="desc_uninstall">إزالة صلاحيات المسؤول وإلغاء تثبيت التطبيق بالكامل</string>
+    <string name="uninstall_prompt">سيتم تعطيل أذونات مسؤول الجهاز قبل المتابعة في إلغاء التثبيت. هل تريد المتابعة؟</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">حول التطبيق</string>
+    <string name="about_rate_app">تقييم التطبيق</string>
+    <string name="about_share_app">مشاركة التطبيق</string>
+    <string name="about_terms">شروط الاستخدام</string>
+    <string name="about_privacy_policy">سياسة الخصوصية</string>
+    <string name="about_open_source">تراخيص مفتوحة المصدر</string>
+    <string name="btn_about_rate">★   تقييم التطبيق</string>
+    <string name="btn_about_share">🔗   مشاركة التطبيق</string>
+    <string name="btn_about_website">🌐   زيارة الموقع الإلكتروني</string>
+    <string name="btn_about_terms">📄   شروط الاستخدام</string>
+    <string name="btn_about_privacy">🛡️   سياسة الخصوصية</string>
+    <string name="btn_about_open_source">📦   مكتبات مفتوحة المصدر</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">رجوع</string>
+    <string name="exp_toolbar_title">الميزات التجريبية</string>
+    <string name="exp_warning_title">تنبيه هـام</string>
+    <string name="exp_warning_desc">قد تتطلب هذه الميزات تفعيل إذن إمكانية الوصول (Accessibility).</string>
+    <string name="exp_block_power_title">حظر قائمة إيقاف التشغيل</string>
+    <string name="exp_block_power_desc">منع إيقاف تشغيل الجهاز أثناء وجوده على شاشة القفل</string>
+    <string name="exp_block_qs_title">حظر الإعدادات السريعة</string>
+    <string name="exp_block_qs_desc">منع سحب شريط الإشعارات والوصول إلى الاختصارات</string>
+    <string name="msg_protection_disabled">تم إيقاف الحماية</string>
+    <string name="msg_blocking_disabled">تم إلغاء الحظر</string>
+    <string name="msg_auth_failed">فشل التحقق من الهوية</string>
+    <string name="dialog_accessibility_title">مطلوب إذن الوصول</string>
+    <string name="dialog_accessibility_desc">يرجى تفعيل خدمة CyberShield في إعدادات إمكانية الوصول للجهاز.</string>
+    <string name="btn_goto_settings">الإعدادات</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">المساعدة والدعم</string>
+    <string name="help_screen_title">❓ الأسئلة الشائعة والإجابات</string>
+    <string name="help_contact_title">الاتصال بالدعم الفني</string>
+    <string name="help_contact_subtitle">هل تحتاج إلى مساعدة؟ راسلنا على: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ لماذا تطلب أذونات مسؤول الجهاز؟</string>
+    <string name="faq_admin_answer">مطلوبة لاكتشاف المحاولات الفاشلة لإدخال رمز القفل وقفل الجهاز فوراً عند الخطر.</string>
+    <string name="faq_camera_title">❓ كيف يؤثر التطبيق على عمر البطارية؟</string>
+    <string name="faq_camera_answer">يعمل في الخلفية باستهلاك فائق الانخفاض، مما يحافظ على حماية الجهاز دون استنزاف البطارية.</string>
+    <string name="faq_multi_title">❓ ماذا يحدث عند إدخال نمط أو رمز خاطئ؟</string>
+    <string name="faq_multi_answer">يسجل التطبيق كل محاولة خاطئة ويفعل بروتوكولات الأمان فوراً ويرسل الأدلة والبيانات.</string>
+    <string name="help_pattern_lock_title">إعدادات الأمان وقفل الشاشة</string>
+    <string name="help_pattern_lock_desc">🔒   إعدادات الأمان وقفل الشاشة</string>
+    <string name="help_revoke_google_title">تطبيقات Google المتصلة</string>
+    <string name="help_revoke_google_desc">🌐   تطبيقات Google المتصلة</string>
+    <string name="btn_google_settings">💳   اشتراكات ومدفوعات Google Play</string>
+    <string name="faq_reboot_title">❓ هل يمكن إيقاف تشغيل الجهاز أثناء قفله؟</string>
+    <string name="faq_reboot_answer">يمنع CyberShield الوصول إلى قائمة زر التشغيل وشريط التنبيهات أثناء قفل الشاشة.</string>
+    <string name="help_battery_opt_desc">🔋   تحسين البطارية (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">ماذا أفعل إذا نسيت كلمة المرور؟</string>
+    <string name="help_forgot_pass_desc">استخدم رمز الاسترداد أو البريد الإلكتروني المخصص للتحقق.</string>
+    <string name="help_delete_data_title">حذف البيانات والخصوصية</string>
+    <string name="help_delete_data_desc">جميع بيانات السجلات والصور تبقى محلية تماماً ومخزنة بأمان على جهازك فقط.</string>
+    <string name="faq_internet_title">هل يلزم توفر اتصال بالإنترنت؟</string>
+    <string name="faq_internet_answer">لا، وظائف الحماية الأساسية والتقاط الصور وتسجيل الأحداث تعمل دون إنترنت تماماً.</string>
+    <string name="faq_ios_title">❓ هل CyberShield متوفر لنظام iOS؟</string>
+    <string name="faq_ios_answer">تطبيق CyberShield مصمم ومبني حصرياً لبيئة Android للاستفادة من مزايا النظام العميقة.</string>
+    <string name="faq_contact_title">✉️   التواصل مع الدعم</string>
+    <string name="faq_contact_answer">هل تحتاج إلى مساعدة؟ راسلنا عبر البريد: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   نسخ معرف المستخدم (Billing ID)</string>
+    <string name="help_user_id_subtitle">استخدم هذا المعرف عند التواصل مع الدعم الفني لمتابعة حسابك.</string>
+    <string name="err_no_email_app">لم يتم العثور على تطبيق بريد إلكتروني</string>
+    <string name="err_no_browser_app">لم يتم العثور على متصفح إنترنت</string>
+    <string name="toast_billing_copied">تم نسخ معرف الفوترة!</string>
+    <string name="email_uninstall_subject">CyberShield Feedback - إلغاء التثبيت</string>
+    <string name="email_uninstall_body_intro">أسباب إلغاء التثبيت المحددة من قبل المستخدم:</string>
+    <string name="email_support_subject">دعم CyberShield [%1$s]</string>
+    <string name="website_label">الموقع الإلكتروني</string>
+    <string name="faq_uninstall_title">❓ كيف يمكن إلغاء تثبيت التطبيق بأمان؟</string>
+    <string name="faq_uninstall_answer">يتطلب إلغاء التثبيت تعطيل أذونات مسؤول الجهاز أولاً من شاشة الإعدادات داخل التطبيق.</string>
+</resources>

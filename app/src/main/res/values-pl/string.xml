@@ -1,76 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CyberShield</string>
-    <string name="device_admin_label">CyberShield Admin</string>
-    <string name="device_admin_description">Wymagane do wykrywania nieudanych prób odblokowania urządzenia.</string>
-    
-    <!-- FAQ -->
-    <string name="faq_admin_title">1. Administrator Urządzenia (Device Admin)</string>
-    <string name="faq_admin_answer">Aby aplikacja mogła monitorować nieudane próby odblokowania, wymagane jest uprawnienie Administratora Urządzenia. Aktywuj je na ekranie głównym aplikacji lub w ustawieniach systemu.</string>
-    <string name="faq_camera_title">2. Aparat &amp; Lokalizacja (GPS)</string>
-    <string name="faq_camera_answer">W przypadku błędnego kodu PIN/wzoru, CyberShield po cichu wykonuje zdjęcie intruza i zapisuje dokładne współrzędne GPS, zachowując je lokalnie lub wysyłając natychmiast.</string>
-    <string name="faq_reboot_title">3. Działanie po Ponownym Uruchomieniu</string>
-    <string name="faq_reboot_answer">Ze względu na protokoły bezpieczeństwa systemu Android, po ponownym uruchomieniu urządzenie pozostaje zablokowane na poziomie systemu. Wymagane jest pierwsze pomyślne odblokowanie, aby w pełni uruchomić usługi aparatu i automatycznych powiadomień.</string>
-    <string name="faq_multi_title">4. Użycie na Wielu Urządzeniach</string>
-    <string name="faq_multi_answer">Tak. Po zakupie wersji PRO pozostaje ona aktywna i dostępna na każdym innym urządzeniu powiązanym z tym samym kontem Google w sklepie Google Play.</string>
-    <string name="faq_ios_title">5. Dostępność na iOS</string>
-    <string name="faq_ios_answer">Nie. System operacyjny iOS nie pozwala aplikacjom innych firm na wykrywanie nieudanych prób odblokowania ani działanie jako administratorzy systemu. CyberShield powstał wyłącznie dla środowiska Android.</string>
-    <string name="faq_internet_title">6. Czy Wymagane jest Połączenie z Internetem?</string>
-    <string name="faq_internet_answer">Aplikacja rejestruje próby naruszenia lokalnie nawet w trybie offline. Jednak do natychmiastowego wysyłania raportów e-mailem wymagane jest aktywne połączenie Wi-Fi lub komórkowa transmisja danych.</string>
-    <string name="faq_contact_title">7. Kontakt &amp; Wsparcie</string>
-    <string name="faq_contact_answer">W przypadku pytań, pomocy technicznej lub zgłoszeń błędów: westdragon.security@gmail.com</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Anuluj</string>
+    <string name="btn_copy">Kopiuj</string>
+    <string name="btn_clear_logs">Wyczyść</string>
+    <string name="not_set">Nie ustawiono</string>
+    <string name="toast_saved">Zapisano</string>
+    <string name="copied_to_clipboard">Skopiowano do schowka</string>
+    <string name="share_text_prefix">Chroń swoje urządzenie z CyberShield: </string>
+    <string name="share_via">Udostępnij przez</string>
+
+    <!-- Device Admin Receiver -->
+    <string name="device_admin_label">Administrator CyberShield</string>
+    <string name="device_admin_description">Włącz uprawnienia administratora, aby wykrywać nieudane próby odblokowania.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Aktywne</string>
+    <string name="status_disabled">Wyłączone</string>
+    <string name="btn_help">Pomoc</string>
+    <string name="btn_uninstall_app">Odinstaluj CyberShield</string>
+    <string name="admin_explanation">Uprawnienia administratora urządzenia są wymagane do ochrony.</string>
+    <string name="admin_disable_warning">Wyłączenie uprawnień administratora spowoduje zawieszenie ochrony.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">Brak wpisów w dzienniku zdarzeń</string>
+    <string name="logs_show_toggle">Pokaż dziennik</string>
+    <string name="column_single">1 kolumna</string>
+    <string name="columns_multiple">Kolumny: %d</string>
+    <string name="title_layout_selection">Układ widoku</string>
+
+    <!-- Uninstall Dialog -->
+    <string name="uninstall_title">Rozumiem 🥺</string>
+    <string name="uninstall_subtitle">Dlaczego chcesz odinstalować aplikację?</string>
+    <string name="uninstall_reason_1">Już jej nie potrzebuję</string>
+    <string name="uninstall_reason_2">Wersja PRO jest zbyt droga</string>
+    <string name="uninstall_reason_3">Zbyt wiele reklam</string>
+    <string name="uninstall_reason_4">Nie działa prawidłowo</string>
+    <string name="uninstall_reason_5">Inny powód</string>
+    <string name="uninstall_reason_not_needed">Już jej nie potrzebuję</string>
+    <string name="uninstall_reason_expensive">Wersja PRO jest zbyt droga</string>
+    <string name="uninstall_reason_ads">Zbyt wiele reklam</string>
+    <string name="uninstall_reason_not_working">Nie działa prawidłowo</string>
+    <string name="uninstall_reason_other">Inny powód</string>
+    <string name="uninstall_feedback_hint">Napisz swój komentarz…</string>
+    <string name="uninstall_support_info">Potrzebujesz pomocy? Napisz do nas: wezdragon.security@gmail.com</string>
+    <string name="uninstall_support_note">Potrzebujesz pomocy? Napisz do nas: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">Dziękujemy za wypróbowanie CyberShield.</string>
+    <string name="uninstall_keep_grinding">Powodzenia! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">ANULUJ</string>
+    <string name="uninstall_btn_confirm">ODINSTALUJ</string>
 
     <!-- Settings: Triggers -->
-    <string name="title_section_triggers">WYZWALAJĄCE</string>
-    <string name="title_failed_attempts">Nieudane odblokowanie</string>
-    <string name="title_break_in">Włamanie</string>
-    <string name="desc_break_in">Działanie po odblokowaniu po nieudanej próbie</string>
+    <string name="title_section_triggers">WYZWALACZE</string>
+    <string name="title_failed_attempts">Limit nieudanych prób</string>
+    <string name="title_break_in">Wykrywanie włamania</string>
+    <string name="desc_break_in">Wykonaj akcję, jeśli odblokowano po błędnych próbach</string>
     <string name="title_experimental">Funkcje eksperymentalne</string>
-    <string name="desc_experimental">Zablokuj menu zasilania i powiadomienia na ekranie blokady</string>
+    <string name="desc_experimental">Blokowanie menu zasilania i paska powiadomień na ekranie blokady</string>
 
     <!-- Settings: Data Capture -->
     <string name="title_section_capture">PRZECHWYTYWANIE DANYCH</string>
-    <string name="title_camera_select">Wybór Aparatu</string>
-    <string name="title_record_video">Nagraj Krótkie Wideo</string>
-    <string name="desc_record_video">Nagraj 10-sekundowy klip z dźwiękiem zamiast zdjęcia</string>
+    <string name="title_camera_select">Wybór aparatu</string>
+    <string name="camera_front">Przedni (Selfie)</string>
+    <string name="camera_back">Tylny</string>
+    <string name="camera_both">Oba aparaty</string>
+    <string name="title_record_video">Nagraj krótkie wideo</string>
+    <string name="desc_record_video">Nagraj krótki klip wideo z dźwiękiem zamiast zdjęcia</string>
     <string name="title_gps_tracking">Współrzędne GPS</string>
-    <string name="desc_gps_tracking">Dokładna lokalizacja za pomocą FusedLocationProvider</string>
+    <string name="desc_gps_tracking">Dokładna lokalizacja przez FusedLocationProvider</string>
 
     <!-- Settings: Data Delivery -->
-    <string name="title_section_delivery">DOSTARCZANIE DANYCH</string>
-    <string name="title_email_delivery">Powiadomienie E-mail</string>
-    <string name="desc_email_delivery">Wysyłaj zdjęcia i lokalizację przez SMTP</string>
-    <string name="title_recipient_email">E-mail Odbiorcy</string>
-    <string name="title_telegram_bot">Telegram Bot</string>
-    <string name="desc_telegram_bot">Błyskawiczne przesyłanie plików i wideo przez Bot API</string>
-    <string name="title_gdrive">Kopia w Google Drive</string>
+    <string name="title_section_delivery">PRZESYŁANIE DANYCH</string>
+    <string name="title_email_delivery">Powiadomienie e-mail</string>
+    <string name="desc_email_delivery">Wysyłanie zdjęcia i współrzędnych przez SMTP</string>
+    <string name="title_recipient_email">E-mail odbiorcy</string>
+    <string name="title_telegram_bot">Bot Telegram</string>
+    <string name="desc_telegram_bot">Błyskawiczne przesyłanie zdjęć i wideo przez Bot API</string>
+    <string name="title_gdrive">Kopia na Dysku Google</string>
     <string name="desc_gdrive">Automatyczne przesyłanie dowodów do chmury</string>
-    <string name="title_sms_delivery">Pilny SMS (Offline)</string>
-    <string name="desc_sms_delivery">Wysyłaj współrzędne w przypadku braku internetu</string>
-    <string name="title_sim_alert">Alert Zmiany/Wyjęcia SIM</string>
-    <string name="desc_sim_alert">Wyślij SMS z nowej karty &amp; alert Telegram po wyjęciu</string>
-    <string name="title_emergency_1">Numer Alarmowy 1</string>
-    <string name="title_emergency_2">Numer Alarmowy 2</string>
+    <string name="title_sms_delivery">Awaryjny SMS (Offline)</string>
+    <string name="desc_sms_delivery">Wysyłanie współrzędnych przy braku połączenia z internetem</string>
+    <string name="title_sim_alert">Alarm wymiany/usunięcia karty SIM</string>
+    <string name="desc_sim_alert">Wysyłanie SMS z nowej karty SIM i alarm w Telegramie</string>
+    <string name="title_emergency_1">Numer alarmowy 1</string>
+    <string name="title_emergency_2">Numer alarmowy 2</string>
 
     <!-- Settings: Device Response -->
     <string name="title_section_response">REAKCJA URZĄDZENIA</string>
-    <string name="title_alarm_sound">Alarm Dźwiękowy</string>
-    <string name="desc_alarm_sound">Odtwarzaj syrenę na maksymalnej głośności podczas włamania</string>
-    <string name="title_fake_home">Fałszywy Ekran Główny</string>
-    <string name="desc_fake_home">Wyświetl nieaktywny ekran główny, aby zmylić intruza</string>
+    <string name="title_alarm_sound">Alarm dźwiękowy</string>
+    <string name="desc_alarm_sound">Włączenie syreny na maksymalnej głośności podczas naruszenia</string>
+    <string name="title_fake_home">Fałszywy ekran główny</string>
+    <string name="desc_fake_home">Wyświetlanie fałszywego ekranu w celu zmylenia intruza</string>
 
     <!-- Settings: App Security -->
     <string name="title_section_security">BEZPIECZEŃSTWO APLIKACJI</string>
-    <string name="title_lock_type">Blokada Aplikacji</string>
-    <string name="title_biometrics">Odcisk Palca</string>
-    <string name="desc_biometrics">Natychmiastowe odblokowanie za pomocą czytnika</string>
-    <string name="title_stealth_mode">Tryb Stealth</string>
-    <string name="desc_stealth_mode">Ukryj ikonę z menu aplikacji</string>
+    <string name="title_lock_type">Typ blokady</string>
+    <string name="title_biometrics">Odblokowanie biometryczne</string>
+    <string name="desc_biometrics">Szybkie odblokowanie za pomocą czytnika linii papilarnych</string>
+    <string name="title_stealth">Tryb ukrycia</string>
+    <string name="desc_stealth">Ukryj ikonę z listy aplikacji</string>
+    <string name="title_stealth_mode">Tryb ukrycia</string>
+    <string name="desc_stealth_mode">Ukryj ikonę z listy aplikacji</string>
 
     <!-- Settings: System & Misc -->
-    <string name="title_section_system">SYSTEM &amp; INNE</string>
-    <string name="title_app_language">Język Aplikacji</string>
-    <string name="title_help_guide">Podręcznik Użytkownika &amp; FAQ</string>
-    <string name="desc_help_guide">Instrukcja obsługi, uprawnienia i rozwiązywanie problemów</string>
-    <string name="title_uninstall">Odinstaluj Aplikację</string>
-    <string name="desc_uninstall">Usuń uprawnienia administratora i odinstaluj całkowicie</string>
+    <string name="title_section_system">SYSTEM I INNE</string>
+    <string name="title_language">Język aplikacji</string>
+    <string name="title_app_language">Język aplikacji</string>
+    <string name="title_user_guide">Podręcznik użytkownika i FAQ</string>
+    <string name="desc_user_guide">Instrukcje, uprawnienia i rozwiązywanie problemów</string>
+    <string name="title_help_guide">Podręcznik użytkownika i FAQ</string>
+    <string name="desc_help_guide">Instrukcje, uprawnienia i rozwiązywanie problemów</string>
+    <string name="title_uninstall">Odinstaluj CyberShield</string>
+    <string name="desc_uninstall">Cofnij uprawnienia administratora i usuń aplikację</string>
+    <string name="uninstall_prompt">Uprawnienia administratora zostaną wyłączone przed deinstalacją. Kontynuować?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">O aplikacji</string>
+    <string name="about_rate_app">Oceń aplikację</string>
+    <string name="about_share_app">Udostępnij aplikację</string>
+    <string name="about_terms">Warunki użytkowania</string>
+    <string name="about_privacy_policy">Polityka prywatności</string>
+    <string name="about_open_source">Licencje Open Source</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Wstecz</string>
+    <string name="exp_toolbar_title">Funkcje eksperymentalne</string>
+    <string name="exp_warning_title">Uwaga</string>
+    <string name="exp_warning_desc">Te funkcje mogą wymagać specjalnych uprawnień ułatwień dostępu (Accessibility).</string>
+    <string name="exp_block_power_title">Blokuj menu zasilania</string>
+    <string name="exp_block_power_desc">Zablokuj wyłączanie urządzenia na ekranie blokady</string>
+    <string name="exp_block_qs_title">Blokuj szybkie ustawienia</string>
+    <string name="exp_block_qs_desc">Zablokuj dostęp do paska powiadomień i skrótów</string>
+    <string name="msg_protection_disabled">Ochrona wyłączona</string>
+    <string name="msg_blocking_disabled">Blokowanie wyłączone</string>
+    <string name="msg_auth_failed">Błąd uwierzytelniania</string>
+    <string name="dialog_accessibility_title">Wymagane ułatwienia dostępu</string>
+    <string name="dialog_accessibility_desc">Włącz usługę CyberShield w ustawieniach ułatwień dostępu.</string>
+    <string name="btn_goto_settings">Ustawienia</string>
+
+    <!-- Help Activity -->
+    <string name="help_screen_title">Pomoc i FAQ</string>
+    <string name="faq_admin_title">Dlaczego wymagane są uprawnienia administratora?</string>
+    <string name="faq_admin_answer">Są niezbędne do wykrywania nieudanych prób i natychmiastowego blokowania ekranu.</string>
+    <string name="faq_camera_title">Jak działa wykonywanie zdjęć?</string>
+    <string name="faq_camera_answer">Po osiągnięciu limitu prób aplikacja po cichu wykonuje zdjęcie intruza.</string>
+    <string name="faq_multi_title">Wiele zdjęć</string>
+    <string name="faq_multi_answer">Aplikacja może wykonywać serie zdjęć z przedniego i tylnego aparatu.</string>
+    <string name="help_pattern_lock_title">Wzór blokady i PIN</string>
+    <string name="help_pattern_lock_desc">Na niektórych urządzeniach Android zlicza jako błąd tylko wzory z co najmniej 4 punktami.</string>
+    <string name="help_revoke_google_title">Odwołaj dostęp do Dysku Google</string>
+    <string name="help_revoke_google_desc">Możesz zarządzać uprawnieniami lub je cofnąć w ustawieniach konta Google.</string>
+    <string name="btn_google_settings">Ustawienia Google</string>
+    <string name="faq_reboot_title">Optymalizacja baterii i ponowny rozruch</string>
+    <string name="faq_reboot_answer">Wyłącz optymalizację baterii, aby system nie zamykał usługi działającej w tle.</string>
+    <string name="help_battery_opt_desc">Wyłącz oszczędzanie energii, aby zapewnić nieprzerwaną ochronę 24/7.</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Co zrobić, jeśli zapomnę hasła?</string>
+    <string name="help_forgot_pass_desc">Użyj klucza odzyskiwania lub potwierdzonego adresu e-mail.</string>
+    <string name="help_delete_data_title">Usuwanie danych i prywatność</string>
+    <string name="help_delete_data_desc">Wszystkie dzienniki zdarzeń i zdjęcia pozostają wyłącznie lokalnie na urządzeniu.</string>
+    <string name="faq_internet_title">Czy wymagane jest połączenie z Internetem?</string>
+    <string name="faq_internet_answer">Nie, podstawowa ochrona i lokalny dziennik działają całkowicie w trybie offline.</string>
+    <string name="faq_ios_title">Czy istnieje wersja na iOS?</string>
+    <string name="faq_ios_answer">Nie, ze względu na ograniczenia systemu iOS aplikacja jest dostępna wyłącznie na Androida.</string>
+    <string name="help_contact_title">Kontakt i pomoc techniczna</string>
+    <string name="help_contact_subtitle">Potrzebujesz pomocy? Napisz do nas: wezdragon.security@gmail.com</string>
+    <string name="faq_contact_title">Kontakt i pomoc techniczna</string>
+    <string name="faq_contact_answer">Potrzebujesz pomocy? Napisz do nas: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">Identyfikator użytkownika (User ID)</string>
+    <string name="help_user_id_subtitle">Podaj ten identyfikator podczas kontaktu z pomocą techniczną.</string>
+    <string name="device_admin_active">AKTYWNE</string>
+    <string name="device_admin_inactive">WYŁĄCZONE</string>
+    <string name="device_admin_desc">Ochrona przed kradzieżą i zdalne polecenia bezpieczeństwa.</string>
 </resources>

@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:text="ΒΟΗΘΕΙΑ &amp; ΥΠΟΣΤΗΡΙΞΗ"
+            android:text="@string/help_title"
             android:textColor="#00E5FF"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -52,7 +52,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="📋   ΑΝΤΙΓΡΑΦΗ ID ΧΡΗΣΗΣ (Billing ID)"
+                android:text="@string/help_user_id_title"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -64,7 +64,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="💳   ΣΥΝΔΡΟΜΕΣ &amp; ΠΛΗΡΩΜΕΣ GOOGLE PLAY"
+                android:text="@string/btn_google_settings"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -76,7 +76,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="🔋   ΡΥΘΜΙΣΕΙΣ ΜΠΑΤΑΡΙΑΣ (DontKillMyApp)"
+                android:text="@string/help_battery_opt_desc"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -88,7 +88,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="🔒   ΡΥΘΜΙΣΕΙΣ ΑΣΦΑΛΕΙΑΣ &amp; ΟΘΟΝΗΣ"
+                android:text="@string/help_pattern_lock_desc"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -100,7 +100,7 @@
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="🌐   ΣΥΝΔΕΔΕΜΕΝΕΣ ΕΦΑΡΜΟΓΕΣ GOOGLE"
+                android:text="@string/help_revoke_google_desc"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -112,7 +112,7 @@
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/dialog_cyber_bg"
                 android:padding="16dp"
-                android:text="✉️   ΕΠΙΚΟΙΝΩΝΙΑ ΜΕ ΥΠΟΣΤΗΡΙΞΗ"
+                android:text="@string/faq_contact_title"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
@@ -121,7 +121,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:text="❓ ΣΥΧΝΕΣ ΕΡΩΤΗΣΕΙΣ &amp; ΑΠΑΝΤΗΣΕΙΣ"
+                android:text="@string/help_screen_title"
                 android:textColor="#00E5FF"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -139,7 +139,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="6dp"
-                    android:text="❓ Είναι το CyberShield συμβατό με iOS;"
+                    android:text="@string/faq_ios_title"
                     android:textColor="#00E5FF"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -147,7 +147,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Το CyberShield έχει κατασκευαστεί αποκλειστικά για περιβάλλον Android, αξιοποιώντας τα ειδικά χαρακτηριστικά και τις ρυθμίσεις του λειτουργικού συστήματος."
+                    android:text="@string/faq_ios_answer"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -165,7 +165,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="6dp"
-                    android:text="❓ Μπορεί να κλείσει η συσκευή σε κλείδωμα;"
+                    android:text="@string/faq_reboot_title"
                     android:textColor="#00E5FF"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -173,7 +173,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Το CyberShield αποτρέπει τη μη εξουσιοδοτημένη πρόσβαση στο μενού ισχύος και στην επέκταση της γραμμής ειδοποιήσεων κατά το κλείδωμα."
+                    android:text="@string/faq_reboot_answer"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -191,7 +191,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="6dp"
-                    android:text="❓ Πώς γίνεται η ασφαλής απεγκατάσταση;"
+                    android:text="@string/faq_admin_title"
                     android:textColor="#00E5FF"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -199,7 +199,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Η εφαρμογή απαιτεί πρώτα την απενεργοποίηση των δικαιωμάτων διαχειριστή στις ρυθμίσεις για την κατάργησή της."
+                    android:text="@string/faq_admin_answer"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -217,7 +217,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="6dp"
-                    android:text="❓ Πώς επηρεάζει η εφαρμογή την μπαταρία;"
+                    android:text="@string/faq_camera_title"
                     android:textColor="#00E5FF"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -225,7 +225,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Η εφαρμογή εκτελείται στο παρασκήνιο με χαμηλή κατανάλωση ενέργειας, διατηρώντας τη συσκευή σας προστατευμένη χωρίς να εξαντλεί την μπαταρία της."
+                    android:text="@string/faq_camera_answer"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -243,7 +243,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="6dp"
-                    android:text="❓ Τι συμβαίνει αν βάλω λανθασμένο κωδικό ή μοτίβο;"
+                    android:text="@string/faq_multi_title"
                     android:textColor="#00E5FF"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -251,7 +251,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Η εφαρμογή καταγράφει κάθε λανθασμένη προσπάθεια και ενεργοποιεί άμεσα τα πρωτόκολλα ασφαλείας, στέλνοντας ειδοποιήσεις με τα στοιχεία που έχουν οριστεί."
+                    android:text="@string/faq_multi_answer"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />
             </LinearLayout>
