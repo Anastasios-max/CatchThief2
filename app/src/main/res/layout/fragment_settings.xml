@@ -7,7 +7,7 @@
     android:layout_height="match_parent">
 
     <!-- Το ImageView παραμένει για να μην κρασάρει ο κώδικας Kotlin -->
-     <ImageView
+    <ImageView
         android:id="@+id/ivCabBackground"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -21,7 +21,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
     <!-- ScrollView με διαφανές φόντο -->
     <ScrollView
         android:layout_width="0dp"
@@ -33,18 +32,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-
-
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@android:color/transparent"
-        android:fillViewport="true"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-		
-		
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -93,46 +80,45 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
-                   <!-- Break in -->
-        <LinearLayout
-            android:id="@+id/rowBreakIn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingVertical="7dp">
-
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switchBreakIn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="12dp"
-                app:thumbTint="#00D2FF"
-                app:trackTint="#3300D2FF" />
-
+            <!-- Break in -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:id="@+id/rowBreakIn"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingVertical="7dp">
 
-                <TextView
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchBreakIn"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Break in"
-                    android:textColor="#333333"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:layout_marginEnd="12dp"
+                    app:thumbTint="#00D2FF"
+                    app:trackTint="#3300D2FF" />
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Take action if device gets unlocked after 1 failed attempt"
-                    android:textColor="#80BEC5"
-                    android:textSize="13sp" />
-					
-            </LinearLayout>
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Break in"
+                        android:textColor="#333333"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Take action if device gets unlocked after 1 failed attempt"
+                        android:textColor="#80BEC5"
+                        android:textSize="13sp" />
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -500,61 +486,20 @@
                 android:background="#1A334E" />
 
             <!-- ========================================== -->
-            <!-- SECURITY -->
+            <!-- APP MANAGEMENT / UNINSTALL -->
             <!-- ========================================== -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.1"
-                android:text="SECURITY"
+                android:text="APP MANAGEMENT"
                 android:textColor="#00D2FF"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <!-- Enable app lock -->
             <LinearLayout
-                android:id="@+id/rowEnableAppLock"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingVertical="10dp">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Enable app lock"
-                        android:textColor="#FFFFFF"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Set a pattern lock to open CyberShield"
-                        android:textColor="#B0BEC5"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchEnableAppLock"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:thumbTint="#00D2FF"
-                    app:trackTint="#3300D2FF" />
-            </LinearLayout>
-
-            <!-- Disguise app -->
-            <LinearLayout
-                android:id="@+id/rowDisguiseApp"
+                android:id="@+id/layoutUninstallSettings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackground"
@@ -566,21 +511,21 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Disguise app"
-                    android:textColor="#FFFFFF"
+                    android:text="🗑️ Απεγκατάσταση CyberShield"
+                    android:textColor="#FF5252"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/tvDisguiseSummary"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Change app icon and label to look like a Files app"
+                    android:text="Ασφαλής κατάργηση εφαρμογής με ερωτηματολόγιο"
                     android:textColor="#B0BEC5"
                     android:textSize="13sp" />
             </LinearLayout>
 
-                </LinearLayout>
+        </LinearLayout>
     </ScrollView>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

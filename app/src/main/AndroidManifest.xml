@@ -52,6 +52,11 @@
             android:name=".OpenSourceActivity"
             android:exported="false" />
 
+        <!-- Uninstall Activity -->
+        <activity
+            android:name=".UninstallActivity"
+            android:exported="false" />
+
         <!-- Device Admin Receiver -->
         <receiver
             android:name=".MyAdminReceiver"

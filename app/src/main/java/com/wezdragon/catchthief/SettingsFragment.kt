@@ -1,6 +1,7 @@
 package com.wezdragon.catchthief
 
 import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -24,6 +25,13 @@ class SettingsFragment : Fragment() {
                 .setMessage("Επιλέξατε ρύθμιση για τις αποτυχημένες προσπάθειες.")
                 .setPositiveButton("OK", null)
                 .show()
+        }
+
+        // Σύνδεση του κουμπιού Απεγκατάστασης στις Ρυθμίσεις
+        val layoutUninstallSettings = view.findViewById<LinearLayout>(R.id.layoutUninstallSettings)
+        layoutUninstallSettings?.setOnClickListener {
+            val intent = Intent(requireContext(), UninstallActivity::class.java)
+            startActivity(intent)
         }
 
         return view

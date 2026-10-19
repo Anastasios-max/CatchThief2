@@ -82,8 +82,10 @@ class HomeFragment : Fragment() {
             startActivity(intent)
         }
 
+        // Σύνδεση με τη νέα οθόνη απεγκατάστασης UninstallActivity
         layoutUninstall.setOnClickListener {
-            uninstallApp(ctx)
+            val intent = Intent(ctx, UninstallActivity::class.java)
+            startActivity(intent)
         }
 
         return root
@@ -115,6 +117,7 @@ class HomeFragment : Fragment() {
         val dialog = Dialog(context)
         dialog.setContentView(R.layout.dialog_cyber_shield_pro)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
         dialog.setCancelable(false)
 
         val tvMessage = dialog.findViewById<TextView>(R.id.tvDialog2Message)
@@ -175,17 +178,5 @@ class HomeFragment : Fragment() {
                 updateUIState()
             }
         }
-    }
-
-    private fun uninstallApp(context: Context) {
-        if (dpm.isAdminActive(compName)) {
-            dpm.removeActiveAdmin(compName)
-        }
-
-        val packageUri = Uri.parse("package:" + context.packageName)
-        val uninstallIntent = Intent(Intent.ACTION_UNINSTALL_PACKAGE, packageUri).apply {
-            putExtra(Intent.EXTRA_RETURN_RESULT, true)
-        }
-        startActivity(uninstallIntent)
     }
 }
