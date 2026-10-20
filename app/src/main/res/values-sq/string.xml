@@ -10,169 +10,199 @@
     <string name="not_set">E pacaktuar</string>
     <string name="toast_saved">U ruajt</string>
     <string name="copied_to_clipboard">U kopjua në kujtesën e fragmenteve</string>
-    <string name="share_text_prefix">Mbroni pajisjen tuaj me CyberShield: </string>
     <string name="share_via">Shpërndaj përmes</string>
+    <string name="share_text">Mbroni pajisjen tuaj me CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Mbroni pajisjen tuaj me CyberShield: </string>
+    <string name="msg_device_monitored">Pajisja është nën monitorim!</string>
 
-    <!-- Device Admin Receiver -->
-    <string name="device_admin_label">Admini i CyberShield</string>
-    <string name="device_admin_description">Aktivizoni lejet e administratorit për të zbuluar përpjekjet e dështuara për shkyçje.</string>
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">Admin CyberShield</string>
+    <string name="device_admin_description">Aktivizoni lejet e administratorit për të zbuluar përpjekjet e pasuksesshme të shkyçjes.</string>
+    <string name="device_admin_active">AKTIVIZUAR</string>
+    <string name="device_admin_inactive">ÇAKTIVIZUAR</string>
+    <string name="device_admin_desc">Mbrojtje kundër vjedhjes dhe komanda të sigurisë në distancë.</string>
+    <string name="dialog_admin_enabled_msg">Aktivizimi përfundoi. Sistemi juaj tani është plotësisht i mbrojtur nga përpjekjet e paautorizuara.\n\nNëse dëshironi ta çinstaloni CyberShield më vonë, duhet ta çaktivizoni fillimisht.</string>
 
     <!-- Status Fragment -->
     <string name="status_enabled">Aktivizuar</string>
     <string name="status_disabled">Çaktivizuar</string>
     <string name="btn_help">Ndihmë</string>
     <string name="btn_uninstall_app">Çinstalo CyberShield</string>
-    <string name="admin_explanation">Kërkohen lejet e administratorit të pajisjes për sigurinë.</string>
+    <string name="admin_explanation">Lejet e administratorit janë të nevojshme për mbrojtjen.</string>
     <string name="admin_disable_warning">Çaktivizimi i lejeve të administratorit do të pezullojë mbrojtjen.</string>
 
     <!-- Logs Fragment -->
     <string name="empty_logs_state">Nuk u gjet asnjë regjistër ngjarjesh</string>
-    <string name="logs_show_toggle">Shfaq Regjistrat</string>
+    <string name="logs_show_toggle">Shfaq regjistrat</string>
     <string name="column_single">1 Kolonë</string>
     <string name="columns_multiple">%d Kolona</string>
-    <string name="title_layout_selection">Struktura e Pamjes</string>
+    <string name="title_layout_selection">Struktura e shfaqjes</string>
 
-    <!-- Uninstall Dialog -->
-    <string name="uninstall_title">U kuptua 🥺</string>
-    <string name="uninstall_subtitle">Pse dëshironi ta çinstaloni?</string>
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">E kuptojmë 🥺</string>
+    <string name="uninstall_subtitle">Pse dëshironi ta fshini aplikacionin?</string>
+    <string name="uninstall_reason_prompt">Pse dëshironi të hiqni mbrojtjen e CyberShield?</string>
+    <string name="uninstall_feedback_prompt">Na tregoni se si mund të përmirësojmë sigurinë e botës suaj digjitale:</string>
     <string name="uninstall_reason_1">Nuk më nevojitet më</string>
     <string name="uninstall_reason_2">Versioni PRO është shumë i shtrenjtë</string>
     <string name="uninstall_reason_3">Shumë reklama</string>
     <string name="uninstall_reason_4">Nuk funksionon siç duhet</string>
     <string name="uninstall_reason_5">Arsye tjetër</string>
+
     <string name="uninstall_reason_not_needed">Nuk më nevojitet më</string>
     <string name="uninstall_reason_expensive">Versioni PRO është shumë i shtrenjtë</string>
     <string name="uninstall_reason_ads">Shumë reklama</string>
     <string name="uninstall_reason_not_working">Nuk funksionon siç duhet</string>
     <string name="uninstall_reason_other">Arsye tjetër</string>
-    <string name="uninstall_feedback_hint">Mos hezitoni të lini një koment…</string>
-    <string name="uninstall_support_info">Keni nevojë për ndihmë? Na shkruani në: wezdragon.security@gmail.com</string>
-    <string name="uninstall_support_note">Keni nevojë për ndihmë? Na shkruani në: wezdragon.security@gmail.com</string>
+    <string name="uninstall_support_note">Keni nevojë për ndihmë? Shkruani në: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">Përdorim i kufizuar i pajisjes 📱</string>
+    <string name="uninstall_reason_alt_method">Preferoj një metodë tjetër sigurie 🔐</string>
+    <string name="uninstall_reason_incompatibility">Papajtueshmëri me cilësimet e sistemit</string>
+    <string name="uninstall_reason_needs_changed">Ndryshuan nevojat e mia të mbrojtjes 🔄</string>
+    <string name="uninstall_reason_other_custom">Arsye tjetër 📝</string>
+    <string name="uninstall_feedback_hint">Lini një koment…</string>
+    <string name="uninstall_hint_write_reason">Shkruani arsyen tuaj këtu…</string>
+    <string name="uninstall_support_info">Keni nevojë për ndihmë? Shkruani në: wezdragon.security@gmail.com</string>
     <string name="uninstall_thanks">Faleminderit që provuat CyberShield.</string>
-    <string name="uninstall_keep_grinding">Suksese! Keep grinding. 🥊</string>
+    <string name="uninstall_keep_grinding">Suksese në vazhdim! Keep grinding. 🥊</string>
     <string name="uninstall_btn_cancel">ANULO</string>
     <string name="uninstall_btn_confirm">ÇINSTALO</string>
+    <string name="uninstall_footer_note">Na vjen keq që po largoheni. Ishte nder të mbronim botën tuaj digjitale. Qëndroni të sigurt, WeZdRaGoN. 😎🛡️</string>
 
     <!-- Settings: Triggers -->
-    <string name="title_section_triggers">SHKYÇËSIT</string>
+    <string name="title_section_triggers">SHKYÇJE &amp; SHENJUES</string>
     <string name="title_failed_attempts">Pragu i përpjekjeve të dështuara</string>
-    <string name="title_break_in">Zbulimi i Hyrjes së Paautorizuar</string>
-    <string name="desc_break_in">Vepro nëse pajisja shkyçet pas përpjekjeve të gabuara</string>
-    <string name="title_experimental">Karakteristika Eksperimentale</string>
-    <string name="desc_experimental">Blloko menynë e fikjes dhe shiritin e njoftimeve në ekranin e kyçjes</string>
+    <string name="title_break_in">Zbulimi i ndërhyrjes</string>
+    <string name="desc_break_in">Vepro nëse pajisja hapet pas përpjekjeve të dështuara</string>
+    <string name="title_experimental">Veçori eksperimentale</string>
+    <string name="desc_experimental">Bllokimi i menusë së fikjes dhe shiritit të njoftimeve</string>
 
     <!-- Settings: Data Capture -->
     <string name="title_section_capture">KAPJA E TË DHËNAVE</string>
-    <string name="title_camera_select">Përzgjedhja e Kamerës</string>
-    <string name="camera_front">E përparme (Selfie)</string>
-    <string name="camera_back">E pasme</string>
+    <string name="title_camera_select">Përzgjedhja e kamerës</string>
+    <string name="camera_front">Përpara (Selfie)</string>
+    <string name="camera_back">Prapa</string>
     <string name="camera_both">Të dyja</string>
-    <string name="title_record_video">Regjistro Video të Shkurtër</string>
-    <string name="desc_record_video">Regjistro një klip të shkurtër me zë në vend të fotos</string>
+    <string name="title_record_video">Regjistro video të shkurtër</string>
+    <string name="desc_record_video">Regjistro video me zë në vend të një fotoje</string>
     <string name="title_gps_tracking">Koordinatat GPS</string>
-    <string name="desc_gps_tracking">Vendndodhje e saktë përmes FusedLocationProvider</string>
+    <string name="desc_gps_tracking">Vendndodhja e saktë përmes FusedLocationProvider</string>
 
     <!-- Settings: Data Delivery -->
     <string name="title_section_delivery">DËRGIMI I TË DHËNAVE</string>
-    <string name="title_email_delivery">Njoftim me Email</string>
-    <string name="desc_email_delivery">Dërgoni foto dhe koordinatat përmes SMTP</string>
-    <string name="title_recipient_email">Emaili i Marrësit</string>
+    <string name="title_email_delivery">Njoftim me email</string>
+    <string name="desc_email_delivery">Dërgimi i fotos dhe vendndodhjes përmes SMTP</string>
+    <string name="title_recipient_email">Email-i marrës</string>
     <string name="title_telegram_bot">Bot Telegram</string>
-    <string name="desc_telegram_bot">Dërgim i menjëhershëm i fotove dhe videove me Bot API</string>
+    <string name="desc_telegram_bot">Dërgim i menjëhershëm i provave përmes Bot API</string>
     <string name="title_gdrive">Kopje rezervë në Google Drive</string>
-    <string name="desc_gdrive">Ngarkim automatik i provave në Cloud</string>
-    <string name="title_sms_delivery">SMS Urgjence (Offline)</string>
-    <string name="desc_sms_delivery">Dërgo koordinatat kur nuk ka lidhje interneti</string>
-    <string name="title_sim_alert">Alarm për Ndryshim/Heqje të Kartës SIM</string>
-    <string name="desc_sim_alert">Dërgo SMS nga SIM-i i ri dhe alarm në Telegram</string>
-    <string name="title_emergency_1">Numri i Urgjencës 1</string>
-    <string name="title_emergency_2">Numri i Urgjencës 2</string>
+    <string name="desc_gdrive">Ngarkim automatik i provave në renë kompjuterike</string>
+    <string name="title_sms_delivery">SMS urgjence (Pa internet)</string>
+    <string name="desc_sms_delivery">Dërgimi i koordinatave pa lidhje interneti</string>
+    <string name="title_sim_alert">Alarmi i ndryshimit të SIM</string>
+    <string name="desc_sim_alert">Dërgoni SMS nga karta e re SIM dhe njoftim në Telegram</string>
+    <string name="title_emergency_1">Numri i urgjencës 1</string>
+    <string name="title_emergency_2">Numri i urgjencës 2</string>
 
     <!-- Settings: Device Response -->
-    <string name="title_section_response">PËRGJIGJJA E PAJISJES</string>
-    <string name="title_alarm_sound">Alarm Akustik</string>
-    <string name="desc_alarm_sound">Aktivizo sirenën në volum maksimal gjatë ndërhyrjes</string>
-    <string name="title_fake_home">Ekran Fillestar i Rremë</string>
-    <string name="desc_fake_home">Shfaq një ekran mashtrues për të ngatërruar ndërhyrësin</string>
+    <string name="title_section_response">PËRGJIGJA E PAJISJES</string>
+    <string name="title_alarm_sound">Alarm me zë</string>
+    <string name="desc_alarm_sound">Aktivizo sirenën me volumin maksimal në rast ndërhyrjeje</string>
+    <string name="title_fake_home">Ekran kryesor i rremë</string>
+    <string name="desc_fake_home">Shfaq ekran mashtrues për të ngatërruar ndërhyrësin</string>
 
     <!-- Settings: App Security -->
     <string name="title_section_security">SIGURIA E APLIKACIONIT</string>
-    <string name="title_lock_type">Lloji i Kyçjes</string>
-    <string name="title_biometrics">Shkyçje Biometrike</string>
-    <string name="desc_biometrics">Shkyçje e shpejtë përmes sensorit të gjurmës së gishtit</string>
-    <string name="title_stealth">Modaliteti i Fshehtë (Stealth)</string>
+    <string name="title_lock_type">Lloji i kyçjes</string>
+    <string name="title_biometrics">Shkyçje biometrike</string>
+    <string name="desc_biometrics">Hapje e shpejtë me shenjë gishti</string>
+    <string name="title_stealth">Modaliteti i fshehur</string>
     <string name="desc_stealth">Fshih ikonën nga menyja e aplikacioneve</string>
-    <string name="title_stealth_mode">Modaliteti i Fshehtë</string>
+    <string name="title_stealth_mode">Modaliteti i fshehur</string>
     <string name="desc_stealth_mode">Fshih ikonën nga menyja e aplikacioneve</string>
 
     <!-- Settings: System & Misc -->
     <string name="title_section_system">SISTEMI DHE TË TJERA</string>
-    <string name="title_language">Gjuha e Aplikacionit</string>
-    <string name="title_app_language">Gjuha e Aplikacionit</string>
-    <string name="title_user_guide">Udhëzuesi i Përdoruesit &amp; FAQ</string>
-    <string name="desc_user_guide">Udhëzime, leje dhe zgjidhje të problemeve</string>
-    <string name="title_help_guide">Udhëzuesi i Përdoruesit &amp; FAQ</string>
-    <string name="desc_help_guide">Udhëzime, leje dhe zgjidhje të problemeve</string>
+    <string name="title_language">Gjuha e aplikacionit</string>
+    <string name="title_app_language">Gjuha e aplikacionit</string>
+    <string name="title_user_guide">Udhëzuesi i përdoruesit &amp; FAQ</string>
+    <string name="desc_user_guide">Udhëzime, leje dhe zgjidhje problemesh</string>
+    <string name="title_help_guide">Udhëzuesi i përdoruesit &amp; FAQ</string>
+    <string name="desc_help_guide">Udhëzime, leje dhe zgjidhje problemesh</string>
     <string name="title_uninstall">Çinstalo CyberShield</string>
-    <string name="desc_uninstall">Hiq lejet e administratorit dhe fshij aplikacionin plotësisht</string>
-    <string name="uninstall_prompt">Lejet e administratorit do të çaktivizohen para çinstalimit. Të vazhdohet?</string>
+    <string name="desc_uninstall">Revoko lejet e administratorit dhe fshij aplikacionin</string>
+    <string name="uninstall_prompt">Lejet e administratorit do të çaktivizohen para çinstalimit. Vazhdo?</string>
 
     <!-- About Activity -->
-    <string name="btn_about">Rreth nesh</string>
-    <string name="about_rate_app">Vlerësoni aplikacionin</string>
-    <string name="about_share_app">Shpërndani aplikacionin</string>
-    <string name="about_terms">Kushtet e Përdorimit</string>
-    <string name="about_privacy_policy">Politika e Privatësisë</string>
-    <string name="about_open_source">Licencat me Burim të Hapur</string>
+    <string name="btn_about">Rreth aplikacionit</string>
+    <string name="about_rate_app">Vlerëso aplikacionin</string>
+    <string name="about_share_app">Shpërndaj aplikacionin</string>
+    <string name="about_terms">Kushtet e përdorimit</string>
+    <string name="about_privacy_policy">Politika e privatësisë</string>
+    <string name="about_open_source">Licencat me kod të hapur</string>
+    <string name="btn_about_rate">★   VLERËSO APLIKACIONIN</string>
+    <string name="btn_about_share">🔗   SHPËRNDAJ APLIKACIONIN</string>
+    <string name="btn_about_website">🌐   VIZITO FAQEN E INTERNETIT</string>
+    <string name="btn_about_terms">📄   KUSHTET E PËRDORIMIT</string>
+    <string name="btn_about_privacy">🛡️   POLITIKA E PRIVATËSISË</string>
+    <string name="btn_about_open_source">📦   BIBLIOTEKAT ME KOD TË HAPUR</string>
 
     <!-- Experimental Activity -->
-    <string name="exp_toolbar_back">Prapa</string>
-    <string name="exp_toolbar_title">Karakteristika Eksperimentale</string>
+    <string name="exp_toolbar_back">Kthehu</string>
+    <string name="exp_toolbar_title">Veçori eksperimentale</string>
     <string name="exp_warning_title">Vëmendje</string>
-    <string name="exp_warning_desc">Këto funksione mund të kërkojnë leje të veçanta Aksesueshmërie (Accessibility).</string>
-    <string name="exp_block_power_title">Blloko Menynë e Fikjes</string>
-    <string name="exp_block_power_desc">Parandalo fikjen e pajisjes në ekranin e kyçjes</string>
-    <string name="exp_block_qs_title">Blloko Cilësimet e Shpejta</string>
-    <string name="exp_block_qs_desc">Parandalo zbritjen e panelit të njoftimeve dhe shkurtoreve</string>
+    <string name="exp_warning_desc">Këto veçori mund të kërkojnë leje të posaçme aksesi.</string>
+    <string name="exp_block_power_title">Blloko menynë e fikjes</string>
+    <string name="exp_block_power_desc">Parandalo fikjen në ekranin e kyçur</string>
+    <string name="exp_block_qs_title">Blloko cilësimet e shpejta</string>
+    <string name="exp_block_qs_desc">Parandalo hyrjen në panelin e njoftimeve</string>
     <string name="msg_protection_disabled">Mbrojtja u çaktivizua</string>
     <string name="msg_blocking_disabled">Bllokimi u çaktivizua</string>
     <string name="msg_auth_failed">Autentikimi dështoi</string>
-    <string name="dialog_accessibility_title">Kërkohet Aksesueshmëria</string>
-    <string name="dialog_accessibility_desc">Aktivizoni shërbimin CyberShield në cilësimet e aksesueshmërisë.</string>
+    <string name="dialog_accessibility_title">Kërkohet aksesueshmëri</string>
+    <string name="dialog_accessibility_desc">Aktivizoni CyberShield në cilësimet e aksesueshmërisë.</string>
     <string name="btn_goto_settings">Cilësimet</string>
 
     <!-- Help Activity -->
-    <string name="help_screen_title">Ndihmë dhe FAQ</string>
-    <string name="faq_admin_title">Pse kërkohen lejet e Administratorit?</string>
-    <string name="faq_admin_answer">Kërkohen për të monitoruar përpjekjet e gabuara dhe për të kyçur menjëherë pajisjen.</string>
-    <string name="faq_camera_title">Si funksionon kapja e fotos?</string>
-    <string name="faq_camera_answer">Kur arrihet pragu i përpjekjeve, shkrep në heshtje një foto të ndërhyrësit.</string>
-    <string name="faq_multi_title">Foto të shumëfishta</string>
-    <string name="faq_multi_answer">Aplikacioni mund të shkrepë foto të njëpasnjëshme nga kamera e përparme dhe e pasme.</string>
-    <string name="help_pattern_lock_title">Kyçja me Model &amp; PIN</string>
-    <string name="help_pattern_lock_desc">Në disa pajisje, Android regjistron dështimin vetëm me të paktën 4 pika të lidhura.</string>
-    <string name="help_revoke_google_title">Hiq Qasjen në Google Drive</string>
-    <string name="help_revoke_google_desc">Mund ta menaxhoni ose hiqni qasjen në cilësimet e llogarisë suaj të Google.</string>
-    <string name="btn_google_settings">Cilësimet e Google</string>
-    <string name="faq_reboot_title">Optimizimi i Baterisë dhe Rinisja</string>
-    <string name="faq_reboot_answer">Çaktivizoni optimizimin e baterisë që sistemi të mos mbyllë shërbimin në prapavijë.</string>
-    <string name="help_battery_opt_desc">Çaktivizoni kursimin e baterisë për të siguruar funksionim të pandërprerë 24/7.</string>
+    <string name="help_title">Ndihmë dhe Mbështetje</string>
+    <string name="help_screen_title">❓ PYETJET E BËRA MË SHPESH (FAQ)</string>
+    <string name="help_contact_title">Kontakt dhe mbështetje teknike</string>
+    <string name="help_contact_subtitle">Keni nevojë për ndihmë? Na shkruani në wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Pse kërkohen lejet e administratorit?</string>
+    <string name="faq_admin_answer">Janë të nevojshme për të kapur përpjekjet e pasuksesshme të fjalëkalimit dhe për të kyçur menjëherë pajisjen.</string>
+    <string name="faq_camera_title">❓ Si ndikon në bateri?</string>
+    <string name="faq_camera_answer">Aplikacioni funksionon në sfond me konsum minimal të energjisë pa e harxhuar baterinë.</string>
+    <string name="faq_multi_title">❓ Çfarë ndodh nëse futet fjalëkalim ose model i gabuar?</string>
+    <string name="faq_multi_answer">Aplikacioni regjistron menjëherë gabimin dhe aktivizon protokollet e sigurisë duke dërguar provat.</string>
+    <string name="help_pattern_lock_title">Cilësimet e sigurisë dhe ekranit</string>
+    <string name="help_pattern_lock_desc">🔒   CILËSIMET E SIGURISË DHE EKRANIT</string>
+    <string name="help_revoke_google_title">Aplikacionet e lidhura të Google</string>
+    <string name="help_revoke_google_desc">🌐   APLIKACIONET E LIDHURA TË GOOGLE</string>
+    <string name="btn_google_settings">💳   ABONIMET DHE PAGESAT NË GOOGLE PLAY</string>
+    <string name="faq_reboot_title">❓ A mund të fiket pajisja kur është e kyçur?</string>
+    <string name="faq_reboot_answer">CyberShield parandalon hyrjen e paautorizuar në menynë e fikjes dhe shiritin e njoftimeve kur ekrani është i kyçur.</string>
+    <string name="help_battery_opt_desc">🔋   CILËSIMET E BATERISË (DontKillMyApp)</string>
     <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
     <string name="help_forgot_pass_title">Çfarë të bëj nëse harroj fjalëkalimin?</string>
-    <string name="help_forgot_pass_desc">Përdorni çelësin e rikuperimit ose adresën tuaj të konfirmuar të emailit.</string>
-    <string name="help_delete_data_title">Fshirja e të Dhënave dhe Privatësia</string>
-    <string name="help_delete_data_desc">Të gjitha regjistrimet dhe imazhet ruhen rreptësisht në mënyrë lokale në pajisje.</string>
-    <string name="faq_internet_title">A kërkohet lidhje me internetin?</string>
-    <string name="faq_internet_answer">Jo, mbrojtja kryesore dhe regjistrat lokalë funksionojnë plotësisht pa internet.</string>
-    <string name="faq_ios_title">A ka version për iOS?</string>
-    <string name="faq_ios_answer">Jo, për shkak të kufizimeve të sigurisë në iOS, aplikacioni ofrohet vetëm për Android.</string>
-    <string name="help_contact_title">Kontakti dhe Mbështetja</string>
-    <string name="help_contact_subtitle">Keni nevojë për ndihmë? Na shkruani në: wezdragon.security@gmail.com</string>
-    <string name="faq_contact_title">Kontakti dhe Mbështetja</string>
-    <string name="faq_contact_answer">Keni nevojë për ndihmë? Na shkruani në: wezdragon.security@gmail.com</string>
-    <string name="help_user_id_title">ID-ja e Përdoruesit (User ID)</string>
-    <string name="help_user_id_subtitle">Jepni këtë ID kur kontaktoni mbështetjen teknike.</string>
-    <string name="device_admin_active">AKTIVIZUAR</string>
-    <string name="device_admin_inactive">ÇAKTIVIZUAR</string>
-    <string name="device_admin_desc">Mbrojtje kundër vjedhjes dhe komanda sigurie në distancë.</string>
+    <string name="help_forgot_pass_desc">Përdorni çelësin e rikuperimit ose adresën e konfirmuar të email-it.</string>
+    <string name="help_delete_data_title">Fshirja e të dhënave dhe privatësia</string>
+    <string name="help_delete_data_desc">Të gjitha fotot dhe të dhënat mbeten rreptësisht lokale në pajisjen tuaj.</string>
+    <string name="faq_internet_title">A kërkohet lidhje interneti?</string>
+    <string name="faq_internet_answer">Jo, mbrojtja bazë dhe regjistrat e ngjarjeve punojnë plotësisht offline.</string>
+    <string name="faq_ios_title">❓ A ka version për iOS?</string>
+    <string name="faq_ios_answer">CyberShield është ndërtuar posaçërisht për Android për të shfrytëzuar të drejtat e nivelit të lartë të sistemit.</string>
+    <string name="faq_contact_title">✉️   KONTAKT DHE MBËSHTETJE TEKNIKE</string>
+    <string name="faq_contact_answer">Keni nevojë për ndihmë? Shkruani në: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   KOPJO ID E PËRDORUESIT (Billing ID)</string>
+    <string name="help_user_id_subtitle">Jepni këtë identifikues kur komunikoni me shërbimin e mbështetjes.</string>
+    <string name="err_no_email_app">Nuk u gjet asnjë aplikacion emaili</string>
+    <string name="err_no_browser_app">Nuk u gjet asnjë shfletues</string>
+    <string name="toast_billing_copied">ID e faturimit u kopjua!</string>
+    <string name="email_uninstall_subject">Koment mbi çinstalimin e CyberShield</string>
+    <string name="email_uninstall_body_intro">Arsyet e çinstalimit nga përdoruesi:</string>
+    <string name="email_support_subject">Mbështetje për CyberShield [%1$s]</string>
+    <string name="website_label">Faqja e internetit</string>
+    <string name="faq_uninstall_title">❓ Si ta çinstaloj aplikacionin në mënyrë të sigurt?</string>
+    <string name="faq_uninstall_answer">Para fshirjes, duhet të çaktivizoni lejet e administratorit nga cilësimet e aplikacionit.</string>
 </resources>

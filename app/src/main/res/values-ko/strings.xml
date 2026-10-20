@@ -11,127 +11,127 @@
     <string name="toast_saved">저장되었습니다</string>
     <string name="copied_to_clipboard">클립보드에 복사되었습니다</string>
     <string name="share_via">공유 방법</string>
-    <string name="share_text">CyberShield로 기기를 보호하세요: https://play.google.com/store/apps/details?id=%1$s</string>
-    <string name="share_text_prefix">CyberShield로 기기 보호: </string>
-    <string name="msg_device_monitored">기기가 안전하게 감시 및 보호 중입니다!</string>
+    <string name="share_text">CyberShield로 기기를 안전하게 보호하세요: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">CyberShield로 기기를 안전하게 보호하세요: </string>
+    <string name="msg_device_monitored">기기가 감시 중입니다!</string>
 
-    <!-- Device Admin Receiver -->
+    <!-- Device Admin Receiver & Dialogs -->
     <string name="device_admin_label">CyberShield 관리자</string>
-    <string name="device_admin_description">잠금 해제 실패 시도를 감지하기 위해 관리자 권한을 활성화합니다.</string>
+    <string name="device_admin_description">잠금 해제 실패 시도를 감지하기 위해 기기 관리자 권한을 활성화합니다.</string>
     <string name="device_admin_active">활성화됨</string>
     <string name="device_admin_inactive">비활성화됨</string>
-    <string name="device_admin_desc">도난 방지 및 원격 보안 명령 기능.</string>
-    <string name="dialog_admin_enabled_msg">활성화가 완료되었습니다. 시스템이 무단 접근 시도로부터 완전히 보호됩니다.\n\n나중에 CyberShield를 삭제하려면 먼저 이 권한을 비활성화해야 합니다.</string>
+    <string name="device_admin_desc">도난 방지 및 원격 보안 명령 기능입니다.</string>
+    <string name="dialog_admin_enabled_msg">활성화가 완료되었습니다. 이제 시스템이 무단 시도로부터 완전히 보호됩니다.\n\n나중에 CyberShield를 제거하려면 먼저 관리자 권한을 비활성화해야 합니다.</string>
 
     <!-- Status Fragment -->
     <string name="status_enabled">활성화됨</string>
     <string name="status_disabled">비활성화됨</string>
     <string name="btn_help">도움말</string>
     <string name="btn_uninstall_app">CyberShield 제거</string>
-    <string name="admin_explanation">철저한 보안을 위해 기기 관리자 권한이 필요합니다.</string>
+    <string name="admin_explanation">보호 기능을 사용하려면 기기 관리자 권한이 필요합니다.</string>
     <string name="admin_disable_warning">관리자 권한을 비활성화하면 보호 기능이 중단됩니다.</string>
 
     <!-- Logs Fragment -->
-    <string name="empty_logs_state">이벤트 로그가 없습니다</string>
+    <string name="empty_logs_state">이벤트 로그를 찾을 수 없습니다</string>
     <string name="logs_show_toggle">로그 표시</string>
-    <string name="column_single">1열</string>
-    <string name="columns_multiple">%d열</string>
-    <string name="title_layout_selection">화면 레이아웃</string>
+    <string name="column_single">1개 열</string>
+    <string name="columns_multiple">%d개 열</string>
+    <string name="title_layout_selection">표시 레이아웃</string>
 
-    <!-- Uninstall Dialog & Feedback -->
-    <string name="uninstall_title">아쉽습니다 🥺</string>
-    <string name="uninstall_subtitle">제거하려는 이유를 알려주시겠어요?</string>
-    <string name="uninstall_reason_prompt">왜 CyberShield 보호를 삭제하시나요?</string>
-    <string name="uninstall_feedback_prompt">디지털 보안을 어떻게 개선하면 좋을지 의견을 들려주세요:</string>
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">정말 아쉽습니다 🥺</string>
+    <string name="uninstall_subtitle">앱을 제거하려는 이유를 알려주세요:</string>
+    <string name="uninstall_reason_prompt">CyberShield 보호를 제거하려는 이유는 무엇인가요?</string>
+    <string name="uninstall_feedback_prompt">디지털 보안을 개선할 수 있도록 의견을 들려주세요:</string>
     <string name="uninstall_reason_1">더 이상 필요하지 않음</string>
-    <string name="uninstall_reason_2">PRO 버전 가격이 너무 비쌈</string>
+    <string name="uninstall_reason_2">PRO 버전이 너무 비쌈</string>
     <string name="uninstall_reason_3">광고가 너무 많음</string>
-    <string name="uninstall_reason_4">정상적으로 작동하지 않음</string>
+    <string name="uninstall_reason_4">제대로 작동하지 않음</string>
     <string name="uninstall_reason_5">기타 사유</string>
-    
-    <string name="uninstall_reason_not_needed">더 이상 필요하지 않음</string>
-    <string name="uninstall_reason_expensive">PRO 버전 가격이 너무 비쌈</string>
-    <string name="uninstall_reason_ads">광고가 너무 많음</string>
-    <string name="uninstall_reason_not_working">정상적으로 작동하지 않음</string>
-    <string name="uninstall_reason_other">기타 사유</string>
-    <string name="uninstall_support_note">도움이 필요하신가요? 이메일 문의: wezdragon.security@gmail.com</string>
 
-    <string name="uninstall_reason_device_use">기기 사용 빈도가 낮음 📱</string>
-    <string name="uninstall_reason_alt_method">다른 보안 방법 선호 🔐</string>
+    <string name="uninstall_reason_not_needed">더 이상 필요하지 않음</string>
+    <string name="uninstall_reason_expensive">PRO 버전이 너무 비쌈</string>
+    <string name="uninstall_reason_ads">광고가 너무 많음</string>
+    <string name="uninstall_reason_not_working">제대로 작동하지 않음</string>
+    <string name="uninstall_reason_other">기타 사유</string>
+    <string name="uninstall_support_note">도움이 필요하신가요? 문의: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">기기 사용 빈도 낮음 📱</string>
+    <string name="uninstall_reason_alt_method">다른 보안 방식 선호 🔐</string>
     <string name="uninstall_reason_incompatibility">시스템 설정과의 비호환성</string>
-    <string name="uninstall_reason_needs_changed">필요한 보안 요구사항 변경 🔄</string>
+    <string name="uninstall_reason_needs_changed">보안 요구사항 변경 🔄</string>
     <string name="uninstall_reason_other_custom">기타 사유 📝</string>
-    <string name="uninstall_feedback_hint">자유롭게 의견을 남겨주세요…</string>
-    <string name="uninstall_hint_write_reason">여기에 이유를 입력하세요…</string>
+    <string name="uninstall_feedback_hint">의견을 남겨주세요…</string>
+    <string name="uninstall_hint_write_reason">사유를 여기에 입력하세요…</string>
     <string name="uninstall_support_info">도움이 필요하신가요? 문의: wezdragon.security@gmail.com</string>
     <string name="uninstall_thanks">CyberShield를 이용해 주셔서 감사합니다.</string>
-    <string name="uninstall_keep_grinding">항상 안전한 날들 되세요! Keep grinding. 🥊</string>
+    <string name="uninstall_keep_grinding">늘 응원하겠습니다! Keep grinding. 🥊</string>
     <string name="uninstall_btn_cancel">취소</string>
-    <string name="uninstall_btn_confirm">제거</string>
-    <string name="uninstall_footer_note">떠나시게 되어 아쉽습니다. 회원님의 디지털 세상을 지킬 수 있어 영광이었습니다. 안전하게 지내세요, WeZdRaGoN. 😎🛡️</string>
+    <string name="uninstall_btn_confirm">제거하기</string>
+    <string name="uninstall_footer_note">떠나신다니 아쉽습니다. 디지털 보안을 책임질 수 있어 영광이었습니다. 늘 안전하세요, WeZdRaGoN. 😎🛡️</string>
 
     <!-- Settings: Triggers -->
-    <string name="title_section_triggers">트리거 및 감지</string>
-    <string name="title_failed_attempts">잠금 해제 실패 횟수 한도</string>
+    <string name="title_section_triggers">트리거</string>
+    <string name="title_failed_attempts">실패 시도 임계값</string>
     <string name="title_break_in">침입 감지</string>
-    <string name="desc_break_in">시도 실패 후 정상 해제 시 수행할 동작</string>
+    <string name="desc_break_in">실패 시도 후 잠금 해제 시 대응 조치 실행</string>
     <string name="title_experimental">실험실 기능</string>
-    <string name="desc_experimental">잠금 화면에서 전원 메뉴 및 알림창 확장 차단</string>
+    <string name="desc_experimental">전원 메뉴 및 알림창 제어 차단</string>
 
     <!-- Settings: Data Capture -->
     <string name="title_section_capture">데이터 수집</string>
     <string name="title_camera_select">카메라 선택</string>
-    <string name="camera_front">전면 (셀피)</string>
+    <string name="camera_front">전면 (셀카)</string>
     <string name="camera_back">후면</string>
-    <string name="camera_both">전면 및 후면 모두</string>
-    <string name="title_record_video">짧은 영상 녹화</string>
-    <string name="desc_record_video">사진 대신 소리가 포함된 짧은 동영상 녹화</string>
+    <string name="camera_both">전/후면 모두</string>
+    <string name="title_record_video">짧은 동영상 녹화</string>
+    <string name="desc_record_video">사진 대신 음성이 포함된 짧은 영상 클립 녹화</string>
     <string name="title_gps_tracking">GPS 좌표</string>
-    <string name="desc_gps_tracking">FusedLocationProvider 기반 정확한 위치 정보</string>
+    <string name="desc_gps_tracking">FusedLocationProvider를 통한 정밀 위치 추적</string>
 
     <!-- Settings: Data Delivery -->
     <string name="title_section_delivery">데이터 전송</string>
     <string name="title_email_delivery">이메일 알림</string>
-    <string name="desc_email_delivery">SMTP를 통해 사진 및 위치 좌표 전송</string>
-    <string name="title_recipient_email">수신자 이메일</string>
-    <string name="title_telegram_bot">Telegram 봇</string>
-    <string name="desc_telegram_bot">Bot API를 이용한 파일 및 비디오 실시간 전송</string>
-    <string name="title_gdrive">Google Drive 백업</string>
-    <string name="desc_gdrive">클라우드에 증거 파일 자동 업로드</string>
-    <string name="title_sms_delivery">긴급 SMS (오프라인)</string>
-    <string name="desc_sms_delivery">인터넷 연결이 없을 때 비상 좌표 발송</string>
-    <string name="title_sim_alert">SIM 카드 교체/제거 알림</string>
-    <string name="desc_sim_alert">새 SIM에서 SMS 발송 및 Telegram 경보 작동</string>
+    <string name="desc_email_delivery">SMTP를 통해 사진 및 위치 전송</string>
+    <string name="title_recipient_email">수신 이메일</string>
+    <string name="title_telegram_bot">텔레그램 봇</string>
+    <string name="desc_telegram_bot">Bot API를 통해 사진 및 영상 증거 즉시 전송</string>
+    <string name="title_gdrive">Google 드라이브 백업</string>
+    <string name="desc_gdrive">증거 데이터를 클라우드로 자동 업로드</string>
+    <string name="title_sms_delivery">비상 SMS (오프라인)</string>
+    <string name="desc_sms_delivery">인터넷 연결 없이 위치 좌표 전송</string>
+    <string name="title_sim_alert">SIM 카드 교체 알림</string>
+    <string name="desc_sim_alert">새 SIM에서 SMS 발송 및 텔레그램 알림 전송</string>
     <string name="title_emergency_1">비상 연락처 1</string>
     <string name="title_emergency_2">비상 연락처 2</string>
 
     <!-- Settings: Device Response -->
-    <string name="title_section_response">기기 대응</string>
+    <string name="title_section_response">기기 응답</string>
     <string name="title_alarm_sound">경보음</string>
-    <string name="desc_alarm_sound">침입 감지 시 최대 볼륨으로 사이렌 재생</string>
+    <string name="desc_alarm_sound">침입 감지 시 최대 볼륨으로 사이렌 작동</string>
     <string name="title_fake_home">가짜 홈 화면</string>
-    <string name="desc_fake_home">침입자를 혼란스럽게 만들기 위한 가짜 화면 표시</string>
+    <string name="desc_fake_home">침입자를 속이기 위한 위장 화면 표시</string>
 
     <!-- Settings: App Security -->
     <string name="title_section_security">앱 보안</string>
     <string name="title_lock_type">잠금 방식</string>
     <string name="title_biometrics">생체 인식 잠금 해제</string>
-    <string name="desc_biometrics">지문 센서를 통한 간편 잠금 해제</string>
+    <string name="desc_biometrics">지문 인식을 통한 빠른 잠금 해제</string>
     <string name="title_stealth">스텔스 모드</string>
-    <string name="desc_stealth">앱 목록에서 앱 아이콘 숨기기</string>
+    <string name="desc_stealth">앱 목록에서 아이콘 숨기기</string>
     <string name="title_stealth_mode">스텔스 모드</string>
-    <string name="desc_stealth_mode">앱 목록에서 앱 아이콘 숨기기</string>
+    <string name="desc_stealth_mode">앱 목록에서 아이콘 숨기기</string>
 
     <!-- Settings: System & Misc -->
     <string name="title_section_system">시스템 및 기타</string>
     <string name="title_language">앱 언어</string>
     <string name="title_app_language">앱 언어</string>
-    <string name="title_user_guide">사용자 가이드 &amp; FAQ</string>
-    <string name="desc_user_guide">사용 방법, 권한 설정 및 문제 해결</string>
-    <string name="title_help_guide">사용자 가이드 &amp; FAQ</string>
-    <string name="desc_help_guide">사용 방법, 권한 설정 및 문제 해결</string>
+    <string name="title_user_guide">사용자 가이드 및 FAQ</string>
+    <string name="desc_user_guide">사용 설명, 권한 및 문제 해결 방법</string>
+    <string name="title_help_guide">사용자 가이드 및 FAQ</string>
+    <string name="desc_help_guide">사용 설명, 권한 및 문제 해결 방법</string>
     <string name="title_uninstall">CyberShield 제거</string>
-    <string name="desc_uninstall">관리자 권한 해제 후 앱 완전 삭제</string>
+    <string name="desc_uninstall">관리자 권한을 해제하고 앱 삭제</string>
     <string name="uninstall_prompt">제거 전에 기기 관리자 권한이 비활성화됩니다. 계속하시겠습니까?</string>
 
     <!-- About Activity -->
@@ -139,70 +139,70 @@
     <string name="about_rate_app">앱 평가하기</string>
     <string name="about_share_app">앱 공유하기</string>
     <string name="about_terms">이용약관</string>
-    <string name="about_privacy_policy">개인정보처리방침</string>
+    <string name="about_privacy_policy">개인정보 처리방침</string>
     <string name="about_open_source">오픈소스 라이선스</string>
     <string name="btn_about_rate">★   앱 평가하기</string>
     <string name="btn_about_share">🔗   앱 공유하기</string>
     <string name="btn_about_website">🌐   웹사이트 방문</string>
     <string name="btn_about_terms">📄   이용약관</string>
-    <string name="btn_about_privacy">🛡️   개인정보처리방침</string>
+    <string name="btn_about_privacy">🛡️   개인정보 처리방침</string>
     <string name="btn_about_open_source">📦   오픈소스 라이브러리</string>
 
     <!-- Experimental Activity -->
     <string name="exp_toolbar_back">뒤로</string>
     <string name="exp_toolbar_title">실험실 기능</string>
     <string name="exp_warning_title">주의</string>
-    <string name="exp_warning_desc">이 기능들은 접근성(Accessibility) 권한이 필요할 수 있습니다.</string>
+    <string name="exp_warning_desc">이러한 기능은 특수 접근성 권한이 필요할 수 있습니다.</string>
     <string name="exp_block_power_title">전원 메뉴 차단</string>
-    <string name="exp_block_power_desc">잠금 화면에서 기기 전원 끄기 방지</string>
-    <string name="exp_block_qs_title">빠른 설정 차단</string>
-    <string name="exp_block_qs_desc">상단 알림창 및 빠른 토글 설정 접근 차단</string>
-    <string name="msg_protection_disabled">보호 기능이 비활성화되었습니다</string>
-    <string name="msg_blocking_disabled">차단 기능이 비활성화되었습니다</string>
+    <string name="exp_block_power_desc">잠금 화면에서 전원 끄기 방지</string>
+    <string name="exp_block_qs_title">빠른 설정창 차단</string>
+    <string name="exp_block_qs_desc">상단 알림창 끌어내리기 방지</string>
+    <string name="msg_protection_disabled">보호 기능 비활성화됨</string>
+    <string name="msg_blocking_disabled">차단 기능 비활성화됨</string>
     <string name="msg_auth_failed">인증 실패</string>
     <string name="dialog_accessibility_title">접근성 권한 필요</string>
-    <string name="dialog_accessibility_desc">기기 설정에서 CyberShield 접근성 서비스를 켜주세요.</string>
-    <string name="btn_goto_settings">설정</string>
+    <string name="dialog_accessibility_desc">접근성 설정에서 CyberShield 서비스를 활성화하세요.</string>
+    <string name="btn_goto_settings">설정으로 이동</string>
 
     <!-- Help Activity -->
     <string name="help_title">도움말 및 지원</string>
     <string name="help_screen_title">❓ 자주 묻는 질문 (FAQ)</string>
-    <string name="help_contact_title">고객지원 문의</string>
-    <string name="help_contact_subtitle">도움이 필요하시면 wezdragon.security@gmail.com으로 문의하세요</string>
-    <string name="faq_admin_title">❓ 관리자 권한이 왜 필요한가요?</string>
-    <string name="faq_admin_answer">잠금 해제 실패 시도를 감지하고 침입 시 기기를 즉시 보호하고 잠그기 위해 필수적입니다.</string>
-    <string name="faq_camera_title">❓ 배터리 소모는 어떤가요?</string>
-    <string name="faq_camera_answer">초저전력 백그라운드 방식으로 작동하므로 배터리 방전 걱정 없이 보호합니다.</string>
-    <string name="faq_multi_title">❓ 암호나 패턴을 틀리면 어떻게 되나요?</string>
-    <string name="faq_multi_answer">모든 실패 시도를 기록하고 즉시 보안 프로토콜을 가동하여 증거를 전송합니다.</string>
+    <string name="help_contact_title">문의 및 기술 지원</string>
+    <string name="help_contact_subtitle">도움이 필요하신가요? wezdragon.security@gmail.com으로 문의하세요</string>
+    <string name="faq_admin_title">❓ 기기 관리자 권한이 왜 필요한가요?</string>
+    <string name="faq_admin_answer">잠금 해제 실패를 감지하고 기기를 즉시 잠그기 위해 필수적입니다.</string>
+    <string name="faq_camera_title">❓ 배터리 소모량은 어떤가요?</string>
+    <string name="faq_camera_answer">백그라운드에서 최소 전력으로 작동하므로 배터리를 거의 소모하지 않습니다.</string>
+    <string name="faq_multi_title">❓ 잘못된 PIN 또는 패턴을 입력하면 어떻게 되나요?</string>
+    <string name="faq_multi_answer">앱이 즉시 위반 사항을 기록하고 설정된 프로토콜에 따라 증거를 전송합니다.</string>
     <string name="help_pattern_lock_title">보안 및 화면 설정</string>
     <string name="help_pattern_lock_desc">🔒   보안 및 화면 설정</string>
     <string name="help_revoke_google_title">연결된 Google 앱</string>
-    <string name="help_revoke_google_desc">🌐   연결된 Google 앱</string>
-    <string name="btn_google_settings">💳   Google Play 구독 관리</string>
-    <string name="faq_reboot_title">❓ 잠금 상태에서 기기를 끌 수 있나요?</string>
-    <string name="faq_reboot_answer">CyberShield는 잠금 화면 중 전원 메뉴와 알림 바 접근을 차단합니다.</string>
+    <string name="help_revoke_google_desc">🌐   연결된 GOOGLE 앱</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY 구독 및 결제</string>
+    <string name="faq_reboot_title">❓ 기기가 잠긴 상태에서 전원을 끌 수 있나요?</string>
+    <string name="faq_reboot_answer">CyberShield는 잠금 상태에서 전원 메뉴 및 알림창에 무단으로 접근하는 것을 차단합니다.</string>
     <string name="help_battery_opt_desc">🔋   배터리 최적화 설정 (DontKillMyApp)</string>
     <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
-    <string name="help_forgot_pass_title">비밀번호를 잊어버린 경우</string>
-    <string name="help_forgot_pass_desc">복구 코드나 등록된 확인 이메일을 사용하여 잠금을 해제하세요.</string>
+    <string name="help_forgot_pass_title">비밀번호를 잊어버린 경우 어떻게 하나요?</string>
+    <string name="help_forgot_pass_desc">복구 키 또는 등록된 인증 이메일을 사용하세요.</string>
     <string name="help_delete_data_title">데이터 삭제 및 개인정보 보호</string>
-    <string name="help_delete_data_desc">모든 로그 및 캡처 데이터는 기기 로컬에만 안전하게 보관됩니다.</string>
+    <string name="help_delete_data_desc">촬영된 모든 사진과 로그는 기기의 내부 저장소에만 안전하게 보관됩니다.</string>
     <string name="faq_internet_title">인터넷 연결이 필수인가요?</string>
-    <string name="faq_internet_answer">아닙니다, 기본 감지 및 침입자 로그 기록은 완전 오프라인에서도 작동합니다.</string>
-    <string name="faq_ios_title">❓ iOS용 앱도 있나요?</string>
-    <string name="faq_ios_answer">Android 시스템 심층 보안 기능을 활용하기 위해 Android 전용으로 제작되었습니다.</string>
-    <string name="faq_contact_title">✉️   고객지원팀 연락</string>
-    <string name="faq_contact_answer">도움이 필요하시면 wezdragon.security@gmail.com으로 언제든 이메일을 보내주세요.</string>
+    <string name="faq_internet_answer">아닙니다, 기본 침입 감지 및 이벤트 로그 저장은 완전 오프라인으로 작동합니다.</string>
+    <string name="faq_ios_title">❓ iOS 버전도 있나요?</string>
+    <string name="faq_ios_answer">Android의 심층 시스템 권한을 활용하도록 설계되어 Android 전용으로만 제공됩니다.</string>
+    <string name="faq_contact_title">✉️   문의 및 기술 지원</string>
+    <string name="faq_contact_answer">지원이 필요하신가요? wezdragon.security@gmail.com으로 연락주세요.</string>
     <string name="help_user_id_title">📋   사용자 ID 복사 (Billing ID)</string>
-    <string name="help_user_id_subtitle">기술 지원 문의 시 이 고유 식별 번호를 알려주세요.</string>
+    <string name="help_user_id_subtitle">지원팀에 문의하실 때 이 식별 코드를 제공해 주세요.</string>
     <string name="err_no_email_app">이메일 앱을 찾을 수 없습니다</string>
     <string name="err_no_browser_app">웹 브라우저를 찾을 수 없습니다</string>
-    <string name="toast_billing_copied">결제 ID가 복사되었습니다!</string>
-    <string name="email_uninstall_subject">CyberShield 피드백 - 앱 제거</string>
+    <string name="toast_billing_copied">청구 ID가 복사되었습니다!</string>
+    <string name="email_uninstall_subject">CyberShield 제거 관련 피드백</string>
     <string name="email_uninstall_body_intro">사용자가 선택한 제거 사유:</string>
-    <string name="email_support_subject">CyberShield 지원 문의 [%1$s]</string>
+    <string name="email_support_subject">CyberShield 지원 요청 [%1$s]</string>
     <string name="website_label">웹사이트</string>
-    <string name="faq_uninstall_title">❓ 안전하게 제거하는 방법은?</string>
-    <string name="faq_uninstall_answer">앱 내 설정 화면에서 기기 관리자 권한을 먼저 비활성화한 뒤 정상 제거할 수 있습니다.</string>
+    <string name="faq_uninstall_title">❓ 앱을 안전하게 제거하는 방법은?</string>
+    <string name="faq_uninstall_answer">앱을 삭제하기 전에 설정에서 기기 관리자 권한을 먼저 비활성화해야 합니다.</string>
 </resources>

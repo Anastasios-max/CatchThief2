@@ -8,20 +8,20 @@
     <string name="btn_copy">कॉपी करें</string>
     <string name="btn_clear_logs">साफ़ करें</string>
     <string name="not_set">सेट नहीं है</string>
-    <string name="toast_saved">सहेज लिया गया</string>
+    <string name="toast_saved">सहेजा गया</string>
     <string name="copied_to_clipboard">क्लिपबोर्ड पर कॉपी किया गया</string>
-    <string name="share_via">इसके माध्यम से साझा करें</string>
-    <string name="share_text">CyberShield के साथ अपने डिवाइस को सुरक्षित करें: https://play.google.com/store/apps/details?id=%1$s</string>
-    <string name="share_text_prefix">CyberShield के साथ अपने डिवाइस को सुरक्षित करें: </string>
-    <string name="msg_device_monitored">डिवाइस सुरक्षित और निगरानी में है!</string>
+    <string name="share_via">इसके माध्यम से शेयर करें</string>
+    <string name="share_text">CyberShield से अपने डिवाइस को सुरक्षित रखें: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">CyberShield से अपने डिवाइस को सुरक्षित रखें: </string>
+    <string name="msg_device_monitored">डिवाइस निगरानी में है!</string>
 
-    <!-- Device Admin Receiver -->
-    <string name="device_admin_label">CyberShield व्यवस्थापक</string>
-    <string name="device_admin_description">असफल अनलॉक प्रयासों का पता लगाने के लिए व्यवस्थापक अनुमति सक्षम करें।</string>
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">CyberShield एडमिन</string>
+    <string name="device_admin_description">विफल अनलॉक प्रयासों का पता लगाने के लिए डिवाइस व्यवस्थापक अनुमतियां सक्रिय करें।</string>
     <string name="device_admin_active">सक्रिय</string>
     <string name="device_admin_inactive">निष्क्रिय</string>
     <string name="device_admin_desc">चोरी से सुरक्षा और रिमोट सुरक्षा कमांड।</string>
-    <string name="dialog_admin_enabled_msg">सक्रियण पूर्ण हुआ। आपका सिस्टम अब अनधिकृत प्रयासों से पूरी तरह सुरक्षित है।\n\nयदि आप बाद में CyberShield को अनइंस्टॉल करना चाहते हैं, तो पहले इसे निष्क्रिय करना होगा।</string>
+    <string name="dialog_admin_enabled_msg">सक्रियण पूरा हुआ। आपका सिस्टम अब अनधिकृत प्रयासों से पूरी तरह सुरक्षित है।\n\nयदि आप बाद में CyberShield को अनइंस्टॉल करना चाहते हैं, तो पहले व्यवस्थापक अनुमति को निष्क्रिय करना होगा।</string>
 
     <!-- Status Fragment -->
     <string name="status_enabled">सक्रिय</string>
@@ -29,7 +29,7 @@
     <string name="btn_help">सहायता</string>
     <string name="btn_uninstall_app">CyberShield अनइंस्टॉल करें</string>
     <string name="admin_explanation">सुरक्षा के लिए डिवाइस व्यवस्थापक अनुमति आवश्यक है।</string>
-    <string name="admin_disable_warning">व्यवस्थापक अनुमति अक्षम करने से सुरक्षा निलंबित हो जाएगी।</string>
+    <string name="admin_disable_warning">व्यवस्थापक अनुमति निष्क्रिय करने पर सुरक्षा निलंबित हो जाएगी।</string>
 
     <!-- Logs Fragment -->
     <string name="empty_logs_state">कोई ईवेंट लॉग नहीं मिला</string>
@@ -38,171 +38,171 @@
     <string name="columns_multiple">%d कॉलम</string>
     <string name="title_layout_selection">प्रदर्शन लेआउट</string>
 
-    <!-- Uninstall Dialog & Feedback -->
-    <string name="uninstall_title">ओह, ठीक है 🥺</string>
-    <string name="uninstall_subtitle">आप अनइंस्टॉल क्यों करना चाहते हैं?</string>
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">हमें खेद है 🥺</string>
+    <string name="uninstall_subtitle">आप ऐप को अनइंस्टॉल क्यों करना चाहते हैं?</string>
     <string name="uninstall_reason_prompt">आप CyberShield सुरक्षा क्यों हटाना चाहते हैं?</string>
-    <string name="uninstall_feedback_prompt">हमें बताएं कि हम आपकी डिजिटल सुरक्षा को कैसे बेहतर बना सकते हैं:</string>
+    <string name="uninstall_feedback_prompt">हमें बताएं कि हम आपकी डिजिटल दुनिया की सुरक्षा को कैसे बेहतर बना सकते हैं:</string>
     <string name="uninstall_reason_1">मुझे अब इसकी आवश्यकता नहीं है</string>
     <string name="uninstall_reason_2">PRO संस्करण बहुत महंगा है</string>
-    <string name="uninstall_reason_3">बहुत सारे विज्ञापन हैं</string>
+    <string name="uninstall_reason_3">बहुत अधिक विज्ञापन हैं</string>
     <string name="uninstall_reason_4">ठीक से काम नहीं कर रहा है</string>
     <string name="uninstall_reason_5">अन्य कारण</string>
-    
+
     <string name="uninstall_reason_not_needed">मुझे अब इसकी आवश्यकता नहीं है</string>
     <string name="uninstall_reason_expensive">PRO संस्करण बहुत महंगा है</string>
-    <string name="uninstall_reason_ads">बहुत सारे विज्ञापन हैं</string>
+    <string name="uninstall_reason_ads">बहुत अधिक विज्ञापन हैं</string>
     <string name="uninstall_reason_not_working">ठीक से काम नहीं कर रहा है</string>
     <string name="uninstall_reason_other">अन्य कारण</string>
-    <string name="uninstall_support_note">क्या आपको सहायता चाहिए? हमें लिखें: wezdragon.security@gmail.com</string>
+    <string name="uninstall_support_note">मदद चाहिए? हमें लिखें: wezdragon.security@gmail.com</string>
 
     <string name="uninstall_reason_device_use">डिवाइस का सीमित उपयोग 📱</string>
-    <string name="uninstall_reason_alt_method">वैकल्पिक सुरक्षा विधि पसंद है 🔐</string>
+    <string name="uninstall_reason_alt_method">वैकल्पिक सुरक्षा पद्धति पसंद है 🔐</string>
     <string name="uninstall_reason_incompatibility">सिस्टम सेटिंग्स के साथ असंगति</string>
-    <string name="uninstall_reason_needs_changed">मेरी सुरक्षा ज़रूरतें बदल गई हैं 🔄</string>
+    <string name="uninstall_reason_needs_changed">मेरी सुरक्षा आवश्यकताएं बदल गई हैं 🔄</string>
     <string name="uninstall_reason_other_custom">अन्य कारण 📝</string>
-    <string name="uninstall_feedback_hint">कृपया अपनी राय साझा करें…</string>
-    <string name="uninstall_hint_write_reason">यहाँ कारण लिखें…</string>
-    <string name="uninstall_support_info">क्या आपको सहायता चाहिए? हमें लिखें: wezdragon.security@gmail.com</string>
-    <string name="uninstall_thanks">CyberShield आज़माने के लिए धन्यवाद।</string>
+    <string name="uninstall_feedback_hint">अपनी प्रतिक्रिया दर्ज करें…</string>
+    <string name="uninstall_hint_write_reason">अपना कारण यहां लिखें…</string>
+    <string name="uninstall_support_info">मदद चाहिए? हमें लिखें: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">CyberShield को आजमाने के लिए धन्यवाद।</string>
     <string name="uninstall_keep_grinding">शुभकामनाएं! Keep grinding. 🥊</string>
     <string name="uninstall_btn_cancel">रद्द करें</string>
     <string name="uninstall_btn_confirm">अनइंस्टॉल करें</string>
-    <string name="uninstall_footer_note">हमें आपके जाने का दुख है। आपकी डिजिटल दुनिया को सुरक्षित रखना हमारे लिए सम्मान की बात थी। सुरक्षित रहें, WeZdRaGoN. 😎🛡️</string>
+    <string name="uninstall_footer_note">हमें आपको अलविदा कहते हुए दुख हो रहा है। आपके डिजिटल संसार की रक्षा करना हमारा सम्मान था। सुरक्षित रहें, WeZdRaGoN। 😎🛡️</string>
 
     <!-- Settings: Triggers -->
     <string name="title_section_triggers">ट्रिगर्स</string>
-    <string name="title_failed_attempts">असफल प्रयासों की सीमा</string>
-    <string name="title_break_in">सेंधमारी का पता लगाना</string>
-    <string name="desc_break_in">गलत प्रयासों के बाद अनलॉक होने पर त्वरित कार्रवाई</string>
+    <string name="title_failed_attempts">विफल प्रयासों की सीमा</string>
+    <string name="title_break_in">घुसपैठ की पहचान</string>
+    <string name="desc_break_in">विफल प्रयासों के बाद अनलॉक होने पर कार्रवाई करें</string>
     <string name="title_experimental">प्रायोगिक सुविधाएं</string>
-    <string name="desc_experimental">लॉक स्क्रीन पर पावर मेन्यू और नोटिफिकेशन शेड को ब्लॉक करें</string>
+    <string name="desc_experimental">पावर मेनू और नोटिफिकेशन बार को ब्लॉक करना</string>
 
     <!-- Settings: Data Capture -->
     <string name="title_section_capture">डेटा कैप्चर</string>
     <string name="title_camera_select">कैमरा चयन</string>
-    <string name="camera_front">फ्रंट (सेल्फी)</string>
-    <string name="camera_back">रियर (पिछला)</string>
-    <string name="camera_both">दोनों कैमरे</string>
+    <string name="camera_front">आगे (सेल्फी)</string>
+    <string name="camera_back">पीछे</string>
+    <string name="camera_both">दोनों</string>
     <string name="title_record_video">छोटा वीडियो रिकॉर्ड करें</string>
-    <string name="desc_record_video">केवल फ़ोटो के बजाय ध्वनि के साथ कुछ सेकंड का वीडियो रिकॉर्ड करें</string>
+    <string name="desc_record_video">फोटो के बजाय ऑडियो के साथ वीडियो क्लिप रिकॉर्ड करें</string>
     <string name="title_gps_tracking">GPS निर्देशांक</string>
     <string name="desc_gps_tracking">FusedLocationProvider के माध्यम से सटीक स्थान</string>
 
     <!-- Settings: Data Delivery -->
     <string name="title_section_delivery">डेटा डिलीवरी</string>
-    <string name="title_email_delivery">ईमेल सूचना</string>
-    <string name="desc_email_delivery">SMTP के माध्यम से फ़ोटो और स्थान भेजें</string>
+    <string name="title_email_delivery">ईमेल अलर्ट</string>
+    <string name="desc_email_delivery">SMTP के माध्यम से फोटो और स्थान भेजें</string>
     <string name="title_recipient_email">प्राप्तकर्ता ईमेल</string>
-    <string name="title_telegram_bot">Telegram Bot</string>
-    <string name="desc_telegram_bot">Bot API के माध्यम से तुरंत फ़ाइलें और वीडियो प्राप्त करें</string>
-    <string name="title_gdrive">Google Drive बैकअप</string>
-    <string name="desc_gdrive">क्लाउड पर साक्ष्य का स्वचालित अपलोड</string>
+    <string name="title_telegram_bot">टेलीग्राम बॉट</string>
+    <string name="desc_telegram_bot">Bot API से सबूत तुरंत भेजें</string>
+    <string name="title_gdrive">गूगल ड्राइव बैकअप</string>
+    <string name="desc_gdrive">सबूतों को क्लाउड पर ऑटो-अपलोड करें</string>
     <string name="title_sms_delivery">आपातकालीन SMS (ऑफ़लाइन)</string>
-    <string name="desc_sms_delivery">इंटरनेट न होने पर निर्देशांक भेजें</string>
-    <string name="title_sim_alert">SIM परिवर्तन/हटाने का अलर्ट</string>
-    <string name="desc_sim_alert">नई SIM से SMS और Telegram अलार्म भेजें</string>
+    <string name="desc_sms_delivery">बिना इंटरनेट के स्थान के निर्देशांक भेजें</string>
+    <string name="title_sim_alert">सिम कार्ड बदलने का अलर्ट</string>
+    <string name="desc_sim_alert">नए सिम से SMS और टेलीग्राम सूचना भेजें</string>
     <string name="title_emergency_1">आपातकालीन नंबर 1</string>
     <string name="title_emergency_2">आपातकालीन नंबर 2</string>
 
     <!-- Settings: Device Response -->
     <string name="title_section_response">डिवाइस प्रतिक्रिया</string>
     <string name="title_alarm_sound">ध्वनि अलार्म</string>
-    <string name="desc_alarm_sound">सेंधमारी होने पर अधिकतम आवाज़ में सायरन बजाएं</string>
-    <string name="title_fake_home">फ़ेक होम स्क्रीन</string>
-    <string name="desc_fake_home">घुसपैठिए को भ्रमित करने के लिए नकली स्क्रीन दिखाएं</string>
+    <string name="desc_alarm_sound">घुसपैठ पर अधिकतम आवाज़ में सायरन बजाएं</string>
+    <string name="title_fake_home">नकली होम स्क्रीन</string>
+    <string name="desc_fake_home">घुसपैठिए को भ्रमित करने के लिए फर्जी स्क्रीन दिखाएं</string>
 
     <!-- Settings: App Security -->
     <string name="title_section_security">ऐप सुरक्षा</string>
     <string name="title_lock_type">लॉक प्रकार</string>
     <string name="title_biometrics">बायोमेट्रिक अनलॉक</string>
-    <string name="desc_biometrics">फ़िंगरप्रिंट सेंसर से त्वरित अनलॉक</string>
-    <string name="title_stealth">स्टेल्थ मोड</string>
-    <string name="desc_stealth">ऐप ड्रॉअर से ऐप आइकन छिपाएं</string>
-    <string name="title_stealth_mode">स्टेल्थ मोड</string>
-    <string name="desc_stealth_mode">ऐप ड्रॉअर से ऐप आइकन छिपाएं</string>
+    <string name="desc_biometrics">फिंगरप्रिंट से त्वरित अनलॉक</string>
+    <string name="title_stealth">स्टील्थ मोड</string>
+    <string name="desc_stealth">ऐप ड्रॉअर से आइकन छिपाएं</string>
+    <string name="title_stealth_mode">स्टील्थ मोड</string>
+    <string name="desc_stealth_mode">ऐप ड्रॉअर से आइकन छिपाएं</string>
 
     <!-- Settings: System & Misc -->
     <string name="title_section_system">सिस्टम और अन्य</string>
-    <string name="title_language">ऐप भाषा</string>
-    <string name="title_app_language">ऐप भाषा</string>
+    <string name="title_language">ऐप की भाषा</string>
+    <string name="title_app_language">ऐप की भाषा</string>
     <string name="title_user_guide">उपयोगकर्ता गाइड और FAQ</string>
-    <string name="desc_user_guide">उपयोग निर्देश, अनुमतियाँ और समस्या निवारण</string>
+    <string name="desc_user_guide">निर्देश, अनुमतियां और समस्या निवारण</string>
     <string name="title_help_guide">उपयोगकर्ता गाइड और FAQ</string>
-    <string name="desc_help_guide">उपयोग निर्देश, अनुमतियाँ और समस्या निवारण</string>
+    <string name="desc_help_guide">निर्देश, अनुमतियां और समस्या निवारण</string>
     <string name="title_uninstall">CyberShield अनइंस्टॉल करें</string>
-    <string name="desc_uninstall">व्यवस्थापक अधिकार हटाएं और ऐप पूरी तरह हटाएं</string>
-    <string name="uninstall_prompt">अनइंस्टॉल करने से पहले व्यवस्थापक अधिकार निष्क्रिय कर दिए जाएंगे। क्या जारी रखना चाहते हैं?</string>
+    <string name="desc_uninstall">व्यवस्थापक अधिकार रद्द करें और ऐप हटाएं</string>
+    <string name="uninstall_prompt">अनइंस्टॉल करने से पहले व्यवस्थापक अधिकार निष्क्रिय कर दिए जाएंगे। क्या जारी रखें?</string>
 
     <!-- About Activity -->
-    <string name="btn_about">ऐप के बारे में</string>
+    <string name="btn_about">परिचय</string>
     <string name="about_rate_app">ऐप को रेट करें</string>
-    <string name="about_share_app">ऐप साझा करें</string>
+    <string name="about_share_app">ऐप शेयर करें</string>
     <string name="about_terms">उपयोग की शर्तें</string>
     <string name="about_privacy_policy">गोपनीयता नीति</string>
     <string name="about_open_source">ओपन सोर्स लाइसेंस</string>
     <string name="btn_about_rate">★   ऐप को रेट करें</string>
-    <string name="btn_about_share">🔗   ऐप साझा करें</string>
+    <string name="btn_about_share">🔗   ऐप शेयर करें</string>
     <string name="btn_about_website">🌐   वेबसाइट देखें</string>
     <string name="btn_about_terms">📄   उपयोग की शर्तें</string>
     <string name="btn_about_privacy">🛡️   गोपनीयता नीति</string>
-    <string name="btn_about_open_source">📦   ओपन सोर्स लाइब्रेरीज़</string>
+    <string name="btn_about_open_source">📦   ओपन सोर्स लाइब्रेरी</string>
 
     <!-- Experimental Activity -->
-    <string name="exp_toolbar_back">पीछे</string>
+    <string name="exp_toolbar_back">वापस</string>
     <string name="exp_toolbar_title">प्रायोगिक सुविधाएं</string>
     <string name="exp_warning_title">चेतावनी</string>
-    <string name="exp_warning_desc">इन सुविधाओं के लिए एक्सेसिबिलिटी (Accessibility) अनुमति की आवश्यकता हो सकती है।</string>
-    <string name="exp_block_power_title">पावर मेन्यू ब्लॉक करें</string>
-    <string name="exp_block_power_desc">लॉक स्क्रीन पर डिवाइस को बंद करने से रोकें</string>
-    <string name="exp_block_qs_title">क्विक सेटिंग्स ब्लॉक करें</string>
-    <string name="exp_block_qs_desc">शॉर्टकट और नोटिफिकेशन शेड तक पहुंच को रोकें</string>
+    <string name="exp_warning_desc">इन सुविधाओं के लिए विशेष एक्सेसिबिलिटी अनुमतियों की आवश्यकता हो सकती है।</string>
+    <string name="exp_block_power_title">पावर मेनू को ब्लॉक करें</string>
+    <string name="exp_block_power_desc">लॉक स्क्रीन पर डिवाइस बंद होने से रोकें</string>
+    <string name="exp_block_qs_title">त्वरित सेटिंग्स को ब्लॉक करें</string>
+    <string name="exp_block_qs_desc">नोटिफिकेशन पैनल तक पहुंच को रोकें</string>
     <string name="msg_protection_disabled">सुरक्षा निष्क्रिय कर दी गई</string>
     <string name="msg_blocking_disabled">ब्लॉकिंग निष्क्रिय कर दी गई</string>
     <string name="msg_auth_failed">प्रमाणीकरण विफल</string>
     <string name="dialog_accessibility_title">एक्सेसिबिलिटी आवश्यक है</string>
-    <string name="dialog_accessibility_desc">कृपया डिवाइस सेटिंग्स में CyberShield एक्सेसिबिलिटी सेवा सक्षम करें।</string>
+    <string name="dialog_accessibility_desc">एक्सेसिबिलिटी सेटिंग्स में CyberShield सेवा सक्रिय करें।</string>
     <string name="btn_goto_settings">सेटिंग्स</string>
 
     <!-- Help Activity -->
     <string name="help_title">सहायता और समर्थन</string>
     <string name="help_screen_title">❓ अक्सर पूछे जाने वाले प्रश्न (FAQ)</string>
-    <string name="help_contact_title">समर्थन से संपर्क करें</string>
-    <string name="help_contact_subtitle">सहायता चाहिए? हमें wezdragon.security@gmail.com पर लिखें</string>
-    <string name="faq_admin_title">❓ व्यवस्थापक अनुमति क्यों आवश्यक है?</string>
-    <string name="faq_admin_answer">असफल अनलॉक प्रयासों का पता लगाने और डिवाइस को तुरंत लॉक करने के लिए आवश्यक है।</string>
-    <string name="faq_camera_title">❓ यह बैटरी को कैसे प्रभावित करता है?</string>
-    <string name="faq_camera_answer">ऐप बहुत कम ऊर्जा खपत के साथ बैकग्राउंड में चलता है और बैटरी खत्म नहीं करता।</string>
-    <string name="faq_multi_title">❓ गलत पासवर्ड या पैटर्न डालने पर क्या होगा?</string>
-    <string name="faq_multi_answer">ऐप हर गलत प्रयास को रिकॉर्ड करता है और तुरंत सुरक्षा प्रोटोकॉल शुरू करके साक्ष्य भेजता है।</string>
+    <string name="help_contact_title">संपर्क और तकनीकी सहायता</string>
+    <string name="help_contact_subtitle">मदद चाहिए? हमें लिखें: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ डिवाइस व्यवस्थापक अनुमति क्यों आवश्यक है?</string>
+    <string name="faq_admin_answer">विफल प्रयासों का पता लगाने और डिवाइस को तुरंत लॉक करने के लिए यह अनिवार्य है।</string>
+    <string name="faq_camera_title">❓ बैटरी पर इसका क्या प्रभाव पड़ता है?</string>
+    <string name="faq_camera_answer">ऐप पृष्ठभूमि में न्यूनतम ऊर्जा खपत के साथ चलता है, बैटरी खत्म नहीं होती।</string>
+    <string name="faq_multi_title">❓ गलत पिन या पैटर्न डालने पर क्या होता है?</string>
+    <string name="faq_multi_answer">ऐप तुरंत उल्लंघन दर्ज करता है और सुरक्षा प्रोटोकॉल शुरू करके सबूत भेजता है।</string>
     <string name="help_pattern_lock_title">सुरक्षा और स्क्रीन सेटिंग्स</string>
     <string name="help_pattern_lock_desc">🔒   सुरक्षा और स्क्रीन सेटिंग्स</string>
-    <string name="help_revoke_google_title">कनेक्टेड Google ऐप्स</string>
-    <string name="help_revoke_google_desc">🌐   कनेक्टेड Google ऐप्स</string>
-    <string name="btn_google_settings">💳   Google Play सदस्यताएँ</string>
-    <string name="faq_reboot_title">❓ क्या लॉक होने पर डिवाइस बंद हो सकता है?</string>
-    <string name="faq_reboot_answer">CyberShield लॉक स्क्रीन पर पावर मेन्यू और नोटिफिकेशन बार के उपयोग को रोकता है।</string>
-    <string name="help_battery_opt_desc">🔋   बैटरी सेटिंग्स (DontKillMyApp)</string>
+    <string name="help_revoke_google_title">कनेक्ट किए गए Google ऐप्स</string>
+    <string name="help_revoke_google_desc">🌐   कनेक्ट किए गए GOOGLE ऐप्स</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY सदस्यता और भुगतान</string>
+    <string name="faq_reboot_title">❓ क्या लॉक होने पर डिवाइस को बंद किया जा सकता है?</string>
+    <string name="faq_reboot_answer">CyberShield स्क्रीन लॉक होने पर पावर मेनू और नोटिफिकेशन बार तक अनधिकृत पहुंच को रोकता है।</string>
+    <string name="help_battery_opt_desc">🔋   बैटरी अनुकूलन (DontKillMyApp)</string>
     <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
     <string name="help_forgot_pass_title">पासवर्ड भूल जाने पर क्या करें?</string>
-    <string name="help_forgot_pass_desc">रिकवरी कोड या पंजीकृत सत्यापन ईमेल का उपयोग करें।</string>
-    <string name="help_delete_data_title">डेटा विलोपन और गोपनीयता</string>
-    <string name="help_delete_data_desc">सभी लॉग और फ़ोटो डेटा केवल आपके डिवाइस पर स्थानीय रूप से सुरक्षित रहते हैं।</string>
-    <string name="faq_internet_title">क्या इंटरनेट कनेक्शन आवश्यक है?</string>
-    <string name="faq_internet_answer">नहीं, मुख्य सुरक्षा और लॉगिंग पूरी तरह से ऑफ़लाइन काम करती है।</string>
-    <string name="faq_ios_title">❓ क्या CyberShield iOS के साथ संगत है?</string>
-    <string name="faq_ios_answer">CyberShield विशेष रूप से Android के लिए इसके उन्नत सिस्टम फीचर्स का उपयोग करने के लिए बनाया गया है।</string>
-    <string name="faq_contact_title">✉️   समर्थन से संपर्क करें</string>
-    <string name="faq_contact_answer">मदद चाहिए? हमें ईमेल करें: wezdragon.security@gmail.com</string>
+    <string name="help_forgot_pass_desc">अपनी रिकवरी की या सत्यापित ईमेल पते का उपयोग करें।</string>
+    <string name="help_delete_data_title">डेटा हटाना और गोपनीयता</string>
+    <string name="help_delete_data_desc">सभी फोटो और डेटा केवल आपके डिवाइस पर स्थानीय रूप से सुरक्षित रहते हैं।</string>
+    <string name="faq_internet_title">क्या इंटरनेट कनेक्शन अनिवार्य है?</string>
+    <string name="faq_internet_answer">नहीं, बुनियादी सुरक्षा और ईवेंट लॉग पूरी तरह से ऑफ़लाइन काम करते हैं।</string>
+    <string name="faq_ios_title">❓ क्या iOS संस्करण उपलब्ध है?</string>
+    <string name="faq_ios_answer">CyberShield को सिस्टम-स्तरीय अनुमतियों का उपयोग करने के लिए विशेष रूप से Android के लिए बनाया गया है।</string>
+    <string name="faq_contact_title">✉️   संपर्क और तकनीकी सहायता</string>
+    <string name="faq_contact_answer">मदद चाहिए? हमें लिखें: wezdragon.security@gmail.com</string>
     <string name="help_user_id_title">📋   यूज़र आईडी कॉपी करें (Billing ID)</string>
-    <string name="help_user_id_subtitle">तकनीकी सहायता से संपर्क करते समय इस आईडी का उपयोग करें।</string>
+    <string name="help_user_id_subtitle">सपोर्ट से संपर्क करते समय यह पहचानकर्ता प्रदान करें।</string>
     <string name="err_no_email_app">कोई ईमेल ऐप नहीं मिला</string>
-    <string name="err_no_browser_app">कोई ब्राउज़र ऐप नहीं मिला</string>
-    <string name="toast_billing_copied">बिलिंग आईडी कॉपी की गई!</string>
-    <string name="email_uninstall_subject">CyberShield फीडबैक - अनइंस्टॉल</string>
-    <string name="email_uninstall_body_intro">उपयोगकर्ता द्वारा चुने गए अनइंस्टॉल कारण:</string>
-    <string name="email_support_subject">CyberShield समर्थन [%1$s]</string>
+    <string name="err_no_browser_app">कोई वेब ब्राउज़र नहीं मिला</string>
+    <string name="toast_billing_copied">बिलिंग आईडी कॉपी हो गई!</string>
+    <string name="email_uninstall_subject">CyberShield अनइंस्टॉल प्रतिक्रिया</string>
+    <string name="email_uninstall_body_intro">उपयोगकर्ता द्वारा दिए गए अनइंस्टॉल के कारण:</string>
+    <string name="email_support_subject">CyberShield समर्थन अनुरोध [%1$s]</string>
     <string name="website_label">वेबसाइट</string>
-    <string name="faq_uninstall_title">❓ सुरक्षित रूप से अनइंस्टॉल कैसे करें?</string>
-    <string name="faq_uninstall_answer">अनइंस्टॉल करने के लिए पहले इन-ऐप सेटिंग्स से व्यवस्थापक अधिकार निष्क्रिय करना आवश्यक है।</string>
+    <string name="faq_uninstall_title">❓ ऐप को सुरक्षित रूप से कैसे अनइंस्टॉल करें?</string>
+    <string name="faq_uninstall_answer">हटाने से पहले ऐप सेटिंग्स में जाकर डिवाइस व्यवस्थापक अनुमतियां बंद करना अनिवार्य है।</string>
 </resources>

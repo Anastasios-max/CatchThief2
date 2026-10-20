@@ -98,12 +98,15 @@ class HomeFragment : Fragment() {
         val btnCancel = dialog.findViewById<TextView>(R.id.btnCyberCancel)
         val btnContinue = dialog.findViewById<TextView>(R.id.btnCyberContinue)
 
+        btnCancel?.text = getString(R.string.btn_cancel)
+        btnContinue?.text = getString(R.string.btn_ok)
+
         btnCancel?.setOnClickListener {
             dialog.dismiss()
             updateUIState()
         }
 
-        btnContinue.setOnClickListener {
+        btnContinue?.setOnClickListener {
             dialog.dismiss()
             requestDeviceAdmin()
         }
@@ -119,12 +122,16 @@ class HomeFragment : Fragment() {
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.setCancelable(false)
 
+        val tvTitle = dialog.findViewById<TextView>(R.id.tvDialog2Title)
+        tvTitle?.text = getString(R.string.app_name)
+
         val tvMessage = dialog.findViewById<TextView>(R.id.tvDialog2Message)
-        tvMessage?.setText(R.string.dialog_admin_enabled_msg)
+        tvMessage?.text = getString(R.string.dialog_admin_enabled_msg)
 
         val btnContinue = dialog.findViewById<TextView>(R.id.btnDialog2Continue)
+        btnContinue?.text = getString(R.string.btn_ok)
 
-        btnContinue.setOnClickListener {
+        btnContinue?.setOnClickListener {
             dialog.dismiss()
             updateUIState()
         }

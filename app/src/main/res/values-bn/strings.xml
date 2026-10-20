@@ -6,102 +6,102 @@
     <string name="btn_ok">ঠিক আছে</string>
     <string name="btn_cancel">বাতিল</string>
     <string name="btn_copy">কপি করুন</string>
-    <string name="btn_clear_logs">লগ মুছুন</string>
-    <string name="not_set">নির্ধারণ করা হয়নি</string>
+    <string name="btn_clear_logs">মুছে ফেলুন</string>
+    <string name="not_set">নির্ধারিত নয়</string>
     <string name="toast_saved">সংরক্ষিত হয়েছে</string>
     <string name="copied_to_clipboard">ক্লিপবোর্ডে কপি করা হয়েছে</string>
-    <string name="share_via">এর মাধ্যমে শেয়ার করুন</string>
+    <string name="share_via">শেয়ার করুন</string>
     <string name="share_text">CyberShield দিয়ে আপনার ডিভাইস সুরক্ষিত রাখুন: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_text_prefix">CyberShield দিয়ে আপনার ডিভাইস সুরক্ষিত রাখুন: </string>
-    <string name="msg_device_monitored">ডিভাইসটি সুরক্ষিত এবং নজরদারিতে রয়েছে!</string>
+    <string name="msg_device_monitored">ডিভাইসটি নজরদারিতে রয়েছে!</string>
 
-    <!-- Device Admin Receiver -->
+    <!-- Device Admin Receiver & Dialogs -->
     <string name="device_admin_label">CyberShield অ্যাডমিন</string>
-    <string name="device_admin_description">ব্যর্থ আনলক প্রচেষ্টা শনাক্ত করতে অ্যাডমিন অনুমতি সক্রিয় করুন।</string>
+    <string name="device_admin_description">আনলক করার ব্যর্থ প্রচেষ্টা শনাক্ত করতে ডিভাইস অ্যাডমিন অনুমতি সক্রিয় করুন।</string>
     <string name="device_admin_active">সক্রিয়</string>
     <string name="device_admin_inactive">নিষ্ক্রিয়</string>
-    <string name="device_admin_desc">চুরি প্রতিরোধ এবং দূরবর্তী সুরক্ষা কমান্ড।</string>
-    <string name="dialog_admin_enabled_msg">সক্রিয়করণ সম্পন্ন হয়েছে। আপনার সিস্টেম এখন অননুমোদিত প্রচেষ্টা থেকে সম্পূর্ণ সুরক্ষিত।\n\nআপনি যদি পরে CyberShield আনইনস্টল করতে চান, তবে প্রথমে এই অনুমতিটি নিষ্ক্রিয় করতে হবে।</string>
+    <string name="device_admin_desc">চুরি প্রতিরোধ এবং রিমোট সুরক্ষা কমান্ড।</string>
+    <string name="dialog_admin_enabled_msg">অ্যাক্টিভেশন সম্পন্ন হয়েছে। আপনার সিস্টেম এখন অননুমোদিত প্রচেষ্টা থেকে সম্পূর্ণ সুরক্ষিত।\n\nআপনি যদি পরবর্তীতে CyberShield আনইনস্টল করতে চান, তবে প্রথমে অ্যাডমিন অনুমতি নিষ্ক্রিয় করতে হবে।</string>
 
     <!-- Status Fragment -->
-    <string name="status_enabled">সক্রিয় করা হয়েছে</string>
-    <string name="status_disabled">নিষ্ক্রিয় করা হয়েছে</string>
+    <string name="status_enabled">সক্রিয়</string>
+    <string name="status_disabled">নিষ্ক্রিয়</string>
     <string name="btn_help">সহায়তা</string>
     <string name="btn_uninstall_app">CyberShield আনইনস্টল করুন</string>
-    <string name="admin_explanation">সম্পূর্ণ সুরক্ষার জন্য ডিভাইস অ্যাডমিন অনুমতি প্রয়োজন।</string>
-    <string name="admin_disable_warning">অ্যাডমিন অনুমতি নিষ্ক্রিয় করলে সক্রিয় সুরক্ষা স্থগিত হবে।</string>
+    <string name="admin_explanation">সুরক্ষার জন্য ডিভাইস অ্যাডমিন অনুমতি আবশ্যক।</string>
+    <string name="admin_disable_warning">অ্যাডমিন অনুমতি নিষ্ক্রিয় করলে সুরক্ষা স্থগিত হয়ে যাবে।</string>
 
     <!-- Logs Fragment -->
     <string name="empty_logs_state">কোনো ইভেন্ট লগ পাওয়া যায়নি</string>
     <string name="logs_show_toggle">লগ দেখান</string>
     <string name="column_single">১ কলাম</string>
     <string name="columns_multiple">%d কলাম</string>
-    <string name="title_layout_selection">ডিসপ্লে লেআউট</string>
+    <string name="title_layout_selection">প্রদর্শন লেআউট</string>
 
-    <!-- Uninstall Dialog & Feedback -->
-    <string name="uninstall_title">বিদায় জানাতে খারাপ লাগছে 🥺</string>
-    <string name="uninstall_subtitle">আপনি কেন আনইনস্টল করতে চান?</string>
-    <string name="uninstall_reason_prompt">আপনি কেন CyberShield-এর সুরক্ষা সরাতে চান?</string>
-    <string name="uninstall_feedback_prompt">আপনার ডিজিটাল বিশ্বকে কীভাবে আরও সুরক্ষিত করতে পারি তা জানান:</string>
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">আমরা দুঃখিত 🥺</string>
+    <string name="uninstall_subtitle">আপনি কেন অ্যাপটি আনইনস্টল করতে চান?</string>
+    <string name="uninstall_reason_prompt">কেন আপনি CyberShield সুরক্ষা অপসারণ করতে চান?</string>
+    <string name="uninstall_feedback_prompt">আপনার ডিজিটাল জগৎকে আরও ভালো সুরক্ষিত করতে মতামত দিন:</string>
     <string name="uninstall_reason_1">আমার আর এটির প্রয়োজন নেই</string>
     <string name="uninstall_reason_2">PRO সংস্করণ খুব ব্যয়বহুল</string>
     <string name="uninstall_reason_3">অত্যধিক বিজ্ঞাপন</string>
     <string name="uninstall_reason_4">সঠিকভাবে কাজ করছে না</string>
     <string name="uninstall_reason_5">অন্যান্য কারণ</string>
-    
+
     <string name="uninstall_reason_not_needed">আমার আর এটির প্রয়োজন নেই</string>
     <string name="uninstall_reason_expensive">PRO সংস্করণ খুব ব্যয়বহুল</string>
     <string name="uninstall_reason_ads">অত্যধিক বিজ্ঞাপন</string>
     <string name="uninstall_reason_not_working">সঠিকভাবে কাজ করছে না</string>
     <string name="uninstall_reason_other">অন্যান্য কারণ</string>
-    <string name="uninstall_support_note">সহায়তা প্রয়োজন? আমাদের সাথে যোগাযোগ করুন: wezdragon.security@gmail.com</string>
+    <string name="uninstall_support_note">সাহায্য প্রয়োজন? আমাদের লিখুন: wezdragon.security@gmail.com</string>
 
     <string name="uninstall_reason_device_use">ডিভাইসের সীমিত ব্যবহার 📱</string>
     <string name="uninstall_reason_alt_method">বিকল্প সুরক্ষা পদ্ধতি পছন্দ করি 🔐</string>
-    <string name="uninstall_reason_incompatibility">সিস্টেম সেটিংসের সাথে অসামঞ্জস্যতা</string>
-    <string name="uninstall_reason_needs_changed">আমার সুরক্ষার প্রয়োজনীয়তা পরিবর্তিত হয়েছে 🔄</string>
+    <string name="uninstall_reason_incompatibility">সিস্টেম সেটিংসের সাথে অসঙ্গতি</string>
+    <string name="uninstall_reason_needs_changed">নিরাপত্তার প্রয়োজনীয়তা পরিবর্তিত হয়েছে 🔄</string>
     <string name="uninstall_reason_other_custom">অন্যান্য কারণ 📝</string>
-    <string name="uninstall_feedback_hint">মতামত জানাতে দ্বিধা করবেন না…</string>
-    <string name="uninstall_hint_write_reason">এখানে কারণ লিখুন…</string>
-    <string name="uninstall_support_info">সহায়তা প্রয়োজন? ইমেইল: wezdragon.security@gmail.com</string>
+    <string name="uninstall_feedback_hint">আপনার মতামত লিখুন…</string>
+    <string name="uninstall_hint_write_reason">এখানে আপনার কারণ লিখুন…</string>
+    <string name="uninstall_support_info">সাহায্য প্রয়োজন? আমাদের লিখুন: wezdragon.security@gmail.com</string>
     <string name="uninstall_thanks">CyberShield ব্যবহার করে দেখার জন্য ধন্যবাদ।</string>
-    <string name="uninstall_keep_grinding">ভবিষ্যতের জন্য শুভকামনা! Keep grinding. 🥊</string>
+    <string name="uninstall_keep_grinding">আপনার সাফল্য কামনা করি! Keep grinding. 🥊</string>
     <string name="uninstall_btn_cancel">বাতিল</string>
-    <string name="uninstall_btn_confirm">আনইনস্টল করুন</string>
-    <string name="uninstall_footer_note">আপনার চলে যাওয়ায় আমরা দুঃখিত। আপনার ডিজিটাল জগতকে সুরক্ষিত রাখা আমাদের জন্য সম্মানের ছিল। নিরাপদে থাকুন, WeZdRaGoN. 😎🛡️</string>
+    <string name="uninstall_btn_confirm">আনইনস্টল</string>
+    <string name="uninstall_footer_note">আপনার বিদায়ে আমরা ব্যথিত। আপনার ডিভাইস সুরক্ষিত রাখা আমাদের দায়িত্ব ছিল। নিরাপদ থাকুন, WeZdRaGoN। 😎🛡️</string>
 
     <!-- Settings: Triggers -->
-    <string name="title_section_triggers">ট্রিগার এবং শনাক্তকরণ</string>
+    <string name="title_section_triggers">ট্রিগার</string>
     <string name="title_failed_attempts">ব্যর্থ প্রচেষ্টার সীমা</string>
     <string name="title_break_in">অনুপ্রবেশ শনাক্তকরণ</string>
-    <string name="desc_break_in">ভুল প্রচেষ্টার পর আনলক করার সময় নেওয়া ব্যবস্থা</string>
+    <string name="desc_break_in">ভুল চেষ্টার পর ডিভাইস আনলক হলে অ্যাকশন গ্রহণ করুন</string>
     <string name="title_experimental">পরীক্ষামূলক বৈশিষ্ট্য</string>
-    <string name="desc_experimental">লক স্ক্রিনে পাওয়ার মেনু এবং নোটিফিকেশন প্যানেল ব্লক করুন</string>
+    <string name="desc_experimental">পাওয়ার মেনু এবং নোটিফিকেশন বার ব্লক করা</string>
 
     <!-- Settings: Data Capture -->
-    <string name="title_section_capture">ডেটা সংগ্রহ</string>
+    <string name="title_section_capture">ডেটা ক্যাপচার</string>
     <string name="title_camera_select">ক্যামেরা নির্বাচন</string>
     <string name="camera_front">সামনে (সেলফি)</string>
-    <string name="camera_back">পিছনে</string>
+    <string name="camera_back">পেছনে</string>
     <string name="camera_both">উভয় ক্যামেরা</string>
     <string name="title_record_video">সংক্ষিপ্ত ভিডিও রেকর্ড করুন</string>
-    <string name="desc_record_video">কেবল ছবির পরিবর্তে শব্দসহ কয়েক সেকেন্ডের ভিডিও ক্লিপ রেকর্ড করুন</string>
+    <string name="desc_record_video">ছবির পরিবর্তে অডিও সহ ছোট ভিডিও ক্লিপ রেকর্ড করুন</string>
     <string name="title_gps_tracking">GPS স্থানাঙ্ক</string>
-    <string name="desc_gps_tracking">FusedLocationProvider-এর মাধ্যমে সঠিক অবস্থান</string>
+    <string name="desc_gps_tracking">FusedLocationProvider দিয়ে সঠিক অবস্থান নির্ধারণ</string>
 
     <!-- Settings: Data Delivery -->
-    <string name="title_section_delivery">ডেটা স্থানান্তর</string>
-    <string name="title_email_delivery">ইমেল বিজ্ঞপ্তি</string>
-    <string name="desc_email_delivery">SMTP প্রোটোকলের মাধ্যমে স্বয়ংক্রিয়ভাবে ছবি এবং অবস্থান পাঠান</string>
+    <string name="title_section_delivery">ডেটা প্রেরণ</string>
+    <string name="title_email_delivery">ইমেল সতর্কতা</string>
+    <string name="desc_email_delivery">SMTP-এর মাধ্যমে ছবি ও অবস্থান পাঠান</string>
     <string name="title_recipient_email">প্রাপকের ইমেল</string>
-    <string name="title_telegram_bot">Telegram বট</string>
-    <string name="desc_telegram_bot">Bot API-এর মাধ্যমে ফাইল এবং ভিডিও তাৎক্ষণিক পৌঁছে দেওয়া</string>
-    <string name="title_gdrive">Google Drive ব্যাকআপ</string>
-    <string name="desc_gdrive">ক্লাউডে প্রমাণের স্বয়ংক্রিয় আপলোড</string>
+    <string name="title_telegram_bot">টেলিগ্রাম বট</string>
+    <string name="desc_telegram_bot">Bot API-এর মাধ্যমে তাৎক্ষণিকভাবে প্রমাণসমূহ পাঠান</string>
+    <string name="title_gdrive">গুগল ড্রাইভ ব্যাকআপ</string>
+    <string name="desc_gdrive">ক্লাউডে স্বয়ংক্রিয়ভাবে প্রমাণ আপলোড করুন</string>
     <string name="title_sms_delivery">জরুরি SMS (অফলাইন)</string>
-    <string name="desc_sms_delivery">ইন্টারনেট সংযোগ না থাকলে স্থানাঙ্ক পাঠান</string>
-    <string name="title_sim_alert">SIM পরিবর্তন/অপসারণ সতর্কতা</string>
-    <string name="desc_sim_alert">নতুন SIM থেকে SMS এবং Telegram-এ জরুরি অ্যালার্ম পাঠান</string>
+    <string name="desc_sms_delivery">ইন্টারনেট সংযোগ ছাড়াই অবস্থানের স্থানাঙ্ক পাঠান</string>
+    <string name="title_sim_alert">সিম কার্ড পরিবর্তন সতর্কতা</string>
+    <string name="desc_sim_alert">নতুন সিম থেকে SMS এবং টেলিগ্রাম সতর্কতা পাঠান</string>
     <string name="title_emergency_1">জরুরি নম্বর ১</string>
     <string name="title_emergency_2">জরুরি নম্বর ২</string>
 
@@ -110,32 +110,32 @@
     <string name="title_alarm_sound">শব্দ অ্যালার্ম</string>
     <string name="desc_alarm_sound">অনুপ্রবেশের সময় সর্বোচ্চ ভলিউমে সাইরেন বাজান</string>
     <string name="title_fake_home">নকল হোম স্ক্রিন</string>
-    <string name="desc_fake_home">অনুপ্রবেশকারীকে বিভ্রান্ত করতে একটি নকল স্ক্রিন দেখান</string>
+    <string name="desc_fake_home">অনুপ্রবেশকারীকে বিভ্রান্ত করতে ভুয়া স্ক্রিন প্রদর্শন করুন</string>
 
     <!-- Settings: App Security -->
     <string name="title_section_security">অ্যাপ সুরক্ষা</string>
     <string name="title_lock_type">লকের ধরন</string>
     <string name="title_biometrics">বায়োমেট্রিক আনলক</string>
-    <string name="desc_biometrics">ফিঙ্গারপ্রিন্ট সেন্সর দিয়ে তাৎক্ষণিক আনলক</string>
-    <string name="title_stealth">স্টিলথ (Stealth) মোড</string>
-    <string name="desc_stealth">অ্যাপ তালিকা থেকে অ্যাপের আইকন লুকান</string>
-    <string name="title_stealth_mode">স্টিলথ (Stealth) মোড</string>
-    <string name="desc_stealth_mode">অ্যাপ তালিকা থেকে অ্যাপের আইকন লুকান</string>
+    <string name="desc_biometrics">আঙুলের ছাপ দিয়ে দ্রুত আনলক করুন</string>
+    <string name="title_stealth">স্টিলথ মোড</string>
+    <string name="desc_stealth">অ্যাপ ড্রয়ার থেকে আইকনটি লুকিয়ে রাখুন</string>
+    <string name="title_stealth_mode">স্টিলথ মোড</string>
+    <string name="desc_stealth_mode">অ্যাপ ড্রয়ার থেকে আইকনটি লুকিয়ে রাখুন</string>
 
     <!-- Settings: System & Misc -->
     <string name="title_section_system">সিস্টেম এবং অন্যান্য</string>
     <string name="title_language">অ্যাপের ভাষা</string>
     <string name="title_app_language">অ্যাপের ভাষা</string>
-    <string name="title_user_guide">ব্যবহারকারী নির্দেশিকা এবং FAQ</string>
-    <string name="desc_user_guide">ব্যবহারের নির্দেশাবলী, অনুমতি এবং সমস্যা সমাধান</string>
-    <string name="title_help_guide">ব্যবহারকারী নির্দেশিকা এবং FAQ</string>
-    <string name="desc_help_guide">ব্যবহারের নির্দেশাবলী, অনুমতি এবং সমস্যা সমাধান</string>
+    <string name="title_user_guide">ব্যবহার নির্দেশিকা ও FAQ</string>
+    <string name="desc_user_guide">নির্দেশনা, অনুমতি এবং সমস্যা সমাধান</string>
+    <string name="title_help_guide">ব্যবহার নির্দেশিকা ও FAQ</string>
+    <string name="desc_help_guide">নির্দেশনা, অনুমতি এবং সমস্যা সমাধান</string>
     <string name="title_uninstall">CyberShield আনইনস্টল করুন</string>
-    <string name="desc_uninstall">অ্যাডমিন অধিকার প্রত্যাহার করুন এবং অ্যাপটি সম্পূর্ণ মুছে ফেলুন</string>
-    <string name="uninstall_prompt">আনইনস্টল করার আগে ডিভাইস অ্যাডমিন অধিকার নিষ্ক্রিয় করা হবে। এগিয়ে যাবেন?</string>
+    <string name="desc_uninstall">অ্যাডমিন অনুমতি বাতিল করে অ্যাপটি সরিয়ে ফেলুন</string>
+    <string name="uninstall_prompt">আনইনস্টল করার আগে অ্যাডমিন অনুমতি নিষ্ক্রিয় করা হবে। এগিয়ে যাবেন?</string>
 
     <!-- About Activity -->
-    <string name="btn_about">সম্পর্কে</string>
+    <string name="btn_about">পরিচিতি</string>
     <string name="about_rate_app">অ্যাপ রেট করুন</string>
     <string name="about_share_app">অ্যাপ শেয়ার করুন</string>
     <string name="about_terms">ব্যবহারের শর্তাবলী</string>
@@ -152,57 +152,57 @@
     <string name="exp_toolbar_back">ফিরে যান</string>
     <string name="exp_toolbar_title">পরীক্ষামূলক বৈশিষ্ট্য</string>
     <string name="exp_warning_title">সতর্কতা</string>
-    <string name="exp_warning_desc">এই বৈশিষ্ট্যগুলির জন্য বিশেষ অ্যাক্সেসিবিলিটি (Accessibility) অনুমতির প্রয়োজন হতে পারে।</string>
+    <string name="exp_warning_desc">এই বৈশিষ্ট্যগুলোর জন্য বিশেষ অ্যাক্সেসিবিলিটি অনুমতির প্রয়োজন হতে পারে।</string>
     <string name="exp_block_power_title">পাওয়ার মেনু ব্লক করুন</string>
     <string name="exp_block_power_desc">লক স্ক্রিনে ডিভাইস বন্ধ করা প্রতিরোধ করুন</string>
-    <string name="exp_block_qs_title">দ্রুত সেটিংস ব্লক করুন</string>
-    <string name="exp_block_qs_desc">নোটিফিকেশন প্যানেল এবং শর্টকাটে প্রবেশাধিকার রোধ করুন</string>
+    <string name="exp_block_qs_title">কুইক সেটিংস ব্লক করুন</string>
+    <string name="exp_block_qs_desc">নোটিফিকেশন প্যানেল নিচে নামানো ব্লক করুন</string>
     <string name="msg_protection_disabled">সুরক্ষা নিষ্ক্রিয় করা হয়েছে</string>
     <string name="msg_blocking_disabled">ব্লকিং নিষ্ক্রিয় করা হয়েছে</string>
     <string name="msg_auth_failed">প্রমাণীকরণ ব্যর্থ হয়েছে</string>
     <string name="dialog_accessibility_title">অ্যাক্সেসিবিলিটি প্রয়োজন</string>
-    <string name="dialog_accessibility_desc">অনুগ্রহ করে ডিভাইসের অ্যাক্সেসিবিলিটি সেটিংসে CyberShield পরিষেবাটি সক্রিয় করুন।</string>
+    <string name="dialog_accessibility_desc">অ্যাক্সেসিবিলিটি সেটিংসে CyberShield পরিষেবা চালু করুন।</string>
     <string name="btn_goto_settings">সেটিংস</string>
 
     <!-- Help Activity -->
-    <string name="help_title">সহায়তা এবং সমর্থন</string>
-    <string name="help_screen_title">❓ প্রায়শই জিজ্ঞাসিত প্রশ্নাবলী</string>
-    <string name="help_contact_title">সহায়তা দলের সাথে যোগাযোগ</string>
-    <string name="help_contact_subtitle">সহায়তা প্রয়োজন? লিখুন: wezdragon.security@gmail.com</string>
-    <string name="faq_admin_title">❓ কেন অ্যাডমিন অনুমতি প্রয়োজন?</string>
-    <string name="faq_admin_answer">ভুল আনলক প্রচেষ্টা শনাক্ত করতে এবং তাৎক্ষণিকভাবে ডিভাইস লক করার জন্য এটি প্রয়োজন।</string>
-    <string name="faq_camera_title">❓ এটি ব্যাটারির উপর কীভাবে প্রভাব ফেলে?</string>
-    <string name="faq_camera_answer">ব্যাটারি খরচ না করে অত্যন্ত কম শক্তিতে ব্যাকগ্রাউন্ডে কাজ করে।</string>
-    <string name="faq_multi_title">❓ ভুল পাসওয়ার্ড বা প্যাটার্ন দিলে কী হবে?</string>
-    <string name="faq_multi_answer">অ্যাপ প্রতিটি প্রচেষ্টা রেকর্ড করে, সুরক্ষা প্রোটোকল চালু করে এবং সাথে সাথে প্রমাণ পাঠায়।</string>
-    <string name="help_pattern_lock_title">সুরক্ষা এবং স্ক্রিন সেটিংস</string>
-    <string name="help_pattern_lock_desc">🔒   সুরক্ষা এবং স্ক্রিন সেটিংস</string>
-    <string name="help_revoke_google_title">সংযুক্ত Google অ্যাপস</string>
-    <string name="help_revoke_google_desc">🌐   সংযুক্ত GOOGLE অ্যাপস</string>
-    <string name="btn_google_settings">💳   GOOGLE PLAY সাবস্ক্রিপশন</string>
-    <string name="faq_reboot_title">❓ লক থাকা অবস্থায় কি ডিভাইস বন্ধ করা যায়?</string>
-    <string name="faq_reboot_answer">CyberShield লক থাকা অবস্থায় পাওয়ার বোতাম মেনু এবং নোটিফিকেশন বারে অননুমোদিত অ্যাক্সেস প্রতিরোধ করে।</string>
+    <string name="help_title">সহায়তা ও সাপোর্ট</string>
+    <string name="help_screen_title">❓ সচরাচর জিজ্ঞাস্য (FAQ)</string>
+    <string name="help_contact_title">যোগাযোগ ও প্রযুক্তিগত সহায়তা</string>
+    <string name="help_contact_subtitle">সাহায্য প্রয়োজন? লিখুন: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ কেন ডিভাইস অ্যাডমিন অনুমতি আবশ্যক?</string>
+    <string name="faq_admin_answer">ভুল আনলক প্রচেষ্টা শনাক্ত করতে এবং সাথে সাথে ডিভাইস পুনরায় লক করতে এটি প্রয়োজনীয়।</string>
+    <string name="faq_camera_title">❓ এটি ব্যাটারির ওপর কেমন প্রভাব ফেলে?</string>
+    <string name="faq_camera_answer">অ্যাপটি অত্যন্ত কম শক্তি খরচে ব্যাকগ্রাউন্ডে চলে, ফলে ব্যাটারির ক্ষতি হয় না।</string>
+    <string name="faq_multi_title">❓ ভুল পিন বা প্যাটার্ন দিলে কী ঘটবে?</string>
+    <string name="faq_multi_answer">অ্যাপটি তৎক্ষণাৎ ভুল নথিভুক্ত করে এবং প্রোটোকল মেনে ছবি ও অবস্থান পাঠিয়ে দেয়।</string>
+    <string name="help_pattern_lock_title">নিরাপত্তা ও স্ক্রিন সেটিংস</string>
+    <string name="help_pattern_lock_desc">🔒   নিরাপত্তা ও স্ক্রিন সেটিংস</string>
+    <string name="help_revoke_google_title">সংযুক্ত Google অ্যাপসমূহ</string>
+    <string name="help_revoke_google_desc">🌐   সংযুক্ত GOOGLE অ্যাপসমূহ</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY সাবস্ক্রিপশন ও পেমেন্ট</string>
+    <string name="faq_reboot_title">❓ ডিভাইস লক থাকা অবস্থায় কি বন্ধ করা সম্ভব?</string>
+    <string name="faq_reboot_answer">CyberShield স্ক্রিন লক থাকা অবস্থায় পাওয়ার মেনু বা নোটিফিকেশন ব্যবহারে বাধা প্রদান করে।</string>
     <string name="help_battery_opt_desc">🔋   ব্যাটারি অপ্টিমাইজেশন (DontKillMyApp)</string>
     <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
     <string name="help_forgot_pass_title">পাসওয়ার্ড ভুলে গেলে কী করব?</string>
-    <string name="help_forgot_pass_desc">পুনরুদ্ধার কোড বা নিবন্ধিত নিশ্চিতকরণ ইমেল ব্যবহার করুন।</string>
-    <string name="help_delete_data_title">ডেটা মুছে ফেলা এবং গোপনীয়তা</string>
-    <string name="help_delete_data_desc">সমস্ত লগ ডেটা এবং তোলা ছবি শুধুমাত্র আপনার ডিভাইসে স্থানীয়ভাবে সংরক্ষিত থাকে।</string>
+    <string name="help_forgot_pass_desc">আপনার রিকভারি কী অথবা নিশ্চিতকৃত ইমেল ঠিকানা ব্যবহার করুন।</string>
+    <string name="help_delete_data_title">ডেটা অপসারণ ও গোপনীয়তা</string>
+    <string name="help_delete_data_desc">সমস্ত সংগৃহীত ছবি এবং লগ ফাইল আপনার ডিভাইসের মেমোরিতেই সংরক্ষিত থাকে।</string>
     <string name="faq_internet_title">ইন্টারনেট সংযোগ কি বাধ্যতামূলক?</string>
-    <string name="faq_internet_answer">না, মৌলিক সুরক্ষা, অনুপ্রবেশ শনাক্তকরণ এবং স্থানীয় লগিং সম্পূর্ণ অফলাইনে কাজ করে।</string>
-    <string name="faq_ios_title">❓ CyberShield কি iOS-এ পাওয়া যায়?</string>
-    <string name="faq_ios_answer">গভীর সিস্টেমের সুবিধা নিতে CyberShield শুধুমাত্র Android-এর জন্য তৈরি করা হয়েছে।</string>
-    <string name="faq_contact_title">✉️   সহায়তার সাথে যোগাযোগ</string>
-    <string name="faq_contact_answer">কোনো প্রশ্ন আছে? wezdragon.security@gmail.com-এ ইমেইল করুন</string>
+    <string name="faq_internet_answer">না, প্রাথমিক সুরক্ষা ব্যবস্থা এবং ইভেন্ট লগ সম্পূর্ণরূপে অফলাইনে কাজ করে।</string>
+    <string name="faq_ios_title">❓ এর কি iOS সংস্করণ রয়েছে?</string>
+    <string name="faq_ios_answer">CyberShield শুধুমাত্র Android সিস্টেমের গভীর সুবিধা ব্যবহারের জন্য প্রস্তুত করা হয়েছে।</string>
+    <string name="faq_contact_title">✉️   যোগাযোগ ও সাপোর্ট</string>
+    <string name="faq_contact_answer">সাহায্য দরকার? লিখুন: wezdragon.security@gmail.com</string>
     <string name="help_user_id_title">📋   ইউজার আইডি কপি করুন (Billing ID)</string>
-    <string name="help_user_id_subtitle">কারিগরি সহায়তার সাথে যোগাযোগ করার সময় এই শনাক্তকারী নম্বরটি ব্যবহার করুন।</string>
-    <string name="err_no_email_app">কোনো ইমেল অ্যাপ পাওয়া যায়নি</string>
-    <string name="err_no_browser_app">কোনো ওয়েব ব্রাউজার পাওয়া যায়নি</string>
+    <string name="help_user_id_subtitle">সহায়তা দলের সাথে যোগাযোগ করার সময় এই আইডিটি সরবরাহ করুন।</string>
+    <string name="err_no_email_app">কোনো ইমেল অ্যাপ্লিকেশন পাওয়া যায়নি</string>
+    <string name="err_no_browser_app">কোনো ব্রাউজার পাওয়া যায়নি</string>
     <string name="toast_billing_copied">বিলিং আইডি কপি করা হয়েছে!</string>
-    <string name="email_uninstall_subject">CyberShield প্রতিক্রিয়া - আনইনস্টলেশন</string>
-    <string name="email_uninstall_body_intro">ব্যবহারকারীর নির্বাচিত আনইনস্টল করার কারণ:</string>
-    <string name="email_support_subject">CyberShield সমর্থন [%1$s]</string>
+    <string name="email_uninstall_subject">CyberShield আনইনস্টল ফিডব্যাক</string>
+    <string name="email_uninstall_body_intro">ব্যবহারকারী কর্তৃক নির্ধারিত কারণসমূহ:</string>
+    <string name="email_support_subject">CyberShield সাপোর্ট অনুরোধ [%1$s]</string>
     <string name="website_label">ওয়েবসাইট</string>
-    <string name="faq_uninstall_title">❓ কীভাবে নিরাপদে আনইনস্টল করবেন?</string>
-    <string name="faq_uninstall_answer">অ্যাপ মুছে ফেলার আগে অ্যাপের সেটিংস থেকে ডিভাইস অ্যাডমিনের অধিকার নিষ্ক্রিয় করতে হবে।</string>
+    <string name="faq_uninstall_title">❓ কীভাবে নিরাপদে অ্যাপটি আনইনস্টল করবেন?</string>
+    <string name="faq_uninstall_answer">অ্যাপটি সরানোর পূর্বে সেটিংস থেকে ডিভাইস অ্যাডমিন অনুমতি নিষ্ক্রিয় করা বাধ্যতামূলক।</string>
 </resources>

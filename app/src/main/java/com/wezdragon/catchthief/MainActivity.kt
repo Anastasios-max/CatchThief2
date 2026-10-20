@@ -1,10 +1,16 @@
 package com.wezdragon.catchthief
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
@@ -23,6 +29,30 @@ class MainActivity : BaseActivity() {
 
     private val colorActive = Color.parseColor("#00E5FF")   // Κυανό χρώμα ενεργού tab
     private val colorInactive = Color.parseColor("#FFFFFF") // Λευκό χρώμα ανενεργού tab
+
+    // --- ΠΡΟΣΘΗΚΗ: Λίστα με τα απαιτούμενα δικαιώματα ---
+    private val requiredPermissions = mutableListOf(
+        Manifest.permission.CAMERA,
+        Manifest.permission.RECORD_AUDIO,
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_COARSE_LOCATION
+    ).apply {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }.toTypedArray()
+
+    // --- ΠΡΟΣΘΗΚΗ: Launcher για τα δικαιώματα ---
+    private val requestPermissionsLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        val allGranted = permissions.entries.all { it.value }
+        if (allGranted) {
+            Toast.makeText(this, "Τα δικαιώματα δόθηκαν. Σύστημα ενεργό.", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(this, "Απαιτούνται δικαιώματα για την καταγραφή πειστηρίων.", Toast.LENGTH_LONG).show()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,6 +82,9 @@ class MainActivity : BaseActivity() {
 
         // Αρχικοποίηση στην 1η καρτέλα κατά το άνοιγμα
         updateIndicator(0)
+
+        // --- ΠΡΟΣΘΗΚΗ: Κλήση ελέγχου δικαιωμάτων κατά την εκκίνηση ---
+        checkAndRequestPermissions()
     }
 
     private fun updateIndicator(position: Int) {
@@ -70,6 +103,17 @@ class MainActivity : BaseActivity() {
             iconLogs?.clearColorFilter()
         } else {
             iconLogs?.setColorFilter(colorInactive)
+        }
+    }
+
+    // --- ΠΡΟΣΘΗΚΗ: Συνάρτηση που φιλτράρει και ζητά τα δικαιώματα ---
+    private fun checkAndRequestPermissions() {
+        val permissionsToRequest = requiredPermissions.filter {
+            ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+        }
+
+        if (permissionsToRequest.isNotEmpty()) {
+            requestPermissionsLauncher.launch(permissionsToRequest.toTypedArray())
         }
     }
 

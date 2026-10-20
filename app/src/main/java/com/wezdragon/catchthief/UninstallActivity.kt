@@ -41,6 +41,16 @@ class UninstallActivity : BaseActivity() {
         btnConfirmUninstall = findViewById(R.id.btnConfirmUninstall)
         btnCancelUninstall = findViewById(R.id.btnCancelUninstall)
 
+        // Δυναμική εφαρμογή των μεταφρασμένων κειμένων (i18n)
+        cbReason1.setText(R.string.uninstall_reason_device_use)
+        cbReason2.setText(R.string.uninstall_reason_alt_method)
+        cbReason3.setText(R.string.uninstall_reason_incompatibility)
+        cbReason4.setText(R.string.uninstall_reason_needs_changed)
+        cbReason5.setText(R.string.uninstall_reason_other_custom)
+        btnCancelUninstall.setText(R.string.uninstall_btn_cancel)
+        btnConfirmUninstall.setText(R.string.uninstall_btn_confirm)
+        etUninstallFeedback.setHint(R.string.uninstall_hint_write_reason)
+
         val checkboxes = listOf(cbReason1, cbReason2, cbReason3, cbReason4, cbReason5)
 
         fun updateButtonState() {

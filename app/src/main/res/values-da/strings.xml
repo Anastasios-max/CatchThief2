@@ -6,30 +6,30 @@
     <string name="btn_ok">OK</string>
     <string name="btn_cancel">Annuller</string>
     <string name="btn_copy">Kopier</string>
-    <string name="btn_clear_logs">Ryd logfiler</string>
-    <string name="not_set">Ikke angivet</string>
+    <string name="btn_clear_logs">Ryd</string>
+    <string name="not_set">Ikke indstillet</string>
     <string name="toast_saved">Gemt</string>
     <string name="copied_to_clipboard">Kopieret til udklipsholder</string>
     <string name="share_via">Del via</string>
     <string name="share_text">Beskyt din enhed med CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_text_prefix">Beskyt din enhed med CyberShield: </string>
-    <string name="msg_device_monitored">Enheden overvåges og er beskyttet!</string>
+    <string name="msg_device_monitored">Enheden overvåges!</string>
 
-    <!-- Device Admin Receiver -->
-    <string name="device_admin_label">CyberShield Administrator</string>
-    <string name="device_admin_description">Aktivér administratorrettigheder for at registrere mislykkede oplåsningsforsøg.</string>
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">CyberShield Admin</string>
+    <string name="device_admin_description">Aktiver enhedsadministrator for at registrere mislykkede oplåsningsforsøg.</string>
     <string name="device_admin_active">AKTIVERET</string>
     <string name="device_admin_inactive">DEAKTIVERET</string>
-    <string name="device_admin_desc">Beskyttelse mod tyveri og fjernbetjente sikkerhedskommandoer.</string>
-    <string name="dialog_admin_enabled_msg">Aktivering fuldført. Dit system er nu fuldt beskyttet mod uautoriserede forsøg.\n\nHvis du senere ønsker at afinstallere CyberShield, skal du først deaktivere denne rettighed.</string>
+    <string name="device_admin_desc">Tyverisikring og eksterne sikkerhedskommandoer.</string>
+    <string name="dialog_admin_enabled_msg">Aktiveringen er fuldført. Dit system er nu fuldt beskyttet mod uautoriserede forsøg.\n\nHvis du vil afinstallere CyberShield senere, skal du deaktivere tilladelsen først.</string>
 
     <!-- Status Fragment -->
     <string name="status_enabled">Aktiveret</string>
     <string name="status_disabled">Deaktiveret</string>
     <string name="btn_help">Hjælp</string>
     <string name="btn_uninstall_app">Afinstaller CyberShield</string>
-    <string name="admin_explanation">Enhedsadministratorrettigheder er påkrævet for optimal sikkerhed.</string>
-    <string name="admin_disable_warning">Deaktivering af administratorrettigheder vil suspendere den aktive beskyttelse.</string>
+    <string name="admin_explanation">Enhedsadministratortilladelse er påkrævet for beskyttelse.</string>
+    <string name="admin_disable_warning">Deaktivering af administratortilladelser vil suspendere beskyttelsen.</string>
 
     <!-- Logs Fragment -->
     <string name="empty_logs_state">Ingen hændelseslogfiler fundet</string>
@@ -38,32 +38,32 @@
     <string name="columns_multiple">%d Kolonner</string>
     <string name="title_layout_selection">Visningslayout</string>
 
-    <!-- Uninstall Dialog & Feedback -->
-    <string name="uninstall_title">Øv, det var ærgerligt 🥺</string>
-    <string name="uninstall_subtitle">Hvorfor ønsker du at afinstallere?</string>
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">Vi beklager 🥺</string>
+    <string name="uninstall_subtitle">Hvorfor vil du afinstallere appen?</string>
     <string name="uninstall_reason_prompt">Hvorfor vil du fjerne beskyttelsen fra CyberShield?</string>
-    <string name="uninstall_feedback_prompt">Fortæl os, hvordan vi kan forbedre beskyttelsen af din digitale verden:</string>
+    <string name="uninstall_feedback_prompt">Fortæl os, hvordan vi kan forbedre sikkerheden for din digitale verden:</string>
     <string name="uninstall_reason_1">Jeg har ikke længere brug for den</string>
-    <string name="uninstall_reason_2">PRO er for dyrt</string>
-    <string name="uninstall_reason_3">Alt for mange reklamer</string>
+    <string name="uninstall_reason_2">PRO-versionen er for dyr</string>
+    <string name="uninstall_reason_3">For mange annoncer</string>
     <string name="uninstall_reason_4">Fungerer ikke korrekt</string>
     <string name="uninstall_reason_5">Anden årsag</string>
-    
+
     <string name="uninstall_reason_not_needed">Jeg har ikke længere brug for den</string>
-    <string name="uninstall_reason_expensive">PRO er for dyrt</string>
-    <string name="uninstall_reason_ads">Alt for mange reklamer</string>
+    <string name="uninstall_reason_expensive">PRO-versionen er for dyr</string>
+    <string name="uninstall_reason_ads">For mange annoncer</string>
     <string name="uninstall_reason_not_working">Fungerer ikke korrekt</string>
     <string name="uninstall_reason_other">Anden årsag</string>
-    <string name="uninstall_support_note">Brug for hjælp? Kontakt os: wezdragon.security@gmail.com</string>
+    <string name="uninstall_support_note">Brug for hjælp? Skriv til os: wezdragon.security@gmail.com</string>
 
-    <string name="uninstall_reason_device_use">Begrænset brug af enhed 📱</string>
-    <string name="uninstall_reason_alt_method">Foretrækker en alternativ metode 🔐</string>
+    <string name="uninstall_reason_device_use">Begrænset enhedsbrug 📱</string>
+    <string name="uninstall_reason_alt_method">Foretrækker en alternativ sikkerhedsmetode 🔐</string>
     <string name="uninstall_reason_incompatibility">Inkompatibilitet med systemindstillinger</string>
     <string name="uninstall_reason_needs_changed">Mine sikkerhedsbehov har ændret sig 🔄</string>
     <string name="uninstall_reason_other_custom">Anden årsag 📝</string>
-    <string name="uninstall_feedback_hint">Skriv gerne en kommentar…</string>
-    <string name="uninstall_hint_write_reason">Skriv årsagen her…</string>
-    <string name="uninstall_support_info">Brug for hjælp? Skriv til: wezdragon.security@gmail.com</string>
+    <string name="uninstall_feedback_hint">Skriv din kommentar…</string>
+    <string name="uninstall_hint_write_reason">Skriv din årsag her…</string>
+    <string name="uninstall_support_info">Brug for hjælp? Skriv til os: wezdragon.security@gmail.com</string>
     <string name="uninstall_thanks">Tak fordi du prøvede CyberShield.</string>
     <string name="uninstall_keep_grinding">Held og lykke fremover! Keep grinding. 🥊</string>
     <string name="uninstall_btn_cancel">ANNULLER</string>
@@ -71,138 +71,138 @@
     <string name="uninstall_footer_note">Vi er kede af at se dig gå. Det var en ære at sikre din digitale verden. Pas på dig selv, WeZdRaGoN. 😎🛡️</string>
 
     <!-- Settings: Triggers -->
-    <string name="title_section_triggers">UDLØSERE &amp; REGISTRERING</string>
+    <string name="title_section_triggers">UDLØSERE</string>
     <string name="title_failed_attempts">Grænse for mislykkede forsøg</string>
-    <string name="title_break_in">Registrering af Indbrud</string>
-    <string name="desc_break_in">Handling ved oplåsning efter tidligere forkerte forsøg</string>
-    <string name="title_experimental">Eksperimentelle Funktioner</string>
-    <string name="desc_experimental">Blokér tænd/sluk-menu &amp; notifikationspanel på låseskærm</string>
+    <string name="title_break_in">Indbrudsregistrering</string>
+    <string name="desc_break_in">Udfør handling, hvis enheden låses op efter fejl</string>
+    <string name="title_experimental">Eksperimentelle funktioner</string>
+    <string name="desc_experimental">Bloker tænd/sluk-menu og meddelelsespanel</string>
 
     <!-- Settings: Data Capture -->
     <string name="title_section_capture">DATAINDSAMLING</string>
-    <string name="title_camera_select">Kameravalg</string>
+    <string name="title_camera_select">Valg af kamera</string>
     <string name="camera_front">Front (Selfie)</string>
     <string name="camera_back">Bagside</string>
     <string name="camera_both">Begge kameraer</string>
-    <string name="title_record_video">Optag Kort Video</string>
-    <string name="desc_record_video">Optag et videoklip på få sekunder med lyd i stedet for et foto</string>
+    <string name="title_record_video">Optag kort video</string>
+    <string name="desc_record_video">Optag videoklip med lyd i stedet for et foto</string>
     <string name="title_gps_tracking">GPS-koordinater</string>
     <string name="desc_gps_tracking">Præcis placering via FusedLocationProvider</string>
 
     <!-- Settings: Data Delivery -->
     <string name="title_section_delivery">DATALEVERING</string>
-    <string name="title_email_delivery">E-mailnotifikation</string>
-    <string name="desc_email_delivery">Send foto og placering via SMTP-protokol</string>
+    <string name="title_email_delivery">E-mail-alarm</string>
+    <string name="desc_email_delivery">Send foto og placering via SMTP</string>
     <string name="title_recipient_email">Modtagerens e-mail</string>
-    <string name="title_telegram_bot">Telegram Bot</string>
-    <string name="desc_telegram_bot">Øjeblikkelig overførsel af filer og video via Bot API</string>
-    <string name="title_gdrive">Google Drev Sikkerhedskopi</string>
-    <string name="desc_gdrive">Automatisk overførsel af bevismateriale til skyen</string>
+    <string name="title_telegram_bot">Telegram-bot</string>
+    <string name="desc_telegram_bot">Øjeblikkelig afsendelse af beviser via Bot API</string>
+    <string name="title_gdrive">Google Drev-sikkerhedskopi</string>
+    <string name="desc_gdrive">Automatisk upload af beviser til skyen</string>
     <string name="title_sms_delivery">Nød-SMS (Offline)</string>
-    <string name="desc_sms_delivery">Send koordinater ved manglende internetforbindelse</string>
-    <string name="title_sim_alert">Advarsel om SIM-skift/fjernelse</string>
-    <string name="desc_sim_alert">Send SMS fra nyt SIM-kort &amp; alarmér på Telegram</string>
+    <string name="desc_sms_delivery">Send koordinater uden internetforbindelse</string>
+    <string name="title_sim_alert">Alarm ved skift af SIM-kort</string>
+    <string name="desc_sim_alert">Send SMS fra nyt SIM-kort og Telegram-varsel</string>
     <string name="title_emergency_1">Nødnummer 1</string>
     <string name="title_emergency_2">Nødnummer 2</string>
 
     <!-- Settings: Device Response -->
     <string name="title_section_response">ENHEDSREAKTION</string>
     <string name="title_alarm_sound">Lydalarm</string>
-    <string name="desc_alarm_sound">Afspil sirene ved maksimal lydstyrke ved registrering</string>
-    <string name="title_fake_home">Falsk Startskærm</string>
-    <string name="desc_fake_home">Vis en dummy-skærm for at forvirre indtrængeren</string>
+    <string name="desc_alarm_sound">Udløs sirene ved maksimal lydstyrke ved indbrud</string>
+    <string name="title_fake_home">Falsk startskærm</string>
+    <string name="desc_fake_home">Vis en attrap-skærm for at vildlede ubudne gæster</string>
 
     <!-- Settings: App Security -->
     <string name="title_section_security">APPSIKKERHED</string>
     <string name="title_lock_type">Låsetype</string>
-    <string name="title_biometrics">Biometrisk Oplåsning</string>
-    <string name="desc_biometrics">Hurtig oplåsning via fingeraftrykssensor</string>
-    <string name="title_stealth">Skjult Tilstand (Stealth)</string>
-    <string name="desc_stealth">Skjul appikonet fra programoversigten</string>
-    <string name="title_stealth_mode">Skjult Tilstand (Stealth)</string>
-    <string name="desc_stealth_mode">Skjul appikonet fra programoversigten</string>
+    <string name="title_biometrics">Biometrisk oplåsning</string>
+    <string name="desc_biometrics">Hurtig oplåsning via fingeraftryk</string>
+    <string name="title_stealth">Skjult tilstand</string>
+    <string name="desc_stealth">Skjul ikonet fra app-skuffen</string>
+    <string name="title_stealth_mode">Skjult tilstand</string>
+    <string name="desc_stealth_mode">Skjul ikonet fra app-skuffen</string>
 
     <!-- Settings: System & Misc -->
-    <string name="title_section_system">SYSTEM &amp; DIVERSE</string>
+    <string name="title_section_system">SYSTEM OG ANDET</string>
     <string name="title_language">Appsprog</string>
     <string name="title_app_language">Appsprog</string>
     <string name="title_user_guide">Brugervejledning &amp; FAQ</string>
-    <string name="desc_user_guide">Brugsvejledning, tilladelser og fejlfinding</string>
+    <string name="desc_user_guide">Instruktioner, tilladelser og fejlfinding</string>
     <string name="title_help_guide">Brugervejledning &amp; FAQ</string>
-    <string name="desc_help_guide">Brugsvejledning, tilladelser og fejlfinding</string>
+    <string name="desc_help_guide">Instruktioner, tilladelser og fejlfinding</string>
     <string name="title_uninstall">Afinstaller CyberShield</string>
-    <string name="desc_uninstall">Fjern administratorrettigheder og slet appen fuldstændigt</string>
-    <string name="uninstall_prompt">Enhedsadministratorrettigheder deaktiveres før afinstallation. Fortsæt?</string>
+    <string name="desc_uninstall">Tilbagekald administrator og slet appen</string>
+    <string name="uninstall_prompt">Administratortilladelser vil blive deaktiveret før afinstallation. Fortsæt?</string>
 
     <!-- About Activity -->
     <string name="btn_about">Om</string>
     <string name="about_rate_app">Bedøm appen</string>
     <string name="about_share_app">Del appen</string>
-    <string name="about_terms">Vilkår for brug</string>
+    <string name="about_terms">Vilkår for anvendelse</string>
     <string name="about_privacy_policy">Privatlivspolitik</string>
-    <string name="about_open_source">Open Source-licenser</string>
+    <string name="about_open_source">Open source-licenser</string>
     <string name="btn_about_rate">★   BEDØM APPEN</string>
     <string name="btn_about_share">🔗   DEL APPEN</string>
     <string name="btn_about_website">🌐   BESØG HJEMMESIDEN</string>
-    <string name="btn_about_terms">📄   VILKÅR FOR BRUG</string>
+    <string name="btn_about_terms">📄   BRUGERVILKÅR</string>
     <string name="btn_about_privacy">🛡️   PRIVATLIVSPOLITIK</string>
     <string name="btn_about_open_source">📦   OPEN SOURCE-BIBLIOTEKER</string>
 
     <!-- Experimental Activity -->
     <string name="exp_toolbar_back">Tilbage</string>
-    <string name="exp_toolbar_title">Eksperimentelle Funktioner</string>
+    <string name="exp_toolbar_title">Eksperimentelle funktioner</string>
     <string name="exp_warning_title">Bemærk</string>
-    <string name="exp_warning_desc">Disse funktioner kan kræve særlige Tilgængelighedstilladelser (Accessibility).</string>
-    <string name="exp_block_power_title">Blokér Tænd/Sluk-menu</string>
-    <string name="exp_block_power_desc">Undgå slukning af enheden fra låseskærmen</string>
-    <string name="exp_block_qs_title">Blokér Hurtige Indstillinger</string>
-    <string name="exp_block_qs_desc">Forhindr adgang til notifikationspanelet og genveje</string>
+    <string name="exp_warning_desc">Disse funktioner kan kræve særlige tilgængelighedstilladelser.</string>
+    <string name="exp_block_power_title">Bloker tænd/sluk-menu</string>
+    <string name="exp_block_power_desc">Undgå slukning på låseskærmen</string>
+    <string name="exp_block_qs_title">Bloker hurtige indstillinger</string>
+    <string name="exp_block_qs_desc">Forhindr adgang til notifikationspanelet</string>
     <string name="msg_protection_disabled">Beskyttelse deaktiveret</string>
     <string name="msg_blocking_disabled">Blokering deaktiveret</string>
     <string name="msg_auth_failed">Godkendelse mislykkedes</string>
-    <string name="dialog_accessibility_title">Tilgængelighed Påkrævet</string>
-    <string name="dialog_accessibility_desc">Aktivér venligst CyberShield-tjenesten under enhedens tilgængelighedsindstillinger.</string>
+    <string name="dialog_accessibility_title">Tilgængelighed påkrævet</string>
+    <string name="dialog_accessibility_desc">Aktiver CyberShield i indstillingerne for tilgængelighed.</string>
     <string name="btn_goto_settings">Indstillinger</string>
 
     <!-- Help Activity -->
     <string name="help_title">Hjælp &amp; Support</string>
-    <string name="help_screen_title">❓ OFTE STILLEDE SPØRGSMÅL</string>
-    <string name="help_contact_title">Kontakt Support</string>
-    <string name="help_contact_subtitle">Har du brug for hjælp? Skriv til: wezdragon.security@gmail.com</string>
-    <string name="faq_admin_title">❓ Hvorfor kræves administratorrettigheder?</string>
-    <string name="faq_admin_answer">Det er nødvendigt for at opdage mislykkede koder og låse enheden øjeblikkeligt.</string>
-    <string name="faq_camera_title">❓ Hvordan påvirker det batteriforbruget?</string>
-    <string name="faq_camera_answer">Kører diskret i baggrunden med minimalt strømforbrug uden at tømme batteriet.</string>
-    <string name="faq_multi_title">❓ Hvad sker der ved forkert kode eller mønster?</string>
-    <string name="faq_multi_answer">Appen logger hvert mislykket forsøg, iværksætter sikkerhedsprotokoller og sender bevismateriale.</string>
-    <string name="help_pattern_lock_title">Sikkerhed &amp; Skærmindstillinger</string>
-    <string name="help_pattern_lock_desc">🔒   SIKKERHED &amp; SKÆRMINDSTILLINGER</string>
+    <string name="help_screen_title">❓ OFTE STILLEDE SPØRGSMÅL (FAQ)</string>
+    <string name="help_contact_title">Kontakt &amp; Teknisk Support</string>
+    <string name="help_contact_subtitle">Brug for hjælp? Skriv til os: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Hvorfor kræves der administratortilladelser?</string>
+    <string name="faq_admin_answer">Påkrævet for at opdage mislykkede forsøg og låse enheden øjeblikkeligt.</string>
+    <string name="faq_camera_title">❓ Hvordan påvirker det batteriet?</string>
+    <string name="faq_camera_answer">Appen kører i baggrunden med minimalt strømforbrug uden at tømme batteriet.</string>
+    <string name="faq_multi_title">❓ Hvad sker der ved forkert PIN eller mønster?</string>
+    <string name="faq_multi_answer">Appen logger straks fejlen og iværksætter sikkerhedsprotokoller med beviser.</string>
+    <string name="help_pattern_lock_title">Sikkerheds- og skærmindstillinger</string>
+    <string name="help_pattern_lock_desc">🔒   SIKKERHEDS- OG SKÆRMINDSTILLINGER</string>
     <string name="help_revoke_google_title">Tilknyttede Google-apps</string>
     <string name="help_revoke_google_desc">🌐   TILKNYTTEDE GOOGLE-APPS</string>
-    <string name="btn_google_settings">💳   GOOGLE PLAY ABONNEMENTER</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY ABONNEMENTER OG BETALINGER</string>
     <string name="faq_reboot_title">❓ Kan enheden slukkes, når den er låst?</string>
-    <string name="faq_reboot_answer">CyberShield forhindrer uautoriseret adgang til tænd/sluk-menuen og notifikationer under lås.</string>
+    <string name="faq_reboot_answer">CyberShield forhindrer uautoriseret brug af tænd/sluk-menuen og notifikationspanelet, mens skærmen er låst.</string>
     <string name="help_battery_opt_desc">🔋   BATTERIOPTIMERING (DontKillMyApp)</string>
     <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
-    <string name="help_forgot_pass_title">Hvad hvis jeg glemmer min kode?</string>
-    <string name="help_forgot_pass_desc">Brug gendannelseskoden eller den registrerede bekræftelses-e-mail.</string>
-    <string name="help_delete_data_title">Datasletning &amp; Privatliv</string>
-    <string name="help_delete_data_desc">Alle logfiler og billeder gemmes udelukkende lokalt og sikkert på din enhed.</string>
-    <string name="faq_internet_title">Er internetforbindelse påkrævet?</string>
-    <string name="faq_internet_answer">Nej, den grundlæggende beskyttelse og registrering fungerer 100 % offline.</string>
-    <string name="faq_ios_title">❓ Er CyberShield tilgængelig til iOS?</string>
-    <string name="faq_ios_answer">CyberShield er bygget udelukkende til Android for at udnytte styresystemets dybe sikkerhedsfunktioner.</string>
-    <string name="faq_contact_title">✉️   KONTAKT SUPPORT</string>
-    <string name="faq_contact_answer">Har du spørgsmål? Skriv til wezdragon.security@gmail.com</string>
+    <string name="help_forgot_pass_title">Hvad gør jeg, hvis jeg glemmer adgangskoden?</string>
+    <string name="help_forgot_pass_desc">Brug din genoprettelsesnøgle eller bekræftede e-mailadresse.</string>
+    <string name="help_delete_data_title">Sletning af data og privatliv</string>
+    <string name="help_delete_data_desc">Alle fotos og logfiler forbliver udelukkende gemt lokalt på din enhed.</string>
+    <string name="faq_internet_title">Er en internetforbindelse obligatorisk?</string>
+    <string name="faq_internet_answer">Nej, den grundlæggende beskyttelse og hændelseslogfiler fungerer helt offline.</string>
+    <string name="faq_ios_title">❓ Findes der en iOS-version?</string>
+    <string name="faq_ios_answer">CyberShield er udelukkende designet til Android for at udnytte avancerede systemtilladelser.</string>
+    <string name="faq_contact_title">✉️   KONTAKT OG TEKNISK SUPPORT</string>
+    <string name="faq_contact_answer">Brug for support? Skriv til wezdragon.security@gmail.com</string>
     <string name="help_user_id_title">📋   KOPIER BRUGER-ID (Billing ID)</string>
-    <string name="help_user_id_subtitle">Brug dette ID, når du kontakter teknisk support.</string>
-    <string name="err_no_email_app">Ingen e-mailapp fundet</string>
-    <string name="err_no_browser_app">Ingen browser fundet</string>
+    <string name="help_user_id_subtitle">Oplys dette ID, når du kontakter supportteamet.</string>
+    <string name="err_no_email_app">Ingen e-mail-app fundet</string>
+    <string name="err_no_browser_app">Ingen webbrowser fundet</string>
     <string name="toast_billing_copied">Fakturerings-ID kopieret!</string>
-    <string name="email_uninstall_subject">CyberShield Feedback - Afinstallation</string>
-    <string name="email_uninstall_body_intro">Årsager til afinstallation valgt af brugeren:</string>
-    <string name="email_support_subject">CyberShield Support [%1$s]</string>
+    <string name="email_uninstall_subject">Feedback på afinstallation af CyberShield</string>
+    <string name="email_uninstall_body_intro">Brugerens afinstallationsårsager:</string>
+    <string name="email_support_subject">CyberShield Supportanmodning [%1$s]</string>
     <string name="website_label">Hjemmeside</string>
-    <string name="faq_uninstall_title">❓ Hvordan afinstallerer jeg sikkert?</string>
-    <string name="faq_uninstall_answer">Du skal deaktivere enhedsadministratorrettigheder i appens indstillinger, før du afinstallerer.</string>
+    <string name="faq_uninstall_title">❓ Hvordan afinstalleres appen sikkert?</string>
+    <string name="faq_uninstall_answer">Før appen slettes, skal enhedsadministratortilladelsen slås fra i indstillingerne.</string>
 </resources>

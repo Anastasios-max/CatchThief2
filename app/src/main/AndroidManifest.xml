@@ -10,14 +10,37 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    
+    <!-- ΠΡΟΣΘΗΚΗ: Απαραίτητο για λήψη GPS με κλειδωμένη οθόνη (Android 10+) -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    
+    <!-- Απαραίτητο για Android 13+ Notifications & Foreground Services -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Foreground Service & Ειδικοί τύποι (Android 10 - 14+) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+
+    <!-- Hardware Features (δηλώνονται ως μη υποχρεωτικά για μέγιστη συμβατότητα) -->
     <uses-feature
         android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.gps"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
         android:required="false" />
 
     <application
@@ -37,25 +60,10 @@
             </intent-filter>
         </activity>
 
-        <!-- Help Activity -->
-        <activity
-            android:name=".HelpActivity"
-            android:exported="false" />
-
-        <!-- About Activity -->
-        <activity
-            android:name=".AboutActivity"
-            android:exported="false" />
-
-        <!-- Open Source Libraries Activity -->
-        <activity
-            android:name=".OpenSourceActivity"
-            android:exported="false" />
-
-        <!-- Uninstall Activity -->
-        <activity
-            android:name=".UninstallActivity"
-            android:exported="false" />
+        <activity android:name=".HelpActivity" android:exported="false" />
+        <activity android:name=".AboutActivity" android:exported="false" />
+        <activity android:name=".OpenSourceActivity" android:exported="false" />
+        <activity android:name=".UninstallActivity" android:exported="false" />
 
         <!-- Device Admin Receiver -->
         <receiver
@@ -69,18 +77,26 @@
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
                 <action android:name="android.app.action.DEVICE_ADMIN_DISABLE_REQUESTED" />
                 <action android:name="android.app.action.DEVICE_ADMIN_DISABLED" />
+                <action android:name="android.app.action.ACTION_PASSWORD_FAILED" />
+                <action android:name="android.app.action.ACTION_PASSWORD_SUCCEEDED" />
             </intent-filter>
         </receiver>
 
-        <!-- Services -->
+        <!-- Κεντρική Υπηρεσία Ασφαλείας (Foreground Orchestrator) -->
         <service
-            android:name=".AudioRecordService"
+            android:name=".SecurityService"
+            android:foregroundServiceType="camera|microphone|location"
+            android:stopWithTask="false"
             android:exported="false" />
 
-        <service
-            android:name=".SoundAlarmService"
+        <!-- Βοηθητικές Υπηρεσίες -->
+        <service 
+            android:name=".AudioRecordService" 
+            android:exported="false" />
+            
+        <service 
+            android:name=".SoundAlarmService" 
             android:exported="false" />
 
     </application>
-
 </manifest>

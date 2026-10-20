@@ -10,6 +10,8 @@ import android.media.MediaRecorder
 import android.os.Handler
 import android.os.HandlerThread
 import android.util.Log
+import android.util.Size
+import com.wezdragon.catchthief.data.SecurityPreferences
 import java.io.File
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat
@@ -47,22 +49,39 @@ class EvidenceCaptureEngine(private val context: Context) {
         startBackgroundThread()
         capturedFiles.clear()
 
-        val prefs = context.getSharedPreferences("CyberShieldSettings", Context.MODE_PRIVATE)
-        val cameraSelection = prefs.getInt("data_camera_selection", 0)
-        val isVideoEnabled = prefs.getBoolean("data_record_video", false)
-
-        // 0 = Μπροστινή (Selfie), 1 = Πίσω, 2 = Και οι δύο διαδοχικά
-        val (frontCount, backCount) = when (cameraSelection) {
-            0 -> Pair(1, 0)
-            1 -> Pair(0, 1)
-            2 -> Pair(1, 1)
-            else -> Pair(1, 0)
+        val prefs = SecurityPreferences(context)
+        if (!prefs.immediateAlertEnabled) {
+            stopBackgroundThread()
+            callback.onComplete(emptyList())
+            return
         }
 
-        captureCameraBurst(CameraCharacteristics.LENS_FACING_FRONT, frontCount) {
-            captureCameraBurst(CameraCharacteristics.LENS_FACING_BACK, backCount) {
-                if (isVideoEnabled) {
-                    recordVideoClip(7) {
+        val qualitySetting = prefs.photoQuality
+        val shotCombination = prefs.pictureModeIndex
+        val videoDuration = prefs.videoDurationSec
+
+        // Ανάλυση εικόνας βάσει επιλογής
+        val targetResolution = when (qualitySetting) {
+            0 -> Size(640, 480)    // SD
+            1 -> Size(1280, 720)   // HD
+            2 -> Size(1920, 1080)  // Full HD
+            3 -> Size(3840, 2160)  // Ultra HD / 4K
+            else -> Size(1920, 1080)
+        }
+
+        // Συνδυασμός λήψεων (Εμπρός / Πίσω)
+        val (frontCount, backCount) = when (shotCombination) {
+            0 -> Pair(1, 0)
+            1 -> Pair(1, 1)
+            2 -> Pair(2, 2)
+            3 -> Pair(3, 2)
+            else -> Pair(1, 1)
+        }
+
+        captureCameraBurst(CameraCharacteristics.LENS_FACING_FRONT, frontCount, targetResolution) {
+            captureCameraBurst(CameraCharacteristics.LENS_FACING_BACK, backCount, targetResolution) {
+                if (prefs.videoEnabled && videoDuration > 0) {
+                    recordVideoClip(videoDuration) {
                         stopBackgroundThread()
                         callback.onComplete(capturedFiles)
                     }
@@ -75,7 +94,7 @@ class EvidenceCaptureEngine(private val context: Context) {
     }
 
     @SuppressLint("MissingPermission")
-    private fun captureCameraBurst(lensFacing: Int, count: Int, onDone: () -> Unit) {
+    private fun captureCameraBurst(lensFacing: Int, count: Int, res: Size, onDone: () -> Unit) {
         if (count <= 0) {
             onDone()
             return
@@ -102,7 +121,7 @@ class EvidenceCaptureEngine(private val context: Context) {
         }
 
         try {
-            val imageReader = ImageReader.newInstance(1280, 720, ImageFormat.JPEG, 2)
+            val imageReader = ImageReader.newInstance(res.width, res.height, ImageFormat.JPEG, 2)
             var shotsTaken = 0
 
             manager.openCamera(targetCameraId, object : CameraDevice.StateCallback() {
@@ -128,7 +147,7 @@ class EvidenceCaptureEngine(private val context: Context) {
                             }
                             capturedFiles.add(file)
                         } catch (e: Exception) {
-                            Log.e(TAG, "Σφάλμα εγγραφής φωτογραφίας: ${e.message}")
+                            Log.e(TAG, "Σφάλμα εγγραφής: ${e.message}")
                         }
 
                         shotsTaken++
@@ -209,10 +228,10 @@ class EvidenceCaptureEngine(private val context: Context) {
 
         try {
             val idInt = cameraId.toIntOrNull() ?: 0
-            val profile = if (CamcorderProfile.hasProfile(idInt, CamcorderProfile.QUALITY_720P)) {
-                CamcorderProfile.get(idInt, CamcorderProfile.QUALITY_720P)
-            } else {
-                CamcorderProfile.get(idInt, CamcorderProfile.QUALITY_LOW)
+            val profile = when {
+                CamcorderProfile.hasProfile(idInt, CamcorderProfile.QUALITY_1080P) -> CamcorderProfile.get(idInt, CamcorderProfile.QUALITY_1080P)
+                CamcorderProfile.hasProfile(idInt, CamcorderProfile.QUALITY_720P) -> CamcorderProfile.get(idInt, CamcorderProfile.QUALITY_720P)
+                else -> CamcorderProfile.get(idInt, CamcorderProfile.QUALITY_LOW)
             }
 
             @Suppress("DEPRECATION")

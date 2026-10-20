@@ -6,49 +6,49 @@
     <string name="btn_ok">კარგი</string>
     <string name="btn_cancel">გაუქმება</string>
     <string name="btn_copy">კოპირება</string>
-    <string name="btn_clear_logs">ჟურნალის გასუფთავება</string>
+    <string name="btn_clear_logs">გასუფთავება</string>
     <string name="not_set">არ არის მითითებული</string>
     <string name="toast_saved">შენახულია</string>
     <string name="copied_to_clipboard">დაკოპირდა გაცვლის ბუფერში</string>
-    <string name="share_via">გაზიარება</string>
+    <string name="share_via">გაზიარება შემდეგით</string>
     <string name="share_text">დაიცავით თქვენი მოწყობილობა CyberShield-ით: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_text_prefix">დაიცავით თქვენი მოწყობილობა CyberShield-ით: </string>
-    <string name="msg_device_monitored">მოწყობილობა უსაფრთხოდ კონტროლდება და დაცულია!</string>
+    <string name="msg_device_monitored">მოწყობილობა მეთვალყურეობის ქვეშაა!</string>
 
-    <!-- Device Admin Receiver -->
+    <!-- Device Admin Receiver & Dialogs -->
     <string name="device_admin_label">CyberShield ადმინისტრატორი</string>
-    <string name="device_admin_description">ადმინისტრატორის ნებართვის ჩართვა განბლოკვის წარუმატებელი მცდელობების გამოსავლენად.</string>
-    <string name="device_admin_active">ჩართულია</string>
+    <string name="device_admin_description">ჩართეთ მოწყობილობის ადმინისტრატორის ნებართვა განბლოკვის წარუმატებელი მცდელობების დასაფიქსირებლად.</string>
+    <string name="device_admin_active">აქტიურია</string>
     <string name="device_admin_inactive">გამორთულია</string>
-    <string name="device_admin_desc">ქურდობის საწინააღმდეგო დაცვა და დისტანციური უსაფრთხოების ბრძანებები.</string>
-    <string name="dialog_admin_enabled_msg">აქტივაცია დასრულდა. თქვენი სისტემა სრულად დაცულია არასანქცირებული მცდელობებისგან.\n\nთუ მოგვიანებით მოისურვებთ CyberShield-ის წაშლას, ჯერ უნდა გამორთოთ ეს ნებართვა.</string>
+    <string name="device_admin_desc">დაცვა ქურდობისგან და დისტანციური უსაფრთხოების ბრძანებები.</string>
+    <string name="dialog_admin_enabled_msg">გააქტიურება დასრულდა. თქვენი სისტემა სრულად დაცულია არაავტორიზებული მცდელობებისგან.\n\nთუ მოგვიანებით CyberShield-ის წაშლას გადაწყვეტთ, ჯერ უნდა გამორთოთ ადმინისტრატორის ნებართვა.</string>
 
     <!-- Status Fragment -->
-    <string name="status_enabled">ჩართულია</string>
-    <string name="status_disabled">გამორთულია</string>
+    <string name="status_enabled">აქტიური</string>
+    <string name="status_disabled">გამორთული</string>
     <string name="btn_help">დახმარება</string>
     <string name="btn_uninstall_app">CyberShield-ის წაშლა</string>
-    <string name="admin_explanation">სრული უსაფრთხოებისთვის აუცილებელია მოწყობილობის ადმინისტრატორის ნებართვა.</string>
-    <string name="admin_disable_warning">ადმინისტრატორის ნებართვის გამორთვა შეაჩერებს აქტიურ დაცვას.</string>
+    <string name="admin_explanation">დაცვის უზრუნველსაყოფად აუცილებელია მოწყობილობის ადმინისტრატორის ნებართვა.</string>
+    <string name="admin_disable_warning">ადმინისტრატორის ნებართვის გამორთვა შეაჩერებს დაცვის ფუნქციონირებას.</string>
 
     <!-- Logs Fragment -->
-    <string name="empty_logs_state">მოვლენების ჟურნალი ვერ მოიძებნა</string>
+    <string name="empty_logs_state">მოვლენათა ჟურნალი ცარიელია</string>
     <string name="logs_show_toggle">ჟურნალის ჩვენება</string>
     <string name="column_single">1 სვეტი</string>
     <string name="columns_multiple">%d სვეტი</string>
-    <string name="title_layout_selection">ხედის განლაგება</string>
+    <string name="title_layout_selection">განლაგება</string>
 
-    <!-- Uninstall Dialog & Feedback -->
-    <string name="uninstall_title">სამწუხაროა, რომ გვტოვებთ 🥺</string>
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">ვწუხვართ 🥺</string>
     <string name="uninstall_subtitle">რატომ გსურთ აპლიკაციის წაშლა?</string>
     <string name="uninstall_reason_prompt">რატომ გსურთ CyberShield-ის დაცვის მოხსნა?</string>
-    <string name="uninstall_feedback_prompt">გაგვიზიარეთ, როგორ შეგვიძლია გავაუმჯობესოთ თქვენი ციფრული სამყაროს დაცვა:</string>
+    <string name="uninstall_feedback_prompt">გაგვიზიარეთ, როგორ გავაუმჯობესოთ თქვენი ციფრული სამყაროს უსაფრთხოება:</string>
     <string name="uninstall_reason_1">აღარ მჭირდება</string>
     <string name="uninstall_reason_2">PRO ვერსია ძალიან ძვირია</string>
     <string name="uninstall_reason_3">ძალიან ბევრი რეკლამაა</string>
     <string name="uninstall_reason_4">არ მუშაობს გამართულად</string>
     <string name="uninstall_reason_5">სხვა მიზეზი</string>
-    
+
     <string name="uninstall_reason_not_needed">აღარ მჭირდება</string>
     <string name="uninstall_reason_expensive">PRO ვერსია ძალიან ძვირია</string>
     <string name="uninstall_reason_ads">ძალიან ბევრი რეკლამაა</string>
@@ -56,83 +56,83 @@
     <string name="uninstall_reason_other">სხვა მიზეზი</string>
     <string name="uninstall_support_note">გჭირდებათ დახმარება? მოგვწერეთ: wezdragon.security@gmail.com</string>
 
-    <string name="uninstall_reason_device_use">მოწყობილობის შეზღუდული გამოყენება 📱</string>
-    <string name="uninstall_reason_alt_method">მირჩევნია უსაფრთხოების ალტერნატიული მეთოდი 🔐</string>
-    <string name="uninstall_reason_incompatibility">შეუსაბამობა სისტემის პარამეტრებთან</string>
-    <string name="uninstall_reason_needs_changed">ჩემი უსაფრთხოების საჭიროებები შეიცვალა 🔄</string>
+    <string name="uninstall_reason_device_use">მოწყობილობის იშვიათი მოხმარება 📱</string>
+    <string name="uninstall_reason_alt_method">ვანიჭებ უპირატესობას უსაფრთხოების ალტერნატიულ მეთოდს 🔐</string>
+    <string name="uninstall_reason_incompatibility">შეუთავსებლობა სისტემის პარამეტრებთან</string>
+    <string name="uninstall_reason_needs_changed">შეიცვალა ჩემი მოთხოვნები დაცვის მიმართ 🔄</string>
     <string name="uninstall_reason_other_custom">სხვა მიზეზი 📝</string>
-    <string name="uninstall_feedback_hint">გთხოვთ, დატოვოთ კომენტარი…</string>
+    <string name="uninstall_feedback_hint">დატოვეთ თქვენი კომენტარი…</string>
     <string name="uninstall_hint_write_reason">ჩაწერეთ მიზეზი აქ…</string>
-    <string name="uninstall_support_info">გჭირდებათ დახმარება? ელფოსტა: wezdragon.security@gmail.com</string>
+    <string name="uninstall_support_info">გჭირდებათ დახმარება? მოგვწერეთ: wezdragon.security@gmail.com</string>
     <string name="uninstall_thanks">გმადლობთ CyberShield-ის გამოცდისთვის.</string>
-    <string name="uninstall_keep_grinding">ყველაფერ საუკეთესოს გისურვებთ! Keep grinding. 🥊</string>
+    <string name="uninstall_keep_grinding">გისურვებთ წარმატებებს! Keep grinding. 🥊</string>
     <string name="uninstall_btn_cancel">გაუქმება</string>
     <string name="uninstall_btn_confirm">წაშლა</string>
-    <string name="uninstall_footer_note">გვწყინს თქვენი წასვლა. ჩვენთვის პატივი იყო თქვენი ციფრული სამყაროს დაცვა. იყავით დაცული, WeZdRaGoN. 😎🛡️</string>
+    <string name="uninstall_footer_note">ვწუხვართ, რომ გვტოვებთ. პატივი იყო თქვენი ციფრული სამყაროს დაცვა. იყავით უსაფრთხოდ, WeZdRaGoN. 😎🛡️</string>
 
     <!-- Settings: Triggers -->
-    <string name="title_section_triggers">ტრიგერები და გამოვლენა</string>
-    <string name="title_failed_attempts">წარუმატებელი მცდელობების ლიმიტი</string>
-    <string name="title_break_in">შეღწევის გამოვლენა</string>
-    <string name="desc_break_in">მოქმედება არასწორი მცდელობების შემდეგ განბლოკვისას</string>
+    <string name="title_section_triggers">ტრიგერები</string>
+    <string name="title_failed_attempts">შეცდომით მცდელობების ზღვარი</string>
+    <string name="title_break_in">შეღწევის დაფიქსირება</string>
+    <string name="desc_break_in">რეაგირება, თუ მოწყობილობა განიბლოკება შეცდომების შემდეგ</string>
     <string name="title_experimental">ექსპერიმენტული ფუნქციები</string>
-    <string name="desc_experimental">ჩართვის მენიუს და შეტყობინებების ფარდის დაბლოკვა ეკრანის დაბლოკვისას</string>
+    <string name="desc_experimental">გამორთვის მენიუსა და შეტყობინებების პანელის დაბლოკვა</string>
 
     <!-- Settings: Data Capture -->
-    <string name="title_section_capture">მონაცემთა შეგროვება</string>
+    <string name="title_section_capture">მონაცემთა ჩაწერა</string>
     <string name="title_camera_select">კამერის არჩევა</string>
     <string name="camera_front">წინა (სელფი)</string>
     <string name="camera_back">უკანა</string>
     <string name="camera_both">ორივე კამერა</string>
     <string name="title_record_video">მოკლე ვიდეოს ჩაწერა</string>
-    <string name="desc_record_video">რამდენიმე წამიანი ვიდეოს ჩაწერა ხმით მხოლოდ ფოტოს ნაცვლად</string>
+    <string name="desc_record_video">ფოტოს ნაცვლად ხმოვანი ვიდეოკლიპის ჩაწერა</string>
     <string name="title_gps_tracking">GPS კოორდინატები</string>
     <string name="desc_gps_tracking">ზუსტი მდებარეობა FusedLocationProvider-ის მეშვეობით</string>
 
     <!-- Settings: Data Delivery -->
-    <string name="title_section_delivery">მონაცემთა გადაცემა</string>
+    <string name="title_section_delivery">მონაცემთა გაგზავნა</string>
     <string name="title_email_delivery">შეტყობინება ელფოსტით</string>
-    <string name="desc_email_delivery">ფოტოსა და მდებარეობის გაგზავნა SMTP პროტოკოლით</string>
+    <string name="desc_email_delivery">ფოტოსა და ლოკაციის გაგზავნა SMTP-ით</string>
     <string name="title_recipient_email">მიმღების ელფოსტა</string>
     <string name="title_telegram_bot">Telegram ბოტი</string>
-    <string name="desc_telegram_bot">ფაილებისა და ვიდეოების მყისიერი მიწოდება Bot API-ით</string>
+    <string name="desc_telegram_bot">სამხილების მყისიერი გაგზავნა Bot API-ს მეშვეობით</string>
     <string name="title_gdrive">Google Drive-ის სარეზერვო ასლი</string>
-    <string name="desc_gdrive">მტკიცებულებების ავტომატური ატვირთვა ღრუბელში</string>
+    <string name="desc_gdrive">სამხილების ავტომატური ატვირთვა ღრუბელში</string>
     <string name="title_sms_delivery">გადაუდებელი SMS (ხაზგარეშე)</string>
-    <string name="desc_sms_delivery">კოორდინატების გაგზავნა ინტერნეტის არარსებობის შემთხვევაში</string>
-    <string name="title_sim_alert">გაფრთხილება SIM ბარათის შეცვლის/ამოღების შესახებ</string>
-    <string name="desc_sim_alert">SMS-ის გაგზავნა ახალი SIM-იდან და განგაში Telegram-ზე</string>
-    <string name="title_emergency_1">გადაუდებელი ნომერი 1</string>
-    <string name="title_emergency_2">გადაუდებელი ნომერი 2</string>
+    <string name="desc_sms_delivery">კოორდინატების გაგზავნა ინტერნეტის გარეშე</string>
+    <string name="title_sim_alert">SIM-ბარათის შეცვლის განგაში</string>
+    <string name="desc_sim_alert">SMS-ის გაგზავნა ახალი SIM-იდან და შეტყობინება Telegram-ში</string>
+    <string name="title_emergency_1">სასწრაფო ნომერი 1</string>
+    <string name="title_emergency_2">სასწრაფო ნომერი 2</string>
 
     <!-- Settings: Device Response -->
-    <string name="title_section_response">მოწყობილობის რეაქცია</string>
+    <string name="title_section_response">მოწყობილობის რეაგირება</string>
     <string name="title_alarm_sound">ხმოვანი განგაში</string>
-    <string name="desc_alarm_sound">სირენის ჩართვა მაქსიმალურ ხმაზე შეღწევის დროს</string>
+    <string name="desc_alarm_sound">სირენის ჩართვა მაქსიმალურ ხმაზე შეღწევისას</string>
     <string name="title_fake_home">ყალბი მთავარი ეკრანი</string>
-    <string name="desc_fake_home">ყალბი ეკრანის ჩვენება თავდამსხმელის დასაბნევად</string>
+    <string name="desc_fake_home">მატყუარა ეკრანის ჩვენება შემოჭრილის დასაბნევად</string>
 
     <!-- Settings: App Security -->
     <string name="title_section_security">აპლიკაციის უსაფრთხოება</string>
     <string name="title_lock_type">დაბლოკვის ტიპი</string>
     <string name="title_biometrics">ბიომეტრიული განბლოკვა</string>
-    <string name="desc_biometrics">მყისიერი განბლოკვა თითის ანაბეჭდის სენსორით</string>
-    <string name="title_stealth">ფარული (Stealth) რეჟიმი</string>
-    <string name="desc_stealth">აპლიკაციის ხატულის დამალვა მენიუდან</string>
-    <string name="title_stealth_mode">ფარული (Stealth) რეჟიმი</string>
-    <string name="desc_stealth_mode">აპლიკაციის ხატულის დამალვა მენიუდან</string>
+    <string name="desc_biometrics">სწრაფი განბლოკვა თითის ანაბეჭდით</string>
+    <string name="title_stealth">ფარული რეჟიმი</string>
+    <string name="desc_stealth">ხატულის დამალვა აპლიკაციების მენიუდან</string>
+    <string name="title_stealth_mode">ფარული რეჟიმი</string>
+    <string name="desc_stealth_mode">ხატულის დამალვა აპლიკაციების მენიუდან</string>
 
     <!-- Settings: System & Misc -->
     <string name="title_section_system">სისტემა და სხვა</string>
     <string name="title_language">აპლიკაციის ენა</string>
     <string name="title_app_language">აპლიკაციის ენა</string>
     <string name="title_user_guide">მომხმარებლის სახელმძღვანელო და FAQ</string>
-    <string name="desc_user_guide">გამოყენების ინსტრუქცია, ნებართვები და პრობლემების გადაჭრა</string>
+    <string name="desc_user_guide">ინსტრუქციები, ნებართვები და პრობლემების გადაჭრა</string>
     <string name="title_help_guide">მომხმარებლის სახელმძღვანელო და FAQ</string>
-    <string name="desc_help_guide">გამოყენების ინსტრუქცია, ნებართვები და პრობლემების გადაჭრა</string>
+    <string name="desc_help_guide">ინსტრუქციები, ნებართვები და პრობლემების გადაჭრა</string>
     <string name="title_uninstall">CyberShield-ის წაშლა</string>
-    <string name="desc_uninstall">ადმინისტრატორის უფლებების გაუქმება და აპლიკაციის სრულად წაშლა</string>
-    <string name="uninstall_prompt">აპლიკაციის წაშლამდე გაითიშება მოწყობილობის ადმინისტრატორის უფლებები. გავაგრძელოთ?</string>
+    <string name="desc_uninstall">ადმინისტრატორის გაუქმება და აპლიკაციის წაშლა</string>
+    <string name="uninstall_prompt">წაშლამდე ადმინისტრატორის ნებართვა გაითიშება. გავაგრძელოთ?</string>
 
     <!-- About Activity -->
     <string name="btn_about">შესახებ</string>
@@ -140,69 +140,69 @@
     <string name="about_share_app">გააზიარეთ აპლიკაცია</string>
     <string name="about_terms">გამოყენების პირობები</string>
     <string name="about_privacy_policy">კონფიდენციალურობის პოლიტიკა</string>
-    <string name="about_open_source">ღია წყაროს ლიცენზიები</string>
+    <string name="about_open_source">ღია კოდის ლიცენზიები</string>
     <string name="btn_about_rate">★   შეაფასეთ აპლიკაცია</string>
     <string name="btn_about_share">🔗   გააზიარეთ აპლიკაცია</string>
     <string name="btn_about_website">🌐   ეწვიეთ ვებსაიტს</string>
-    <string name="btn_about_terms">📄   გამოყენების პირობები</string>
+    <string name="btn_about_terms">📄   მომსახურების პირობები</string>
     <string name="btn_about_privacy">🛡️   კონფიდენციალურობის პოლიტიკა</string>
-    <string name="btn_about_open_source">📦   ღია წყაროს ბიბლიოთეკები</string>
+    <string name="btn_about_open_source">📦   ღია კოდის ბიბლიოთეკები</string>
 
     <!-- Experimental Activity -->
     <string name="exp_toolbar_back">უკან</string>
     <string name="exp_toolbar_title">ექსპერიმენტული ფუნქციები</string>
     <string name="exp_warning_title">ყურადღება</string>
-    <string name="exp_warning_desc">ამ ფუნქციებისთვის შეიძლება საჭირო გახდეს წვდომადობის (Accessibility) სპეციალური ნებართვა.</string>
-    <string name="exp_block_power_title">ჩართვის მენიუს დაბლოკვა</string>
-    <string name="exp_block_power_desc">მოწყობილობის გამორთვის თავიდან აცილება დაბლოკილ ეკრანზე</string>
+    <string name="exp_warning_desc">ამ ფუნქციებისთვის შეიძლება საჭირო გახდეს სპეციალური ხელმისაწვდომობის ნებართვები.</string>
+    <string name="exp_block_power_title">გამორთვის მენიუს დაბლოკვა</string>
+    <string name="exp_block_power_desc">გამორთვის აღკვეთა დაბლოკილ ეკრანზე</string>
     <string name="exp_block_qs_title">სწრაფი პარამეტრების დაბლოკვა</string>
-    <string name="exp_block_qs_desc">შეტყობინებების ფარდასა და მალსახმობებზე წვდომის შეზღუდვა</string>
+    <string name="exp_block_qs_desc">შეტყობინებების პანელის ჩამოშლის აღკვეთა</string>
     <string name="msg_protection_disabled">დაცვა გამორთულია</string>
     <string name="msg_blocking_disabled">დაბლოკვა გამორთულია</string>
     <string name="msg_auth_failed">ავთენტიფიკაცია ვერ მოხერხდა</string>
-    <string name="dialog_accessibility_title">საჭიროა წვდომადობის ნებართვა</string>
-    <string name="dialog_accessibility_desc">გთხოვთ, ჩართოთ CyberShield სერვისი მოწყობილობის წვდომადობის პარამეტრებში.</string>
+    <string name="dialog_accessibility_title">საჭიროა ხელმისაწვდომობა</string>
+    <string name="dialog_accessibility_desc">ჩართეთ CyberShield-ის სერვისი ხელმისაწვდომობის პარამეტრებში.</string>
     <string name="btn_goto_settings">პარამეტრები</string>
 
     <!-- Help Activity -->
     <string name="help_title">დახმარება და მხარდაჭერა</string>
-    <string name="help_screen_title">❓ ხშირად დასმული კითხვები</string>
-    <string name="help_contact_title">დაუკავშირდით მხარდაჭერას</string>
+    <string name="help_screen_title">❓ ხშირად დასმული კითხვები (FAQ)</string>
+    <string name="help_contact_title">კონტაქტი და ტექნიკური მხარდაჭერა</string>
     <string name="help_contact_subtitle">გჭირდებათ დახმარება? მოგვწერეთ: wezdragon.security@gmail.com</string>
-    <string name="faq_admin_title">❓ რატომ არის საჭირო ადმინისტრატორის უფლებები?</string>
-    <string name="faq_admin_answer">აუცილებელია განბლოკვის არასწორი მცდელობების დასაფიქსირებლად და მოწყობილობის მყისიერად დასაბლოკად.</string>
-    <string name="faq_camera_title">❓ როგორ მოქმედებს ეს ელემენტის მუშაობაზე?</string>
-    <string name="faq_camera_answer">მუშაობს ფონურ რეჟიმში ენერგიის მინიმალური მოხმარებით, ელემენტის დაცლის გარეშე.</string>
-    <string name="faq_multi_title">❓ რა მოხდება არასწორი პაროლის ან შაბლონის შეყვანისას?</string>
-    <string name="faq_multi_answer">აპლიკაცია აღრიცხავს ყოველ მცდელობას, ააქტიურებს უსაფრთხოების პროტოკოლებს და დაუყოვნებლივ აგზავნის მტკიცებულებებს.</string>
+    <string name="faq_admin_title">❓ რატომ არის საჭირო მოწყობილობის ადმინისტრატორის ნებართვა?</string>
+    <string name="faq_admin_answer">აუცილებელია შეცდომით განბლოკვის აღმოსაჩენად და მოწყობილობის მყისიერად ხელახლა დასაბლოკად.</string>
+    <string name="faq_camera_title">❓ როგორ მოქმედებს ეს ელემენტის ხანგრძლივობაზე?</string>
+    <string name="faq_camera_answer">აპლიკაცია მუშაობს ფონურ რეჟიმში ენერგიის მინიმალური ხარჯვით და არ ცლის ელემენტს.</string>
+    <string name="faq_multi_title">❓ რა ხდება არასწორი PIN-კოდის ან პატერნის შეყვანისას?</string>
+    <string name="faq_multi_answer">აპლიკაცია მყისიერად აღრიცხავს შეცდომას და იწყებს უსაფრთხოების პროტოკოლებს მტკიცებულებების გაგზავნით.</string>
     <string name="help_pattern_lock_title">უსაფრთხოება და ეკრანის პარამეტრები</string>
     <string name="help_pattern_lock_desc">🔒   უსაფრთხოება და ეკრანის პარამეტრები</string>
     <string name="help_revoke_google_title">დაკავშირებული Google აპლიკაციები</string>
     <string name="help_revoke_google_desc">🌐   დაკავშირებული GOOGLE აპლიკაციები</string>
-    <string name="btn_google_settings">💳   GOOGLE PLAY გამოწერები</string>
-    <string name="faq_reboot_title">❓ შესაძლებელია მოწყობილობის გამორთვა დაბლოკილ მდგომარეობაში?</string>
-    <string name="faq_reboot_answer">CyberShield ხელს უშლის ჩართვის ღილაკის მენიუსა და შეტყობინებების ზოლზე არასანქცირებულ წვდომას.</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY გამოწერები და გადახდები</string>
+    <string name="faq_reboot_title">❓ შესაძლებელია მოწყობილობის გამორთვა, როდესაც ის დაბლოკილია?</string>
+    <string name="faq_reboot_answer">CyberShield ბლოკავს გამორთვის მენიუსა და შეტყობინებების პანელზე არაავტორიზებულ წვდომას ეკრანის დაბლოკვისას.</string>
     <string name="help_battery_opt_desc">🔋   ელემენტის ოპტიმიზაცია (DontKillMyApp)</string>
     <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
-    <string name="help_forgot_pass_title">რა ვქნა, თუ პაროლი დამავიწყდა?</string>
-    <string name="help_forgot_pass_desc">გამოიყენეთ აღდგენის კოდი ან რეგისტრირებული დადასტურების ელფოსტა.</string>
+    <string name="help_forgot_pass_title">რა უნდა გავაკეთო, თუ დამავიწყდა პაროლი?</string>
+    <string name="help_forgot_pass_desc">გამოიყენეთ თქვენი აღდგენის გასაღები ან დადასტურებული ელფოსტა.</string>
     <string name="help_delete_data_title">მონაცემთა წაშლა და კონფიდენციალურობა</string>
-    <string name="help_delete_data_desc">ჟურნალის ყველა მონაცემი და ფოტო ინახება ექსკლუზიურად ლოკალურად თქვენს მოწყობილობაზე.</string>
-    <string name="faq_internet_title">საჭიროა ინტერნეტთან კავშირი?</string>
-    <string name="faq_internet_answer">არა, ძირითადი დაცვა, შეღწევის გამოვლენა და ლოკალური ჟურნალები სრულად მუშაობს ოფლაინში.</string>
-    <string name="faq_ios_title">❓ ხელმისაწვდომია CyberShield iOS-ზე?</string>
-    <string name="faq_ios_answer">CyberShield შექმნილია ექსკლუზიურად Android-ისთვის, რათა გამოიყენოს მისი ღრმა სისტემური შესაძლებლობები.</string>
-    <string name="faq_contact_title">✉️   დაუკავშირდით მხარდაჭერას</string>
-    <string name="faq_contact_answer">გაქვთ კითხვები? მოგვწერეთ ელფოსტაზე: wezdragon.security@gmail.com</string>
-    <string name="help_user_id_title">📋   მომხმარებლის ID-ის კოპირება (Billing ID)</string>
-    <string name="help_user_id_subtitle">გამოიყენეთ ეს იდენტიფიკატორი ტექნიკურ მხარდაჭერასთან დაკავშირებისას.</string>
+    <string name="help_delete_data_desc">ყველა გადაღებული ფოტო და ჟურნალი ინახება მკაცრად ლოკალურად თქვენს მოწყობილობაში.</string>
+    <string name="faq_internet_title">სავალდებულოა ინტერნეტთან კავშირი?</string>
+    <string name="faq_internet_answer">არა, ძირითადი დაცვა და მოვლენათა აღრიცხვა სრულად მუშაობს ოფლაინ რეჟიმში.</string>
+    <string name="faq_ios_title">❓ არსებობს თუ არა iOS ვერსია?</string>
+    <string name="faq_ios_answer">CyberShield შეიქმნა ექსკლუზიურად Android-ისთვის სისტემის ღრმა ნებართვების გამოსაყენებლად.</string>
+    <string name="faq_contact_title">✉️   კონტაქტი და ტექნიკური მხარდაჭერა</string>
+    <string name="faq_contact_answer">გჭირდებათ მხარდაჭერა? მოგვწერეთ: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   მომხმარებლის ID-ს კოპირება (Billing ID)</string>
+    <string name="help_user_id_subtitle">წარადგინეთ ეს იდენტიფიკატორი მხარდაჭერის ჯგუფთან დაკავშირებისას.</string>
     <string name="err_no_email_app">ელფოსტის აპლიკაცია ვერ მოიძებნა</string>
-    <string name="err_no_browser_app">ინტერნეტ ბრაუზერი ვერ მოიძებნა</string>
-    <string name="toast_billing_copied">ბილინგის ID დაკოპირდა!</string>
-    <string name="email_uninstall_subject">CyberShield გამოხმაურება - აპლიკაციის წაშლა</string>
-    <string name="email_uninstall_body_intro">მომხმარებლის მიერ არჩეული წაშლის მიზეზები:</string>
-    <string name="email_support_subject">CyberShield მხარდაჭერა [%1$s]</string>
+    <string name="err_no_browser_app">ვებ-ბრაუზერი ვერ მოიძებნა</string>
+    <string name="toast_billing_copied">საანგარიშო ID დაკოპირდა!</string>
+    <string name="email_uninstall_subject">CyberShield-ის წაშლის გამოხმაურება</string>
+    <string name="email_uninstall_body_intro">მომხმარებლის მიერ მითითებული წაშლის მიზეზები:</string>
+    <string name="email_support_subject">CyberShield მხარდაჭერის მოთხოვნა [%1$s]</string>
     <string name="website_label">ვებსაიტი</string>
-    <string name="faq_uninstall_title">❓ როგორ წავშალო აპლიკაცია უსაფრთხოდ?</string>
-    <string name="faq_uninstall_answer">წაშლამდე აუცილებლად უნდა გააუქმოთ მოწყობილობის ადმინისტრატორის უფლებები აპლიკაციის პარამეტრებიდან.</string>
+    <string name="faq_uninstall_title">❓ როგორ წავშალოთ აპლიკაცია უსაფრთხოდ?</string>
+    <string name="faq_uninstall_answer">წაშლამდე აუცილებელია აპლიკაციის პარამეტრებში მოწყობილობის ადმინისტრატორის ნებართვის გამორთვა.</string>
 </resources>

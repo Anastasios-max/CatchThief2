@@ -6,77 +6,77 @@
     <string name="btn_ok">U redu</string>
     <string name="btn_cancel">Odustani</string>
     <string name="btn_copy">Kopiraj</string>
-    <string name="btn_clear_logs">Očisti zapisnike</string>
+    <string name="btn_clear_logs">Očisti</string>
     <string name="not_set">Nije postavljeno</string>
     <string name="toast_saved">Spremljeno</string>
     <string name="copied_to_clipboard">Kopirano u međuspremnik</string>
     <string name="share_via">Podijeli putem</string>
     <string name="share_text">Zaštitite svoj uređaj pomoću CyberShielda: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_text_prefix">Zaštitite svoj uređaj pomoću CyberShielda: </string>
-    <string name="msg_device_monitored">Uređaj se nadzire i zaštićen je!</string>
+    <string name="msg_device_monitored">Uređaj je pod nadzorom!</string>
 
-    <!-- Device Admin Receiver -->
-    <string name="device_admin_label">Administrator CyberShielda</string>
-    <string name="device_admin_description">Omogućavanje administratorskih ovlasti radi otkrivanja neuspjelih pokušaja otključavanja.</string>
-    <string name="device_admin_active">OMOGUĆENO</string>
-    <string name="device_admin_inactive">ONEMOGUĆENO</string>
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">CyberShield Administrator</string>
+    <string name="device_admin_description">Omogućite administratorska dopuštenja za otkrivanje neuspjelih pokušaja otključavanja.</string>
+    <string name="device_admin_active">AKTIVIRANO</string>
+    <string name="device_admin_inactive">DEAKTIVIRANO</string>
     <string name="device_admin_desc">Zaštita od krađe i daljinske sigurnosne naredbe.</string>
-    <string name="dialog_admin_enabled_msg">Aktivacija dovršena. Vaš sustav je sada potpuno zaštićen od neovlaštenih pokušaja.\n\nAko kasnije želite deinstalirati CyberShield, prvo morate onemogućiti ove ovlasti.</string>
+    <string name="dialog_admin_enabled_msg">Aktivacija je dovršena. Vaš sustav je sada u potpunosti zaštićen od neovlaštenih pokušaja.\n\nAko kasnije želite deinstalirati CyberShield, najprije morate deaktivirati administratorska prava.</string>
 
     <!-- Status Fragment -->
-    <string name="status_enabled">Omogućeno</string>
-    <string name="status_disabled">Onemogućeno</string>
+    <string name="status_enabled">Aktivirano</string>
+    <string name="status_disabled">Deaktivirano</string>
     <string name="btn_help">Pomoć</string>
     <string name="btn_uninstall_app">Deinstaliraj CyberShield</string>
-    <string name="admin_explanation">Za potpunu sigurnost potrebna su prava administratora uređaja.</string>
-    <string name="admin_disable_warning">Onemogućavanje administratorskih prava prekinut će aktivnu zaštitu.</string>
+    <string name="admin_explanation">Za zaštitu su potrebna dopuštenja administratora uređaja.</string>
+    <string name="admin_disable_warning">Deaktiviranje administratorskih prava obustavit će rad zaštite.</string>
 
     <!-- Logs Fragment -->
-    <string name="empty_logs_state">Nisu pronađeni zapisi događaja</string>
-    <string name="logs_show_toggle">Prikaži zapise</string>
-    <string name="column_single">1 Stupac</string>
-    <string name="columns_multiple">%d Stupaca</string>
+    <string name="empty_logs_state">Zapisnici događaja nisu pronađeni</string>
+    <string name="logs_show_toggle">Prikaži zapisnike</string>
+    <string name="column_single">1 stupac</string>
+    <string name="columns_multiple">%d stupaca</string>
     <string name="title_layout_selection">Izgled prikaza</string>
 
-    <!-- Uninstall Dialog & Feedback -->
-    <string name="uninstall_title">Žao nam je što odlazite 🥺</string>
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">Žao nam je 🥺</string>
     <string name="uninstall_subtitle">Zašto želite deinstalirati aplikaciju?</string>
-    <string name="uninstall_reason_prompt">Zašto želite ukloniti zaštitu CyberShielda?</string>
-    <string name="uninstall_feedback_prompt">Recite nam kako možemo poboljšati zaštitu vašeg digitalnog svijeta:</string>
+    <string name="uninstall_reason_prompt">Zašto želite ukloniti CyberShield zaštitu?</string>
+    <string name="uninstall_feedback_prompt">Recite nam kako možemo poboljšati sigurnost vašeg digitalnog svijeta:</string>
     <string name="uninstall_reason_1">Više mi nije potrebna</string>
     <string name="uninstall_reason_2">PRO verzija je preskupa</string>
     <string name="uninstall_reason_3">Previše oglasa</string>
     <string name="uninstall_reason_4">Ne radi ispravno</string>
     <string name="uninstall_reason_5">Drugi razlog</string>
-    
+
     <string name="uninstall_reason_not_needed">Više mi nije potrebna</string>
     <string name="uninstall_reason_expensive">PRO verzija je preskupa</string>
     <string name="uninstall_reason_ads">Previše oglasa</string>
     <string name="uninstall_reason_not_working">Ne radi ispravno</string>
     <string name="uninstall_reason_other">Drugi razlog</string>
-    <string name="uninstall_support_note">Trebate pomoć? Javite nam se: wezdragon.security@gmail.com</string>
+    <string name="uninstall_support_note">Trebate pomoć? Javite se na: wezdragon.security@gmail.com</string>
 
     <string name="uninstall_reason_device_use">Ograničena upotreba uređaja 📱</string>
-    <string name="uninstall_reason_alt_method">Više volim drugu sigurnosnu metodu 🔐</string>
+    <string name="uninstall_reason_alt_method">Draža mi je alternativna sigurnosna metoda 🔐</string>
     <string name="uninstall_reason_incompatibility">Nekompatibilnost s postavkama sustava</string>
     <string name="uninstall_reason_needs_changed">Moje sigurnosne potrebe su se promijenile 🔄</string>
     <string name="uninstall_reason_other_custom">Drugi razlog 📝</string>
-    <string name="uninstall_feedback_hint">Slobodno ostavite komentar…</string>
-    <string name="uninstall_hint_write_reason">Ovdje upišite razlog…</string>
-    <string name="uninstall_support_info">Trebate pomoć? E-pošta: wezdragon.security@gmail.com</string>
+    <string name="uninstall_feedback_hint">Ostavite svoj komentar…</string>
+    <string name="uninstall_hint_write_reason">Ovdje upišite svoj razlog…</string>
+    <string name="uninstall_support_info">Trebate pomoć? Javite se na: wezdragon.security@gmail.com</string>
     <string name="uninstall_thanks">Hvala što ste isprobali CyberShield.</string>
-    <string name="uninstall_keep_grinding">Želimo vam svako dobro! Keep grinding. 🥊</string>
+    <string name="uninstall_keep_grinding">Želimo vam sve najbolje! Keep grinding. 🥊</string>
     <string name="uninstall_btn_cancel">ODUSTANI</string>
     <string name="uninstall_btn_confirm">DEINSTALIRAJ</string>
-    <string name="uninstall_footer_note">Žao nam je što odlazite. Bila nam je čast štititi vaš digitalni svijet. Ostanite sigurni, WeZdRaGoN. 😎🛡️</string>
+    <string name="uninstall_footer_note">Žao nam je što odlazite. Bila je čast čuvati vaš digitalni svijet. Ostanite sigurni, WeZdRaGoN. 😎🛡️</string>
 
     <!-- Settings: Triggers -->
-    <string name="title_section_triggers">OKIDAČI I OTKRIVANJE</string>
-    <string name="title_failed_attempts">Ograničenje neuspjelih pokušaja</string>
+    <string name="title_section_triggers">OKIDAČI</string>
+    <string name="title_failed_attempts">Prag neuspjelih pokušaja</string>
     <string name="title_break_in">Otkrivanje provale</string>
-    <string name="desc_break_in">Radnja pri otključavanju nakon prethodnih pogrešnih pokušaja</string>
+    <string name="desc_break_in">Poduzmi akciju ako se uređaj otključa nakon neuspjeha</string>
     <string name="title_experimental">Eksperimentalne značajke</string>
-    <string name="desc_experimental">Blokiranje izbornika napajanja i trake obavijesti na zaključanom zaslonu</string>
+    <string name="desc_experimental">Blokiranje izbornika napajanja i trake s obavijestima</string>
 
     <!-- Settings: Data Capture -->
     <string name="title_section_capture">PRIKUPLJANJE PODATAKA</string>
@@ -85,124 +85,124 @@
     <string name="camera_back">Stražnja</string>
     <string name="camera_both">Obje kamere</string>
     <string name="title_record_video">Snimi kratki video</string>
-    <string name="desc_record_video">Snimite videoisječak od nekoliko sekundi sa zvukom umjesto same fotografije</string>
+    <string name="desc_record_video">Snimi videoisječak sa zvukom umjesto same fotografije</string>
     <string name="title_gps_tracking">GPS koordinate</string>
     <string name="desc_gps_tracking">Točna lokacija putem FusedLocationProvidera</string>
 
     <!-- Settings: Data Delivery -->
     <string name="title_section_delivery">SLANJE PODATAKA</string>
-    <string name="title_email_delivery">Obavijest e-poštom</string>
-    <string name="desc_email_delivery">Slanje fotografije i lokacije putem SMTP protokola</string>
+    <string name="title_email_delivery">Upozorenje e-poštom</string>
+    <string name="desc_email_delivery">Slanje fotografije i lokacije putem SMTP-a</string>
     <string name="title_recipient_email">E-pošta primatelja</string>
     <string name="title_telegram_bot">Telegram bot</string>
-    <string name="desc_telegram_bot">Trenutačna dostava datoteka i videa putem Bot API-ja</string>
+    <string name="desc_telegram_bot">Trenutačno slanje dokaza putem Bot API-ja</string>
     <string name="title_gdrive">Sigurnosna kopija na Google Disku</string>
     <string name="desc_gdrive">Automatski prijenos dokaza u oblak</string>
     <string name="title_sms_delivery">Hitni SMS (Izvanmrežno)</string>
-    <string name="desc_sms_delivery">Slanje koordinata ako nema internetske veze</string>
-    <string name="title_sim_alert">Upozorenje o promjeni/uklanjanju SIM kartice</string>
-    <string name="desc_sim_alert">Slanje SMS-a s nove SIM kartice i uzbuna na Telegramu</string>
+    <string name="desc_sms_delivery">Slanje koordinata bez internetske veze</string>
+    <string name="title_sim_alert">Upozorenje o promjeni SIM kartice</string>
+    <string name="desc_sim_alert">Slanje SMS-a s novog SIM-a i obavijest na Telegram</string>
     <string name="title_emergency_1">Broj za hitne slučajeve 1</string>
     <string name="title_emergency_2">Broj za hitne slučajeve 2</string>
 
     <!-- Settings: Device Response -->
     <string name="title_section_response">ODGOVOR UREĐAJA</string>
     <string name="title_alarm_sound">Zvučni alarm</string>
-    <string name="desc_alarm_sound">Reprodukcija sirene na maksimalnoj glasnoći pri upadu</string>
+    <string name="desc_alarm_sound">Pokreni sirenu na najvišoj glasnoći u slučaju provale</string>
     <string name="title_fake_home">Lažni početni zaslon</string>
-    <string name="desc_fake_home">Prikaz lažnog zaslona radi zbunjivanja uljeza</string>
+    <string name="desc_fake_home">Prikaži lažni zaslon radi zbunjivanja uljeza</string>
 
     <!-- Settings: App Security -->
     <string name="title_section_security">SIGURNOST APLIKACIJE</string>
     <string name="title_lock_type">Vrsta zaključavanja</string>
     <string name="title_biometrics">Biometrijsko otključavanje</string>
-    <string name="desc_biometrics">Trenutačno otključavanje putem senzora otiska prsta</string>
-    <string name="title_stealth">Način rada Stealth</string>
-    <string name="desc_stealth">Sakrij ikonu aplikacije s popisa aplikacija</string>
-    <string name="title_stealth_mode">Način rada Stealth</string>
-    <string name="desc_stealth_mode">Sakrij ikonu aplikacije s popisa aplikacija</string>
+    <string name="desc_biometrics">Brzo otključavanje otiskom prsta</string>
+    <string name="title_stealth">Skriveni način rada</string>
+    <string name="desc_stealth">Sakrij ikonu iz izbornika aplikacija</string>
+    <string name="title_stealth_mode">Skriveni način rada</string>
+    <string name="desc_stealth_mode">Sakrij ikonu iz izbornika aplikacija</string>
 
     <!-- Settings: System & Misc -->
     <string name="title_section_system">SUSTAV I OSTALO</string>
     <string name="title_language">Jezik aplikacije</string>
     <string name="title_app_language">Jezik aplikacije</string>
     <string name="title_user_guide">Korisnički priručnik i FAQ</string>
-    <string name="desc_user_guide">Upute za korištenje, dozvole i rješavanje problema</string>
+    <string name="desc_user_guide">Upute, dopuštenja i rješavanje poteškoća</string>
     <string name="title_help_guide">Korisnički priručnik i FAQ</string>
-    <string name="desc_help_guide">Upute za korištenje, dozvole i rješavanje problema</string>
+    <string name="desc_help_guide">Upute, dopuštenja i rješavanje poteškoća</string>
     <string name="title_uninstall">Deinstaliraj CyberShield</string>
-    <string name="desc_uninstall">Opoziv administratorskih prava i potpuno uklanjanje aplikacije</string>
-    <string name="uninstall_prompt">Prava administratora uređaja bit će onemogućena prije deinstalacije. Nastaviti?</string>
+    <string name="desc_uninstall">Opozovi administratorska prava i ukloni aplikaciju</string>
+    <string name="uninstall_prompt">Administratorska dopuštenja bit će isključena prije deinstalacije. Nastaviti?</string>
 
     <!-- About Activity -->
     <string name="btn_about">O aplikaciji</string>
-    <string name="about_rate_app">Ocijenite aplikaciju</string>
-    <string name="about_share_app">Podijelite aplikaciju</string>
+    <string name="about_rate_app">Ocijeni aplikaciju</string>
+    <string name="about_share_app">Podijeli aplikaciju</string>
     <string name="about_terms">Uvjeti korištenja</string>
-    <string name="about_privacy_policy">Pravila o privatnosti</string>
+    <string name="about_privacy_policy">Pravila privatnosti</string>
     <string name="about_open_source">Licence otvorenog koda</string>
-    <string name="btn_about_rate">★   OCIJENITE APLIKACIJU</string>
-    <string name="btn_about_share">🔗   PODIJELITE APLIKACIJU</string>
-    <string name="btn_about_website">🌐   POSJETITE WEB STRANICU</string>
+    <string name="btn_about_rate">★   OCIJENI APLIKACIJU</string>
+    <string name="btn_about_share">🔗   PODIJELI APLIKACIJU</string>
+    <string name="btn_about_website">🌐   POSJETI WEB-STRANICU</string>
     <string name="btn_about_terms">📄   UVJETI KORIŠTENJA</string>
-    <string name="btn_about_privacy">🛡️   PRAVILA O PRIVATNOSTI</string>
-    <string name="btn_about_open_source">📦   KNJIŽNICE OTVORENOG KODA</string>
+    <string name="btn_about_privacy">🛡️   PRAVILA PRIVATNOSTI</string>
+    <string name="btn_about_open_source">📦   BIBLIOTEKE OTVORENOG KODA</string>
 
     <!-- Experimental Activity -->
     <string name="exp_toolbar_back">Natrag</string>
     <string name="exp_toolbar_title">Eksperimentalne značajke</string>
     <string name="exp_warning_title">Upozorenje</string>
-    <string name="exp_warning_desc">Ove značajke mogu zahtijevati posebne dozvole Pristupačnosti (Accessibility).</string>
-    <string name="exp_block_power_title">Blokiraj izbornik napajanja</string>
-    <string name="exp_block_power_desc">Spriječi isključivanje uređaja na zaključanom zaslonu</string>
+    <string name="exp_warning_desc">Ove funkcije mogu zahtijevati posebna dopuštenja pristupačnosti.</string>
+    <string name="exp_block_power_title">Blokiraj izbornik isključivanja</string>
+    <string name="exp_block_power_desc">Spriječi gašenje uređaja na zaključanom zaslonu</string>
     <string name="exp_block_qs_title">Blokiraj brze postavke</string>
-    <string name="exp_block_qs_desc">Spriječi pristup traci obavijesti i prečacima</string>
-    <string name="msg_protection_disabled">Zaštita je onemogućena</string>
-    <string name="msg_blocking_disabled">Blokiranje je onemogućeno</string>
+    <string name="exp_block_qs_desc">Spriječi pristup ploči s obavijestima</string>
+    <string name="msg_protection_disabled">Zaštita je isključena</string>
+    <string name="msg_blocking_disabled">Blokiranje je isključeno</string>
     <string name="msg_auth_failed">Provjera autentičnosti nije uspjela</string>
-    <string name="dialog_accessibility_title">Potrebna je pristupačnost</string>
-    <string name="dialog_accessibility_desc">Omogućite uslugu CyberShield u postavkama pristupačnosti uređaja.</string>
+    <string name="dialog_accessibility_title">Potrebna pristupačnost</string>
+    <string name="dialog_accessibility_desc">Omogućite uslugu CyberShield u postavkama pristupačnosti.</string>
     <string name="btn_goto_settings">Postavke</string>
 
     <!-- Help Activity -->
     <string name="help_title">Pomoć i podrška</string>
-    <string name="help_screen_title">❓ ČESTO POSTAVLJANA PITANJA</string>
-    <string name="help_contact_title">Obratite se podršci</string>
-    <string name="help_contact_subtitle">Trebate pomoć? Pišite nam: wezdragon.security@gmail.com</string>
-    <string name="faq_admin_title">❓ Zašto su potrebna administratorska prava?</string>
-    <string name="faq_admin_answer">Potrebna su za prepoznavanje pogrešnih pokušaja otključavanja i trenutačno zaključavanje uređaja.</string>
-    <string name="faq_camera_title">❓ Kako aplikacija utječe na bateriju?</string>
-    <string name="faq_camera_answer">Radi u pozadini uz minimalnu potrošnju energije, bez pražnjenja baterije.</string>
-    <string name="faq_multi_title">❓ Što se događa ako se unese pogrešan PIN ili uzorak?</string>
-    <string name="faq_multi_answer">Aplikacija bilježi svaki pogrešan pokušaj, pokreće sigurnosne protokole i odmah šalje dokaze.</string>
+    <string name="help_screen_title">❓ ČESTO POSTAVLJANA PITANJA (FAQ)</string>
+    <string name="help_contact_title">Kontakt i tehnička podrška</string>
+    <string name="help_contact_subtitle">Trebate pomoć? Javite se na wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Zašto su potrebna administratorska dopuštenja?</string>
+    <string name="faq_admin_answer">Nužna su za prepoznavanje pogrešnih pokušaja otključavanja i trenutačno ponovno zaključavanje.</string>
+    <string name="faq_camera_title">❓ Kakav je utjecaj na trajanje baterije?</string>
+    <string name="faq_camera_answer">Aplikacija radi u pozadini s minimalnom potrošnjom energije bez trošenja baterije.</string>
+    <string name="faq_multi_title">❓ Što se događa u slučaju unosa pogrešnog PIN-a ili uzorka?</string>
+    <string name="faq_multi_answer">Aplikacija odmah bilježi pogrešku i pokreće sigurnosne protokole šaljući dokazne podatke.</string>
     <string name="help_pattern_lock_title">Sigurnost i postavke zaslona</string>
     <string name="help_pattern_lock_desc">🔒   SIGURNOST I POSTAVKE ZASLONA</string>
     <string name="help_revoke_google_title">Povezane Google aplikacije</string>
     <string name="help_revoke_google_desc">🌐   POVEZANE GOOGLE APLIKACIJE</string>
-    <string name="btn_google_settings">💳   PRETPLATE NA GOOGLE PLAYU</string>
-    <string name="faq_reboot_title">❓ Može li se uređaj isključiti dok je zaključan?</string>
-    <string name="faq_reboot_answer">CyberShield sprječava neovlašteni pristup izborniku tipke za uključivanje i traci s obavijestima.</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY PRETPLATE I PLAĆANJA</string>
+    <string name="faq_reboot_title">❓ Može li se uređaj ugasiti dok je zaključan?</string>
+    <string name="faq_reboot_answer">CyberShield sprječava neovlašten pristup izborniku isključivanja i traci s obavijestima dok je zaslon zaključan.</string>
     <string name="help_battery_opt_desc">🔋   OPTIMIZACIJA BATERIJE (DontKillMyApp)</string>
     <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
-    <string name="help_forgot_pass_title">Što ako zaboravim lozinku?</string>
-    <string name="help_forgot_pass_desc">Upotrijebite kod za oporavak ili registriranu adresu e-pošte za potvrdu.</string>
+    <string name="help_forgot_pass_title">Što učiniti ako zaboravim lozinku?</string>
+    <string name="help_forgot_pass_desc">Upotrijebite ključ za oporavak ili potvrđenu adresu e-pošte.</string>
     <string name="help_delete_data_title">Brisanje podataka i privatnost</string>
-    <string name="help_delete_data_desc">Svi zapisi i snimljene fotografije pohranjuju se isključivo lokalno na vašem uređaju.</string>
-    <string name="faq_internet_title">Je li potrebna internetska veza?</string>
-    <string name="faq_internet_answer">Ne, osnovna zaštita, otkrivanje provale i lokalno bilježenje rade potpuno izvanmrežno.</string>
-    <string name="faq_ios_title">❓ Je li CyberShield dostupan za iOS?</string>
-    <string name="faq_ios_answer">CyberShield je razvijen isključivo za Android kako bi iskoristio duboke sistemske ovlasti.</string>
-    <string name="faq_contact_title">✉️   KONTAKTIRAJTE PODRŠKU</string>
-    <string name="faq_contact_answer">Imate pitanja? Pošaljite e-poruku na wezdragon.security@gmail.com</string>
-    <string name="help_user_id_title">📋   KOPIRAJTE KORISNIČKI ID (Billing ID)</string>
-    <string name="help_user_id_subtitle">Upotrijebite ovaj identifikator prilikom kontaktiranja tehničke podrške.</string>
-    <string name="err_no_email_app">Aplikacija za e-poštu nije pronađena</string>
-    <string name="err_no_browser_app">Internetski preglednik nije pronađen</string>
-    <string name="toast_billing_copied">ID za naplatu je kopiran!</string>
-    <string name="email_uninstall_subject">Povratne informacije za CyberShield - Deinstalacija</string>
-    <string name="email_uninstall_body_intro">Razlozi deinstalacije koje je odabrao korisnik:</string>
-    <string name="email_support_subject">Podrška za CyberShield [%1$s]</string>
-    <string name="website_label">Web stranica</string>
+    <string name="help_delete_data_desc">Sve snimljene fotografije i zapisnici čuvaju se isključivo lokalno na vašem uređaju.</string>
+    <string name="faq_internet_title">Je li internetska veza obavezna?</string>
+    <string name="faq_internet_answer">Ne, osnovna zaštita i evidencija događaja rade potpuno izvanmrežno.</string>
+    <string name="faq_ios_title">❓ Postoji li verzija za iOS?</string>
+    <string name="faq_ios_answer">CyberShield je razvijen isključivo za Android radi korištenja naprednih sistemskih ovlasti.</string>
+    <string name="faq_contact_title">✉️   KONTAKT I PODRŠKA</string>
+    <string name="faq_contact_answer">Trebate podršku? Javite se na: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   KOPIRAJ ID KORISNIKA (Billing ID)</string>
+    <string name="help_user_id_subtitle">Navedite ovaj identifikator prilikom obraćanja korisničkoj podršci.</string>
+    <string name="err_no_email_app">Nije pronađena aplikacija za e-poštu</string>
+    <string name="err_no_browser_app">Nije pronađen internetski preglednik</string>
+    <string name="toast_billing_copied">ID naplate je kopiran!</string>
+    <string name="email_uninstall_subject">Povratne informacije o deinstalaciji CyberShielda</string>
+    <string name="email_uninstall_body_intro">Razlozi deinstalacije koje je naveo korisnik:</string>
+    <string name="email_support_subject">CyberShield Zahtjev za podršku [%1$s]</string>
+    <string name="website_label">Web-mjesto</string>
     <string name="faq_uninstall_title">❓ Kako sigurno deinstalirati aplikaciju?</string>
-    <string name="faq_uninstall_answer">Prije deinstalacije morate onemogućiti ovlasti administratora uređaja u postavkama aplikacije.</string>
+    <string name="faq_uninstall_answer">Prije brisanja morate u postavkama aplikacije prvo isključiti administratorska dopuštenja.</string>
 </resources>
