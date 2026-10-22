@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0E14"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <!-- Επικεφαλίδα / Βήμα -->
+    <TextView
+        android:id="@+id/tvStepIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ΒΗΜΑ 1 από 4"
+        android:textColor="#00E5FF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:layout_marginTop="32dp"
+        android:letterSpacing="0.1"/>
+
+    <!-- Τίτλος -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Καλώς ήρθατε στο CyberShield"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Περιγραφή -->
+    <TextView
+        android:id="@+id/tvDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Το απόλυτο σύστημα αντικλεπτικής προστασίας και άμυνας συσκευής. Ας ρυθμίσουμε τα βασικά σε λίγα δευτερόλεπτα."
+        android:textColor="#99AAB5"
+        android:textSize="15sp"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        android:lineSpacingExtra="4dp"/>
+
+    <!-- Δυναμικός χώρος (π.χ. για έξτρα πεδία στα βήματα ρυθμίσεων) -->
+    <FrameLayout
+        android:id="@+id/containerCustomContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="24dp"/>
+
+    <!-- Κουμπί Επόμενο / Συνέχεια -->
+    <Button
+        android:id="@+id/btnNext"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="ΣΥΝΕΧΕΙΑ"
+        android:textColor="#0B0E14"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:backgroundTint="#00E5FF"
+        android:layout_marginBottom="24dp"
+        android:elevation="4dp"/>
+
+</LinearLayout>

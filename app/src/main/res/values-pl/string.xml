@@ -205,4 +205,10 @@
     <string name="website_label">Strona WWW</string>
     <string name="faq_uninstall_title">❓ Jak bezpiecznie odinstalować aplikację?</string>
     <string name="faq_uninstall_answer">Aplikacja wymaga uprzedniego wyłączenia uprawnień administratora w ustawieniach przed jej usunięciem.</string>
-</resources>
+	 
+	 <string name="smart_tracking_title">Inteligentne śledzenie</string>
+     <string name="smart_tracking_desc">Głośny alarm (także przez SMS), lokalizacja GPS i alert o zmianie karty SIM.</string>
+
+    
+	
+	</resources>

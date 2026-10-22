@@ -73,12 +73,51 @@
     <!-- Settings: Triggers -->
     <string name="title_section_triggers">المحفزات</string>
     <string name="title_failed_attempts">حد المحاولات الفاشلة</string>
+    <string name="desc_failed_attempts_default">محاولة واحدة (تسجيل فوري)</string>
     <string name="title_break_in">اكتشاف الاختراق</string>
     <string name="desc_break_in">اتخاذ إجراء إذا تم إلغاء القفل بعد محاولات فاشلة</string>
     <string name="title_experimental">الميزات التجريبية</string>
     <string name="desc_experimental">حظر قائمة إيقاف التشغيل وشريط الإشعارات</string>
 
-    <!-- Settings: Data Capture -->
+    <!-- Settings: Immediate Alert (Section 1) -->
+    <string name="section_instant_alert">1. تنبيه فوري</string>
+    <string name="title_instant_alert">تنبيه فوري</string>
+    <string name="desc_instant_alert">يتم إرسال الصور والفيديو والصوت وموقع GPS إلى الإعدادات أدناه عند أول محاولة فتح خاطئة.</string>
+    <string name="label_photo_quality">جودة الصورة (الوضوح)</string>
+    <string name="label_camera_selection">عدد ونوع اللقطات (أمامية / خلفية)</string>
+    <string name="label_video_duration">مدة الفيديو والصوت MP4 (5 - 20 ثانية)</string>
+    <string name="label_continuous_gps">تحديث مستمر لموقع GPS</string>
+    <string name="desc_continuous_gps">تحديث مستمر للموقع الجغرافي والوقت إلى تيليجرام والبريد الإلكتروني.</string>
+
+    <!-- Settings: Delivery Settings -->
+    <string name="section_delivery_settings">إعدادات المستلم والربط</string>
+    <string name="label_email_delivery">إعدادات البريد الإلكتروني (Gmail / SMTP)</string>
+    <string name="hint_recipient_email">بريد المستلم (حيث ستتلقى الأدلة)</string>
+    <string name="hint_sender_email">بريد Gmail المرسل (مثال: myaccount@gmail.com)</string>
+    <string name="hint_app_password">كلمة مرور التطبيق من Google (16 حرفًا)</string>
+    <string name="label_telegram_settings">إعدادات بوت تيليجرام</string>
+    <string name="hint_telegram_token">رمز البوت Token (من @BotFather)</string>
+    <string name="hint_telegram_chat_id">معرف الدردشة Chat ID (من @userinfobot)</string>
+    <string name="label_gdrive_settings">النسخ الاحتياطي على Google Drive</string>
+    <string name="gdrive_not_connected">حساب غير متصل</string>
+    <string name="btn_connect_google">ربط GOOGLE</string>
+    <string name="label_gdrive_sync">مزامنة المجلد تلقائيًا مع Google Drive</string>
+    <string name="btn_save_delivery_info">حفظ بيانات المستلم</string>
+
+    <!-- Settings: Smart Tracking (Section 2) -->
+    <string name="section_smart_tracking">2. التتبع الذكي</string>
+    <string name="smart_tracking_title">التتبع الذكي</string>
+    <string name="smart_tracking_desc">إنذار بصوت عالٍ (وعبر SMS)، تتبع GPS وتنبيه عند تغيير شريحة SIM.</string>
+    <string name="btn_pick_sound">اختيار صوت</string>
+    <string name="btn_test_alarm_sound">تجربة صفارة الإنذار</string>
+
+    <!-- Settings: System & Tests -->
+    <string name="section_system_tests">النظام والتجارب</string>
+    <string name="label_app_language">لغة التطبيق</string>
+    <string name="btn_test_evidence">إرسال تجريبي للأدلة</string>
+    <string name="btn_safe_uninstall">إلغاء تثبيت آمن</string>
+
+    <!-- Legacy / Preserved Keys -->
     <string name="title_section_capture">التقاط البيانات</string>
     <string name="title_camera_select">اختيار الكاميرا</string>
     <string name="camera_front">الأمامية (سيلفي)</string>
@@ -88,8 +127,6 @@
     <string name="desc_record_video">تسجيل مقطع فيديو مع الصوت بدلاً من التقاط صورة</string>
     <string name="title_gps_tracking">إحداثيات GPS</string>
     <string name="desc_gps_tracking">تحديد الموقع الدقيق عبر FusedLocationProvider</string>
-
-    <!-- Settings: Data Delivery -->
     <string name="title_section_delivery">تسليم البيانات</string>
     <string name="title_email_delivery">تنبيه بالبريد الإلكتروني</string>
     <string name="desc_email_delivery">إرسال الصورة والموقع عبر SMTP</string>
@@ -104,15 +141,11 @@
     <string name="desc_sim_alert">إرسال رسالة من الشريحة الجديدة وإشعار تيليجرام</string>
     <string name="title_emergency_1">رقم الطوارئ 1</string>
     <string name="title_emergency_2">رقم الطوارئ 2</string>
-
-    <!-- Settings: Device Response -->
     <string name="title_section_response">استجابة الجهاز</string>
     <string name="title_alarm_sound">إنذار صوتي</string>
     <string name="desc_alarm_sound">إطلاق صفارة الإنذار بأعلى صوت عند حدوث اختراق</string>
     <string name="title_fake_home">شاشة رئيسية وهمية</string>
     <string name="desc_fake_home">عرض شاشة مزيفة لتضليل الدخيل</string>
-
-    <!-- Settings: App Security -->
     <string name="title_section_security">أمان التطبيق</string>
     <string name="title_lock_type">نوع القفل</string>
     <string name="title_biometrics">إلغاء القفل بالبصمة</string>
@@ -121,8 +154,6 @@
     <string name="desc_stealth">إخفاء الأيقونة من درج التطبيقات</string>
     <string name="title_stealth_mode">وضع التخفي</string>
     <string name="desc_stealth_mode">إخفاء الأيقونة من درج التطبيقات</string>
-
-    <!-- Settings: System & Misc -->
     <string name="title_section_system">النظام وخيارات أخرى</string>
     <string name="title_language">لغة التطبيق</string>
     <string name="title_app_language">لغة التطبيق</string>

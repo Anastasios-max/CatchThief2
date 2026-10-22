@@ -23,7 +23,6 @@ object LocaleHelper {
         return applyLocale(context, language)
     }
 
-    // Χρησιμοποιείται στο BaseActivity χωρίς να ξαναγράφει στο SharedPreferences
     fun applyLocale(context: Context, language: String): Context {
         val targetLocale = if (language == "system") {
             Resources.getSystem().configuration.locales[0]

@@ -26,15 +26,22 @@ class LogsAdapter(private var logs: List<LogEntry>) :
 
     override fun onBindViewHolder(holder: LogViewHolder, position: Int) {
         val item = logs[position]
+        val context = holder.itemView.context
 
         // Ώρα και Τοποθεσία
         holder.tvTimestamp.text = item.timestamp
         holder.tvLocation.text = item.location
 
-        // Τύπος συμβάντος (Διάρρηξη, Αποτυχία ξεκλειδώματος, Ψεύτικη αρχική οθόνη)
-        holder.tvEventTypeBadge.text = item.eventType.displayName
+        // Τύπος συμβάντος με δυναμική μετάφραση
+        holder.tvEventTypeBadge.text = when (item.eventType.name) {
+            "FAILED_ATTEMPT" -> context.getString(R.string.title_failed_attempts)
+            "BREAK_IN" -> context.getString(R.string.title_break_in)
+            "FAKE_HOME" -> context.getString(R.string.title_fake_home)
+            "SIM_CHANGE" -> context.getString(R.string.title_sim_alert)
+            else -> item.eventType.displayName
+        }
 
-        // Εμφάνιση κυκλικού Cyan κουμπιού αναπαραγωγής αν υπάρχει εγγραφή video/audio
+        // Εμφάνιση κουμπιού αναπαραγωγής εγγραφής video/audio
         if (item.hasVideoAudio) {
             holder.ivPlayVideoAudio.visibility = View.VISIBLE
             holder.ivPlayVideoAudio.setOnClickListener {
@@ -43,13 +50,10 @@ class LogsAdapter(private var logs: List<LogEntry>) :
         } else {
             holder.ivPlayVideoAudio.visibility = View.GONE
         }
-
-        // Εδώ αργότερα συνδέουμε τον εσωτερικό adapter για τα thumbnails εικόνων
     }
 
     override fun getItemCount(): Int = logs.size
 
-    // Συνάρτηση για ανανέωση της λίστας
     fun updateData(newLogs: List<LogEntry>) {
         this.logs = newLogs
         notifyDataSetChanged()

@@ -205,4 +205,9 @@
     <string name="website_label">Website</string>
     <string name="faq_uninstall_title">❓ Hoe kan ik de app veilig verwijderen?</string>
     <string name="faq_uninstall_answer">Voordat u de app verwijdert, moet u eerst de apparaatbeheerdersrechten uitschakelen in de app-instellingen.</string>
-</resources>
+    
+	<string name="smart_tracking_title">Slimme Tracking</string>
+    <string name="smart_tracking_desc">Luid alarm (ook via sms), gps-tracking en waarschuwing bij simkaartwissel.</string>
+
+	
+	</resources>

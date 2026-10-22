@@ -205,4 +205,9 @@
     <string name="website_label">Webbplats</string>
     <string name="faq_uninstall_title">❓ Hur avinstallerar jag appen på ett säkert sätt?</string>
     <string name="faq_uninstall_answer">Innan appen raderas måste du stänga av enhetsadministratör i inställningarna.</string>
-</resources>
+     
+	<string name="smart_tracking_title">Smart Spårning</string>
+    <string name="smart_tracking_desc">Högt larm (även via SMS), GPS-spårning och varning vid byte av SIM-kort.</string>
+
+	
+	</resources>

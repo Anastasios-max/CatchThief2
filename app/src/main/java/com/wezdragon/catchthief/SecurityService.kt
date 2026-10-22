@@ -85,7 +85,7 @@ class SecurityService : Service() {
             isLocationDone = true
         }
 
-        // 2. Λήψη Πολυμέσων (Κάμερες εμπρός/πίσω + Βίντεο & Ήχος MP4)
+        // 2. Λήψη Πολυμέσων (Φωτογραφίες, Βίντεο & Ήχος MP4 παρασκηνίου)
         try {
             val engine = EvidenceCaptureEngine(this)
             engine.startFullCaptureSequence(object : EvidenceCaptureEngine.CaptureCallback {
@@ -126,19 +126,26 @@ class SecurityService : Service() {
                 "Μη διαθέσιμη"
             }
 
+            // Ελέγχουμε αν υπάρχει αρχείο ήχου/βίντεο στα καταγεγραμμένα πειστήρια
+            val hasAudioEvidence = evidenceFiles.any { it.extension.equals("mp4", ignoreCase = true) }
+            val audioStatus = if (hasAudioEvidence) "Περιλαμβάνεται (MP4)" else "Δεν καταγράφηκε"
+
             val alertText = """
                 ⚠️ <b>ΠΡΟΣΟΧΗ: Εντοπίστηκε παραβίαση συσκευής!</b>
                 
                 🕒 <b>Ώρα:</b> $timeStamp
                 📍 <b>Τοποθεσία:</b> $locationUrl
+                🎙️ <b>Ηχητικό/Βίντεο:</b> $audioStatus
                 📁 <b>Συνολικά Πειστήρια:</b> ${evidenceFiles.size} αρχεία
             """.trimIndent()
 
-            // Α. Αποστολή στο Telegram του πελάτη
+            val currentFiles = synchronized(evidenceFiles) { evidenceFiles.toList() }
+
+            // Α. Αποστολή στο Telegram
             if (prefs.telegramBotToken.isNotBlank() && prefs.telegramChatId.isNotBlank()) {
                 val telegramDispatcher = TelegramDispatcher(this)
                 telegramDispatcher.dispatchAllEvidence(
-                    files = evidenceFiles.toList(),
+                    files = currentFiles,
                     alertText = alertText,
                     latitude = lat,
                     longitude = lon
@@ -147,17 +154,30 @@ class SecurityService : Service() {
                 Log.w(TAG, "Παράλειψη Telegram: Δεν έχουν συμπληρωθεί Token/ChatID.")
             }
 
-            // Β. Αποστολή στο Email του πελάτη
+            // Β. Αποστολή στο Email
             if (prefs.targetEmail.isNotBlank()) {
                 val emailDispatcher = EmailDispatcher(this)
                 emailDispatcher.dispatchAllEvidence(
-                    files = evidenceFiles.toList(),
+                    files = currentFiles,
                     alertText = alertText,
                     latitude = lat,
                     longitude = lon
                 )
             } else {
                 Log.w(TAG, "Παράλειψη Email: Δεν έχει οριστεί Target Email.")
+            }
+
+            // Γ. Συγχρονισμός και Αρχειοθέτηση στο Google Drive
+            if (prefs.googleDriveSyncEnabled) {
+                try {
+                    val driveDispatcher = GoogleDriveDispatcher(this)
+                    driveDispatcher.uploadEvidenceFolder(
+                        folderName = "Breach_$timeStamp",
+                        files = currentFiles
+                    )
+                } catch (e: Exception) {
+                    Log.e(TAG, "Σφάλμα κατά το ανέβασμα στο Google Drive: ${e.message}")
+                }
             }
 
             releaseWakeLock()

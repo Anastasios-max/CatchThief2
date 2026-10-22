@@ -205,4 +205,9 @@
     <string name="website_label">Hjemmeside</string>
     <string name="faq_uninstall_title">❓ Hvordan afinstalleres appen sikkert?</string>
     <string name="faq_uninstall_answer">Før appen slettes, skal enhedsadministratortilladelsen slås fra i indstillingerne.</string>
-</resources>
+    
+	<string name="smart_tracking_title">Smart Sporing</string>
+    <string name="smart_tracking_desc">Høj alarm (også via SMS), GPS-sporing og advarsel ved udskiftning af SIM-kort.</string>
+
+	
+	</resources>

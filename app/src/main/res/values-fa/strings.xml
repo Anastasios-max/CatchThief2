@@ -205,4 +205,8 @@
     <string name="website_label">وب‌سایت</string>
     <string name="faq_uninstall_title">❓ چگونه برنامه را با خیال راحت حذف کنم؟</string>
     <string name="faq_uninstall_answer">پیش از حذف، باید حتماً مجوز مدیر دستگاه را در تنظیمات برنامه غیرفعال کنید.</string>
-</resources>
+    
+	<string name="smart_tracking_title">ردیابی هوشمند</string>
+    <string name="smart_tracking_desc">هشدار صوتی قدرتمند (از طریق پیامک)، ردیابی GPS و اعلان تعویض سیم‌کارت.</string>
+
+	</resources>

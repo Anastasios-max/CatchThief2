@@ -5,6 +5,8 @@ import android.util.Log
 import com.wezdragon.catchthief.data.SecurityPreferences
 import java.io.File
 import java.util.Properties
+import javax.activation.DataHandler
+import javax.activation.FileDataSource
 import javax.mail.Authenticator
 import javax.mail.Message
 import javax.mail.Multipart
@@ -20,6 +22,7 @@ import kotlin.concurrent.thread
 class EmailDispatcher(private val context: Context) {
 
     private val TAG = "CyberShield_Email"
+    private val MAX_ATTACHMENT_BYTES = 22 * 1024 * 1024L // Όριο ασφαλείας 22MB για Gmail (μέγιστο 25MB μαζί με encoding)
 
     fun dispatchAllEvidence(
         files: List<File>,
@@ -32,10 +35,15 @@ class EmailDispatcher(private val context: Context) {
             
             val recipientEmail = prefs.targetEmail.trim()
             val senderEmail = prefs.senderEmail.trim()
+            val senderPassword = prefs.senderEmailPassword.trim() // Δυναμικό App Password από τις ρυθμίσεις
 
-            // Αν ο χρήστης δεν έχει συμπληρώσει email παραλήπτη, δεν προχωράει
             if (recipientEmail.isBlank()) {
                 Log.w(TAG, "Δεν έχει οριστεί Email παραλήπτη στις ρυθμίσεις.")
+                return@thread
+            }
+
+            if (senderEmail.isBlank() || senderPassword.isBlank()) {
+                Log.w(TAG, "Δεν έχουν συμπληρωθεί στοιχεία αποστολέα (Email/Password) στις ρυθμίσεις.")
                 return@thread
             }
 
@@ -45,22 +53,21 @@ class EmailDispatcher(private val context: Context) {
                     put("mail.smtp.starttls.enable", "true")
                     put("mail.smtp.host", "smtp.gmail.com")
                     put("mail.smtp.port", "587")
+                    put("mail.smtp.ssl.protocols", "TLSv1.2")
+                    put("mail.smtp.connectiontimeout", "15000")
+                    put("mail.smtp.timeout", "30000")
                 }
 
-                // Χρήση του λογαριασμού αποστολέα του χρήστη ή του προεπιλεγμένου
-                val authEmail = if (senderEmail.isNotBlank()) senderEmail else recipientEmail
-                
                 val session = Session.getInstance(props, object : Authenticator() {
                     override fun getPasswordAuthentication(): PasswordAuthentication {
-                        // Εδώ χρησιμοποιείται το Google App Password του λογαριασμού
-                        return PasswordAuthentication(authEmail, "app_password_here")
+                        return PasswordAuthentication(senderEmail, senderPassword)
                     }
                 })
 
                 val message = MimeMessage(session).apply {
-                    setFrom(InternetAddress(authEmail, "CatchThief Security"))
+                    setFrom(InternetAddress(senderEmail, "CyberShield Security"))
                     setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipientEmail))
-                    subject = "🚨 CATCHTHIEF: Εντοπίστηκε Παραβίαση Συσκευής!"
+                    subject = "🚨 CYBERSHIELD: Εντοπίστηκε Παραβίαση Συσκευής!"
                 }
 
                 val locationLink = if (latitude != null && longitude != null) {
@@ -73,7 +80,7 @@ class EmailDispatcher(private val context: Context) {
                     <h3>⚠️ ΠΡΟΣΟΧΗ: Εντοπίστηκε παραβίαση συσκευής!</h3>
                     <p>${alertText.replace("\n", "<br/>")}</p>
                     <p><b>Τοποθεσία στον χάρτη:</b> <a href="$locationLink">$locationLink</a></p>
-                    <p><i>Επισυνάπτονται τα αρχεία πειστηρίων (φωτογραφίες &amp; βίντεο/ήχος MP4).</i></p>
+                    <p><i>Επισυνάπτονται τα καταγεγραμμένα πειστήρια (εικόνες &amp; βίντεο/ήχος MP4).</i></p>
                 """.trimIndent()
 
                 val textBodyPart = MimeBodyPart().apply {
@@ -83,19 +90,38 @@ class EmailDispatcher(private val context: Context) {
                 val multipart: Multipart = MimeMultipart()
                 multipart.addBodyPart(textBodyPart)
 
-                // Επισύναψη όλων των ληφθέντων αρχείων (εικόνες, βίντεο, ήχος)
+                var totalBytes = 0L
+
+                // Επισύναψη αρχείων με ρητό MIME type και έλεγχο μεγέθους
                 for (file in files) {
-                    if (file.exists() && file.length() > 0) {
-                        val attachmentPart = MimeBodyPart().apply {
-                            attachFile(file)
-                        }
-                        multipart.addBodyPart(attachmentPart)
+                    if (!file.exists() || file.length() == 0L) continue
+
+                    if (totalBytes + file.length() > MAX_ATTACHMENT_BYTES) {
+                        Log.w(TAG, "Παράλειψη αρχείου ${file.name}: Υπέρβαση ορίου 25MB SMTP.")
+                        continue
                     }
+
+                    val mimeType = when {
+                        file.name.endsWith(".jpg", true) || file.name.endsWith(".jpeg", true) -> "image/jpeg"
+                        file.name.startsWith("AUDIO_", true) || file.name.endsWith(".m4a", true) -> "audio/mp4"
+                        file.name.endsWith(".mp4", true) -> "video/mp4"
+                        else -> "application/octet-stream"
+                    }
+
+                    val attachmentPart = MimeBodyPart().apply {
+                        val source = FileDataSource(file)
+                        dataHandler = DataHandler(source)
+                        fileName = file.name
+                        setHeader("Content-Type", mimeType)
+                    }
+
+                    multipart.addBodyPart(attachmentPart)
+                    totalBytes += file.length()
                 }
 
                 message.setContent(multipart)
 
-                Log.d(TAG, "Γίνεται αποστολή email προς $recipientEmail...")
+                Log.d(TAG, "Γίνεται αποστολή email ($totalBytes bytes) προς $recipientEmail...")
                 Transport.send(message)
                 Log.d(TAG, "Το email στάλθηκε επιτυχώς!")
 

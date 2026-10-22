@@ -205,4 +205,9 @@
     <string name="website_label">เว็บไซต์</string>
     <string name="faq_uninstall_title">❓ จะถอนการติดตั้งแอปพลิเคชันอย่างปลอดภัยได้อย่างไร?</string>
     <string name="faq_uninstall_answer">ก่อนลบแอป คุณต้องปิดใช้งานสิทธิ์ผู้ดูแลอุปกรณ์ในการตั้งค่าของแอปก่อนเสมอ</string>
-</resources>
+    
+    <string name="smart_tracking_title">การติดตามอัจฉริยะ</string>
+    <string name="smart_tracking_desc">เสียงสัญญาณเตือนดัง (สั่งงานผ่าน SMS ได้), ระบุพิกัด GPS และแจ้งเตือนเมื่อเปลี่ยนซิม</string>
+
+	
+	</resources>

@@ -205,4 +205,8 @@
     <string name="website_label">웹사이트</string>
     <string name="faq_uninstall_title">❓ 앱을 안전하게 제거하는 방법은?</string>
     <string name="faq_uninstall_answer">앱을 삭제하기 전에 설정에서 기기 관리자 권한을 먼저 비활성화해야 합니다.</string>
-</resources>
+    
+	<string name="smart_tracking_title">스마트 추적</string>
+    <string name="smart_tracking_desc">강력한 알람 (SMS 원격 실행 가능), GPS 추적 및 SIM 카드 교체 알림.</string>
+	
+	</resources>

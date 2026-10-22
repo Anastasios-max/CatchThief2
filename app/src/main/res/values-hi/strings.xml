@@ -205,4 +205,9 @@
     <string name="website_label">वेबसाइट</string>
     <string name="faq_uninstall_title">❓ ऐप को सुरक्षित रूप से कैसे अनइंस्टॉल करें?</string>
     <string name="faq_uninstall_answer">हटाने से पहले ऐप सेटिंग्स में जाकर डिवाइस व्यवस्थापक अनुमतियां बंद करना अनिवार्य है।</string>
-</resources>
+    
+	<string name="smart_tracking_title">स्मार्ट ट्रैकिंग</string>
+    <string name="smart_tracking_desc">तेज अलार्म (एसएमएस द्वारा भी), जीपीएस ट्रैकिंग और सिम कार्ड बदलने की चेतावनी।</string>
+
+	
+	</resources>

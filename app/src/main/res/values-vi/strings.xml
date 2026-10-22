@@ -205,4 +205,9 @@
     <string name="website_label">Trang web</string>
     <string name="faq_uninstall_title">❓ Cách gỡ cài đặt ứng dụng an toàn?</string>
     <string name="faq_uninstall_answer">Trước khi xóa ứng dụng, bạn bắt buộc phải tắt quyền quản trị thiết bị trong cài đặt của ứng dụng.</string>
-</resources>
+    
+    <string name="smart_tracking_title">Theo dõi thông minh</string>
+    <string name="smart_tracking_desc">Báo động lớn (hỗ trợ qua SMS), định vị GPS và cảnh báo khi đổi thẻ SIM.</string>
+
+	
+	</resources>

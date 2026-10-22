@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+}<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CyberShield</string>
 
@@ -205,4 +205,9 @@
     <string name="website_label">Veebisait</string>
     <string name="faq_uninstall_title">❓ Kuidas rakendust turvaliselt desinstallida?</string>
     <string name="faq_uninstall_answer">Enne kustutamist tuleb rakenduse seadetest esmalt välja lülitada seadme administraatori luba.</string>
-</resources>
+    
+	<string name="smart_tracking_title">Nutikas jälgimine</string>
+    <string name="smart_tracking_desc">Vali häire (ka SMS-i teel), GPS-jälgimine ja SIM-kaardi vahetuse hoiatus.</string>
+
+	
+	</resources>

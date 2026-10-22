@@ -205,4 +205,9 @@
     <string name="website_label">Sito Web</string>
     <string name="faq_uninstall_title">❓ Come disinstallare l\'applicazione in sicurezza?</string>
     <string name="faq_uninstall_answer">Prima di rimuovere l\'app occorre disabilitare i privilegi di amministratore dispositivo nelle impostazioni.</string>
+
+    <string name="smart_tracking_title">Tracciamento Intelligente</string>
+    <string name="smart_tracking_desc">Allarme forte (anche via SMS), localizzazione GPS e avviso cambio scheda SIM.</string>
+
+
 </resources>

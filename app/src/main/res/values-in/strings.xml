@@ -205,4 +205,9 @@
     <string name="website_label">Situs Web</string>
     <string name="faq_uninstall_title">❓ Bagaimana cara mencopot aplikasi dengan aman?</string>
     <string name="faq_uninstall_answer">Sebelum menghapus aplikasi, Anda harus menonaktifkan izin admin perangkat di pengaturan aplikasi terlebih dahulu.</string>
-</resources>
+    
+	<string name="smart_tracking_title">Pelacakan Pintar</string>
+    <string name="smart_tracking_desc">Alarm keras (juga via SMS), pelacakan GPS, dan peringatan penggantian kartu SIM.</string>
+
+	
+	</resources>

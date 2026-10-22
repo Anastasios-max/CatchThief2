@@ -205,4 +205,7 @@
     <string name="website_label">Site Web</string>
     <string name="faq_uninstall_title">❓ Comment désinstaller l\'application en toute sécurité ?</string>
     <string name="faq_uninstall_answer">L\'application nécessite d\'abord la désactivation des droits d\'administrateur dans les paramètres avant d\'être supprimée.</string>
+
+    <string name="smart_tracking_title">Traçage Intelligent</string>
+    <string name="smart_tracking_desc">Alarme puissante (aussi par SMS), localisation GPS et alerte de changement de carte SIM.</string>
 </resources>

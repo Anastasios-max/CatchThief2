@@ -205,4 +205,9 @@
     <string name="website_label">Weboldal</string>
     <string name="faq_uninstall_title">❓ Hogyan távolítható el biztonságosan az alkalmazás?</string>
     <string name="faq_uninstall_answer">A törlés előtt az alkalmazás beállításaiban először kötelezően ki kell kapcsolni az eszközadminisztrátori jogosultságot.</string>
-</resources>
+    
+	<string name="smart_tracking_title">Okos nyomkövetés</string>
+    <string name="smart_tracking_desc">Hangos riasztó (SMS-ben is), GPS-követés és értesítés SIM-kártya cseréjekor.</string>
+
+	
+	</resources>

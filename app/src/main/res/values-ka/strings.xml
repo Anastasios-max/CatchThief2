@@ -203,6 +203,11 @@
     <string name="email_uninstall_body_intro">მომხმარებლის მიერ მითითებული წაშლის მიზეზები:</string>
     <string name="email_support_subject">CyberShield მხარდაჭერის მოთხოვნა [%1$s]</string>
     <string name="website_label">ვებსაიტი</string>
-    <string name="faq_uninstall_title">❓ როგორ წავშალოთ აპლიკაცია უსაფრთხოდ?</string>
+    .<string name="faq_uninstall_title">❓ როგორ წავშალოთ აპლიკაცია უსაფრთხოდ?</string>
     <string name="faq_uninstall_answer">წაშლამდე აუცილებელია აპლიკაციის პარამეტრებში მოწყობილობის ადმინისტრატორის ნებართვის გამორთვა.</string>
-</resources>
+    
+	<string name="smart_tracking_title">ჭკვიანი თვალთვალი</string>
+    <string name="smart_tracking_desc">ხმამაღალი განგაში (SMS-ითაც), GPS ლოკაცია და შეტყობინება SIM-ბარათის შეცვლისას.</string>
+
+	
+	</resources>

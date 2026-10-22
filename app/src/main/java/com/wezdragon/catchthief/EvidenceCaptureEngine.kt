@@ -7,6 +7,7 @@ import android.hardware.camera2.*
 import android.media.CamcorderProfile
 import android.media.ImageReader
 import android.media.MediaRecorder
+import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.util.Log
@@ -58,7 +59,8 @@ class EvidenceCaptureEngine(private val context: Context) {
 
         val qualitySetting = prefs.photoQuality
         val shotCombination = prefs.pictureModeIndex
-        val videoDuration = prefs.videoDurationSec
+        val videoDuration = prefs.videoDurationSec.coerceIn(5, 20)
+        val audioDuration = prefs.audioDurationSec.coerceIn(5, 20)
 
         // Ανάλυση εικόνας βάσει επιλογής
         val targetResolution = when (qualitySetting) {
@@ -78,10 +80,26 @@ class EvidenceCaptureEngine(private val context: Context) {
             else -> Pair(1, 1)
         }
 
+        // 1. Ριπή φωτογραφιών εμπρόσθιας κάμερας
         captureCameraBurst(CameraCharacteristics.LENS_FACING_FRONT, frontCount, targetResolution) {
+            // 2. Ριπή φωτογραφιών οπίσθιας κάμερας
             captureCameraBurst(CameraCharacteristics.LENS_FACING_BACK, backCount, targetResolution) {
+                // 3. Καταγραφή Πολυμέσων: Βίντεο με ήχο Ή Αυτόνομος Ήχος MP4
                 if (prefs.videoEnabled && videoDuration > 0) {
-                    recordVideoClip(videoDuration) {
+                    recordVideoClip(videoDuration) { success ->
+                        if (!success && prefs.audioRecordEnabled) {
+                            // Fallback: Αν αποτύχει η κάμερα του βίντεο, γράψε μόνο ήχο
+                            recordStandaloneAudio(audioDuration) {
+                                stopBackgroundThread()
+                                callback.onComplete(capturedFiles)
+                            }
+                        } else {
+                            stopBackgroundThread()
+                            callback.onComplete(capturedFiles)
+                        }
+                    }
+                } else if (prefs.audioRecordEnabled && audioDuration > 0) {
+                    recordStandaloneAudio(audioDuration) {
                         stopBackgroundThread()
                         callback.onComplete(capturedFiles)
                     }
@@ -145,16 +163,18 @@ class EvidenceCaptureEngine(private val context: Context) {
                                 it.write(bytes)
                                 it.flush()
                             }
-                            capturedFiles.add(file)
+                            synchronized(capturedFiles) {
+                                capturedFiles.add(file)
+                            }
                         } catch (e: Exception) {
-                            Log.e(TAG, "Σφάλμα εγγραφής: ${e.message}")
+                            Log.e(TAG, "Σφάλμα εγγραφής φωτογραφίας: ${e.message}")
                         }
 
                         shotsTaken++
                         if (shotsTaken >= count) {
                             camera.close()
                             imageReader.close()
-                            backgroundHandler?.postDelayed({ onDone() }, 300)
+                            backgroundHandler?.postDelayed({ onDone() }, 200)
                         }
                     }, backgroundHandler)
 
@@ -201,7 +221,7 @@ class EvidenceCaptureEngine(private val context: Context) {
     }
 
     @SuppressLint("MissingPermission")
-    private fun recordVideoClip(durationSeconds: Int, onDone: () -> Unit) {
+    private fun recordVideoClip(durationSeconds: Int, onComplete: (Boolean) -> Unit) {
         val manager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
         var cameraId: String? = null
 
@@ -214,11 +234,11 @@ class EvidenceCaptureEngine(private val context: Context) {
                 }
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Σφάλμα βίντεο κάμερας: ${e.message}")
+            Log.e(TAG, "Σφάλμα επιλογής κάμερας για βίντεο: ${e.message}")
         }
 
         if (cameraId == null) {
-            onDone()
+            onComplete(false)
             return
         }
 
@@ -234,8 +254,7 @@ class EvidenceCaptureEngine(private val context: Context) {
                 else -> CamcorderProfile.get(idInt, CamcorderProfile.QUALITY_LOW)
             }
 
-            @Suppress("DEPRECATION")
-            val recorder = MediaRecorder().apply {
+            val recorder = createMediaRecorder().apply {
                 setAudioSource(MediaRecorder.AudioSource.MIC)
                 setVideoSource(MediaRecorder.VideoSource.SURFACE)
                 setProfile(profile)
@@ -263,41 +282,100 @@ class EvidenceCaptureEngine(private val context: Context) {
                                         recorder.stop()
                                         recorder.release()
                                         camera.close()
-                                        capturedFiles.add(videoFile)
+                                        synchronized(capturedFiles) {
+                                            capturedFiles.add(videoFile)
+                                        }
+                                        onComplete(true)
                                     } catch (e: Exception) {
-                                        Log.e(TAG, "Σφάλμα λήξης βίντεο: ${e.message}")
+                                        Log.e(TAG, "Σφάλμα κατά τον τερματισμό βίντεο: ${e.message}")
+                                        recorder.release()
+                                        camera.close()
+                                        onComplete(false)
                                     }
-                                    onDone()
                                 }, (durationSeconds * 1000).toLong())
                             }
 
                             override fun onConfigureFailed(session: CameraCaptureSession) {
                                 camera.close()
                                 recorder.release()
-                                onDone()
+                                onComplete(false)
                             }
                         }, backgroundHandler)
                     } catch (e: Exception) {
                         camera.close()
                         recorder.release()
-                        onDone()
+                        onComplete(false)
                     }
                 }
 
                 override fun onDisconnected(camera: CameraDevice) {
                     camera.close()
                     recorder.release()
-                    onDone()
+                    onComplete(false)
                 }
 
                 override fun onError(camera: CameraDevice, error: Int) {
                     camera.close()
                     recorder.release()
-                    onDone()
+                    onComplete(false)
                 }
             }, backgroundHandler)
         } catch (e: Exception) {
+            Log.e(TAG, "Αποτυχία εκκίνησης εγγραφής βίντεο: ${e.message}")
+            onComplete(false)
+        }
+    }
+
+    /**
+     * Αυτόνομη εγγραφή ήχου σε MP4 container (AAC) στο παρασκήνιο (5-20 sec)
+     */
+    @SuppressLint("MissingPermission")
+    private fun recordStandaloneAudio(durationSeconds: Int, onDone: () -> Unit) {
+        val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+        val storageDir = context.getExternalFilesDir("evidence")
+        val audioFile = File(storageDir, "AUDIO_$timeStamp.mp4")
+
+        try {
+            val recorder = createMediaRecorder().apply {
+                setAudioSource(MediaRecorder.AudioSource.MIC)
+                setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                setAudioEncodingBitRate(128000)
+                setAudioSamplingRate(44100)
+                setOutputFile(audioFile.absolutePath)
+                prepare()
+                start()
+            }
+
+            Log.d(TAG, "Αυτόνομη καταγραφή ήχου σε εξέλιξη ($durationSeconds δευτ.)...")
+
+            backgroundHandler?.postDelayed({
+                try {
+                    recorder.stop()
+                    recorder.release()
+                    synchronized(capturedFiles) {
+                        capturedFiles.add(audioFile)
+                    }
+                    Log.d(TAG, "Ηχητικό πειστήριο αποθηκεύτηκε: ${audioFile.absolutePath}")
+                } catch (e: Exception) {
+                    Log.e(TAG, "Σφάλμα τερματισμού ηχογράφησης: ${e.message}")
+                    try { recorder.release() } catch (_: Exception) {}
+                }
+                onDone()
+            }, (durationSeconds * 1000).toLong())
+
+        } catch (e: Exception) {
+            Log.e(TAG, "Αποτυχία έναρξης ηχογράφησης παρασκηνίου: ${e.message}")
             onDone()
+        }
+    }
+
+    private fun createMediaRecorder(): MediaRecorder {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            MediaRecorder(context)
+        } else {
+            @Suppress("DEPRECATION")
+            MediaRecorder()
         }
     }
 }

@@ -10,75 +10,81 @@ import java.io.File
 
 class AudioRecorderHelper(private val context: Context) {
 
-    private val TAG = "AudioRecorderHelper"
     private var mediaRecorder: MediaRecorder? = null
-    private var recordingFile: File? = null
+    private var outputFile: File? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private var stopRunnable: Runnable? = null
 
-    interface AudioRecordCallback {
-        fun onRecordingCompleted(audioFile: File)
-        fun onRecordingFailed(e: Exception)
+    companion object {
+        private const val TAG = "AudioRecorderHelper"
     }
 
-    fun startRecording(durationSeconds: Int, callback: AudioRecordCallback) {
-        val duration = durationSeconds.coerceIn(5, 20)
-        val outputDir = File(context.cacheDir, "evidence_audio").apply { if (!exists()) mkdirs() }
-        recordingFile = File(outputDir, "AUD_${System.currentTimeMillis()}.m4a")
+    /**
+     * Ξεκινάει την εγγραφή ήχου σε MP4 container (AAC codec).
+     * @param durationSeconds Διάρκεια καταγραφής (π.χ. 5 έως 20 δευτερόλεπτα)
+     * @param onComplete Callback που επιστρέφει το τελικό File ή null σε σφάλμα
+     */
+    fun startRecording(durationSeconds: Int, onComplete: (File?) -> Unit) {
+        val durationMillis = durationSeconds.coerceIn(5, 20) * 1000L
 
         try {
-            mediaRecorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val audioDir = File(context.cacheDir, "security_audio").apply { if (!exists()) mkdirs() }
+            outputFile = File(audioDir, "ALERT_AUDIO_${System.currentTimeMillis()}.mp4")
+
+            mediaRecorder = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 MediaRecorder(context)
             } else {
                 @Suppress("DEPRECATION")
                 MediaRecorder()
-            }.apply {
+            }).apply {
                 setAudioSource(MediaRecorder.AudioSource.MIC)
                 setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
                 setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
                 setAudioEncodingBitRate(128000)
                 setAudioSamplingRate(44100)
-                setOutputFile(recordingFile?.absolutePath)
+                setOutputFile(outputFile?.absolutePath)
                 prepare()
                 start()
             }
 
-            Log.d(TAG, "Ηχογράφηση σε εξέλιξη για $duration δευτερόλεπτα...")
+            Log.d(TAG, "Ηχογράφηση ξεκίνησε για $durationSeconds δευτερόλεπτα.")
 
-            // Αυτόματος τερματισμός μετά τη διάρκεια
-            Handler(Looper.getMainLooper()).postDelayed({
-                stopRecording(callback)
-            }, (duration * 1000).toLong())
+            stopRunnable = Runnable {
+                stopRecording { file ->
+                    onComplete(file)
+                }
+            }
+            handler.postDelayed(stopRunnable!!, durationMillis)
 
         } catch (e: Exception) {
-            Log.e(TAG, "Σφάλμα εκκίνησης ηχογράφησης: ${e.message}")
-            releaseRecorder()
-            callback.onRecordingFailed(e)
+            Log.e(TAG, "Σφάλμα κατά την έναρξη εγγραφής ήχου: ${e.message}", e)
+            cleanup()
+            onComplete(null)
         }
     }
 
-    private fun stopRecording(callback: AudioRecordCallback) {
+    /**
+     * Τερματίζει με ασφάλεια την εγγραφή
+     */
+    fun stopRecording(onComplete: ((File?) -> Unit)? = null) {
+        stopRunnable?.let { handler.removeCallbacks(it) }
         try {
             mediaRecorder?.apply {
                 stop()
+                reset()
                 release()
             }
-            mediaRecorder = null
-
-            recordingFile?.let {
-                if (it.exists() && it.length() > 0) {
-                    Log.d(TAG, "Ηχογράφηση ολοκληρώθηκε: ${it.absolutePath}")
-                    callback.onRecordingCompleted(it)
-                } else {
-                    callback.onRecordingFailed(IllegalStateException("Το παραχθέν αρχείο ήχου είναι άδειο"))
-                }
-            }
+            Log.d(TAG, "Ηχογράφηση ολοκληρώθηκε: ${outputFile?.absolutePath}")
+            onComplete?.invoke(outputFile)
         } catch (e: Exception) {
-            Log.e(TAG, "Σφάλμα κατά τον τερματισμό εγγραφής: ${e.message}")
-            releaseRecorder()
-            callback.onRecordingFailed(e)
+            Log.e(TAG, "Σφάλμα κατά τον τερματισμό της εγγραφής: ${e.message}", e)
+            onComplete?.invoke(null)
+        } finally {
+            mediaRecorder = null
         }
     }
 
-    private fun releaseRecorder() {
+    private fun cleanup() {
         try {
             mediaRecorder?.reset()
             mediaRecorder?.release()

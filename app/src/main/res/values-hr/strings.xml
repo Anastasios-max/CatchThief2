@@ -205,4 +205,9 @@
     <string name="website_label">Web-mjesto</string>
     <string name="faq_uninstall_title">❓ Kako sigurno deinstalirati aplikaciju?</string>
     <string name="faq_uninstall_answer">Prije brisanja morate u postavkama aplikacije prvo isključiti administratorska dopuštenja.</string>
-</resources>
+    
+	<string name="smart_tracking_title">Pametno praćenje</string>
+    <string name="smart_tracking_desc">Glasan alarm (i putem SMS-a), GPS praćenje i upozorenje na zamjenu SIM kartice.</string>
+
+	
+	</resources>

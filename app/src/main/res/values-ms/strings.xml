@@ -205,4 +205,10 @@
     <string name="website_label">Laman Web</string>
     <string name="faq_uninstall_title">❓ Bagaimanakah cara menyahpasang aplikasi secara selamat?</string>
     <string name="faq_uninstall_answer">Sebelum memadam aplikasi, anda mesti menyahaktifkan kebenaran pentadbir peranti dalam tetapan terlebih dahulu.</string>
-</resources>
+    
+	
+	<string name="smart_tracking_title">Penjejakan Pintar</string>
+    <string name="smart_tracking_desc">Penggera kuat (juga melalui SMS), penjejakan GPS dan amaran penukaran kad SIM.</string>
+
+	
+	</resources>

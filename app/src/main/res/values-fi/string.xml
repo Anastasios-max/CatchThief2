@@ -205,4 +205,9 @@
     <string name="website_label">Verkkosivusto</string>
     <string name="faq_uninstall_title">❓ Miten sovelluksen asennus poistetaan turvallisesti?</string>
     <string name="faq_uninstall_answer">Ennen sovelluksen poistamista laitteen ylläpitäjän oikeus on ensin kytkettävä pois päältä asetuksista.</string>
-</resources>
+     
+	<string name="smart_tracking_title">Älykäs seuranta</string>
+    <string name="smart_tracking_desc">Kovaääninen hälytys (myös tekstiviestillä), GPS-paikannus ja ilmoitus SIM-kortin vaihdosta.</string>
+
+	
+	</resources>

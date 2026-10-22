@@ -191,6 +191,9 @@
     <string name="uninstall_footer_note">We are sorry to see you go. It was our privilege to secure your digital world. Stay safe, WeZdRaGoN. 😎🛡️</string>
     <string name="faq_uninstall_title">❓ How to safely uninstall?</string>
     <string name="faq_uninstall_answer">The app requires you to first deactivate device admin rights in settings before removing it.</string>
+    
+	<string name="smart_tracking_title">Smart Tracking</string>
+    <string name="smart_tracking_desc">Loud alarm (also via SMS), GPS tracking, and SIM card change alert.</string>
 
 	
 </resources>

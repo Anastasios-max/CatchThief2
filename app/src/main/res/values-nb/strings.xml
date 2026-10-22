@@ -205,4 +205,10 @@
     <string name="website_label">Nettsted</string>
     <string name="faq_uninstall_title">❓ Hvordan avinstallere appen på en trygg måte?</string>
     <string name="faq_uninstall_answer">Før du sletter appen, må enhetsadministratortillatelsen deaktiveres i innstillingene.</string>
-</resources>
+    
+	
+	<string name="smart_tracking_title">Smart Sporing</string>
+    <string name="smart_tracking_desc">Høy alarm (også via SMS), GPS-sporing og varsling ved bytte av SIM-kort.</string>
+
+	
+	</resources>

@@ -205,4 +205,9 @@
     <string name="website_label">ویب سائٹ</string>
     <string name="faq_uninstall_title">❓ ایپ کو محفوظ طریقے سے کیسے ان انسٹال کریں؟</string>
     <string name="faq_uninstall_answer">ایپ کو ڈیلیٹ کرنے سے پہلے اس کی ترتیبات میں جا کر ڈیوائس ایڈمن کی اجازت بند کرنا ضروری ہے۔</string>
-</resources>
+    
+	<string name="smart_tracking_title">اسمارٹ ٹریکنگ</string>
+    <string name="smart_tracking_desc">تیز الارم (بذریعہ SMS بھی)، GPS ٹریکنگ اور سم کارڈ تبدیلی کا الرٹ۔</string>
+
+	
+	</resources>

@@ -205,4 +205,9 @@
     <string name="website_label">Веб-сайт</string>
     <string name="faq_uninstall_title">❓ Як безпечно видалити додаток?</string>
     <string name="faq_uninstall_answer">Перед видаленням обов\'язково вимкніть права адміністратора в налаштуваннях додатка.</string>
-</resources>
+    
+	<string name="smart_tracking_title">Розумне відстеження</string>
+    <string name="smart_tracking_desc">Гучна сирена (також через SMS), відстеження за GPS та сповіщення про зміну SIM-карти.</string>
+
+	
+	</resources>

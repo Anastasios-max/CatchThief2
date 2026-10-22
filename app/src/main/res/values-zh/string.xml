@@ -205,4 +205,9 @@
     <string name="website_label">官方网站</string>
     <string name="faq_uninstall_title">❓ 如何安全地卸载此应用？</string>
     <string name="faq_uninstall_answer">在卸载之前，必须先在应用或系统设置中停用设备管理器权限。</string>
-</resources>
+   
+   <string name="smart_tracking_title">智能追踪</string>
+   <string name="smart_tracking_desc">强力警报（支持短信触发）、GPS定位及更换SIM卡报警提示。</string>
+
+	
+	</resources>

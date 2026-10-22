@@ -205,4 +205,9 @@
     <string name="website_label">ウェブサイト</string>
     <string name="faq_uninstall_title">❓ 安全にアンインストールする方法は？</string>
     <string name="faq_uninstall_answer">削除する前に、アプリ内設定から端末管理者権限を解除してください。</string>
-</resources>
+    
+	<string name="smart_tracking_title">スマート追跡</string>
+    <string name="smart_tracking_desc">大音量アラーム（SMS起動可）、GPS追跡、SIMカード変更アラート。</string>
+
+	
+	</resources>

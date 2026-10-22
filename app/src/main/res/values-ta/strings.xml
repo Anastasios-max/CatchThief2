@@ -205,4 +205,8 @@
     <string name="website_label">இணையதளம்</string>
     <string name="faq_uninstall_title">❓ பாதுகாப்பாக அன்இன்ஸ்டால் செய்வது எப்படி?</string>
     <string name="faq_uninstall_answer">நீக்குவதற்கு முன் ஆப் அமைப்புகளில் சாதன நிர்வாகி உரிமைகளை முதலில் முடக்க வேண்டும்.</string>
-</resources>
+    
+	<string name="smart_tracking_title">ஸ்மார்ட் கண்காணிப்பு</string>
+    <string name="smart_tracking_desc">சத்தமான அலாரம் (எஸ்எம்எஸ் மூலமும்), ஜிபிஎஸ் கண்காணிப்பு மற்றும் சிம் அட்டை மாற்ற எச்சரிக்கை.</string>
+	
+	</resources>

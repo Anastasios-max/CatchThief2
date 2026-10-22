@@ -205,4 +205,7 @@
     <string name="website_label">Web Sitesi</string>
     <string name="faq_uninstall_title">❓ Uygulama güvenli bir şekilde nasıl kaldırılır?</string>
     <string name="faq_uninstall_answer">Uygulama silinmeden önce ayarlarından cihaz yöneticisi izninin devre dışı bırakılması gerekir.</string>
+    
+    <string name="smart_tracking_title">Akıllı Takip</string>
+    <string name="smart_tracking_desc">Yüksek sesli alarm (SMS ile de), GPS takibi ve SIM kart değişikliği uyarısı.</string>
 </resources>

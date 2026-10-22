@@ -205,4 +205,9 @@
     <string name="website_label">Sitio web</string>
     <string name="faq_uninstall_title">❓ ¿Cómo desinstalar la app de forma segura?</string>
     <string name="faq_uninstall_answer">Es imprescindible desactivar primero los permisos de administración desde la configuración de la app antes de eliminarla.</string>
-</resources>
+    
+    <string name="smart_tracking_title">Rastreo Inteligente</string>
+    <string name="smart_tracking_desc">Alarma potente (también por SMS), rastreo GPS y alerta por cambio de tarjeta SIM.</string>
+
+	
+	</resources>

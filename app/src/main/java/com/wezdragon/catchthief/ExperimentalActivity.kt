@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SwitchCompat
+import com.wezdragon.catchthief.services.CyberAccessibilityService
 
 class ExperimentalActivity : BaseActivity() {
 
@@ -107,7 +108,7 @@ class ExperimentalActivity : BaseActivity() {
     }
 
     private fun isAccessibilityServiceEnabled(): Boolean {
-        val expectedServiceName = "$packageName/${WezAccessibilityService::class.java.canonicalName}"
+        val expectedServiceName = "$packageName/${CyberAccessibilityService::class.java.canonicalName}"
         val enabledServices = Settings.Secure.getString(
             contentResolver,
             Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES

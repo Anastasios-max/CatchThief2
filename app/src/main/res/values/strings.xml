@@ -11,201 +11,233 @@
     <string name="toast_saved">Αποθηκεύτηκε</string>
     <string name="copied_to_clipboard">Αντιγράφηκε στο πρόχειρο</string>
     <string name="share_via">Κοινοποίηση μέσω</string>
-    <string name="share_text">Προστάτεψε τη συσκευή σου με το CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text">Προστατέψτε τη συσκευή σας με το CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
     <string name="share_text_prefix">Προστατέψτε τη συσκευή σας με το CyberShield: </string>
     <string name="msg_device_monitored">Η συσκευή παρακολουθείται!</string>
 
-    <!-- Device Admin Receiver -->
-    <string name="device_admin_label">CyberShield Admin</string>
-    <string name="device_admin_description">Ενεργοποίηση δικαιωμάτων διαχειριστή για ανίχνευση αποτυχημένων προσπαθειών εισόδου.</string>
-    <string name="device_admin_active">ΕΝΕΡΓΟΠΟΙΗΜΕΝΟ</string>
-    <string name="device_admin_inactive">ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΟ</string>
-    <string name="device_admin_desc">Προστασία κατά της κλοπής και απομακρυσμένες εντολές ασφαλείας.</string>
-    <string name="dialog_admin_enabled_msg">Η ενεργοποίηση ολοκληρώθηκε. Τώρα το σύστημά σας είναι πλήρως προστατευμένο από μη εξουσιοδοτημένες προσπάθειες.\n\nΑν θέλετε αργότερα να απεγκαταστήσετε το CyberShield πρέπει πρώτα να το απενεργοποιήσετε.</string>
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">Διαχειριστής CyberShield</string>
+    <string name="device_admin_description">Ενεργοποίηση δικαιωμάτων διαχειριστή συσκευής για εντοπισμό αποτυχημένων προσπαθειών ξεκλειδώματος.</string>
+    <string name="device_admin_active">Ενεργό</string>
+    <string name="device_admin_inactive">Ανενεργό</string>
+    <string name="device_admin_desc">Αντικλεπτική προστασία και απομακρυσμένες εντολές ασφαλείας.</string>
+    <string name="dialog_admin_enabled_msg">Η ενεργοποίηση ολοκληρώθηκε. Το σύστημά σας είναι πλέον πλήρως προστατευμένο από μη εξουσιοδοτημένες προσπάθειες.\n\nΑν θελήσετε να απεγκαταστήσετε το CyberShield αργότερα, πρέπει πρώτα να απενεργοποιήσετε τα δικαιώματα διαχειριστή.</string>
 
     <!-- Status Fragment -->
-    <string name="status_enabled">Ενεργοποιήθηκε</string>
-    <string name="status_disabled">Απενεργοποιημένο</string>
+    <string name="status_enabled">Ενεργό</string>
+    <string name="status_disabled">Ανενεργό</string>
     <string name="btn_help">Βοήθεια</string>
     <string name="btn_uninstall_app">Απεγκατάσταση CyberShield</string>
-    <string name="admin_explanation">Απαιτούνται δικαιώματα διαχειριστή συσκευής για την ασφάλεια.</string>
-    <string name="admin_disable_warning">Η απενεργοποίηση των δικαιωμάτων διαχειριστή θα αναστείλει την προστασία.</string>
+    <string name="admin_explanation">Απαιτούνται δικαιώματα διαχειριστή συσκευής για την παροχή προστασίας.</string>
+    <string name="admin_disable_warning">Η απενεργοποίηση των δικαιωμάτων διαχειριστή θα αναστείλει τις υπηρεσίες προστασίας.</string>
 
-    <!-- Logs Fragment -->
-    <string name="empty_logs_state">Δεν βρέθηκαν καταγραφές συμβάντων</string>
-    <string name="logs_show_toggle">Εμφάνιση Καταγραφών</string>
+    <!-- Logs Fragment (Καταγραφικό Πειστηρίων) -->
+    <string name="title_evidence_logs">ΚΑΤΑΓΡΑΦΙΚΟ ΠΕΙΣΤΗΡΙΩΝ</string>
+    <string name="title_logs">Καταγραφικό Πειστηρίων</string>
+    <string name="empty_logs_state">Δεν υπάρχουν καταγεγραμμένα συμβάντα</string>
+    <string name="logs_show_toggle">Εμφάνιση αρχείων καταγραφής</string>
+    <string name="btn_show_log_files">Εμφάνιση αρχείων καταγραφής</string>
     <string name="column_single">1 Στήλη</string>
     <string name="columns_multiple">%d Στήλες</string>
-    <string name="title_layout_selection">Διάταξη Προβολής</string>
+    <string name="columns_format">%d Στήλες</string>
+    <string name="title_layout_selection">Διάταξη προβολής</string>
 
-    <!-- Uninstall Dialog & Feedback -->
-    <string name="uninstall_title">Α, εντάξει 🥺</string>
-    <string name="uninstall_subtitle">Γιατί θέλετε να απεγκαταστήσετε;</string>
-    <string name="uninstall_reason_prompt">Γιατί θέλετε να αφαιρέσετε την προστασία του CyberShield;</string>
-    <string name="uninstall_feedback_prompt">Πείτε μας πώς μπορούμε να βελτιώσουμε τη θωράκιση του ψηφιακού σας κόσμου:</string>
-    <string name="uninstall_reason_1">Δεν το χρειάζομαι πλέον</string>
-    <string name="uninstall_reason_2">Το PRO είναι πολύ ακριβό</string>
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">Λυπούμαστε 🥺</string>
+    <string name="uninstall_subtitle">Γιατί θέλετε να απεγκαταστήσετε την εφαρμογή;</string>
+    <string name="uninstall_reason_prompt">Γιατί θέλετε να αφαιρέσετε την προστασία CyberShield;</string>
+    <string name="uninstall_feedback_prompt">Πείτε μας πώς μπορούμε να βελτιώσουμε την προστασία του ψηφιακού σας κόσμου:</string>
+    <string name="uninstall_reason_1">Δεν τη χρειάζομαι πλέον</string>
+    <string name="uninstall_reason_2">Η έκδοση PRO είναι ακριβή</string>
     <string name="uninstall_reason_3">Πάρα πολλές διαφημίσεις</string>
     <string name="uninstall_reason_4">Δεν λειτουργεί σωστά</string>
     <string name="uninstall_reason_5">Άλλος λόγος</string>
-    
-    <!-- Συμβατότητα με άλλα strings.xml των γλωσσών -->
-    <string name="uninstall_reason_not_needed">Δεν το χρειάζομαι πλέον</string>
-    <string name="uninstall_reason_expensive">Το PRO είναι πολύ ακριβό</string>
+
+    <string name="uninstall_reason_not_needed">Δεν τη χρειάζομαι πλέον</string>
+    <string name="uninstall_reason_expensive">Η έκδοση PRO είναι ακριβή</string>
     <string name="uninstall_reason_ads">Πάρα πολλές διαφημίσεις</string>
     <string name="uninstall_reason_not_working">Δεν λειτουργεί σωστά</string>
     <string name="uninstall_reason_other">Άλλος λόγος</string>
-    <string name="uninstall_support_note">Χρειάζεστε βοήθεια; Στείλτε μας στο: wezdragon.security@gmail.com</string>
+    <string name="uninstall_support_note">Χρειάζεστε βοήθεια; Στείλτε μας μήνυμα: wezdragon.security@gmail.com</string>
 
-    <string name="uninstall_reason_device_use">Περιορισμένη χρήση της συσκευής 📱</string>
+    <string name="uninstall_reason_device_use">Περιορισμένη χρήση συσκευής 📱</string>
     <string name="uninstall_reason_alt_method">Προτιμώ εναλλακτική μέθοδο ασφαλείας 🔐</string>
     <string name="uninstall_reason_incompatibility">Ασυμβατότητα με τις ρυθμίσεις συστήματος</string>
-    <string name="uninstall_reason_needs_changed">Αλλαγή των αναγκών προστασίας μου 🔄</string>
+    <string name="uninstall_reason_needs_changed">Άλλαξαν οι ανάγκες ασφαλείας μου 🔄</string>
     <string name="uninstall_reason_other_custom">Άλλος λόγος 📝</string>
-    <string name="uninstall_feedback_hint">Μη διστάσετε να αφήσετε ένα σχόλιο…</string>
+    <string name="uninstall_feedback_hint">Μη διστάσετε να αφήσετε το σχόλιό σας…</string>
     <string name="uninstall_hint_write_reason">Γράψτε τον λόγο εδώ…</string>
-    <string name="uninstall_support_info">Χρειάζεστε βοήθεια; Στείλτε μας στο: wezdragon.security@gmail.com</string>
+    <string name="uninstall_support_info">Χρειάζεστε βοήθεια; Στείλτε μας μήνυμα: wezdragon.security@gmail.com</string>
     <string name="uninstall_thanks">Ευχαριστούμε που δοκιμάσατε το CyberShield.</string>
-    <string name="uninstall_keep_grinding">Καλή συνέχεια! Keep grinding. 🥊</string>
-    <string name="uninstall_btn_cancel">ΑΚΥΡΟ</string>
-    <string name="uninstall_btn_confirm">ΑΠΕΓΚΑΤΑΣΤΑΣΗ</string>
-    <string name="uninstall_footer_note">Λυπούμαστε που αποχωρείτε. Ήταν προνόμιό μας να θωρακίσουμε τον ψηφιακό σας κόσμο. Παραμείνετε ασφαλείς, WeZdRaGoN. 😎🛡️</string>
+    <string name="uninstall_keep_grinding">Σας ευχόμαστε τα καλύτερα! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">Άκυρο</string>
+    <string name="uninstall_btn_confirm">Απεγκατάσταση</string>
+    <string name="uninstall_footer_note">Μας στενοχωρεί η αποχώρησή σας. Ήταν τιμή μας να ασφαλίζουμε τον ψηφιακό σας κόσμο. Μείνετε ασφαλείς, WeZdRaGoN. 😎🛡️</string>
 
     <!-- Settings: Triggers -->
-    <string name="title_section_triggers">ΕΝΕΡΓΟΠΟΙΗΤΕΣ</string>
+    <string name="title_section_triggers">ΕΝΑΥΣΜΑΤΑ (TRIGGERS)</string>
     <string name="title_failed_attempts">Όριο αποτυχημένων προσπαθειών</string>
-    <string name="title_break_in">Ανίχνευση Παραβίασης</string>
-    <string name="desc_break_in">Ενέργεια σε περίπτωση ξεκλειδώματος μετά από λανθασμένες προσπάθειες</string>
-    <string name="title_experimental">Πειραματικές Λειτουργίες</string>
-    <string name="desc_experimental">Μπλοκάρισμα μενού απενεργοποίησης &amp; ειδοποιήσεων στην οθόνη κλειδώματος</string>
+    <string name="desc_failed_attempts_default">1 προσπάθεια (Άμεση καταγραφή)</string>
+    <string name="title_break_in">Εντοπισμός Παραβίασης</string>
+    <string name="desc_break_in">Ενέργεια αν ξεκλειδώσει μετά από αποτυχημένες προσπάθειες</string>
+    <string name="title_experimental">3. ΠΡΟΣΤΑΣΙΑ HARDWARE</string>
+    <string name="desc_experimental">Αποτροπή ανοίγματος του μενού απενεργοποίησης και αποκλεισμός της κουρτίνας γρήγορων ρυθμίσεων όταν η συσκευή είναι κλειδωμένη.</string>
 
-    <!-- Settings: Data Capture -->
-    <string name="title_section_capture">ΣΥΛΛΟΓΗ ΔΕΔΟΜΕΝΩΝ</string>
+    <!-- Settings: Immediate Alert (Section 1) -->
+    <string name="section_instant_alert">1. ΑΜΕΣΗ ΕΙΔΟΠΟΙΗΣΗ</string>
+    <string name="title_instant_alert">Άμεση Ειδοποίηση</string>
+    <string name="desc_instant_alert">Φωτογραφία, βίντεο, ήχος και τοποθεσία GPS αποστέλλονται στις παρακάτω ρυθμίσεις με την πρώτη λανθασμένη προσπάθεια ξεκλειδώματος.</string>
+    <string name="label_photo_quality">Ποιότητα Φωτογραφίας (Καθαρότητα)</string>
+    <string name="label_camera_selection">Αριθμός &amp; Συνδυασμός Λήψεων (Εμπρός / Πίσω)</string>
+    <string name="label_video_duration">Διάρκεια MP4 Video &amp; Audio (5 - 20 δευτ.)</string>
+    <string name="label_continuous_gps">Συνεχής Ενημέρωση Στίγματος GPS</string>
+    <string name="desc_continuous_gps">Συνεχής ανανέωση γεωγραφικής θέσης και ώρας προς Telegram &amp; Email.</string>
+
+    <!-- Settings: Delivery Settings -->
+    <string name="section_delivery_settings">ΡΥΘΜΙΣΕΙΣ ΠΑΡΑΛΗΠΤΗ &amp; ΣΥΝΔΕΣΕΩΝ</string>
+    <string name="label_email_delivery">Ρυθμίσεις Email (Gmail / SMTP)</string>
+    <string name="hint_recipient_email">Email Παραλήπτη (όπου θα λάβεις τα πειστήρια)</string>
+    <string name="hint_sender_email">Gmail Αποστολέα (π.χ. myaccount@gmail.com)</string>
+    <string name="hint_app_password">Google App Password Αποστολέα (16 ψηφία)</string>
+    <string name="label_telegram_settings">Ρυθμίσεις Telegram Bot</string>
+    <string name="hint_telegram_token">Telegram Bot Token (από @BotFather)</string>
+    <string name="hint_telegram_chat_id">Telegram Chat ID (από @userinfobot)</string>
+    <string name="label_gdrive_settings">Google Drive Backup (Cloud Archiving)</string>
+    <string name="gdrive_not_connected">Μη συνδεδεμένος λογαριασμός</string>
+    <string name="btn_connect_google">ΣΥΝΔΕΣΗ GOOGLE</string>
+    <string name="label_gdrive_sync">Αυτόματος συγχρονισμός φακέλου στο Google Drive</string>
+    <string name="btn_save_delivery_info">ΑΠΟΘΗΚΕΥΣΗ ΣΤΟΙΧΕΙΩΝ ΠΑΡΑΛΗΠΤΗ</string>
+
+    <!-- Settings: Smart Tracking (Section 2) -->
+    <string name="section_smart_tracking">2. ΕΞΥΠΝΟΣ ΕΝΤΟΠΙΣΜΟΣ</string>
+    <string name="smart_tracking_title">Έξυπνος Εντοπισμός</string>
+    <string name="smart_tracking_desc">Ηχητικός συναγερμός μέγιστης έντασης (επιλογή σειρήνας ή δικού σας ήχου με ζωντανή δοκιμή), offline εντοπισμός GPS μέσω SMS σε τηλέφωνο ανάγκης και άμεση ειδοποίηση αλλαγής κάρτας SIM.</string>
+    <string name="btn_pick_sound">Επιλογή Ήχου</string>
+    <string name="btn_test_alarm_sound">Δοκιμή Σειρήνας</string>
+
+    <!-- Settings: System & Tests -->
+    <string name="section_system_tests">4. ΣΥΣΤΗΜΑ &amp; ΔΟΚΙΜΕΣ</string>
+    <string name="label_app_language">Γλώσσα Εφαρμογής</string>
+    <string name="btn_test_evidence">ΔΟΚΙΜΑΣΤΙΚΗ ΑΠΟΣΤΟΛΗ ΠΕΙΣΤΗΡΙΩΝ</string>
+    <string name="btn_safe_uninstall">ΑΣΦΑΛΗΣ ΑΠΕΓΚΑΤΑΣΤΑΣΗ</string>
+
+    <!-- Settings: Fallback / Legacy Keys -->
+    <string name="title_section_capture">Λήψη Δεδομένων</string>
     <string name="title_camera_select">Επιλογή Κάμερας</string>
-    <string name="camera_front">Μπροστινή (Selfie)</string>
-    <string name="camera_back">Πίσω</string>
+    <string name="camera_front">Εμπρόσθια (Selfie)</string>
+    <string name="camera_back">Οπίσθια</string>
     <string name="camera_both">Και οι δύο</string>
-    <string name="title_record_video">Εγγραφή Σύντομου Βίντεο</string>
-    <string name="desc_record_video">Εγγραφή κλιπ λίγων δευτερολέπτων με ήχο αντί για φωτογραφία</string>
+    <string name="title_record_video">Εγγραφή σύντομου βίντεο</string>
+    <string name="desc_record_video">Καταγραφή βίντεο με ήχο αντί για απλή φωτογραφία</string>
     <string name="title_gps_tracking">Συντεταγμένες GPS</string>
-    <string name="desc_gps_tracking">Ακριβής τοποθεσία μέσω FusedLocationProvider</string>
-
-    <!-- Settings: Data Delivery -->
-    <string name="title_section_delivery">ΑΠΟΣΤΟΛΗ ΔΕΔΟΜΕΝΩΝ</string>
+    <string name="desc_gps_tracking">Ακριβής εντοπισμός θέσης μέσω FusedLocationProvider</string>
+    <string name="title_section_delivery">Παράδοση Δεδομένων</string>
     <string name="title_email_delivery">Ειδοποίηση μέσω Email</string>
-    <string name="desc_email_delivery">Αποστολή φωτογραφίας &amp; τοποθεσίας μέσω SMTP</string>
+    <string name="desc_email_delivery">Αποστολή φωτογραφίας και τοποθεσίας μέσω SMTP</string>
     <string name="title_recipient_email">Email Παραλήπτη</string>
     <string name="title_telegram_bot">Telegram Bot</string>
-    <string name="desc_telegram_bot">Άμεση παράδοση αρχείων &amp; βίντεο μέσω Bot API</string>
-    <string name="title_gdrive">Αντίγραφο Google Drive</string>
-    <string name="desc_gdrive">Αυτόματη μεταφόρτωση αποδεικτικών στο Cloud</string>
-    <string name="title_sms_delivery">SMS Έκτακτης Ανάγκης (Offline)</string>
-    <string name="desc_sms_delivery">Αποστολή συντεταγμένων αν δεν υπάρχει σύνδεση στο internet</string>
-    <string name="title_sim_alert">Ειδοποίηση Αλλαγής/Αφαίρεσης SIM</string>
-    <string name="desc_sim_alert">Αποστολή SMS από νέα SIM &amp; συναγερμός Telegram</string>
-    <string name="title_emergency_1">Αριθμός Έκτακτης Ανάγκης 1</string>
-    <string name="title_emergency_2">Αριθμός Έκτακτης Ανάγκης 2</string>
-
-    <!-- Settings: Device Response -->
-    <string name="title_section_response">ΑΠΟΚΡΙΣΗ ΣΥΣΚΕΥΗΣ</string>
+    <string name="desc_telegram_bot">Άμεση αποστολή φωτογραφιών &amp; βίντεο μέσω Bot API</string>
+    <string name="title_gdrive">Αντίγραφο στο Google Drive</string>
+    <string name="desc_gdrive">Αυτόματη μεταφόρτωση πειστηρίων στο cloud</string>
+    <string name="title_sms_delivery">SMS Έκτακτης Ανάγκης (Χωρίς Internet)</string>
+    <string name="desc_sms_delivery">Αποστολή συντεταγμένων χωρίς σύνδεση δικτύου</string>
+    <string name="title_sim_alert">Ειδοποίηση Αλλαγής Κάρτας SIM</string>
+    <string name="desc_sim_alert">Αποστολή SMS από τη νέα κάρτα και ειδοποίηση στο Telegram</string>
+    <string name="title_emergency_1">Τηλέφωνο Έκτακτης Ανάγκης 1</string>
+    <string name="title_emergency_2">Τηλέφωνο Έκτακτης Ανάγκης 2</string>
+    <string name="title_section_response">Απόκριση Συσκευής</string>
     <string name="title_alarm_sound">Ηχητικός Συναγερμός</string>
-    <string name="desc_alarm_sound">Αναπαραγωγή σειρήνας στη μέγιστη ένταση κατά την παραβίαση</string>
+    <string name="desc_alarm_sound">Ενεργοποίηση σειρήνας στη μέγιστη ένταση σε παραβίαση</string>
     <string name="title_fake_home">Ψεύτικη Αρχική Οθόνη</string>
-    <string name="desc_fake_home">Εμφάνιση ψεύτικης οθόνης για παραπλάνηση του εισβολέα</string>
-
-    <!-- Settings: App Security -->
-    <string name="title_section_security">ΑΣΦΑΛΕΙΑ ΕΦΑΡΜΟΓΗΣ</string>
+    <string name="desc_fake_home">Προβολή παραπλανητικής οθόνης για σύγχυση του εισβολέα</string>
+    <string name="title_section_security">Ασφάλεια Εφαρμογής</string>
     <string name="title_lock_type">Τύπος Κλειδώματος</string>
-    <string name="title_biometrics">Βιομετρικό Ξεκλείδωμα</string>
-    <string name="desc_biometrics">Άμεσο ξεκλείδωμα μέσω αισθητήρα δακτυλικού αποτυπώματος</string>
-    <string name="title_stealth">Λειτουργία Stealth</string>
-    <string name="desc_stealth">Απόκρυψη εικονιδίου από το μενού εφαρμογών</string>
-    <string name="title_stealth_mode">Λειτουργία Stealth</string>
-    <string name="desc_stealth_mode">Απόκρυψη εικονιδίου από το μενού εφαρμογών</string>
-
-    <!-- Settings: System & Misc -->
-    <string name="title_section_system">ΣΥΣΤΗΜΑ &amp; ΑΛΛΑ</string>
+    <string name="title_biometrics">Ξεκλείδωμα με Βιομετρικά</string>
+    <string name="desc_biometrics">Γρήγορο άνοιγμα με δακτυλικό αποτύπωμα</string>
+    <string name="title_stealth">Λειτουργία Απόκρυψης</string>
+    <string name="desc_stealth">Απόκρυψη του εικονιδίου από το μενού εφαρμογών</string>
+    <string name="title_stealth_mode">Λειτουργία Απόκρυψης</string>
+    <string name="desc_stealth_mode">Απόκρυψη του εικονιδίου από το μενού εφαρμογών</string>
+    <string name="title_section_system">Σύστημα &amp; Λοιπά</string>
     <string name="title_language">Γλώσσα Εφαρμογής</string>
     <string name="title_app_language">Γλώσσα Εφαρμογής</string>
-    <string name="title_user_guide">Οδηγός Χρήστη &amp; FAQ</string>
-    <string name="desc_user_guide">Οδηγίες λειτουργίας, εξουσιοδοτήσεις και επίλυση προβλημάτων</string>
-    <string name="title_help_guide">Οδηγός Χρήστη &amp; FAQ</string>
-    <string name="desc_help_guide">Οδηγίες λειτουργίας, εξουσιοδοτήσεις και επίλυση προβλημάτων</string>
+    <string name="title_user_guide">Οδηγός Χρήσης &amp; FAQ</string>
+    <string name="desc_user_guide">Οδηγίες, άδειες και αντιμετώπιση προβλημάτων</string>
+    <string name="title_help_guide">Οδηγός Χρήσης &amp; FAQ</string>
+    <string name="desc_help_guide">Οδηγίες, άδειες και αντιμετώπιση προβλημάτων</string>
     <string name="title_uninstall">Απεγκατάσταση CyberShield</string>
-    <string name="desc_uninstall">Αφαίρεση δικαιωμάτων διαχειριστή και πλήρης απεγκατάσταση</string>
-    <string name="uninstall_prompt">Θα απενεργοποιηθούν τα δικαιώματα διαχειριστή συσκευής πριν την απεγκατάσταση. Συνέχεια;</string>
+    <string name="desc_uninstall">Αφαίρεση δικαιωμάτων διαχειριστή και διαγραφή</string>
+    <string name="uninstall_prompt">Τα δικαιώματα διαχειριστή θα ανακληθούν πριν την απεγκατάσταση. Συνέχεια;</string>
 
     <!-- About Activity -->
-    <string name="btn_about">Σχετικά</string>
-    <string name="about_rate_app">Βαθμολογήστε την εφαρμογή</string>
-    <string name="about_share_app">Κοινοποίηση εφαρμογής</string>
+    <string name="btn_about">Σχετικά με την Εφαρμογή</string>
+    <string name="about_rate_app">Αξιολόγηση Εφαρμογής</string>
+    <string name="about_share_app">Κοινοποίηση Εφαρμογής</string>
     <string name="about_terms">Όροι Χρήσης</string>
     <string name="about_privacy_policy">Πολιτική Απορρήτου</string>
     <string name="about_open_source">Άδειες Ανοιχτού Κώδικα</string>
-    <string name="btn_about_rate">★   ΑΞΙΟΛΟΓΗΣΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ</string>
-    <string name="btn_about_share">🔗   ΚΟΙΝΟΠΟΙΗΣΤΕ ΤΗΝ ΕΦΑΡΜΟΓΗ</string>
-    <string name="btn_about_website">🌐   ΕΠΙΣΚΕΦΘΕΙΤΕ ΤΗΝ ΙΣΤΟΣΕΛΙΔΑ</string>
-    <string name="btn_about_terms">📄   ΟΡΟΙ ΧΡΗΣΗΣ</string>
-    <string name="btn_about_privacy">🛡️   ΠΟΛΙΤΙΚΗ ΑΠΟΡΡΗΤΟΥ</string>
-    <string name="btn_about_open_source">📦   ΒΙΒΛΙΟΘΗΚΕΣ ΑΝΟΙΧΤΟΥ ΚΩΔΙΚΑ</string>
+    <string name="btn_about_rate">★   Αξιολόγηση Εφαρμογής</string>
+    <string name="btn_about_share">🔗   Κοινοποίηση Εφαρμογής</string>
+    <string name="btn_about_website">🌐   Επίσκεψη στην Ιστοσελίδα</string>
+    <string name="btn_about_terms">📄   Όροι Χρήσης</string>
+    <string name="btn_about_privacy">🛡️   Πολιτική Απορρήτου</string>
+    <string name="btn_about_open_source">📦   Βιβλιοθήκες Ανοιχτού Κώδικα</string>
 
-    <!-- Experimental Activity -->
+    <!-- Experimental / Hardware Shield Activity -->
     <string name="exp_toolbar_back">Πίσω</string>
-    <string name="exp_toolbar_title">Πειραματικές Λειτουργίες</string>
+    <string name="exp_toolbar_title">3. ΠΡΟΣΤΑΣΙΑ HARDWARE</string>
     <string name="exp_warning_title">Προσοχή</string>
-    <string name="exp_warning_desc">Αυτές οι δυνατότητες ενδέχεται να απαιτούν ειδικές άδειες προσβασιμότητας (Accessibility).</string>
+    <string name="exp_warning_desc">Αυτές οι λειτουργίες ενδέχεται να απαιτούν ειδικές υπηρεσίες προσβασιμότητας.</string>
     <string name="exp_block_power_title">Μπλοκάρισμα Μενού Απενεργοποίησης</string>
-    <string name="exp_block_power_desc">Αποτροπή τερματισμού της συσκευής στην οθόνη κλειδώματος</string>
+    <string name="exp_block_power_desc">Αποτροπή κλεισίματος της συσκευής όταν είναι κλειδωμένη</string>
     <string name="exp_block_qs_title">Μπλοκάρισμα Γρήγορων Ρυθμίσεων</string>
-    <string name="exp_block_qs_desc">Αποτροπή πρόσβασης στις συντομεύσεις και την κουρτίνα ειδοποιήσεων</string>
+    <string name="exp_block_qs_desc">Αποτροπή κατεβάσματος της μπάρας ειδοποιήσεων</string>
     <string name="msg_protection_disabled">Η προστασία απενεργοποιήθηκε</string>
     <string name="msg_blocking_disabled">Το μπλοκάρισμα απενεργοποιήθηκε</string>
     <string name="msg_auth_failed">Αποτυχία ταυτοποίησης</string>
     <string name="dialog_accessibility_title">Απαιτείται Προσβασιμότητα</string>
-    <string name="dialog_accessibility_desc">Ενεργοποιήστε την υπηρεσία CyberShield στις ρυθμίσεις προσβασιμότητας της συσκευής.</string>
+    <string name="dialog_accessibility_desc">Ενεργοποιήστε το CyberShield στις ρυθμίσεις προσβασιμότητας.</string>
     <string name="btn_goto_settings">Ρυθμίσεις</string>
 
     <!-- Help Activity -->
     <string name="help_title">Βοήθεια &amp; Υποστήριξη</string>
-    <string name="help_screen_title">❓ ΣΥΧΝΕΣ ΕΡΩΤΗΣΕΙΣ &amp; ΑΠΑΝΤΗΣΕΙΣ</string>
-    <string name="help_contact_title">Επικοινωνία με την Υποστήριξη</string>
-    <string name="help_contact_subtitle">Χρειάζεστε βοήθεια; Στείλτε μας στο wezdragon.security@gmail.com</string>
-    <string name="faq_admin_title">❓ Γιατί απαιτούνται δικαιώματα Διαχειριστή;</string>
-    <string name="faq_admin_answer">Απαιτούνται για τον εντοπισμό αποτυχημένων προσπαθειών εισόδου και το άμεσο κλείδωμα της συσκευής.</string>
-    <string name="faq_camera_title">❓ Πώς επηρεάζει η εφαρμογή την μπαταρία;</string>
-    <string name="faq_camera_answer">Η εφαρμογή εκτελείται στο παρασκήνιο με χαμηλή κατανάλωση ενέργειας, διατηρώντας τη συσκευή προστατευμένη χωρίς να εξαντλεί την μπαταρία.</string>
-    <string name="faq_multi_title">❓ Τι συμβαίνει αν μπει λανθασμένος κωδικός ή μοτίβο;</string>
-    <string name="faq_multi_answer">Η εφαρμογή καταγράφει κάθε λανθασμένη προσπάθεια και ενεργοποιεί άμεσα τα πρωτόκολλα ασφαλείας, στέλνοντας αποδεικτικά στοιχεία.</string>
-    <string name="help_pattern_lock_title">Ρυθμίσεις Ασφάλειας &amp; Οθόνης</string>
-    <string name="help_pattern_lock_desc">🔒   ΡΥΘΜΙΣΕΙΣ ΑΣΦΑΛΕΙΑΣ &amp; ΟΘΟΝΗΣ</string>
+    <string name="help_screen_title">❓ Συχνές Ερωτήσεις (FAQ)</string>
+    <string name="help_contact_title">Επικοινωνία &amp; Τεχνική Υποστήριξη</string>
+    <string name="help_contact_subtitle">Χρειάζεστε βοήθεια; Στείλτε μας: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Γιατί απαιτούνται δικαιώματα διαχειριστή;</string>
+    <string name="faq_admin_answer">Είναι απαραίτητα για τον εντοπισμό αποτυχημένων προσπαθειών και το άμεσο κλείδωμα για προστασία.</string>
+    <string name="faq_camera_title">❓ Πόσο επηρεάζει την μπαταρία η εφαρμογή;</string>
+    <string name="faq_camera_answer">Λειτουργεί στο παρασκήνιο με ελάχιστη κατανάλωση ενέργειας χωρίς να εξαντλεί την μπαταρία.</string>
+    <string name="faq_multi_title">❓ Τι συμβαίνει όταν εισαχθεί λάθος PIN ή μοτίβο;</string>
+    <string name="faq_multi_answer">Καταγράφει αμέσως το σφάλμα, ξεκινά τα πρωτόκολλα ασφαλείας και αποστέλλει τα πειστήρια στον χρήστη.</string>
+    <string name="help_pattern_lock_title">Ρυθμίσεις Ασφαλείας &amp; Οθόνης</string>
+    <string name="help_pattern_lock_desc">🔒   Ρυθμίσεις Ασφαλείας &amp; Οθόνης</string>
     <string name="help_revoke_google_title">Συνδεδεμένες Εφαρμογές Google</string>
-    <string name="help_revoke_google_desc">🌐   ΣΥΝΔΕΔΕΜΕΝΕΣ ΕΦΑΡΜΟΓΕΣ GOOGLE</string>
-    <string name="btn_google_settings">💳   ΣΥΝΔΡΟΜΕΣ &amp; ΠΛΗΡΩΜΕΣ GOOGLE PLAY</string>
-    <string name="faq_reboot_title">❓ Μπορεί να κλείσει η συσκευή σε κλείδωμα;</string>
-    <string name="faq_reboot_answer">Το CyberShield αποτρέπει τη μη εξουσιοδοτημένη πρόσβαση στο μενού ισχύος και στη γραμμή ειδοποιήσεων κατά το κλείδωμα.</string>
-    <string name="help_battery_opt_desc">🔋   ΡΥΘΜΙΣΕΙΣ ΜΠΑΤΑΡΙΑΣ (DontKillMyApp)</string>
+    <string name="help_revoke_google_desc">🌐   Συνδεδεμένες Εφαρμογές Google</string>
+    <string name="btn_google_settings">💳   ΣΥΝΔΡΟΜΕΣ GOOGLE PLAY</string>
+    <string name="faq_reboot_title">❓ Μπορεί να κλείσει η συσκευή ενώ είναι κλειδωμένη;</string>
+    <string name="faq_reboot_answer">Το CyberShield εμποδίζει μη εξουσιοδοτημένη πρόσβαση στο μενού απενεργοποίησης και στην μπάρα ειδοποιήσεων.</string>
+    <string name="help_battery_opt_desc">🔋   Βελτιστοποίηση Μπαταρίας (DontKillMyApp)</string>
     <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
-    <string name="help_forgot_pass_title">Τι γίνεται αν ξεχάσω τον κωδικό;</string>
-    <string name="help_forgot_pass_desc">Χρησιμοποιήστε τον κωδικό ανάκτησης ή το δηλωμένο email επιβεβαίωσης.</string>
+    <string name="help_forgot_pass_title">Τι κάνω αν ξεχάσω τον κωδικό πρόσβασης;</string>
+    <string name="help_forgot_pass_desc">Χρησιμοποιήστε το κλειδί ανάκτησης ή το επιβεβαιωμένο email σας.</string>
     <string name="help_delete_data_title">Διαγραφή Δεδομένων &amp; Απόρρητο</string>
-    <string name="help_delete_data_desc">Όλα τα δεδομένα καταγραφών και εικόνων παραμένουν αποκλειστικά τοπικά στη συσκευή σας.</string>
-    <string name="faq_internet_title">Απαιτείται σύνδεση στο Internet;</string>
-    <string name="faq_internet_answer">Όχι, η βασική προστασία και οι καταγραφές λειτουργούν πλήρως offline.</string>
-    <string name="faq_ios_title">❓ Είναι το CyberShield συμβατό με iOS;</string>
-    <string name="faq_ios_answer">Το CyberShield έχει κατασκευαστεί αποκλειστικά για περιβάλλον Android, αξιοποιώντας τα ειδικά χαρακτηριστικά του λειτουργικού συστήματος.</string>
-    <string name="faq_contact_title">✉️   ΕΠΙΚΟΙΝΩΝΙΑ ΜΕ ΥΠΟΣΤΗΡΙΞΗ</string>
-    <string name="faq_contact_answer">Χρειάζεστε βοήθεια; Στείλτε μας μήνυμα στο wezdragon.security@gmail.com</string>
-    <string name="help_user_id_title">📋   ΑΝΤΙΓΡΑΦΗ ID ΧΡΗΣΗΣ (Billing ID)</string>
-    <string name="help_user_id_subtitle">Χρησιμοποιήστε αυτό το αναγνωριστικό για επικοινωνία με την τεχνική υποστήριξη.</string>
+    <string name="help_delete_data_desc">Όλες οι φωτογραφίες και τα δεδομένα μένουν αποθηκευμένα αποκλειστικά στη συσκευή σας.</string>
+    <string name="faq_internet_title">Είναι υποχρεωτική η σύνδεση στο διαδίκτυο;</string>
+    <string name="faq_internet_answer">Όχι, η βασική προστασία, οι λήψεις και οι καταγραφές λειτουργούν τοπικά χωρίς internet.</string>
+    <string name="faq_ios_title">❓ Υπάρχει έκδοση για iOS;</string>
+    <string name="faq_ios_answer">Το CyberShield σχεδιάστηκε αποκλειστικά για Android λόγω των απαιτούμενων δικαιωμάτων συστήματος.</string>
+    <string name="faq_contact_title">✉️   Επικοινωνία &amp; Υποστήριξη</string>
+    <string name="faq_contact_answer">Χρειάζεστε βοήθεια; Στείλτε μας στο: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   Αντιγραφή Αναγνωριστικού Χρήστη (Billing ID)</string>
+    <string name="help_user_id_subtitle">Δώστε αυτό το ID όταν επικοινωνείτε με την υποστήριξη.</string>
     <string name="err_no_email_app">Δεν βρέθηκε εφαρμογή email</string>
-    <string name="err_no_browser_app">Δεν βρέθηκε εφαρμογή περιήγησης</string>
-    <string name="toast_billing_copied">Το ID χρέωσης αντιγράφηκε!</string>
-    <string name="email_uninstall_subject">CyberShield Feedback - Απεγκατάσταση</string>
-    <string name="email_uninstall_body_intro">Αιτίες απεγκατάστασης από τον χρήστη:</string>
+    <string name="err_no_browser_app">Δεν βρέθηκε πρόγραμμα περιήγησης</string>
+    <string name="toast_billing_copied">Το Billing ID αντιγράφηκε!</string>
+    <string name="email_uninstall_subject">Σχόλια απεγκατάστασης CyberShield</string>
+    <string name="email_uninstall_body_intro">Λόγοι απεγκατάστασης που επιλέχθηκαν από τον χρήστη:</string>
     <string name="email_support_subject">Υποστήριξη CyberShield [%1$s]</string>
     <string name="website_label">Ιστοσελίδα</string>
-	<string name="faq_uninstall_title">❓ Πώς γίνεται η ασφαλής απεγκατάσταση;</string>
-<string name="faq_uninstall_answer">Η εφαρμογή απαιτεί πρώτα την απενεργοποίηση των δικαιωμάτων διαχειριστή στις ρυθμίσεις για την κατάργησή της.</string>
-
-	
+    <string name="faq_uninstall_title">❓ Πώς μπορώ να απεγκαταστήσω την εφαρμογή με ασφάλεια;</string>
+    <string name="faq_uninstall_answer">Πρέπει πρώτα να απενεργοποιήσετε τα δικαιώματα διαχειριστή από τις ρυθμίσεις της εφαρμογής πριν τη διαγραφή.</string>
 </resources>

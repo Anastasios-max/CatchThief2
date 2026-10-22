@@ -1,6 +1,7 @@
 package com.wezdragon.catchthief
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
@@ -15,6 +16,7 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
+import com.wezdragon.catchthief.data.SecurityPreferences
 
 class MainActivity : BaseActivity() {
 
@@ -27,10 +29,9 @@ class MainActivity : BaseActivity() {
     private lateinit var lineSettings: View
     private lateinit var lineLogs: View
 
-    private val colorActive = Color.parseColor("#00E5FF")   // Κυανό χρώμα ενεργού tab
-    private val colorInactive = Color.parseColor("#FFFFFF") // Λευκό χρώμα ανενεργού tab
+    private val colorActive = Color.parseColor("#00E5FF")
+    private val colorInactive = Color.parseColor("#FFFFFF")
 
-    // --- ΠΡΟΣΘΗΚΗ: Λίστα με τα απαιτούμενα δικαιώματα ---
     private val requiredPermissions = mutableListOf(
         Manifest.permission.CAMERA,
         Manifest.permission.RECORD_AUDIO,
@@ -42,7 +43,6 @@ class MainActivity : BaseActivity() {
         }
     }.toTypedArray()
 
-    // --- ΠΡΟΣΘΗΚΗ: Launcher για τα δικαιώματα ---
     private val requestPermissionsLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
@@ -56,6 +56,15 @@ class MainActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Έλεγχος αν έχει ολοκληρωθεί το onboarding
+        val prefs = SecurityPreferences(this)
+        if (!prefs.onboardingCompleted) {
+            startActivity(Intent(this, OnboardingActivity::class.java))
+            finish()
+            return
+        }
+
         setContentView(R.layout.activity_main)
 
         viewPager = findViewById(R.id.viewPager)
@@ -80,10 +89,7 @@ class MainActivity : BaseActivity() {
         btnNavSettings.setOnClickListener { viewPager.currentItem = 1 }
         btnNavLogs.setOnClickListener { viewPager.currentItem = 2 }
 
-        // Αρχικοποίηση στην 1η καρτέλα κατά το άνοιγμα
         updateIndicator(0)
-
-        // --- ΠΡΟΣΘΗΚΗ: Κλήση ελέγχου δικαιωμάτων κατά την εκκίνηση ---
         checkAndRequestPermissions()
     }
 
@@ -106,7 +112,6 @@ class MainActivity : BaseActivity() {
         }
     }
 
-    // --- ΠΡΟΣΘΗΚΗ: Συνάρτηση που φιλτράρει και ζητά τα δικαιώματα ---
     private fun checkAndRequestPermissions() {
         val permissionsToRequest = requiredPermissions.filter {
             ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
@@ -129,4 +134,4 @@ class MainActivity : BaseActivity() {
             }
         }
     }
-}
+} 

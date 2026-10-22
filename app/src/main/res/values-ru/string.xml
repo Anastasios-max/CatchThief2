@@ -205,4 +205,9 @@
     <string name="website_label">Веб-сайт</string>
     <string name="faq_uninstall_title">❓ Как безопасно удалить приложение?</string>
     <string name="faq_uninstall_answer">Перед удалением необходимо обязательно отключить права администратора в настройках приложения.</string>
-</resources>
+    
+    <string name="smart_tracking_title">Умное отслеживание</string>
+    <string name="smart_tracking_desc">Громкая сирена (также по SMS), отслеживание по GPS и оповещение о смене SIM-карты.</string>
+
+	
+	</resources>

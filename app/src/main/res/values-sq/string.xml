@@ -205,4 +205,9 @@
     <string name="website_label">Faqja e internetit</string>
     <string name="faq_uninstall_title">❓ Si ta çinstaloj aplikacionin në mënyrë të sigurt?</string>
     <string name="faq_uninstall_answer">Para fshirjes, duhet të çaktivizoni lejet e administratorit nga cilësimet e aplikacionit.</string>
-</resources>
+    
+    <string name="smart_tracking_title">Gjurmim Inteligjent</string>
+    <string name="smart_tracking_desc">Alarm i fortë (edhe me SMS), gjurmim me GPS dhe njoftim për ndërrimin e kartës SIM.</string>
+
+	
+	</resources>
