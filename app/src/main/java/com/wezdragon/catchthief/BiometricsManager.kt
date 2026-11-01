@@ -1,6 +1,7 @@
 package com.wezdragon.catchthief
 
 import android.content.Context
+import android.os.Build
 import android.util.Log
 import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
@@ -27,11 +28,7 @@ class BiometricsManager(
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                 super.onAuthenticationSucceeded(result)
                 Log.d(TAG, "🟢 Επιτυχής βιομετρική ταυτοποίηση.")
-
                 SecurityState.grantAccess()
-
-                // Άμεση επιστροφή επιτυχίας χωρίς κλήση requestDismissKeyguard,
-                // ώστε να μην ενεργοποιηθεί ποτέ το σύστημα σχεδίασης μοτίβου.
                 onSuccess()
             }
 
@@ -50,19 +47,36 @@ class BiometricsManager(
 
     fun authenticate(activity: FragmentActivity) {
         this.attachedActivity = activity
+        val biometricManager = BiometricManager.from(context)
+        
+        // Προσθήκη BIOMETRIC_WEAK για να πιάσει το Face ID της Samsung
+        val authenticators = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            BiometricManager.Authenticators.BIOMETRIC_STRONG or 
+            BiometricManager.Authenticators.BIOMETRIC_WEAK or 
+            BiometricManager.Authenticators.DEVICE_CREDENTIAL
+        } else {
+            BiometricManager.Authenticators.BIOMETRIC_STRONG or 
+            BiometricManager.Authenticators.DEVICE_CREDENTIAL
+        }
 
-        // Αποκλειστικά βιομετρική ταυτοποίηση (Fingerprint / Face ID)
-        val promptInfo = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Ταυτοποίηση Χρήστη")
-            .setSubtitle("Σαρώστε το δακτυλικό αποτύπωμα ή χρησιμοποιήστε αναγνώριση προσώπου")
-            .setAllowedAuthenticators(
-                BiometricManager.Authenticators.BIOMETRIC_STRONG or
-                BiometricManager.Authenticators.BIOMETRIC_WEAK
-            )
-            .setNegativeButtonText("Άκυρο")
-            .build()
+        val canAuthenticate = biometricManager.canAuthenticate(authenticators)
 
-        val biometricPrompt = BiometricPrompt(activity, executor, authenticationCallback)
-        biometricPrompt.authenticate(promptInfo)
+        if (canAuthenticate == BiometricManager.BIOMETRIC_SUCCESS) {
+            val promptInfo = BiometricPrompt.PromptInfo.Builder()
+                .setTitle("Ταυτοποίηση Ιδιοκτήτη")
+                .setSubtitle("Χρησιμοποιήστε Δακτυλικό Αποτύπωμα, Αναγνώριση Προσώπου ή PIN")
+                .setAllowedAuthenticators(authenticators)
+                .build()
+
+            val biometricPrompt = BiometricPrompt(activity, executor, authenticationCallback)
+            
+            try {
+                biometricPrompt.authenticate(promptInfo)
+            } catch (e: Exception) {
+                onError(-1, "Εσωτερικό σφάλμα βιομετρικών")
+            }
+        } else {
+            onError(canAuthenticate, "Η ταυτοποίηση δεν είναι διαθέσιμη")
+        }
     }
 }

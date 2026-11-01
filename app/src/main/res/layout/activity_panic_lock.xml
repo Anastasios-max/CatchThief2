@@ -1,185 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/panicRootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#050C14">
+    android:background="#000000"
+    android:keepScreenOn="true">
 
-    <!-- 1. Custom Background Εικόνα Χρήστη -->
-    <ImageView
-        android:id="@+id/ivCustomPanicBackground"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:scaleType="centerCrop" />
-
-    <!-- 2. Dark Vignette & Cyber Blue Gradient Filter -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#D0050C14" />
-
-    <!-- 3. Κεντρικό HUD Περιεχόμενο -->
+    <!-- Κεντρικό HUD Πανικού -->
     <LinearLayout
+        android:id="@+id/alertContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:paddingTop="36dp"
-        android:paddingBottom="24dp"
-        android:gravity="center_horizontal">
+        android:gravity="center"
+        android:padding="24dp">
 
-        <!-- Header: Security Status Badge -->
-        <LinearLayout
+        <!-- Εικονίδιο / Σήμα Προειδοποίησης -->
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:background="#33FF2A4B"
-            android:paddingHorizontal="14dp"
-            android:paddingVertical="6dp">
+            android:text="⚠"
+            android:textColor="#FF1744"
+            android:textSize="64sp"
+            android:layout_marginBottom="8dp" />
 
-            <View
-                android:layout_width="8dp"
-                android:layout_height="8dp"
-                android:background="@drawable/dot_status_cyan"
-                android:backgroundTint="#FF2A4B"
-                android:layout_marginEnd="8dp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="CYBERSHIELD // BREACH PROTOCOL ENGAGED"
-                android:textColor="#FF2A4B"
-                android:textSize="11sp"
-                android:letterSpacing="0.12"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- Προσαρμοσμένο Μήνυμα Τρόμου Χρήστη -->
+        <!-- Κεντρικός Τίτλος Τρόμου -->
         <TextView
-            android:id="@+id/tvCustomTerrorMessage"
-            android:layout_width="match_parent"
+            android:id="@+id/tvRedAlertTitle"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Η ΣΥΣΚΕΥΗ ΚΛΕΙΔΩΘΗΚΕ ΛΟΓΩ ΠΑΡΑΒΙΑΣΗΣ"
-            android:textColor="#00E5FF"
-            android:textSize="20sp"
+            android:text="RED ALERT"
+            android:textColor="#FF1744"
+            android:textSize="42sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.15"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/tvSosSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SOS // BREACH DETECTED"
+            android:textColor="#FF1744"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.2"
+            android:layout_marginTop="4dp"
+            android:gravity="center" />
+
+        <!-- Μήνυμα Εκφοβισμού & Τηλεμετρίας -->
+        <TextView
+            android:id="@+id/tvPanicStatusMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Η ΣΥΣΚΕΥΗ ΚΛΕΙΔΩΘΗΚΕ\nΟΙ ΣΥΝΤΕΤΑΓΜΕΝΕΣ &amp; ΤΟ ΥΛΙΚΟ ΚΑΤΑΓΡΑΦΗΣ\nΑΠΟΣΤΕΛΛΟΝΤΑΙ ΣΤΙΣ ΑΡΧΕΣ"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:shadowColor="#8000E5FF"
-            android:shadowRadius="12"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="12dp" />
+            android:lineSpacingExtra="6dp"
+            android:layout_marginTop="32dp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="ΑΥΤΟΜΑΤΗ ΤΗΛΕΜΕΤΡΙΑ &amp; ΚΑΤΑΓΡΑΦΗ ΣΕ ΕΞΕΛΙΞΗ"
-            android:textColor="#607D8B"
-            android:textSize="11sp"
-            android:letterSpacing="0.08" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <!-- 4. Frosted Cyber Authentication Pod -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#E60A1424"
-            android:padding="20dp"
-            android:orientation="vertical"
-            android:gravity="center_horizontal">
-
-            <TextView
-                android:id="@+id/tvAuthInstruction"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="ΕΙΣΑΓΕΤΕ ΔΙΑΠΙΣΤΕΥΤΗΡΙΑ ΑΚΥΡΩΣΗΣ"
-                android:textColor="#00D2FF"
-                android:textSize="12sp"
-                android:letterSpacing="0.1"
-                android:textStyle="bold"
-                android:layout_marginBottom="16dp" />
-
-            <!-- Pattern Sub-Container (Ενσωματωμένο Cyber 9-Dot Canvas) -->
-            <FrameLayout
-                android:id="@+id/containerPatternAuth"
-                android:layout_width="280dp"
-                android:layout_height="280dp"
-                android:visibility="gone">
-
-                <com.wezdragon.catchthief.CyberPatternView
-                    android:id="@+id/cyberPatternView"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
-            </FrameLayout>
-
-            <!-- Password Sub-Container -->
-            <LinearLayout
-                android:id="@+id/containerPasswordAuth"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <EditText
-                    android:id="@+id/etSecurityPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:background="#1500E5FF"
-                    android:textColor="#FFFFFF"
-                    android:inputType="textPassword"
-                    android:hint="Κωδικός Απενεργοποίησης"
-                    android:textColorHint="#40556C"
-                    android:paddingHorizontal="14dp" />
-
-                <Button
-                    android:id="@+id/btnSubmitPassword"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="12dp"
-                    android:text="ΕΠΑΛΗΘΕΥΣΗ"
-                    android:textStyle="bold"
-                    android:textColor="#050C14"
-                    android:backgroundTint="#00E5FF" />
-            </LinearLayout>
-
-            <!-- PIN Sub-Container -->
-            <LinearLayout
-                android:id="@+id/containerPinAuth"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:visibility="gone">
-
-                <EditText
-                    android:id="@+id/etSecurityPin"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:background="#1500E5FF"
-                    android:textColor="#FFFFFF"
-                    android:inputType="numberPassword"
-                    android:hint="4ψήφιο PIN"
-                    android:textColorHint="#40556C"
-                    android:gravity="center"
-                    android:letterSpacing="0.3"
-                    android:textSize="20sp" />
-
-                <Button
-                    android:id="@+id/btnSubmitPin"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:layout_marginTop="12dp"
-                    android:text="ΕΠΑΛΗΘΕΥΣΗ PIN"
-                    android:textStyle="bold"
-                    android:textColor="#050C14"
-                    android:backgroundTint="#00E5FF" />
-            </LinearLayout>
-
-        </LinearLayout>
     </LinearLayout>
 </FrameLayout>

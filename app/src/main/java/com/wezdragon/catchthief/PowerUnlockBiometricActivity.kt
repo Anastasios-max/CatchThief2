@@ -1,9 +1,9 @@
 package com.wezdragon.catchthief
 
 import android.accessibilityservice.AccessibilityService
-import android.app.KeyguardManager
-import android.content.Context
-import android.content.Intent
+import android.content.Intent // Προστεθηκε το import
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -22,11 +22,10 @@ class PowerUnlockBiometricActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // Προβολή πάνω από την οθόνη κλειδώματος
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
-            val km = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
-            km?.requestDismissKeyguard(this, null)
         } else {
             @Suppress("DEPRECATION")
             window.addFlags(
@@ -36,6 +35,7 @@ class PowerUnlockBiometricActivity : AppCompatActivity() {
             )
         }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
 
         setContentView(R.layout.layout_power_shield_overlay)
 
@@ -49,11 +49,11 @@ class PowerUnlockBiometricActivity : AppCompatActivity() {
             context = this,
             onSuccess = {
                 Toast.makeText(this, "🛡️ Ταυτοποίηση Επιτυχής", Toast.LENGTH_SHORT).show()
-
                 CyberAccessibilityService.instance?.let { service ->
-                    Handler(Looper.getMainLooper()).postDelayed({
+                    service.temporarilyAllowPowerMenu()
+                    mainHandler.postDelayed({
                         service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_POWER_DIALOG)
-                    }, 500L)
+                    }, 300L)
                 }
                 finishAndRemoveTask()
             },
@@ -76,7 +76,7 @@ class PowerUnlockBiometricActivity : AppCompatActivity() {
                         isAuthenticating = false
                     }
                 }
-            }, 250L)
+            }, 200L)
         }
     }
 

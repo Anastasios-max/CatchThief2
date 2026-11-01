@@ -53,7 +53,7 @@ class FakeShutdownActivity : AppCompatActivity() {
     private val powerConnectionReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent?.action == Intent.ACTION_POWER_CONNECTED) {
-                Log.d(TAG, "🔌 Φορτιστής συνδέθηκε: Επαναφορά.")
+                Log.d(TAG, "🔌 Φορτιστής συνδέθηκε: Αίτημα ταυτοποίησης.")
                 requestBiometricUnlock()
             }
         }
@@ -62,6 +62,20 @@ class FakeShutdownActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         instance = this
+
+        // 1. Ρύθμιση προβολής πάνω από Lockscreen ΠΡΙΝ το setContentView
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        }
+
+        @Suppress("DEPRECATION")
+        window.addFlags(
+            WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
+            WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD or
+            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
+            WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+        )
 
         setupImmersiveWindow()
         setContentView(R.layout.activity_fake_shutdown)
@@ -74,35 +88,24 @@ class FakeShutdownActivity : AppCompatActivity() {
         startBackgroundGpsTracking()
         simulateShutdownHaptics()
         
+        val filter = IntentFilter(Intent.ACTION_POWER_CONNECTED)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(powerConnectionReceiver, IntentFilter(Intent.ACTION_POWER_CONNECTED), Context.RECEIVER_EXPORTED)
+            registerReceiver(powerConnectionReceiver, filter, Context.RECEIVER_EXPORTED)
         } else {
-            registerReceiver(powerConnectionReceiver, IntentFilter(Intent.ACTION_POWER_CONNECTED))
+            registerReceiver(powerConnectionReceiver, filter)
         }
 
+        // Εμφάνιση μηνύματος για 1.5 δευτερόλεπτο και μετά πλήρης συσκότιση
         Handler(Looper.getMainLooper()).postDelayed({
             if (!isFinishing && !isDestroyed) {
                 layoutShuttingDownDialog?.visibility = View.GONE
                 dimScreenToPitchBlack()
             }
-        }, 1000L)
+        }, 1500L)
     }
 
     private fun setupImmersiveWindow() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
-            setShowWhenLocked(true)
-            setTurnScreenOn(true)
-        } else {
-            @Suppress("DEPRECATION")
-            window.addFlags(
-                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
-            )
-        }
-
         window.addFlags(
-            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
-            WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD or
             WindowManager.LayoutParams.FLAG_FULLSCREEN or
             WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
@@ -250,8 +253,24 @@ class FakeShutdownActivity : AppCompatActivity() {
                     }
                 })
             } else {
-                isAuthenticating = false
-                exitFakeShutdown()
+                try {
+                    val fallbackBiometrics = BiometricsManager(
+                        context = this,
+                        onSuccess = {
+                            isAuthenticating = false
+                            try { SecurityState.grantAccess() } catch (_: Exception) {}
+                            exitFakeShutdown()
+                        },
+                        onError = { _, _ ->
+                            isAuthenticating = false
+                            dimScreenToPitchBlack()
+                        }
+                    )
+                    fallbackBiometrics.authenticate(this)
+                } catch (e: Exception) {
+                    isAuthenticating = false
+                    dimScreenToPitchBlack()
+                }
             }
         }
     }
@@ -272,6 +291,8 @@ class FakeShutdownActivity : AppCompatActivity() {
 
         lastExitTimestamp = System.currentTimeMillis()
         restoreDeviceSettings()
+
+        CyberAccessibilityService.instance?.temporarilyAllowPowerMenu()
 
         val homeIntent = Intent(Intent.ACTION_MAIN).apply {
             addCategory(Intent.CATEGORY_HOME)

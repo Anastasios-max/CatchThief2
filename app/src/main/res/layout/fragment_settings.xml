@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0A0F1D"
+    android:background="#0A0E17"
     android:fillViewport="true">
 
     <LinearLayout
@@ -12,1133 +12,552 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- ΕΝΟΤΗΤΑ 1: ΕΝΑΥΣΜΑΤΑ ΑΣΦΑΛΕΙΑΣ -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="• ΕΝΑΥΣΜΑΤΑ ΑΣΦΑΛΕΙΑΣ (TRIGGERS)"
-            android:textColor="#00D2FF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Καθορισμός τοπικών ορίων για αυτόνομη αναγνώριση παραβίασης"
-            android:textColor="#90A4AE"
-            android:textSize="12sp" />
-
+        <!-- 1. Failed Attempts -->
         <LinearLayout
             android:id="@+id/rowFailedAttempts"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#131C2E"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="vertical"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:padding="12dp">
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Όριο Αποτυχημένων Προσπαθειών"
+                android:text="Όριο αποτυχημένων προσπαθειών"
                 android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Αριθμός λανθασμένων εισαγωγών PIN, μοτίβου ή κωδικού πριν την καταγραφή"
-                android:textColor="#90A4AE"
-                android:textSize="12sp" />
-
+                android:textSize="16sp" />
             <TextView
                 android:id="@+id/tvFailedAttemptsValue"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="1 προσπάθεια"
-                android:textColor="#00FF66"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:layout_weight="1"
+                android:gravity="end"
+                android:paddingStart="8dp"
+                android:text="3 προσπάθειες"
+                android:textColor="#00FF66" />
         </LinearLayout>
 
-        <!-- ΕΝΟΤΗΤΑ 2: ΑΜΕΣΗ ΕΙΔΟΠΟΙΗΣΗ & ΠΕΙΣΤΗΡΙΑ -->
-        <TextView
+        <!-- 2. Immediate Alert Settings -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchImmediateAlert"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="• ΑΜΕΣΗ ΕΙΔΟΠΟΙΗΣΗ &amp; ΠΕΙΣΤΗΡΙΑ (LOCAL &amp; STANDBY)"
-            android:textColor="#00D2FF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Σιωπηλή μηχανή συλλογής αποδεικτικών στοιχείων και τηλεμετρίας"
-            android:textColor="#90A4AE"
-            android:textSize="12sp" />
+            android:text="Άμεση Ειδοποίηση Παραβίασης"
+            android:textColor="#FFFFFF" />
 
         <LinearLayout
+            android:id="@+id/layoutImmediateAlertSettings"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="#131C2E"
             android:orientation="vertical"
-            android:padding="12dp">
+            android:visibility="gone">
 
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_toStartOf="@id/switchImmediateAlert"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Άμεση Ειδοποίηση &amp; Καταγραφή"
-                        android:textColor="#FFFFFF"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Αθόρυβη λήψη φωτογραφιών, ήχου και θέσης κατά την παραβίαση ή κατόπιν εντολής SMS"
-                        android:textColor="#90A4AE"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchImmediateAlert"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
-            </RelativeLayout>
-
-            <!-- Υπομενού Ρυθμίσεων Κάμερας / Ήχου -->
+            <!-- Ποιότητα Φωτογραφίας -->
             <LinearLayout
-                android:id="@+id/layoutImmediateAlertSettings"
+                android:id="@+id/rowPhotoQuality"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#203048" />
-
-                <!-- Ποιότητα Φωτογραφίας -->
-                <LinearLayout
-                    android:id="@+id/rowPhotoQuality"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:orientation="horizontal"
-                    android:paddingVertical="10dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Ποιότητα Εικόνας"
-                        android:textColor="#E0E6ED"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/tvPhotoQualityValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Ultra HD (4K)"
-                        android:textColor="#00D2FF"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Συνδυασμός Λήψεων -->
-                <LinearLayout
-                    android:id="@+id/rowShotCombination"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:orientation="horizontal"
-                    android:paddingVertical="10dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Αλληλουχία &amp; Πλήθος Λήψεων"
-                        android:textColor="#E0E6ED"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/tvShotCombinationValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1 Μπροστά &amp; 1 Πίσω"
-                        android:textColor="#00D2FF"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Περιστροφή -->
-                <LinearLayout
-                    android:id="@+id/rowPhotoRotation"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:orientation="horizontal"
-                    android:paddingVertical="10dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Προσανατολισμός / Περιστροφή"
-                        android:textColor="#E0E6ED"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/tvPhotoRotationValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0°"
-                        android:textColor="#00D2FF"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Καθυστέρηση Κλείστρου για Καθαρότητα -->
-                <LinearLayout
-                    android:id="@+id/rowCaptureDelay"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:orientation="horizontal"
-                    android:paddingVertical="10dp">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Χρόνος Σταθεροποίησης Κλείστρου"
-                        android:textColor="#E0E6ED"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/tvCaptureDelayValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1.5s (Ισορροπημένο)"
-                        android:textColor="#00D2FF"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Διάρκεια Ηχογράφησης 5-20s -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Διάρκεια Καθαρής Ηχογράφησης Φωνής:"
-                    android:textColor="#E0E6ED"
-                    android:textSize="13sp" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <SeekBar
-                        android:id="@+id/seekBarVideoDuration"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:max="15"
-                        android:progress="5" />
-
-                    <TextView
-                        android:id="@+id/tvVideoDurationValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:paddingStart="8dp"
-                        android:text="10 s"
-                        android:textColor="#00FF66"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Συνεχές GPS -->
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:text="Συνεχής Τηλεμετρία GPS"
-                        android:textColor="#E0E6ED"
-                        android:textSize="13sp" />
-
-                    <androidx.appcompat.widget.SwitchCompat
-                        android:id="@+id/switchContinuousGps"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true" />
-                </RelativeLayout>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- ΕΝΟΤΗΤΑ 3: ΕΞΥΠΝΟΣ ΕΝΤΟΠΙΣΜΟΣ SMS & ΣΕΙΡΗΝΑ -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="• ΕΞΥΠΝΟΣ ΕΝΤΟΠΙΣΜΟΣ &amp; ΣΕΙΡΗΝΑ (REMOTE SMS)"
-            android:textColor="#00D2FF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Απομακρυσμένη εκτέλεση εντολών μέσω SMS και ενεργοποίηση σειρήνας εντοπισμού"
-            android:textColor="#90A4AE"
-            android:textSize="12sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#131C2E"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_toStartOf="@id/switchSmartTracking"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Έξυπνος Εντοπισμός SMS"
-                        android:textColor="#FFFFFF"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Ενεργοποιεί απομακρυσμένες εντολές, καταγραφή, σειρήνα εντοπισμού και κλείδωμα SIM"
-                        android:textColor="#90A4AE"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchSmartTracking"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
-            </RelativeLayout>
-
-            <LinearLayout
-                android:id="@+id/layoutSmartTrackingSettings"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Αριθμός Έκτακτης Ανάγκης"
-                    android:textColor="#00D2FF"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Ο μοναδικός αριθμός με εξουσιοδότηση λήψης σημάτων και αποστολής εντολών"
-                    android:textColor="#90A4AE"
-                    android:textSize="12sp" />
-
-                <EditText
-                    android:id="@+id/etEmergencyPhoneNumber"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:background="#0A0F1D"
-                    android:hint="Αριθμός Έκτακτης Ανάγκης (π.χ. 69...)"
-                    android:inputType="phone"
-                    android:padding="10dp"
-                    android:textColor="#FFFFFF"
-                    android:textColorHint="#546E7A"
-                    android:textSize="14sp" />
-
-                <Button
-                    android:id="@+id/btnSaveEmergencyPhone"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:backgroundTint="#00D2FF"
-                    android:text="ΑΠΟΘΗΚΕΥΣΗ ΑΡΙΘΜΟΥ &amp; ΚΛΕΙΔΩΜΑ"
-                    android:textColor="#000000"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:text="Σειρήνα Εντοπισμού (Εντολή SMS)"
-                    android:textColor="#00D2FF"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Ο ήχος που θα ηχεί δυνατά όταν λαμβάνεται εντολή συναγερμού μέσω SMS"
-                    android:textColor="#90A4AE"
-                    android:textSize="12sp" />
-
-                <Spinner
-                    android:id="@+id/spinnerAlarmSound"
-                    android:layout_width="match_parent"
-                    android:layout_height="45dp"
-                    android:layout_marginTop="6dp"
-                    android:background="#0A0F1D" />
-
-                <TextView
-                    android:id="@+id/tvCustomAlarmName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Ήχος Προεπιλογής: Ενσωματωμένος"
-                    android:textColor="#00D2FF"
-                    android:textSize="12sp" />
-
-                <Button
-                    android:id="@+id/btnTestAlarmSound"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:backgroundTint="#1B2A47"
-                    android:text="ΔΟΚΙΜΗ ΣΕΙΡΗΝΑΣ SMS"
-                    android:textColor="#00D2FF" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- ΕΝΟΤΗΤΑ 4: ΠΡΟΣΤΑΣΙΑ ΣΥΣΤΗΜΑΤΟΣ & BLACKOUT -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="• ΠΡΟΣΤΑΣΙΑ ΣΥΣΤΗΜΑΤΟΣ &amp; BLACKOUT"
-            android:textColor="#00D2FF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Μηχανισμοί αποτροπής επέμβασης στο λειτουργικό σύστημα"
-            android:textColor="#90A4AE"
-            android:textSize="12sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#131C2E"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="6dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_toStartOf="@id/switchBlockPowerMenu"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Μπλοκάρισμα Μενού Απενεργοποίησης"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Αποτρέπει το κλείσιμο της συσκευής από την οθόνη κλειδώματος"
-                        android:textColor="#90A4AE"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchBlockPowerMenu"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
-            </RelativeLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#203048" />
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="6dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_toStartOf="@id/switchBlockNotificationShade"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Μπλοκάρισμα Κουρτίνας Ειδοποιήσεων"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Εμποδίζει την πρόσβαση σε Quick Settings (Airplane mode, Wi-Fi, Δεδομένα)"
-                        android:textColor="#90A4AE"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchBlockNotificationShade"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
-            </RelativeLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#203048" />
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="6dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_toStartOf="@id/switchFakeShutdown"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Ψεύτικος Τερματισμός (Fake Shutdown)"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Προσομοιώνει απενεργοποίηση, διατηρώντας το GPS και τις υπηρεσίες ενεργές"
-                        android:textColor="#90A4AE"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchFakeShutdown"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
-            </RelativeLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="#203048" />
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingVertical="6dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_toStartOf="@id/switchPanicLock"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Λειτουργία Πανικού (Panic Lock)"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Επιβάλλει Total Black οθόνη με παλλόμενη ένδειξη RED ALERT SOS και σειρήνα μέγιστης ισχύος"
-                        android:textColor="#90A4AE"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchPanicLock"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
-            </RelativeLayout>
-        </LinearLayout>
-
-        <!-- ΕΝΟΤΗΤΑ 5: ΟΘΟΝΗ ΣΥΝΑΓΕΡΜΟΥ & ΤΑΥΤΟΠΟΙΗΣΗ (ΑΜΕΣΗ ΠΑΡΑΒΙΑΣΗ) -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="• ΟΘΟΝΗ ΣΥΝΑΓΕΡΜΟΥ &amp; ΤΑΥΤΟΠΟΙΗΣΗ"
-            android:textColor="#00D2FF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Αυτόνομη ενεργοποίηση κατά λάθος κωδικό: εικόνα, σειρήνα και μέθοδος ξεκλειδώματος"
-            android:textColor="#90A4AE"
-            android:textSize="12sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#131C2E"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <EditText
-                android:id="@+id/etFakeScreenMessage"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="#0A0F1D"
-                android:hint="Μήνυμα προειδοποίησης οθόνης..."
-                android:padding="10dp"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#546E7A"
-                android:textSize="14sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnPickFakeScreenImage"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:backgroundTint="#1B2A47"
-                    android:text="ΕΙΚΟΝΑ ΦΟΝΤΟΥ"
-                    android:textColor="#00D2FF"
-                    android:textSize="12sp" />
-
-                <View
-                    android:layout_width="8dp"
-                    android:layout_height="match_parent" />
-
-                <Button
-                    android:id="@+id/btnPickFakeScreenAudio"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:backgroundTint="#00D2FF"
-                    android:text="ΕΠΙΛΟΓΗ ΣΕΙΡΗΝΑΣ"
-                    android:textColor="#000000"
-                    android:textStyle="bold"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvFakeScreenImagePath"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="fake_screen_bg.jpg"
-                android:textColor="#90A4AE"
-                android:textSize="11sp" />
-
-            <TextView
-                android:id="@+id/tvFakeScreenAudioStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Ήχος Σειρήνας: Προεπιλογή"
-                android:textColor="#00D2FF"
-                android:textSize="11sp" />
-
-            <Button
-                android:id="@+id/btnTestFakeScreenAudio"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:backgroundTint="#1B2A47"
-                android:text="ΔΟΚΙΜΗ ΣΕΙΡΗΝΑΣ ΟΘΟΝΗΣ"
-                android:textColor="#00D2FF" />
-
-            <!-- Διάρκεια Συναγερμού -->
-            <LinearLayout
-                android:id="@+id/rowAlarmDuration"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Διάρκεια Συναγερμού"
-                    android:textColor="#E0E6ED"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tvAlarmDurationValue"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="2 λεπτά (Προεπιλογή)"
-                    android:textColor="#00D2FF"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- Μέθοδος Ταυτοποίησης -->
-            <RadioGroup
-                android:id="@+id/rgAuthMethod"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:orientation="horizontal">
-
-                <RadioButton
-                    android:id="@+id/rbPin"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:buttonTint="#00D2FF"
-                    android:checked="true"
-                    android:text="PIN"
-                    android:textColor="#FFFFFF" />
-
-                <RadioButton
-                    android:id="@+id/rbPassword"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:buttonTint="#00D2FF"
-                    android:text="Κωδικός"
-                    android:textColor="#FFFFFF" />
-
-                <RadioButton
-                    android:id="@+id/rbPattern"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:buttonTint="#00D2FF"
-                    android:text="Μοτίβο"
-                    android:textColor="#FFFFFF" />
-            </RadioGroup>
-
-            <EditText
-                android:id="@+id/etAuthSecretValue"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="#0A0F1D"
-                android:hint="Ορίστε 4ψήφιο PIN"
-                android:inputType="numberPassword"
-                android:padding="10dp"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#546E7A"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/tvAuthSecretValue"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:visibility="gone" />
-
-            <Button
-                android:id="@+id/btnSaveFakeScreenSettings"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:backgroundTint="#00D2FF"
-                android:text="ΑΠΟΘΗΚΕΥΣΗ ΡΥΘΜΙΣΕΩΝ ΟΘΟΝΗΣ"
-                android:textColor="#000000"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- ΕΝΟΤΗΤΑ 6: ROOT & DEEP HOOKS -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="• ROOT &amp; DEEP HOOKS"
-            android:textColor="#00D2FF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Ενσωμάτωση με δικαιώματα πυρήνα συστήματος για απαραβίαστη λειτουργία"
-            android:textColor="#90A4AE"
-            android:textSize="12sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#131C2E"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_toStartOf="@id/switchAdvancedRoot"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Ενεργοποίηση Deep Root Hooks"
-                        android:textColor="#FFFFFF"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Χρήση προηγμένων μηχανισμών Su / Shizuku για προστασία πυρήνα"
-                        android:textColor="#90A4AE"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchAdvancedRoot"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
-            </RelativeLayout>
-        </LinearLayout>
-
-        <!-- ΕΝΟΤΗΤΑ 7: ΤΗΛΕΜΕΤΡΙΑ TELEGRAM -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="• ΣΥΝΔΕΣΗ ΤΗΛΕΜΕΤΡΙΑΣ TELEGRAM"
-            android:textColor="#00D2FF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Άμεση αποστολή πειστηρίων και γεωγραφικού στίγματος μέσω bot"
-            android:textColor="#90A4AE"
-            android:textSize="12sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#131C2E"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <EditText
-                android:id="@+id/etTelegramBotToken"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="#0A0F1D"
-                android:hint="Telegram Bot Token"
-                android:padding="10dp"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#546E7A"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/etTelegramChatId"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:background="#0A0F1D"
-                android:hint="Telegram Chat ID"
-                android:padding="10dp"
-                android:textColor="#FFFFFF"
-                android:textColorHint="#546E7A"
-                android:textSize="13sp" />
-
-            <Button
-                android:id="@+id/btnSaveTelegramOk"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:backgroundTint="#00D2FF"
-                android:text="ΑΠΟΘΗΚΕΥΣΗ TELEGRAM LINK"
-                android:textColor="#000000"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <!-- ΕΝΟΤΗΤΑ 8: G-AUTH & GMAIL DISPATCH -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="• CYBERSHIELD RELAY HUB"
-            android:textColor="#00D2FF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="Εφεδρικός κόμβος αποστολής αναφορών μέσω Google OAuth Relay"
-            android:textColor="#90A4AE"
-            android:textSize="12sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#131C2E"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <View
-                    android:id="@+id/viewNodeStatusPulse"
-                    android:layout_width="10dp"
-                    android:layout_height="10dp"
-                    android:background="#757575" />
-
+                android:padding="10dp">
                 <TextView
-                    android:id="@+id/tvRelayNodeHeader"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="NODE STATUS: DISCONNECTED"
-                    android:textColor="#757575"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:text="Ποιότητα Φωτογραφίας"
+                    android:textColor="#B0BEC5"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/tvPhotoQualityValue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:paddingStart="12dp"
+                    android:textColor="#00D2FF"
+                    android:textSize="14sp" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvSelectedGmail"
-                android:layout_width="wrap_content"
+            <!-- Συνδυασμός Λήψεων -->
+            <LinearLayout
+                android:id="@+id/rowShotCombination"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="Κανένας κόμβος συνδεδεμένος"
-                android:textColor="#90A4AE"
-                android:textSize="13sp" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="10dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Συνδυασμός Λήψεων"
+                    android:textColor="#B0BEC5"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/tvShotCombinationValue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:paddingStart="12dp"
+                    android:textColor="#00D2FF"
+                    android:textSize="14sp" />
+            </LinearLayout>
 
+            <!-- Περιστροφή Φωτογραφίας -->
+            <LinearLayout
+                android:id="@+id/rowPhotoRotation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="10dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Περιστροφή Φωτογραφίας"
+                    android:textColor="#B0BEC5"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/tvPhotoRotationValue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:paddingStart="12dp"
+                    android:textColor="#00D2FF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Καθυστέρηση Λήψης -->
+            <LinearLayout
+                android:id="@+id/rowCaptureDelay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="10dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Καθυστέρηση Λήψης"
+                    android:textColor="#B0BEC5"
+                    android:textSize="14sp" />
+                <TextView
+                    android:id="@+id/tvCaptureDelayValue"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:paddingStart="12dp"
+                    android:textColor="#00D2FF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Διάρκεια Video / SeekBar -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btnGoogleAutoFill"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="10dp">
+                <SeekBar
+                    android:id="@+id/seekBarVideoDuration"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:backgroundTint="#00D2FF"
-                    android:text="ΣΥΝΔΕΣΗ"
-                    android:textColor="#000000"
-                    android:textStyle="bold" />
-
-                <View
-                    android:layout_width="8dp"
-                    android:layout_height="match_parent" />
-
-                <Button
-                    android:id="@+id/btnSendTestEmail"
-                    android:layout_width="0dp"
+                    android:max="15" />
+                <TextView
+                    android:id="@+id/tvVideoDurationValue"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:backgroundTint="#1B2A47"
-                    android:text="TEST PING"
+                    android:paddingStart="12dp"
                     android:textColor="#00D2FF"
-                    android:textStyle="bold" />
+                    android:textSize="14sp" />
             </LinearLayout>
+        </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvEmailTestStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="#00D2FF"
-                android:textSize="11sp" />
+        <!-- 3. Continuous GPS -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchContinuousGps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Συνεχής Εντοπισμός GPS"
+            android:textColor="#FFFFFF" />
+        <!-- 4. SMS Remote Alarm & Commands -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchSmartTracking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Έξυπνος Εντοπισμός &amp; Εντολές SMS"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF" />
 
-            <RelativeLayout
+        <LinearLayout
+            android:id="@+id/layoutSmartTrackingSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:paddingTop="8dp">
+
+            <!-- 📱 ΟΔΗΓΟΣ ΑΠΟΜΑΚΡΥΣΜΕΝΩΝ ΕΝΤΟΛΩΝ (INFO CARD) -->
+            <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp">
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#121824"
+                app:cardCornerRadius="8dp"
+                app:cardElevation="2dp"
+                app:contentPadding="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_toStartOf="@id/switchGmailDispatch"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Αυτόματη Αποστολή στο Gmail"
-                        android:textColor="#FFFFFF"
+                        android:text="🛡️ ΟΠΛΟΣΤΑΣΙΟ SMS (Από τον αριθμό SOS)"
+                        android:textColor="#00D2FF"
+                        android:textStyle="bold"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:layout_marginBottom="12dp" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Αποστολή πλήρους φακέλου πειστηρίων στο συνδεδεμένο email"
-                        android:textColor="#90A4AE"
-                        android:textSize="12sp" />
+                        android:text="• ALARM : Επιβάλλει Total Black οθόνη, παλλόμενο RED ALERT και ενεργοποιεί τη Σειρήνα στο 100%."
+                        android:textColor="#B0BEC5"
+                        android:textSize="13sp"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="• STOP : Τερματίζει τον συναγερμό, σβήνει τη σειρήνα ομαλά και επαναφέρει τη συσκευή."
+                        android:textColor="#B0BEC5"
+                        android:textSize="13sp"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="• LOCATE : Αποστολή αυτόματου SMS με φρέσκο στίγμα GPS &amp; άμεση τηλεφωνική κλήση για να ακούσετε τον χώρο."
+                        android:textColor="#B0BEC5"
+                        android:textSize="13sp"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="• WIPE : Ολική διαγραφή (Factory Reset) για προστασία καρτών και προσωπικών δεδομένων. (Απαιτείται δικαίωμα Διαχειριστή)"
+                        android:textColor="#FF5252"
+                        android:textStyle="bold"
+                        android:textSize="13sp" />
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-                <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/switchGmailDispatch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true" />
-            </RelativeLayout>
-        </LinearLayout>
-
-        <!-- ΕΝΟΤΗΤΑ 9: ΓΛΩΣΣΑ & ΑΣΦΑΛΗΣ ΑΠΕΓΚΑΤΑΣΤΑΣΗ -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="• ΡΥΘΜΙΣΕΙΣ ΣΥΣΤΗΜΑΤΟΣ"
-            android:textColor="#00D2FF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:background="#131C2E"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <LinearLayout
-                android:id="@+id/rowAppLanguage"
+            <!-- Πεδία Ρυθμίσεων Έξυπνου Εντοπισμού -->
+            <EditText
+                android:id="@+id/etEmergencyPhoneNumber"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:clickable="true"
-                android:focusable="true"
-                android:orientation="vertical"
-                android:paddingVertical="6dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Γλώσσα Εφαρμογής"
-                    android:textColor="#FFFFFF"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Επιλογή γλώσσας διεπαφής και φωνητικών ειδοποιήσεων"
-                    android:textColor="#90A4AE"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/tvCurrentLanguage"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="🇬🇷 Ελληνικά"
-                    android:textColor="#00D2FF"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:hint="Τηλέφωνο Έκτακτης Ανάγκης (Αριθμός SOS)"
+                android:inputType="phone"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#757575"
+                android:backgroundTint="#00D2FF" />
 
             <Button
-                android:id="@+id/btnSafeUninstall"
+                android:id="@+id/btnSaveEmergencyPhone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:backgroundTint="#FF5252"
-                android:text="⚠️ ΑΣΦΑΛΗΣ ΑΠΕΓΚΑΤΑΣΤΑΣΗ"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="#00D2FF"
+                android:textColor="#0A0E17"
+                android:textStyle="bold"
+                android:text="ΚΑΤΟΧΥΡΩΣΗ ΑΡΙΘΜΟΥ SOS" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Επιλογή Ήχου Συναγερμού (ALARM)"
                 android:textColor="#FFFFFF"
-                android:textStyle="bold" />
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <Spinner
+                android:id="@+id/spinnerAlarmSound"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#00D2FF"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/tvCustomAlarmName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#00FF66"
+                android:textSize="12sp"
+                android:textStyle="italic"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnTestAlarmSound"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#333333"
+                android:textColor="#FFFFFF"
+                android:text="🔊 ΔΟΚΙΜΗ ΣΕΙΡΗΝΑΣ (SMS ALARM)" />
         </LinearLayout>
+
+
+        <!-- 5. System Protection -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchBlockPowerMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Μπλοκάρισμα Μενού Απενεργοποίησης"
+            android:textColor="#FFFFFF" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchBlockNotificationShade"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Μπλοκάρισμα Κουρτίνας Ειδοποιήσεων"
+            android:textColor="#FFFFFF" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchFakeShutdown"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ψεύτικη Απενεργοποίηση"
+            android:textColor="#FFFFFF" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchPanicLock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Κλείδωμα Πανικού (Panic Lock)"
+            android:textColor="#FFFFFF" />
+
+        <!-- 6. Fake Screen & Auth UI -->
+        <EditText
+            android:id="@+id/etFakeScreenMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Μήνυμα Οθόνης Παραβίασης"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#757575" />
+
+        <Button
+            android:id="@+id/btnPickFakeScreenImage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Επιλογή Εικόνας" />
+
+        <TextView
+            android:id="@+id/tvFakeScreenImagePath"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#B0BEC5" />
+
+        <Button
+            android:id="@+id/btnPickFakeScreenAudio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Επιλογή Ήχου Σειρήνας" />
+
+        <TextView
+            android:id="@+id/tvFakeScreenAudioStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#B0BEC5" />
+
+        <Button
+            android:id="@+id/btnTestFakeScreenAudio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Δοκιμή Σειρήνας Οθόνης" />
+
+        <LinearLayout
+            android:id="@+id/rowAlarmDuration"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Διάρκεια Συναγερμού"
+                android:textColor="#B0BEC5" />
+            <TextView
+                android:id="@+id/tvAlarmDurationValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:textColor="#00D2FF" />
+        </LinearLayout>
+
+        <RadioGroup
+            android:id="@+id/rgAuthMethod"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton
+                android:id="@+id/rbPin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PIN"
+                android:textColor="#FFFFFF" />
+            <RadioButton
+                android:id="@+id/rbPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Password"
+                android:textColor="#FFFFFF" />
+            <RadioButton
+                android:id="@+id/rbPattern"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pattern"
+                android:textColor="#FFFFFF" />
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/etAuthSecretValue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#757575" />
+
+        <TextView
+            android:id="@+id/tvAuthSecretValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/btnSaveFakeScreenSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Αποθήκευση Ρυθμίσεων Οθόνης" />
+
+        <!-- 7. Advanced Root -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchAdvancedRoot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Root / Shizuku Hooks"
+            android:textColor="#FFFFFF" />
+
+        <!-- 8. Telegram -->
+        <EditText
+            android:id="@+id/etTelegramBotToken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Telegram Bot Token"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#757575" />
+
+        <EditText
+            android:id="@+id/etTelegramChatId"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Telegram Chat ID"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#757575" />
+
+        <Button
+            android:id="@+id/btnSaveTelegramOk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Αποθήκευση Telegram Link" />
+
+        <!-- 9. CyberShield Relay Hub -->
+        <View
+            android:id="@+id/viewNodeStatusPulse"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:id="@+id/tvRelayNodeHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="NODE STATUS"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvSelectedGmail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnGoogleAutoFill"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Σύνδεση Google Relay" />
+
+        <Button
+            android:id="@+id/btnSendTestEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Αποστολή Δοκιμαστικού Email" />
+
+        <TextView
+            android:id="@+id/tvEmailTestStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#B0BEC5" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchGmailDispatch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Αποστολή Αναφορών μέσω Gmail"
+            android:textColor="#FFFFFF" />
+
+        <!-- 10. General / Uninstall -->
+        <LinearLayout
+            android:id="@+id/rowAppLanguage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Γλώσσα Εφαρμογής"
+                android:textColor="#B0BEC5" />
+            <TextView
+                android:id="@+id/tvCurrentLanguage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:textColor="#00D2FF" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSafeUninstall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ασφαλής Απεγκατάσταση" />
 
     </LinearLayout>
 </ScrollView>

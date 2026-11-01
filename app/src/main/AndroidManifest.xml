@@ -110,17 +110,15 @@
             android:turnScreenOn="true"
             android:launchMode="singleTask"
             android:screenOrientation="portrait"
-            android:exported="false" />
+            android:exported="true" />
 
-        <!-- Biometric Unlock Activity -->
+        <!-- Biometric Unlock Activity (Διορθωμένο με Theme.AppCompat) -->
         <activity
             android:name=".PowerUnlockBiometricActivity"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
-            android:taskAffinity=""
+            android:theme="@style/Theme.AppCompat.NoActionBar"
             android:excludeFromRecents="true"
             android:showWhenLocked="true"
             android:turnScreenOn="true"
-            android:noHistory="true"
             android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false" />
@@ -129,11 +127,9 @@
         <activity
             android:name=".FakeShutdownActivity"
             android:theme="@style/Theme.AppCompat.NoActionBar"
-            android:taskAffinity=""
             android:excludeFromRecents="true"
             android:showWhenLocked="true"
             android:turnScreenOn="true"
-            android:noHistory="true"
             android:screenOrientation="portrait"
             android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|keyboardHidden"
@@ -170,7 +166,7 @@
 
         <!-- SMS Remote Control Receiver -->
         <receiver
-            android:name=".receivers.SmsReceiver"
+            android:name=".SmsReceiver"
             android:enabled="true"
             android:exported="true"
             android:permission="android.permission.BROADCAST_SMS">
@@ -179,7 +175,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- CyberAccessibilityService (Foreground Service) -->
+        <!-- CyberAccessibilityService -->
         <service
             android:name=".CyberAccessibilityService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
@@ -226,7 +222,7 @@
 
         <!-- Σειρήνα Συναγερμού -->
         <service
-            android:name=".AlarmService"
+            android:name=".SoundAlarmService"
             android:foregroundServiceType="mediaPlayback"
             android:exported="false" />
 
