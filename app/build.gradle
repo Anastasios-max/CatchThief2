@@ -1,9 +1,10 @@
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
+apply plugin: 'com.google.gms.google-services'
 
 android {
     compileSdkVersion 33
-    
+
     defaultConfig {
         applicationId "com.wezdragon.catchthief"
         minSdkVersion 24
@@ -11,29 +12,28 @@ android {
         versionCode 1
         versionName "1.0"
     }
-    
-    // Η ΠΡΟΣΘΗΚΗ ΓΙΑ ΤΟ ΣΦΑΛΜΑ META-INF:
+
     packagingOptions {
+        exclude 'META-INF/DEPENDENCIES'
+        exclude 'META-INF/DEPENDENCIES.txt'
         exclude 'META-INF/NOTICE.md'
-        exclude 'META-INF/LICENSE.md'
         exclude 'META-INF/NOTICE.txt'
+        exclude 'META-INF/LICENSE.md'
         exclude 'META-INF/LICENSE.txt'
-        exclude 'META-INF/NOTICE'
-        exclude 'META-INF/LICENSE'
     }
-    
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
-    
+
     kotlinOptions {
         jvmTarget = '1.8'
     }
@@ -42,18 +42,45 @@ android {
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
-    
-    // Βασικές βιβλιοθήκες Android
-    implementation 'androidx.core:core-ktx:1.7.0'
-    implementation 'androidx.appcompat:appcompat:1.4.1'
-    implementation 'com.google.android.material:material:1.5.0'
 
-    // JavaMail API
-    implementation 'com.sun.mail:android-mail:1.6.7'
-    implementation 'com.sun.mail:android-activation:1.6.7'
+    // Network & Concurrency
+    implementation "com.squareup.okhttp3:okhttp:4.9.1"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.5.2"
 
-    // ΠΡΟΣΘΗΚΕΣ: Βιβλιοθήκες συμβατές με Kotlin 1.5.31
+    // AndroidX & UI
+    implementation 'androidx.appcompat:appcompat:1.3.1'
+    implementation 'com.google.android.material:material:1.4.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+    // Google Play Services Auth
+    implementation 'com.google.android.gms:play-services-auth:20.7.0'
+
+    // Google API Client & Gmail REST API
+    implementation('com.google.api-client:google-api-client-android:1.33.0') {
+        exclude group: 'org.apache.httpcomponents'
+    }
+    implementation('com.google.apis:google-api-services-gmail:v1-rev20220404-1.32.1') {
+        exclude group: 'org.apache.httpcomponents'
+    }
+
+    // System Utilities
     implementation 'androidx.biometric:biometric:1.1.0'
     implementation 'androidx.work:work-runtime-ktx:2.7.1'
     implementation 'androidx.preference:preference-ktx:1.1.1'
+
+    // Room Database
+    def room_version = "2.3.0"
+    implementation "androidx.room:room-runtime:$room_version"
+    annotationProcessor "androidx.room:room-compiler:$room_version"
+
+    // Lifecycle
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.4.0'
+
+    // Shizuku Dependencies
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+	
+	implementation 'com.sun.mail:android-mail:1.6.7'
+    implementation 'com.sun.mail:android-activation:1.6.7'
+
 }

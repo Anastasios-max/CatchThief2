@@ -4,7 +4,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import android.util.Log
-import com.wezdragon.catchthief.data.SecurityPreferences
 
 object StealthManager {
 

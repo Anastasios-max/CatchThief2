@@ -9,9 +9,14 @@ import android.content.Intent
 import android.os.Build
 import android.os.IBinder
 import android.telephony.SmsManager
-import com.wezdragon.catchthief.R
+import android.util.Log
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class SecurityDispatchService : Service() {
+
+    private val TAG = "SecurityDispatchService"
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -21,26 +26,28 @@ class SecurityDispatchService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val safeContext = if (Build.VERSION.SDK_INT >= 24) {
-            createDeviceProtectedStorageContext()
-        } else {
-            this
-        }
+        val context = this
+        val prefs = SecurityPreferences(context)
+        val phone = prefs.emergencyPhoneNumber.ifBlank { "6982042690" }
 
-        val prefs = safeContext.getSharedPreferences("cybershield_prefs", Context.MODE_PRIVATE)
-        val phone = prefs.getString("alert_phone", "6982042690") ?: "6982042690"
+        Thread {
+            try {
+                // Άμεση αποστολή SMS χωρίς να παρεμβάλλεται στις κάμερες
+                sendEmergencySms(phone)
+            } catch (e: Exception) {
+                Log.e(TAG, "Σφάλμα SMS: ${e.message}")
+            } finally {
+                stopForeground(true)
+                stopSelf()
+            }
+        }.start()
 
-        // Ακαριαία αποστολή SMS χωρίς αναμονές thread
-        sendEmergencySms(phone)
-
-        // Τερματισμός υπηρεσίας μόλις δοθεί η εντολή στην κεραία
-        stopSelf()
         return START_NOT_STICKY
     }
 
     private fun startForegroundNotification() {
         val channelId = "cybershield_security_channel"
-        if (Build.VERSION.SDK_INT >= 26) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 channelId,
                 "CyberShield Security Service",
@@ -50,7 +57,7 @@ class SecurityDispatchService : Service() {
             manager?.createNotificationChannel(channel)
         }
 
-        val builder = if (Build.VERSION.SDK_INT >= 26) {
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(this, channelId)
         } else {
             @Suppress("DEPRECATION")
@@ -70,12 +77,13 @@ class SecurityDispatchService : Service() {
         try {
             @Suppress("DEPRECATION")
             val smsManager = SmsManager.getDefault()
-            val time = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date())
+            val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
             val message = "🚨 [CyberShield Alert] ΠΑΡΑΒΙΑΣΗ ΣΥΣΚΕΥΗΣ! Λάθος κωδικός πρόσβασης στις $time"
 
             smsManager.sendTextMessage(phoneNumber, null, message, null, null)
-        } catch (_: Exception) {
-            // Fallback safe
+            Log.d(TAG, "📱 SMS στάλθηκε επιτυχώς στο $phoneNumber")
+        } catch (e: Exception) {
+            Log.w(TAG, "⚠️ Αποτυχία αποστολής SMS: ${e.message}")
         }
     }
 }

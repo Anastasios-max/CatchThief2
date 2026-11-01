@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "187467449234",
+    "project_id": "catchthief-3b452",
+    "storage_bucket": "catchthief-3b452.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:187467449234:android:f364ee3507c3a7e4d0b74b",
+        "android_client_info": {
+          "package_name": "com.wezdragon.catchthief"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRZPX0BJr-ilMLT5OmJKcq43cRSwJeSF8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

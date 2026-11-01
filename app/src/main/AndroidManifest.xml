@@ -1,17 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.wezdragon.catchthief">
 
-    <!-- Απαραίτητο για άμεση κλήση απεγκατάστασης -->
+    <!-- Εξαίρεση Βελτιστοποίησης Μπαταρίας & Διαγραφή -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <!-- Λήψη λογαριασμών Google (Auto-fill Gmail) -->
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+
+    <!-- Βιομετρικά & Επικάλυψη πάνω από Lockscreen -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    
+    <!-- Κρίσιμο δικαίωμα για Full-Screen Intent (Android 14+) -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+    <!-- Έλεγχος Κουρτίνας Ειδοποιήσεων / Status Bar -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
 
     <!-- Βασικά δικαιώματα εφαρμογής -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    
-    <!-- Λήψη GPS με κλειδωμένη οθόνη (Android 10+) -->
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -19,38 +33,30 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-    
-    <!-- Android 13+ Notifications & Foreground Services -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Δικαιώματα Έξυπνου Εντοπισμού & Αλλαγής SIM -->
+    <!-- Έξυπνος Εντοπισμός, SIM & Τηλεφωνία -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
 
-    <!-- Foreground Service & Ειδικοί τύποι (Android 10 - 14+) -->
+    <!-- Ειδικά δικαιώματα Foreground Services (Android 14+) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <!-- Hardware Features -->
-    <uses-feature
-        android:name="android.hardware.camera"
-        android:required="false" />
-    <uses-feature
-        android:name="android.hardware.camera.autofocus"
-        android:required="false" />
-    <uses-feature
-        android:name="android.hardware.location.gps"
-        android:required="false" />
-    <uses-feature
-        android:name="android.hardware.microphone"
-        android:required="false" />
-    <uses-feature
-        android:name="android.hardware.telephony"
-        android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.fingerprint" android:required="false" />
 
     <application
         android:allowBackup="true"
@@ -62,6 +68,8 @@
         <!-- MainActivity -->
         <activity
             android:name=".MainActivity"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -69,24 +77,65 @@
             </intent-filter>
         </activity>
 
-        <!-- Onboarding Wizard -->
-        <activity 
-            android:name=".OnboardingActivity"
-            android:exported="false" />
-
+        <activity android:name=".OnboardingActivity" android:exported="false" />
         <activity android:name=".HelpActivity" android:exported="false" />
         <activity android:name=".AboutActivity" android:exported="false" />
         <activity android:name=".OpenSourceActivity" android:exported="false" />
         <activity android:name=".UninstallActivity" android:exported="false" />
 
-        <!-- Fake Shutdown Activity -->
+        <!-- Invisible Activity -->
         <activity
-            android:name=".FakeShutdownActivity"
+            android:name=".InvisibleActivity"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:excludeFromRecents="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:exported="false" />
+
+        <!-- Fake Screen Activity -->
+        <activity
+            android:name=".FakeScreenActivity"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:excludeFromRecents="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:exported="false" />
+
+        <!-- CyberShield Panic Lock Screen & Alarm -->
+        <activity
+            android:name=".PanicLockActivity"
             android:theme="@style/Theme.AppCompat.NoActionBar"
             android:excludeFromRecents="true"
             android:showWhenLocked="true"
             android:turnScreenOn="true"
+            android:launchMode="singleTask"
             android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <!-- Biometric Unlock Activity -->
+        <activity
+            android:name=".PowerUnlockBiometricActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:noHistory="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false" />
+
+        <!-- Fake Shutdown Activity -->
+        <activity
+            android:name=".FakeShutdownActivity"
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:noHistory="true"
+            android:screenOrientation="portrait"
+            android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:exported="false" />
 
@@ -104,6 +153,7 @@
                 <action android:name="android.app.action.DEVICE_ADMIN_DISABLED" />
                 <action android:name="android.app.action.ACTION_PASSWORD_FAILED" />
                 <action android:name="android.app.action.ACTION_PASSWORD_SUCCEEDED" />
+                <action android:name="android.intent.action.USER_PRESENT" />
             </intent-filter>
         </receiver>
 
@@ -120,7 +170,7 @@
 
         <!-- SMS Remote Control Receiver -->
         <receiver
-            android:name=".SmsCommandReceiver"
+            android:name=".receivers.SmsReceiver"
             android:enabled="true"
             android:exported="true"
             android:permission="android.permission.BROADCAST_SMS">
@@ -129,10 +179,11 @@
             </intent-filter>
         </receiver>
 
-        <!-- Accessibility Service -->
+        <!-- CyberAccessibilityService (Foreground Service) -->
         <service
-            android:name=".services.CyberAccessibilityService"
+            android:name=".CyberAccessibilityService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:foregroundServiceType="dataSync"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -142,23 +193,55 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
+        <!-- Συνεχής Παρακολούθηση Θέσης GPS -->
+        <service
+            android:name=".LocationTrackingService"
+            android:foregroundServiceType="location"
+            android:exported="false" />
+
         <!-- Foreground Security Service -->
         <service
             android:name=".SecurityService"
-            android:foregroundServiceType="camera|microphone|location"
+            android:foregroundServiceType="camera|microphone|location|dataSync"
             android:stopWithTask="false"
             android:exported="false" />
 
-        <!-- Βοηθητικές Υπηρεσίες -->
-        <service 
-            android:name=".AudioRecordService" 
+        <!-- Security Dispatch Service -->
+        <service
+            android:name=".SecurityDispatchService"
+            android:foregroundServiceType="dataSync"
             android:exported="false" />
-            
-        <service 
-            android:name=".SoundAlarmService"
-            android:enabled="true"
+
+        <!-- Shield Guard Quick Settings Tile Service -->
+        <service
+            android:name=".PanicTileService"
+            android:icon="@drawable/ic_tile_shield"
+            android:label="Shield Guard"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Σειρήνα Συναγερμού -->
+        <service
+            android:name=".AlarmService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="false" />
+
+        <service android:name=".AudioRecordService" android:exported="false" />
+
+        <!-- FileProvider -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
             android:exported="false"
-            android:foregroundServiceType="mediaPlayback" />
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
     </application>
 </manifest>

@@ -14,6 +14,11 @@ object LocaleHelper {
     private const val PREFS_NAME = "CyberShieldSettings"
     private const val KEY_APP_LANGUAGE = "system_app_language"
 
+    fun onAttach(context: Context): Context {
+        val lang = getLanguage(context)
+        return applyLocale(context, lang)
+    }
+
     fun getLanguage(context: Context): String {
         return getPersistedData(context, "system")
     }
@@ -24,10 +29,20 @@ object LocaleHelper {
     }
 
     fun applyLocale(context: Context, language: String): Context {
-        val targetLocale = if (language == "system") {
-            Resources.getSystem().configuration.locales[0]
-        } else {
-            Locale(language)
+        val targetLocale = when {
+            language == "system" -> {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    Resources.getSystem().configuration.locales[0]
+                } else {
+                    @Suppress("DEPRECATION")
+                    Resources.getSystem().configuration.locale
+                }
+            }
+            language.contains("-r") -> {
+                val parts = language.split("-r")
+                Locale(parts[0], parts[1])
+            }
+            else -> Locale(language)
         }
 
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {

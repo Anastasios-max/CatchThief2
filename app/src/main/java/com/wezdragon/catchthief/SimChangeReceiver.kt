@@ -1,109 +1,150 @@
 package com.wezdragon.catchthief
 
+import android.Manifest
+import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.location.Location
+import android.net.Uri
 import android.os.Build
 import android.telephony.SmsManager
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.core.content.ContextCompat
-import com.wezdragon.catchthief.data.SecurityPreferences
 
-// Ακούει για αλλαγές στην κάρτα SIM ή όταν ανοίγει το κινητό
 class SimChangeReceiver : BroadcastReceiver() {
+
+    private val TAG = "CyberShield_SIM"
 
     override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action ?: return
-        
-        // Λειτουργεί μόνο στην αλλαγή SIM ή στην εκκίνηση του τηλεφώνου
+
+        // 1. Έλεγχος αν πρόκειται για εκκίνηση συσκευής ή αλλαγή κατάστασης SIM
         if (action != "android.intent.action.SIM_STATE_CHANGED" && action != Intent.ACTION_BOOT_COMPLETED) return
 
         val prefs = SecurityPreferences(context)
-        if (!prefs.smartTrackingEnabled) return
+        if (!prefs.smartTrackingEnabled || !prefs.isProtectionEnabled) return
 
-        // Αν είναι αλλαγή SIM, βεβαιωνόμαστε ότι το δίκτυο έχει φορτώσει
+        // 2. Αναμονή μέχρι να φορτώσει πλήρως το δίκτυο της νέας κάρτας
         if (action == "android.intent.action.SIM_STATE_CHANGED") {
             val simStateExtra = intent.getStringExtra("ss")
-            if (simStateExtra != "LOADED" && simStateExtra != "READY") return
+            if (simStateExtra != null && simStateExtra != "LOADED" && simStateExtra != "READY") return
         }
 
         val currentSimId = getCurrentSimIdentifier(context) ?: return
-        val savedSimId = prefs.savedSimId
+        val savedSimId = prefs.savedSimId.trim()
 
         if (savedSimId.isBlank()) {
-            // Αν δεν υπάρχει αποθηκευμένη SIM, αποθηκεύει την τρέχουσα ως 'Νόμιμη'
+            // Αν δεν έχει αποθηκευτεί ακόμα SIM, κατοχυρώνεται η τρέχουσα ως νόμιμη
             prefs.savedSimId = currentSimId
+            Log.d(TAG, "🔑 Αρχική κάρτα SIM κατοχυρώθηκε ως εξουσιοδοτημένη.")
             return
         }
 
-        // ΣΥΝΑΓΕΡΜΟΣ: Ο κωδικός της SIM άλλαξε! (Ο κλέφτης έβαλε άλλη κάρτα)
+        // 3. ΣΥΝΑΓΕΡΜΟΣ: Εντοπίστηκε ξένη κάρτα SIM στη συσκευή
         if (savedSimId != currentSimId) {
-            Log.e("CyberShield_SIM", "ΠΡΟΣΟΧΗ! Εντοπίστηκε αλλαγή κάρτας SIM!")
+            Log.e(TAG, "🚨 ΠΑΡΑΒΙΑΣΗ! Εντοπίστηκε αλλαγή κάρτας SIM!")
 
-            // 1. Άμεση ενεργοποίηση ηχητικού συναγερμού
-            val alarmIntent = Intent(context, SoundAlarmService::class.java)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                context.startForegroundService(alarmIntent)
-            } else {
-                context.startService(alarmIntent)
+            // Α. Άμεση εκκίνηση σειρήνας στο 100%
+            val alarmIntent = Intent(context, SoundAlarmService::class.java).apply {
+                this.action = SoundAlarmService.ACTION_START_ALARM
+            }
+            try {
+                ContextCompat.startForegroundService(context, alarmIntent)
+                Log.d(TAG, "🔊 Η σειρήνα ενεργοποιήθηκε στο 100%.")
+            } catch (e: Exception) {
+                Log.e(TAG, "Σφάλμα εκκίνησης SoundAlarmService: ${e.message}")
             }
 
-            // 2. Αποστολή κρυφού SMS στον αριθμό έκτακτης ανάγκης (Από τον αριθμό του κλέφτη!)
-            val emergencyNumber = prefs.emergencyPhoneNumber
+            // Β. Άμεση ενεργοποίηση λήψης πειστηρίων (Φωτογραφίες & Ήχος)
+            try {
+                val evidenceIntent = Intent(context, SecurityService::class.java).apply {
+                    this.action = "ACTION_TRIGGER_EVIDENCE_CAPTURE"
+                }
+                ContextCompat.startForegroundService(context, evidenceIntent)
+            } catch (e: Exception) {
+                Log.e(TAG, "Σφάλμα εκκίνησης SecurityService: ${e.message}")
+            }
+
+            // Γ. Εντοπισμός θέσης GPS, αποστολή SMS και κλήση στον αριθμό έκτακτης ανάγκης
+            val emergencyNumber = prefs.emergencyPhoneNumber.trim()
             if (emergencyNumber.isNotBlank()) {
-                sendEmergencyAlertSms(context, emergencyNumber)
+                LocationHelper(context).fetchBestLocation(object : LocationHelper.LocationResultListener {
+                    override fun onLocationObtained(location: Location?) {
+                        val mapsLink = if (location != null) {
+                            "https://maps.google.com/?q=${location.latitude},${location.longitude}"
+                        } else {
+                            "Μη διαθέσιμο στίγμα GPS"
+                        }
+
+                        val alertMessage = """
+                            🚨 [CyberShield ALERT]
+                            Εντοπίστηκε αλλαγή κάρτας SIM στη συσκευή σας!
+                            Η σειρήνα ενεργοποιήθηκε στο 100%.
+                            📍 Στίγμα: $mapsLink
+                        """.trimIndent()
+
+                        // Αποστολή SMS από τον νέο αριθμό του κλέφτη
+                        sendEmergencyAlertSms(context, emergencyNumber, alertMessage)
+
+                        // Άμεση κλήση έκτακτης ανάγκης
+                        triggerEmergencyCall(context, emergencyNumber)
+                    }
+                })
             }
 
-            // 3. Άμεση λήψη φωτογραφίας/GPS για αποστολή στο Telegram
-            val evidenceIntent = Intent(context, SecurityService::class.java).apply {
-                this.action = "ACTION_TRIGGER_EVIDENCE_CAPTURE"
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                context.startForegroundService(evidenceIntent)
-            } else {
-                context.startService(evidenceIntent)
-            }
-
-            // 4. Αποθήκευση της νέας SIM ώστε να μη στέλνει το SMS 100 φορές
+            // Δ. Αποθήκευση του νέου αναγνωριστικού για αποφυγή επαναλαμβανόμενων μηνυμάτων
             prefs.savedSimId = currentSimId
         }
     }
 
-    // Εξάγει το μοναδικό σειριακό αριθμό (ICCID) της κάρτας SIM
+    /**
+     * Δημιουργεί αναγνωριστικό SIM συμβατό με όλες τις εκδόσεις Android
+     * χωρίς κίνδυνο SecurityException από περιορισμούς στο ICCID.
+     */
     private fun getCurrentSimIdentifier(context: Context): String? {
         val telephonyManager = context.getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
             ?: return null
 
         val hasPhonePermission = ContextCompat.checkSelfPermission(
             context,
-            android.Manifest.permission.READ_PHONE_STATE
+            Manifest.permission.READ_PHONE_STATE
         ) == PackageManager.PERMISSION_GRANTED
 
-        return if (hasPhonePermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1) {
-            val subscriptionManager = context.getSystemService(Context.TELEPHONY_SUBSCRIPTION_SERVICE) as? SubscriptionManager
-            val activeSubscriptionList = try {
-                subscriptionManager?.activeSubscriptionInfoList
-            } catch (_: SecurityException) {
-                null
+        if (hasPhonePermission && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1) {
+            try {
+                val subscriptionManager = context.getSystemService(Context.TELEPHONY_SUBSCRIPTION_SERVICE) as? SubscriptionManager
+                val activeList = subscriptionManager?.activeSubscriptionInfoList
+                if (!activeList.isNullOrEmpty()) {
+                    return activeList.joinToString("-") { sub ->
+                        "${sub.subscriptionId}_${sub.simSlotIndex}_${sub.carrierName}_${sub.countryIso}"
+                    }
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "Προειδοποίηση ανάγνωσης συνδρομών SIM: ${e.message}")
             }
-
-            if (!activeSubscriptionList.isNullOrEmpty()) {
-                activeSubscriptionList.joinToString("-") { "${it.subscriptionId}_${it.iccId ?: it.simSlotIndex}" }
-            } else {
-                telephonyManager.simOperator
-            }
-        } else {
-            telephonyManager.simOperator
         }
+
+        val simOperator = telephonyManager.simOperator
+        return if (!simOperator.isNullOrBlank()) simOperator else telephonyManager.simCountryIso
     }
 
-    // Αποστέλλει το SMS
-    private fun sendEmergencyAlertSms(context: Context, targetPhone: String) {
-        val hasSmsPermission = ContextCompat.checkSelfPermission(context, android.Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
-        if (!hasSmsPermission) return
+    /**
+     * Αποστολή SMS έκτακτης ανάγκης με υποστήριξη πολυμερών μηνυμάτων.
+     */
+    private fun sendEmergencyAlertSms(context: Context, targetPhone: String, message: String) {
+        val hasSmsPermission = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.SEND_SMS
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (!hasSmsPermission) {
+            Log.w(TAG, "⚠️ Λείπει η άδεια SEND_SMS.")
+            return
+        }
 
         try {
             val smsManager = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -113,10 +154,42 @@ class SimChangeReceiver : BroadcastReceiver() {
                 SmsManager.getDefault()
             }
 
-            val message = "🚨 CyberShield ALERT: Εντοπίστηκε αλλαγή κάρτας SIM! Η Σειρήνα & η Καταγραφή ενεργοποιήθηκαν."
-            smsManager?.sendTextMessage(targetPhone, null, message, null, null)
+            val parts = smsManager?.divideMessage(message)
+            if (parts != null && parts.size > 1) {
+                smsManager.sendMultipartTextMessage(targetPhone, null, parts, null, null)
+            } else {
+                smsManager?.sendTextMessage(targetPhone, null, message, null, null)
+            }
+            Log.d(TAG, "✅ Το SMS έκτακτης ανάγκης στάλθηκε στο $targetPhone.")
         } catch (e: Exception) {
-            Log.e("CyberShield_SIM", "Σφάλμα αποστολής SMS: ${e.message}")
+            Log.e(TAG, "❌ Σφάλμα αποστολής SMS: ${e.message}")
+        }
+    }
+
+    /**
+     * Πραγματοποίηση κλήσης έκτακτης ανάγκης.
+     */
+    @SuppressLint("MissingPermission")
+    private fun triggerEmergencyCall(context: Context, targetPhone: String) {
+        val hasCallPermission = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.CALL_PHONE
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (!hasCallPermission) {
+            Log.w(TAG, "⚠️ Λείπει η άδεια CALL_PHONE για αυτόματη κλήση.")
+            return
+        }
+
+        try {
+            val callIntent = Intent(Intent.ACTION_CALL).apply {
+                data = Uri.parse("tel:$targetPhone")
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(callIntent)
+            Log.d(TAG, "📞 Η κλήση έκτακτης ανάγκης ξεκίνησε.")
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Σφάλμα πραγματοποίησης κλήσης: ${e.message}")
         }
     }
 }

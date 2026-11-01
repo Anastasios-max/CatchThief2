@@ -4,15 +4,12 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.ImageFormat
 import android.hardware.camera2.*
-import android.media.CamcorderProfile
 import android.media.ImageReader
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.Handler
-import android.os.HandlerThread
+import android.os.Looper
 import android.util.Log
-import android.util.Size
-import com.wezdragon.catchthief.data.SecurityPreferences
 import java.io.File
 import java.io.FileOutputStream
 import java.text.SimpleDateFormat
@@ -21,103 +18,81 @@ import java.util.Locale
 
 class EvidenceCaptureEngine(private val context: Context) {
 
-    private val TAG = "CyberShield_Capture"
+    private val TAG = "EvidenceCaptureEngine"
+
+    companion object {
+        @Volatile
+        private var isCapturing = false
+    }
 
     interface CaptureCallback {
         fun onComplete(capturedFiles: List<File>)
         fun onError(e: Exception)
     }
 
+    private fun getEvidenceStorageDir(): File {
+        val dir = File(context.filesDir, "evidence")
+        if (!dir.exists()) {
+            dir.mkdirs()
+        }
+        return dir
+    }
+
     private val capturedFiles = mutableListOf<File>()
-    private var handlerThread: HandlerThread? = null
-    private var backgroundHandler: Handler? = null
 
-    private fun startBackgroundThread() {
-        handlerThread = HandlerThread("EvidenceThread").apply { start() }
-        backgroundHandler = Handler(handlerThread!!.looper)
-    }
-
-    private fun stopBackgroundThread() {
-        handlerThread?.quitSafely()
-        try {
-            handlerThread?.join()
-            handlerThread = null
-            backgroundHandler = null
-        } catch (_: Exception) {}
-    }
-
+    @SuppressLint("MissingPermission")
     fun startFullCaptureSequence(callback: CaptureCallback) {
-        startBackgroundThread()
-        capturedFiles.clear()
+        synchronized(Companion) {
+            if (isCapturing) {
+                Log.w(TAG, "⚠️ Η διαδικασία καταγραφής τρέχει ήδη! Αγνοείται η διπλή κλήση.")
+                return
+            }
+            isCapturing = true
+        }
 
+        try {
+            val dir = getEvidenceStorageDir()
+            if (dir.exists()) {
+                val filesList = dir.listFiles()
+                if (filesList != null) {
+                    for (f in filesList) {
+                        f.delete()
+                    }
+                }
+            }
+            Log.d(TAG, "🧹 Καθαρίστηκαν τα παλιά αρχεία από τον φάκελο evidence.")
+        } catch (e: Exception) {
+            Log.e(TAG, "Σφάλμα καθαρισμού παλιών αρχείων: ${e.message}")
+        }
+
+        synchronized(capturedFiles) { capturedFiles.clear() }
         val prefs = SecurityPreferences(context)
-        if (!prefs.immediateAlertEnabled) {
-            stopBackgroundThread()
-            callback.onComplete(emptyList())
-            return
-        }
+        val audioDuration = prefs.audioDurationSec.coerceIn(5, 15)
 
-        val qualitySetting = prefs.photoQuality
-        val shotCombination = prefs.pictureModeIndex
-        val videoDuration = prefs.videoDurationSec.coerceIn(5, 20)
-        val audioDuration = prefs.audioDurationSec.coerceIn(5, 20)
+        Log.d(TAG, "📸🎥🎙️ Έναρξη πλήρους ακολουθίας πειστηρίων (Φωτό, Βίντεο, Ήχος)...")
 
-        // Ανάλυση εικόνας βάσει επιλογής
-        val targetResolution = when (qualitySetting) {
-            0 -> Size(640, 480)    // SD
-            1 -> Size(1280, 720)   // HD
-            2 -> Size(1920, 1080)  // Full HD
-            3 -> Size(3840, 2160)  // Ultra HD / 4K
-            else -> Size(1920, 1080)
-        }
-
-        // Συνδυασμός λήψεων (Εμπρός / Πίσω)
-        val (frontCount, backCount) = when (shotCombination) {
-            0 -> Pair(1, 0)
-            1 -> Pair(1, 1)
-            2 -> Pair(2, 2)
-            3 -> Pair(3, 2)
-            else -> Pair(1, 1)
-        }
-
-        // 1. Ριπή φωτογραφιών εμπρόσθιας κάμερας
-        captureCameraBurst(CameraCharacteristics.LENS_FACING_FRONT, frontCount, targetResolution) {
-            // 2. Ριπή φωτογραφιών οπίσθιας κάμερας
-            captureCameraBurst(CameraCharacteristics.LENS_FACING_BACK, backCount, targetResolution) {
-                // 3. Καταγραφή Πολυμέσων: Βίντεο με ήχο Ή Αυτόνομος Ήχος MP4
-                if (prefs.videoEnabled && videoDuration > 0) {
-                    recordVideoClip(videoDuration) { success ->
-                        if (!success && prefs.audioRecordEnabled) {
-                            // Fallback: Αν αποτύχει η κάμερα του βίντεο, γράψε μόνο ήχο
-                            recordStandaloneAudio(audioDuration) {
-                                stopBackgroundThread()
-                                callback.onComplete(capturedFiles)
-                            }
-                        } else {
-                            stopBackgroundThread()
-                            callback.onComplete(capturedFiles)
-                        }
-                    }
-                } else if (prefs.audioRecordEnabled && audioDuration > 0) {
+        captureCameraStill(CameraCharacteristics.LENS_FACING_FRONT) {
+            captureCameraStill(CameraCharacteristics.LENS_FACING_BACK) {
+                recordStandaloneVideo(5) {
                     recordStandaloneAudio(audioDuration) {
-                        stopBackgroundThread()
-                        callback.onComplete(capturedFiles)
+                        val result = synchronized(capturedFiles) { capturedFiles.toList() }
+                        Log.d(TAG, "✅ Ολοκληρώθηκε η πλήρης συλλογή! Φρέσκα αρχεία: ${result.size}")
+                        
+                        Handler(Looper.getMainLooper()).postDelayed({
+                            synchronized(Companion) {
+                                isCapturing = false
+                            }
+                        }, 10000L)
+
+                        callback.onComplete(result)
                     }
-                } else {
-                    stopBackgroundThread()
-                    callback.onComplete(capturedFiles)
                 }
             }
         }
     }
 
     @SuppressLint("MissingPermission")
-    private fun captureCameraBurst(lensFacing: Int, count: Int, res: Size, onDone: () -> Unit) {
-        if (count <= 0) {
-            onDone()
-            return
-        }
-
+    private fun captureCameraStill(lensFacing: Int, onDone: () -> Unit) {
         val manager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
         var targetCameraId: String? = null
 
@@ -129,8 +104,10 @@ class EvidenceCaptureEngine(private val context: Context) {
                     break
                 }
             }
-        } catch (e: Exception) {
-            Log.e(TAG, "Σφάλμα ανάγνωσης κάμερας: ${e.message}")
+        } catch (_: Exception) {}
+
+        if (targetCameraId == null) {
+            try { targetCameraId = manager.cameraIdList.firstOrNull() } catch (_: Exception) {}
         }
 
         if (targetCameraId == null) {
@@ -138,244 +115,234 @@ class EvidenceCaptureEngine(private val context: Context) {
             return
         }
 
+        var isFinished = false
+        val finishOnce = {
+            if (!isFinished) {
+                isFinished = true
+                onDone()
+            }
+        }
+
         try {
-            val imageReader = ImageReader.newInstance(res.width, res.height, ImageFormat.JPEG, 2)
-            var shotsTaken = 0
+            val imageReader = ImageReader.newInstance(1280, 720, ImageFormat.JPEG, 2)
+            val timeoutRunnable = Runnable { finishOnce() }
+            Handler(Looper.getMainLooper()).postDelayed(timeoutRunnable, 3000L)
 
             manager.openCamera(targetCameraId, object : CameraDevice.StateCallback() {
                 override fun onOpened(camera: CameraDevice) {
-                    val surfaces = listOf(imageReader.surface)
-
                     imageReader.setOnImageAvailableListener({ reader ->
-                        val image = reader.acquireNextImage() ?: return@setOnImageAvailableListener
-                        val buffer = image.planes[0].buffer
-                        val bytes = ByteArray(buffer.remaining())
-                        buffer.get(bytes)
-                        image.close()
-
-                        val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.getDefault()).format(Date())
-                        val prefix = if (lensFacing == CameraCharacteristics.LENS_FACING_FRONT) "FRONT" else "BACK"
-                        val storageDir = context.getExternalFilesDir("evidence")
-                        val file = File(storageDir, "IMG_${prefix}_$timeStamp.jpg")
-
                         try {
-                            FileOutputStream(file).use {
-                                it.write(bytes)
-                                it.flush()
-                            }
-                            synchronized(capturedFiles) {
-                                capturedFiles.add(file)
-                            }
-                        } catch (e: Exception) {
-                            Log.e(TAG, "Σφάλμα εγγραφής φωτογραφίας: ${e.message}")
-                        }
+                            reader.acquireLatestImage()?.use { image ->
+                                val buffer = image.planes[0].buffer
+                                val bytes = ByteArray(buffer.remaining())
+                                buffer.get(bytes)
 
-                        shotsTaken++
-                        if (shotsTaken >= count) {
-                            camera.close()
-                            imageReader.close()
-                            backgroundHandler?.postDelayed({ onDone() }, 200)
-                        }
-                    }, backgroundHandler)
+                                val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
+                                val prefix = if (lensFacing == CameraCharacteristics.LENS_FACING_FRONT) "FRONT" else "BACK"
+                                val file = File(getEvidenceStorageDir(), "IMG_${prefix}_$timeStamp.jpg")
+                                FileOutputStream(file.absolutePath).use { it.write(bytes) }
+
+                                if (file.exists() && file.length() > 0L) {
+                                    synchronized(capturedFiles) { capturedFiles.add(file) }
+                                    Log.d(TAG, "📁 Προστέθηκε φωτογραφία: ${file.name} (${file.length()} bytes)")
+                                }
+                            }
+                        } catch (_: Exception) {}
+
+                        Handler(Looper.getMainLooper()).removeCallbacks(timeoutRunnable)
+                        try { camera.close(); imageReader.close() } catch (_: Exception) {}
+                        finishOnce()
+                    }, null)
 
                     try {
                         @Suppress("DEPRECATION")
-                        camera.createCaptureSession(surfaces, object : CameraCaptureSession.StateCallback() {
+                        camera.createCaptureSession(listOf(imageReader.surface), object : CameraCaptureSession.StateCallback() {
                             override fun onConfigured(session: CameraCaptureSession) {
-                                val captureBuilder = camera.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE).apply {
-                                    addTarget(imageReader.surface)
-                                }
-                                for (i in 0 until count) {
-                                    session.capture(captureBuilder.build(), null, backgroundHandler)
+                                try {
+                                    val builder = camera.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE).apply {
+                                        addTarget(imageReader.surface)
+                                        set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_AUTO)
+                                    }
+                                    session.capture(builder.build(), null, null)
+                                } catch (_: Exception) {
+                                    Handler(Looper.getMainLooper()).removeCallbacks(timeoutRunnable)
+                                    try { camera.close(); imageReader.close() } catch (_: Exception) {}
+                                    finishOnce()
                                 }
                             }
-
                             override fun onConfigureFailed(session: CameraCaptureSession) {
-                                camera.close()
-                                imageReader.close()
-                                onDone()
+                                Handler(Looper.getMainLooper()).removeCallbacks(timeoutRunnable)
+                                try { camera.close(); imageReader.close() } catch (_: Exception) {}
+                                finishOnce()
                             }
-                        }, backgroundHandler)
-                    } catch (e: Exception) {
-                        camera.close()
-                        imageReader.close()
-                        onDone()
+                        }, null)
+                    } catch (_: Exception) {
+                        Handler(Looper.getMainLooper()).removeCallbacks(timeoutRunnable)
+                        try { camera.close(); imageReader.close() } catch (_: Exception) {}
+                        finishOnce()
                     }
                 }
 
                 override fun onDisconnected(camera: CameraDevice) {
-                    camera.close()
-                    imageReader.close()
-                    onDone()
+                    Handler(Looper.getMainLooper()).removeCallbacks(timeoutRunnable)
+                    finishOnce()
                 }
-
                 override fun onError(camera: CameraDevice, error: Int) {
-                    camera.close()
-                    imageReader.close()
-                    onDone()
+                    Handler(Looper.getMainLooper()).removeCallbacks(timeoutRunnable)
+                    finishOnce()
                 }
-            }, backgroundHandler)
-        } catch (e: Exception) {
-            onDone()
+            }, null)
+
+        } catch (_: Exception) {
+            finishOnce()
         }
     }
 
     @SuppressLint("MissingPermission")
-    private fun recordVideoClip(durationSeconds: Int, onComplete: (Boolean) -> Unit) {
+    private fun recordStandaloneVideo(durationSeconds: Int, onDone: () -> Unit) {
         val manager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
-        var cameraId: String? = null
+        var targetCameraId: String? = null
 
         try {
             for (id in manager.cameraIdList) {
                 val chars = manager.getCameraCharacteristics(id)
                 if (chars.get(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_FRONT) {
-                    cameraId = id
+                    targetCameraId = id
                     break
                 }
             }
-        } catch (e: Exception) {
-            Log.e(TAG, "Σφάλμα επιλογής κάμερας για βίντεο: ${e.message}")
+        } catch (_: Exception) {}
+
+        if (targetCameraId == null) {
+            try { targetCameraId = manager.cameraIdList.firstOrNull() } catch (_: Exception) {}
         }
 
-        if (cameraId == null) {
-            onComplete(false)
+        if (targetCameraId == null) {
+            onDone()
             return
         }
 
         val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-        val storageDir = context.getExternalFilesDir("evidence")
-        val videoFile = File(storageDir, "VID_$timeStamp.mp4")
+        val videoFile = File(getEvidenceStorageDir(), "VID_$timeStamp.mp4")
+
+        var mediaRecorder: MediaRecorder? = null
+        var cameraDevice: CameraDevice? = null
+        var captureSession: CameraCaptureSession? = null
+        var isDone = false
+
+        val finishVideo = {
+            if (!isDone) {
+                isDone = true
+                try { captureSession?.close() } catch (_: Exception) {}
+                try { cameraDevice?.close() } catch (_: Exception) {}
+                try {
+                    mediaRecorder?.stop()
+                    mediaRecorder?.release()
+                } catch (_: Exception) {}
+
+                if (videoFile.exists() && videoFile.length() > 0L) {
+                    synchronized(capturedFiles) { capturedFiles.add(videoFile) }
+                    Log.d(TAG, "📁 Προστέθηκε βίντεο: ${videoFile.name} (${videoFile.length()} bytes)")
+                }
+                onDone()
+            }
+        }
 
         try {
-            val idInt = cameraId.toIntOrNull() ?: 0
-            val profile = when {
-                CamcorderProfile.hasProfile(idInt, CamcorderProfile.QUALITY_1080P) -> CamcorderProfile.get(idInt, CamcorderProfile.QUALITY_1080P)
-                CamcorderProfile.hasProfile(idInt, CamcorderProfile.QUALITY_720P) -> CamcorderProfile.get(idInt, CamcorderProfile.QUALITY_720P)
-                else -> CamcorderProfile.get(idInt, CamcorderProfile.QUALITY_LOW)
-            }
-
-            val recorder = createMediaRecorder().apply {
+            mediaRecorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                MediaRecorder(context)
+            } else {
+                @Suppress("DEPRECATION")
+                MediaRecorder()
+            }.apply {
                 setAudioSource(MediaRecorder.AudioSource.MIC)
                 setVideoSource(MediaRecorder.VideoSource.SURFACE)
-                setProfile(profile)
+                setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                setVideoEncoder(MediaRecorder.VideoEncoder.H264)
+                setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                setVideoEncodingBitRate(1000000)
+                setVideoFrameRate(30)
+                setVideoSize(640, 480)
                 setOutputFile(videoFile.absolutePath)
                 prepare()
             }
 
-            val recordSurface = recorder.surface
+            val recorderSurface = mediaRecorder.surface
 
-            manager.openCamera(cameraId, object : CameraDevice.StateCallback() {
+            manager.openCamera(targetCameraId, object : CameraDevice.StateCallback() {
                 override fun onOpened(camera: CameraDevice) {
-                    val surfaces = listOf(recordSurface)
+                    cameraDevice = camera
                     try {
-                        @Suppress("DEPRECATION")
-                        camera.createCaptureSession(surfaces, object : CameraCaptureSession.StateCallback() {
+                        camera.createCaptureSession(listOf(recorderSurface), object : CameraCaptureSession.StateCallback() {
                             override fun onConfigured(session: CameraCaptureSession) {
-                                val builder = camera.createCaptureRequest(CameraDevice.TEMPLATE_RECORD).apply {
-                                    addTarget(recordSurface)
-                                }
-                                session.setRepeatingRequest(builder.build(), null, backgroundHandler)
-                                recorder.start()
-
-                                backgroundHandler?.postDelayed({
-                                    try {
-                                        recorder.stop()
-                                        recorder.release()
-                                        camera.close()
-                                        synchronized(capturedFiles) {
-                                            capturedFiles.add(videoFile)
-                                        }
-                                        onComplete(true)
-                                    } catch (e: Exception) {
-                                        Log.e(TAG, "Σφάλμα κατά τον τερματισμό βίντεο: ${e.message}")
-                                        recorder.release()
-                                        camera.close()
-                                        onComplete(false)
+                                captureSession = session
+                                try {
+                                    val builder = camera.createCaptureRequest(CameraDevice.TEMPLATE_RECORD).apply {
+                                        addTarget(recorderSurface)
+                                        set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_AUTO)
                                     }
-                                }, (durationSeconds * 1000).toLong())
+                                    session.setRepeatingRequest(builder.build(), null, null)
+                                    mediaRecorder?.start()
+
+                                    Handler(Looper.getMainLooper()).postDelayed({ finishVideo() }, (durationSeconds * 1000).toLong())
+                                } catch (_: Exception) {
+                                    finishVideo()
+                                }
                             }
 
-                            override fun onConfigureFailed(session: CameraCaptureSession) {
-                                camera.close()
-                                recorder.release()
-                                onComplete(false)
-                            }
-                        }, backgroundHandler)
-                    } catch (e: Exception) {
-                        camera.close()
-                        recorder.release()
-                        onComplete(false)
+                            override fun onConfigureFailed(session: CameraCaptureSession) { finishVideo() }
+                        }, null)
+                    } catch (_: Exception) {
+                        finishVideo()
                     }
                 }
 
-                override fun onDisconnected(camera: CameraDevice) {
-                    camera.close()
-                    recorder.release()
-                    onComplete(false)
-                }
+                override fun onDisconnected(camera: CameraDevice) { finishVideo() }
+                override fun onError(camera: CameraDevice, error: Int) { finishVideo() }
+            }, null)
 
-                override fun onError(camera: CameraDevice, error: Int) {
-                    camera.close()
-                    recorder.release()
-                    onComplete(false)
-                }
-            }, backgroundHandler)
-        } catch (e: Exception) {
-            Log.e(TAG, "Αποτυχία εκκίνησης εγγραφής βίντεο: ${e.message}")
-            onComplete(false)
+        } catch (_: Exception) {
+            try { mediaRecorder?.release() } catch (_: Exception) {}
+            onDone()
         }
     }
 
-    /**
-     * Αυτόνομη εγγραφή ήχου σε MP4 container (AAC) στο παρασκήνιο (5-20 sec)
-     */
     @SuppressLint("MissingPermission")
     private fun recordStandaloneAudio(durationSeconds: Int, onDone: () -> Unit) {
         val timeStamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-        val storageDir = context.getExternalFilesDir("evidence")
-        val audioFile = File(storageDir, "AUDIO_$timeStamp.mp4")
+        val audioFile = File(getEvidenceStorageDir(), "AUDIO_$timeStamp.m4a")
 
         try {
-            val recorder = createMediaRecorder().apply {
+            val recorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                MediaRecorder(context)
+            } else {
+                @Suppress("DEPRECATION")
+                MediaRecorder()
+            }.apply {
                 setAudioSource(MediaRecorder.AudioSource.MIC)
                 setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
                 setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-                setAudioEncodingBitRate(128000)
-                setAudioSamplingRate(44100)
                 setOutputFile(audioFile.absolutePath)
                 prepare()
                 start()
             }
 
-            Log.d(TAG, "Αυτόνομη καταγραφή ήχου σε εξέλιξη ($durationSeconds δευτ.)...")
-
-            backgroundHandler?.postDelayed({
+            Handler(Looper.getMainLooper()).postDelayed({
                 try {
                     recorder.stop()
                     recorder.release()
-                    synchronized(capturedFiles) {
-                        capturedFiles.add(audioFile)
+                    if (audioFile.exists() && audioFile.length() > 0L) {
+                        synchronized(capturedFiles) { capturedFiles.add(audioFile) }
+                        Log.d(TAG, "📁 Προστέθηκε ήχος: ${audioFile.name} (${audioFile.length()} bytes)")
                     }
-                    Log.d(TAG, "Ηχητικό πειστήριο αποθηκεύτηκε: ${audioFile.absolutePath}")
-                } catch (e: Exception) {
-                    Log.e(TAG, "Σφάλμα τερματισμού ηχογράφησης: ${e.message}")
+                } catch (_: Exception) {
                     try { recorder.release() } catch (_: Exception) {}
                 }
                 onDone()
             }, (durationSeconds * 1000).toLong())
 
-        } catch (e: Exception) {
-            Log.e(TAG, "Αποτυχία έναρξης ηχογράφησης παρασκηνίου: ${e.message}")
+        } catch (_: Exception) {
             onDone()
-        }
-    }
-
-    private fun createMediaRecorder(): MediaRecorder {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            MediaRecorder(context)
-        } else {
-            @Suppress("DEPRECATION")
-            MediaRecorder()
         }
     }
 }

@@ -8,7 +8,6 @@ import android.content.Intent
 import android.os.Build
 import android.provider.Telephony
 import android.util.Log
-import com.wezdragon.catchthief.data.SecurityPreferences
 
 class SmsCommandReceiver : BroadcastReceiver() {
 

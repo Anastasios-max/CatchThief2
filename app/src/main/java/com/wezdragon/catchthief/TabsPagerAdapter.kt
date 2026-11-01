@@ -9,6 +9,7 @@ class TabsPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm, BEHAVIOR_
     override fun getItem(position: Int): Fragment {
         return when (position) {
             0 -> SettingsFragment()
+            1 -> EvidenceFragment()
             else -> SettingsFragment()
         }
     }
@@ -20,7 +21,7 @@ class TabsPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm, BEHAVIOR_
     override fun getPageTitle(position: Int): CharSequence? {
         return when (position) {
             0 -> "Ρυθμίσεις"
-            1 -> "Καταγραφή"
+            1 -> "Αρχείο Πειστηρίων"
             else -> ""
         }
     }

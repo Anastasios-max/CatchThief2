@@ -3,69 +3,136 @@ package com.wezdragon.catchthief
 import android.app.admin.DeviceAdminReceiver
 import android.content.Context
 import android.content.Intent
-import android.os.Build
+import android.location.Location
 import android.util.Log
-import android.widget.Toast
-import com.wezdragon.catchthief.data.SecurityPreferences
+import androidx.core.content.ContextCompat
 
 class MyAdminReceiver : DeviceAdminReceiver() {
 
     private val TAG = "MyAdminReceiver"
 
-    override fun onEnabled(context: Context, intent: Intent) {
-        super.onEnabled(context, intent)
-        Log.d(TAG, "Device Admin: Ενεργοποιήθηκε")
-        Toast.makeText(context, "CatchThief: Δικαιώματα διαχειριστή ενεργά", Toast.LENGTH_SHORT).show()
-    }
-
-    override fun onDisabled(context: Context, intent: Intent) {
-        super.onDisabled(context, intent)
-        Log.d(TAG, "Device Admin: Απενεργοποιήθηκε")
-        Toast.makeText(context, "CatchThief: Δικαιώματα διαχειριστή ανενεργά", Toast.LENGTH_SHORT).show()
+    override fun onReceive(context: Context, intent: Intent) {
+        super.onReceive(context, intent)
+        if (intent.action == Intent.ACTION_USER_PRESENT) {
+            handleSuccessfulUnlock(context)
+        }
     }
 
     override fun onPasswordFailed(context: Context, intent: Intent) {
         super.onPasswordFailed(context, intent)
-
         val prefs = SecurityPreferences(context)
 
-        // Αν είναι απενεργοποιημένη η Άμεση Ειδοποίηση και το Break-in, σταματάμε
-        if (!prefs.immediateAlertEnabled && !prefs.breakInEnabled) {
-            Log.d(TAG, "Όλες οι ειδοποιήσεις ασφαλείας είναι απενεργοποιημένες.")
-            return
-        }
+        CyberAccessibilityService.instance?.onPasswordFailed()
 
-        val currentFailed = prefs.incrementFailedAttempts()
-        val threshold = prefs.failedAttemptsThreshold
+        val failedAttempts = prefs.incrementFailedAttempts()
+        val triggerLimit = prefs.failedAttemptsThreshold
 
-        Log.d(TAG, "Αποτυχημένη προσπάθεια: $currentFailed / Όριο: $threshold")
+        if (triggerLimit <= 0) return // Απενεργοποιημένο
 
-        // Ενεργοποίηση ΜΟΝΟ όταν φτάσουμε ή ξεπεράσουμε το επιλεγμένο όριο
-        if (currentFailed >= threshold) {
-            Log.w(TAG, "Συμπληρώθηκε το όριο ($threshold)! Εκκίνηση SecurityService.")
+        Log.w(TAG, "Λάθος κωδικός: $failedAttempts / $triggerLimit")
 
-            val serviceIntent = Intent(context, SecurityService::class.java).apply {
-                action = "ACTION_SECURITY_BREACH_DETECTED"
-            }
+        if (failedAttempts >= triggerLimit) {
+            Log.e(TAG, "🚨 Ενεργοποίηση αυτόνομης άμεσης ειδοποίησης & πειστηρίων!")
 
-            try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    context.startForegroundService(serviceIntent)
-                } else {
-                    context.startService(serviceIntent)
+            // 1. Σιωπηρή καταγραφή πειστηρίων (Κάμερες, Ήχος, Dispatch)
+            if (prefs.immediateAlertEnabled) {
+                val captureIntent = Intent(context, SecurityService::class.java).apply {
+                    action = "ACTION_SECURITY_BREACH"
                 }
-            } catch (e: Exception) {
-                Log.e(TAG, "Αδυναμία εκκίνησης SecurityService: ${e.message}")
+                try {
+                    ContextCompat.startForegroundService(context, captureIntent)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Σφάλμα SecurityService: ${e.message}")
+                }
             }
 
-            // Μηδενισμός μετά την έναυση ώστε ο επόμενος κύκλος να μετρήσει ξανά από την αρχή
-            prefs.resetFailedAttempts()
+            // 2. Συνεχής εντοπισμός GPS
+            if (prefs.locationEnabled) {
+                val trackIntent = Intent(context, LocationTrackingService::class.java).apply {
+                    action = LocationTrackingService.ACTION_START_TRACKING
+                }
+                try {
+                    ContextCompat.startForegroundService(context, trackIntent)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Σφάλμα LocationTrackingService: ${e.message}")
+                }
+            }
+
+            // 3. Αν είναι επιλεγμένο Panic Lock από τον χρήστη
+            if (prefs.panicLockEnabled) {
+                val alarmIntent = Intent(context, SoundAlarmService::class.java).apply {
+                    action = SoundAlarmService.ACTION_START_ALARM
+                }
+                try {
+                    ContextCompat.startForegroundService(context, alarmIntent)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Σφάλμα SoundAlarmService: ${e.message}")
+                }
+
+                val panicIntent = Intent(context, PanicLockActivity::class.java).apply {
+                    addFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    )
+                }
+                try {
+                    context.startActivity(panicIntent)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Σφάλμα PanicLockActivity: ${e.message}")
+                }
+            }
+
+            // 4. Ειδοποίηση μέσω SMS αν υπάρχει ορισμένος αριθμός ανάγκης
+            if (prefs.smartTrackingEnabled && prefs.emergencyPhoneNumber.isNotBlank()) {
+                LocationHelper(context).fetchBestLocation(object : LocationHelper.LocationResultListener {
+                    override fun onLocationObtained(location: Location?) {
+                        val mapsLink = if (location != null) {
+                            "https://maps.google.com/?q=${location.latitude},${location.longitude}"
+                        } else {
+                            "Μη διαθέσιμο στίγμα GPS"
+                        }
+
+                        val breachMessage = "🚨 [CyberShield ALERT] Παραβίαση συσκευής! Λάθη: $failedAttempts. Θέση: $mapsLink"
+                        SimSecurityHelper(context).sendEmergencySms(breachMessage)
+                    }
+                })
+            }
         }
     }
 
     override fun onPasswordSucceeded(context: Context, intent: Intent) {
         super.onPasswordSucceeded(context, intent)
-        Log.d(TAG, "Device Admin: Επιτυχής είσοδος. Επαναφορά μετρητή αποτυχιών.")
-        SecurityPreferences(context).resetFailedAttempts()
+        handleSuccessfulUnlock(context)
+    }
+
+    private fun handleSuccessfulUnlock(context: Context) {
+        val prefs = SecurityPreferences(context)
+        val hadBreach = prefs.currentFailedAttempts > 0
+        prefs.resetFailedAttempts()
+
+        try { PanicLockActivity.instance?.finish() } catch (_: Exception) {}
+        try { FakeShutdownActivity.instance?.finish() } catch (_: Exception) {}
+
+        val stopTrackIntent = Intent(context, LocationTrackingService::class.java).apply {
+            action = LocationTrackingService.ACTION_STOP_TRACKING
+        }
+        try { context.stopService(stopTrackIntent) } catch (_: Exception) {}
+
+        val stopAlarmIntent = Intent(context, SoundAlarmService::class.java).apply {
+            action = SoundAlarmService.ACTION_STOP_ALARM
+        }
+        try { context.stopService(stopAlarmIntent) } catch (_: Exception) {}
+
+        if (hadBreach) {
+            val mainIntent = Intent(context, MainActivity::class.java).apply {
+                addFlags(
+                    Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+                )
+            }
+            try { context.startActivity(mainIntent) } catch (_: Exception) {}
+        }
     }
 }

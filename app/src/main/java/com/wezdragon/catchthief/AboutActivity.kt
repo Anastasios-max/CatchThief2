@@ -23,7 +23,7 @@ class AboutActivity : BaseActivity() {
             }
         }
 
-        // 2. Κοινοποίηση εφαρμογής (δυναμικό κείμενο από strings)
+        // 2. Κοινοποίηση εφαρμογής (δυναμικό κείμενο από strings.xml)
         findViewById<TextView>(R.id.itemShareApp).setOnClickListener {
             val shareText = getString(R.string.share_text, packageName)
             val shareIntent = Intent(Intent.ACTION_SEND).apply {

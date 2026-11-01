@@ -1,26 +1,23 @@
 package com.wezdragon.catchthief
 
-import android.Manifest
+import android.app.KeyguardManager
+import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import android.widget.ImageView
+import android.view.WindowManager
 import android.widget.LinearLayout
-import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
-import com.wezdragon.catchthief.data.SecurityPreferences
 
 class MainActivity : BaseActivity() {
 
     private lateinit var viewPager: ViewPager2
+    private lateinit var prefs: SecurityPreferences
+
     private lateinit var btnNavHome: LinearLayout
     private lateinit var btnNavSettings: LinearLayout
     private lateinit var btnNavLogs: LinearLayout
@@ -29,36 +26,13 @@ class MainActivity : BaseActivity() {
     private lateinit var lineSettings: View
     private lateinit var lineLogs: View
 
-    private val colorActive = Color.parseColor("#00E5FF")
-    private val colorInactive = Color.parseColor("#FFFFFF")
-
-    private val requiredPermissions = mutableListOf(
-        Manifest.permission.CAMERA,
-        Manifest.permission.RECORD_AUDIO,
-        Manifest.permission.ACCESS_FINE_LOCATION,
-        Manifest.permission.ACCESS_COARSE_LOCATION
-    ).apply {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            add(Manifest.permission.POST_NOTIFICATIONS)
-        }
-    }.toTypedArray()
-
-    private val requestPermissionsLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
-    ) { permissions ->
-        val allGranted = permissions.entries.all { it.value }
-        if (allGranted) {
-            Toast.makeText(this, "Τα δικαιώματα δόθηκαν. Σύστημα ενεργό.", Toast.LENGTH_SHORT).show()
-        } else {
-            Toast.makeText(this, "Απαιτούνται δικαιώματα για την καταγραφή πειστηρίων.", Toast.LENGTH_LONG).show()
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
+        setupLockscreenBypassFlags()
         super.onCreate(savedInstanceState)
 
-        // Έλεγχος αν έχει ολοκληρωθεί το onboarding
-        val prefs = SecurityPreferences(this)
+        prefs = SecurityPreferences(this)
+
+        // Έλεγχος εκτέλεσης Onboarding
         if (!prefs.onboardingCompleted) {
             startActivity(Intent(this, OnboardingActivity::class.java))
             finish()
@@ -68,70 +42,68 @@ class MainActivity : BaseActivity() {
         setContentView(R.layout.activity_main)
 
         viewPager = findViewById(R.id.viewPager)
+        
         btnNavHome = findViewById(R.id.btnNavHome)
         btnNavSettings = findViewById(R.id.btnNavSettings)
         btnNavLogs = findViewById(R.id.btnNavLogs)
-
+        
         lineHome = findViewById(R.id.lineHome)
         lineSettings = findViewById(R.id.lineSettings)
         lineLogs = findViewById(R.id.lineLogs)
 
+        viewPager.isUserInputEnabled = true
         viewPager.adapter = MainFragmentAdapter(this)
+
+        btnNavHome.setOnClickListener { viewPager.setCurrentItem(0, true) }
+        btnNavSettings.setOnClickListener { viewPager.setCurrentItem(1, true) }
+        btnNavLogs.setOnClickListener { viewPager.setCurrentItem(2, true) }
 
         viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
-                updateIndicator(position)
+                updateBottomNavigationUI(position)
             }
         })
-
-        btnNavHome.setOnClickListener { viewPager.currentItem = 0 }
-        btnNavSettings.setOnClickListener { viewPager.currentItem = 1 }
-        btnNavLogs.setOnClickListener { viewPager.currentItem = 2 }
-
-        updateIndicator(0)
-        checkAndRequestPermissions()
     }
 
-    private fun updateIndicator(position: Int) {
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        setupLockscreenBypassFlags()
+    }
+
+    private fun setupLockscreenBypassFlags() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+            val km = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+            km?.requestDismissKeyguard(this, null)
+        }
+        @Suppress("DEPRECATION")
+        window.addFlags(
+            WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
+            WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON or
+            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
+            WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
+        )
+    }
+
+    private fun updateBottomNavigationUI(position: Int) {
         lineHome.visibility = if (position == 0) View.VISIBLE else View.INVISIBLE
         lineSettings.visibility = if (position == 1) View.VISIBLE else View.INVISIBLE
         lineLogs.visibility = if (position == 2) View.VISIBLE else View.INVISIBLE
-
-        val iconHome = btnNavHome.getChildAt(0) as? ImageView
-        val iconSettings = btnNavSettings.getChildAt(0) as? ImageView
-        val iconLogs = btnNavLogs.getChildAt(0) as? ImageView
-
-        iconHome?.setColorFilter(if (position == 0) colorActive else colorInactive)
-        iconSettings?.setColorFilter(if (position == 1) colorActive else colorInactive)
-
-        if (position == 2) {
-            iconLogs?.clearColorFilter()
-        } else {
-            iconLogs?.setColorFilter(colorInactive)
-        }
     }
 
-    private fun checkAndRequestPermissions() {
-        val permissionsToRequest = requiredPermissions.filter {
-            ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
-        }
-
-        if (permissionsToRequest.isNotEmpty()) {
-            requestPermissionsLauncher.launch(permissionsToRequest.toTypedArray())
-        }
-    }
-
-    private class MainFragmentAdapter(activity: FragmentActivity) : FragmentStateAdapter(activity) {
+    private inner class MainFragmentAdapter(fa: FragmentActivity) : FragmentStateAdapter(fa) {
         override fun getItemCount(): Int = 3
 
         override fun createFragment(position: Int): Fragment {
             return when (position) {
-                0 -> HomeFragment()
+                0 -> StatusFragment()
                 1 -> SettingsFragment()
-                2 -> LogsFragment()
-                else -> HomeFragment()
+                2 -> EvidenceFragment()
+                else -> StatusFragment()
             }
         }
     }
-} 
+}

@@ -9,7 +9,6 @@ import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SwitchCompat
-import com.wezdragon.catchthief.services.CyberAccessibilityService
 
 class ExperimentalActivity : BaseActivity() {
 

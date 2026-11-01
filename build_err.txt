@@ -1,0 +1,54 @@
+To honour the JVM settings for this build a new JVM will be forked. Please consider using the daemon: https://docs.gradle.org/6.1.1/userguide/gradle_daemon.html.
+Daemon will be stopped at the end of the build stopping after processing
+
+> Configure project :app
+WARNING: The option setting 'android.aapt2FromMavenOverride=/usr/bin/aapt2' is experimental.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:compileDebugAidl NO-SOURCE
+> Task :app:compileDebugRenderscript NO-SOURCE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+
+> Task :app:compileDebugKotlin FAILED
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/AlarmPlayer.kt: (9, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/CyberAccessibilityService.kt: (19, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/CyberAccessibilityService.kt: (34, 33): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/CyberAccessibilityService.kt: (44, 17): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/EmailDispatcher.kt: (5, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/EvidenceCaptureEngine.kt: (15, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/FakeShutdownActivity.kt: (15, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/GoogleDriveDispatcher.kt: (6, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/MainActivity.kt: (11, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/MyAdminReceiver.kt: (11, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/OnboardingActivity.kt: (22, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/PanicTileService.kt: (16, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/SecurityService.kt: (16, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/SettingsFragment.kt: (24, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/SimChangeReceiver.kt: (13, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/SmsCommandReceiver.kt: (11, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/SoundAlarmService.kt: (18, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/StatusFragment.kt: (23, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/StealthManager.kt: (7, 38): Unresolved reference: SecurityPreferences
+e: /storage/internal_new/project/WeZdRaGoN_CatchThief/app/src/main/java/com/wezdragon/catchthief/TelegramDispatcher.kt: (5, 38): Unresolved reference: SecurityPreferences
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> Compilation error. See log for more details
+
+* Try:
+Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output. Run with --scan to get full insights.
+
+* Get more help at https://help.gradle.org
+
+BUILD FAILED in 26s
+8 actionable tasks: 1 executed, 7 up-to-date

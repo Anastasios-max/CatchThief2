@@ -3,7 +3,6 @@ package com.wezdragon.catchthief
 import android.content.Context
 import android.util.Base64
 import android.util.Log
-import com.wezdragon.catchthief.data.SecurityPreferences
 import org.json.JSONObject
 import java.io.File
 import java.io.FileInputStream

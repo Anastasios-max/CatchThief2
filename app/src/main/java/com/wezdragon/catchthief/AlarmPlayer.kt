@@ -6,7 +6,6 @@ import android.media.AudioManager
 import android.media.MediaPlayer
 import android.media.RingtoneManager
 import android.net.Uri
-import com.wezdragon.catchthief.data.SecurityPreferences
 
 object AlarmPlayer {
 

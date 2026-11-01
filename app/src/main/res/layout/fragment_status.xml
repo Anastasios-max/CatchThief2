@@ -2,83 +2,68 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_cyber_shield">
 
-    <!-- Φόντο χωρίς παραμόρφωση -->
-    <ImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:scaleType="centerCrop"
-        android:src="@drawable/bg_cyber_shield" />
-
-    <!-- Τίτλος CyberShield -->
+    <!-- Τίτλος CyberShield στην κορυφή -->
     <TextView
         android:id="@+id/tvAppTitle"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="165dp"
-        android:gravity="center"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:singleLine="true"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="75dp"
         android:text="CyberShield"
-        android:textColor="#00E5FF"
-        android:textSize="32sp"
-        android:textStyle="bold|italic" />
+        android:textColor="#52D7F6"
+        android:textSize="40sp"
+        android:textStyle="bold|italic"
+        android:shadowColor="#8000E5FF"
+        android:shadowDx="0"
+        android:shadowDy="0"
+        android:shadowRadius="15" />
 
-    <!-- Κάτω πάνελ κουμπιών -->
+    <!-- Κάτω ενότητα ελέγχου και επιλογών -->
     <LinearLayout
+        android:id="@+id/layoutBottomControls"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
+        android:layout_marginBottom="70dp"
         android:orientation="vertical"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="24dp">
+        android:paddingHorizontal="24dp">
 
-        <!-- Κατάσταση & Switch -->
+        <!-- Γραμμή Κατάστασης Προστασίας & Switch -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:paddingStart="6dp"
-            android:paddingEnd="6dp">
+            android:layout_marginBottom="22dp">
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvProtectionStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvProtectionStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/status_disabled"
-                    android:textColor="#FF5252"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvAdminSubtext"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="CyberShield_Admin"
-                    android:textColor="#90A4AE"
-                    android:textSize="12sp" />
-            </LinearLayout>
+                android:text="Πλήρως Ενεργό (Active)"
+                android:textColor="#00FF66"
+                android:textSize="20sp"
+                android:textStyle="bold|italic"
+                android:shadowColor="#8000FF66"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="10" />
 
             <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/switchStatus"
+                android:id="@+id/switchProtectionState"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true" />
+                android:layout_centerVertical="true"
+                app:thumbTint="#6CE5D9"
+                app:trackTint="#406CE5D9" />
         </RelativeLayout>
 
-        <!-- Κουμπιά: Βοήθεια & Σχετικά -->
+        <!-- Πρώτη σειρά κουμπιών: Help & About App -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -86,76 +71,44 @@
             android:orientation="horizontal"
             android:weightSum="2">
 
-            <androidx.cardview.widget.CardView
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnHelp"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?android:attr/selectableItemBackground"
-                app:cardBackgroundColor="#D90E1726"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="0dp">
+                android:background="@drawable/bg_cyber_button"
+                android:text="Help"
+                android:textColor="#E8F9FF"
+                android:textSize="18sp"
+                android:textStyle="italic"
+                android:textAllCaps="false" />
 
-                <TextView
-                    android:id="@+id/tvHelpBtn"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:text="@string/btn_help"
-                    android:textColor="#FFFFFF"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-            </androidx.cardview.widget.CardView>
-
-            <androidx.cardview.widget.CardView
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnAbout"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="52dp"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?android:attr/selectableItemBackground"
-                app:cardBackgroundColor="#D90E1726"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="0dp">
-
-                <TextView
-                    android:id="@+id/tvAboutBtn"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:text="@string/btn_about"
-                    android:textColor="#FFFFFF"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-            </androidx.cardview.widget.CardView>
+                android:background="@drawable/bg_cyber_button"
+                android:text="About App"
+                android:textColor="#E8F9FF"
+                android:textSize="18sp"
+                android:textStyle="italic"
+                android:textAllCaps="false" />
         </LinearLayout>
 
-        <!-- Κουμπί Απεγκατάστασης -->
-        <androidx.cardview.widget.CardView
-            android:id="@+id/btnUninstall"
+        <!-- Δεύτερη σειρά: Uninstall CyberShield (πλήρες πλάτος) -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnUninstallShield"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?android:attr/selectableItemBackground"
-            app:cardBackgroundColor="#D90E1726"
-            app:cardCornerRadius="8dp"
-            app:cardElevation="0dp">
-
-            <TextView
-                android:id="@+id/tvUninstallBtn"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="@string/btn_uninstall_app"
-                android:textColor="#ECEFF1"
-                android:textSize="15sp" />
-        </androidx.cardview.widget.CardView>
+            android:layout_height="52dp"
+            android:background="@drawable/bg_cyber_button"
+            android:text="Uninstall CyberShield"
+            android:textColor="#E8F9FF"
+            android:textSize="18sp"
+            android:textStyle="italic"
+            android:textAllCaps="false" />
 
     </LinearLayout>
 

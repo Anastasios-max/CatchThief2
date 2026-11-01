@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+{<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Επιλογές για Αποτυχημένες Προσπάθειες -->
     <string-array name="attempts_entries">
@@ -17,11 +17,15 @@
         <item>1 μπροστινή</item>
         <item>2 μπροστινές</item>
         <item>2 μπροστινές &amp; 2 πίσω</item>
+        <item>3 μπροστινές &amp; 3 πίσω</item>
+        <item>4 μπροστινές &amp; 4 πίσω</item>
     </string-array>
     <string-array name="camera_shots_values">
         <item>1_front</item>
         <item>2_front</item>
         <item>2_front_2_back</item>
+        <item>3_front_3_back</item>
+        <item>4_front_4_back</item>
     </string-array>
 
     <!-- Επιλογές για Ανάλυση Βίντεο -->

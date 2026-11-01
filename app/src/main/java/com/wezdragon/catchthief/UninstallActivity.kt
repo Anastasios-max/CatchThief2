@@ -51,8 +51,6 @@ class UninstallActivity : BaseActivity() {
         btnConfirmUninstall.setText(R.string.uninstall_btn_confirm)
         etUninstallFeedback.setHint(R.string.uninstall_hint_write_reason)
 
-        val checkboxes = listOf(cbReason1, cbReason2, cbReason3, cbReason4, cbReason5)
-
         fun updateButtonState() {
             val isOtherSelected = cbReason5.isChecked
             val hasCustomText = etUninstallFeedback.text.toString().trim().isNotEmpty()
@@ -70,10 +68,13 @@ class UninstallActivity : BaseActivity() {
             }
         }
 
-        for (cb in checkboxes) {
+        // Listeners για τα πρώτα 4 Checkboxes
+        val standardCheckboxes = listOf(cbReason1, cbReason2, cbReason3, cbReason4)
+        for (cb in standardCheckboxes) {
             cb.setOnCheckedChangeListener { _, _ -> updateButtonState() }
         }
 
+        // Ενιαίος Listener για το 5ο Checkbox (Εμφάνιση πεδίου κειμένου & ενημέρωση κατάστασης κουμπιού)
         cbReason5.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
                 etUninstallFeedback.visibility = View.VISIBLE
@@ -137,10 +138,8 @@ class UninstallActivity : BaseActivity() {
         val subject = getString(R.string.email_uninstall_subject)
         val body = "${getString(R.string.email_uninstall_body_intro)}\n\n$selectedReasons"
 
-        val uriString = "mailto:$recipient?subject=" + Uri.encode(subject) + "&body=" + Uri.encode(body)
-
         val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
-            data = Uri.parse(uriString)
+            data = Uri.parse("mailto:$recipient")
             putExtra(Intent.EXTRA_EMAIL, arrayOf(recipient))
             putExtra(Intent.EXTRA_SUBJECT, subject)
             putExtra(Intent.EXTRA_TEXT, body)
