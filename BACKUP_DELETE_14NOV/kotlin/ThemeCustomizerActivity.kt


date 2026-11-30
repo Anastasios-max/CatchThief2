@@ -1,0 +1,154 @@
+package com.wezdragon.catchthief
+
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.os.Bundle
+import android.widget.ImageView
+import android.widget.RadioButton
+import android.widget.RadioGroup
+import android.widget.SeekBar
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
+
+class ThemeCustomizerActivity : AppCompatActivity() {
+
+    private lateinit var prefs: SecurityPreferences
+
+    private lateinit var cardLivePreview: MaterialCardView
+    private lateinit var ivPreviewShield: ImageView
+    private lateinit var previewGlowHalo: android.view.View
+    private lateinit var tvPreviewStatus: TextView
+    private lateinit var btnPreviewAction: MaterialButton
+
+    private lateinit var cardPresetCyan: MaterialCardView
+    private lateinit var cardPresetEmerald: MaterialCardView
+    private lateinit var cardPresetCrimson: MaterialCardView
+    private lateinit var cardPresetSynthwave: MaterialCardView
+
+    private lateinit var rgShieldStyle: RadioGroup
+    private lateinit var rbShield3dGlass: RadioButton
+    private lateinit var rbShieldHudCircuit: RadioButton
+
+    private lateinit var seekBarGlowIntensity: SeekBar
+    private lateinit var tvGlowIntensityLabel: TextView
+    private lateinit var btnApplyTheme: MaterialButton
+
+    private var currentPreset = CyberThemeManager.ThemePreset.CYBER_CYAN
+    private var selectedShieldIs3d = true
+    private var glowAlphaPercent = 75
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_theme_customizer)
+        prefs = SecurityPreferences(this)
+
+        initViews()
+        loadCurrentSettings()
+        setupListeners()
+        updateLivePreview()
+    }
+
+    private fun initViews() {
+        cardLivePreview = findViewById(R.id.cardLivePreview)
+        ivPreviewShield = findViewById(R.id.ivPreviewShield)
+        previewGlowHalo = findViewById(R.id.previewGlowHalo)
+        tvPreviewStatus = findViewById(R.id.tvPreviewStatus)
+        btnPreviewAction = findViewById(R.id.btnPreviewAction)
+
+        cardPresetCyan = findViewById(R.id.cardPresetCyan)
+        cardPresetEmerald = findViewById(R.id.cardPresetEmerald)
+        cardPresetCrimson = findViewById(R.id.cardPresetCrimson)
+        cardPresetSynthwave = findViewById(R.id.cardPresetSynthwave)
+
+        rgShieldStyle = findViewById(R.id.rgShieldStyle)
+        rbShield3dGlass = findViewById(R.id.rbShield3dGlass)
+        rbShieldHudCircuit = findViewById(R.id.rbShieldHudCircuit)
+
+        seekBarGlowIntensity = findViewById(R.id.seekBarGlowIntensity)
+        tvGlowIntensityLabel = findViewById(R.id.tvGlowIntensityLabel)
+        btnApplyTheme = findViewById(R.id.btnApplyTheme)
+    }
+
+    private fun loadCurrentSettings() {
+        currentPreset = CyberThemeManager.getActiveTheme(this)
+        selectedShieldIs3d = prefs.getBoolean("use_3d_glass_shield", true)
+        glowAlphaPercent = prefs.getInt("glow_intensity_percent", 75)
+
+        seekBarGlowIntensity.progress = glowAlphaPercent
+        tvGlowIntensityLabel.text = "ΕΝΤΑΣΗ NEON GLOW: $glowAlphaPercent%"
+
+        if (selectedShieldIs3d) {
+            rbShield3dGlass.isChecked = true
+        } else {
+            rbShieldHudCircuit.isChecked = true
+        }
+    }
+
+    private fun setupListeners() {
+        cardPresetCyan.setOnClickListener { selectPreset(CyberThemeManager.ThemePreset.CYBER_CYAN) }
+        cardPresetEmerald.setOnClickListener { selectPreset(CyberThemeManager.ThemePreset.NEON_EMERALD) }
+        cardPresetCrimson.setOnClickListener { selectPreset(CyberThemeManager.ThemePreset.CRIMSON_ALERT) }
+        cardPresetSynthwave.setOnClickListener { selectPreset(CyberThemeManager.ThemePreset.SYNTH_PURPLE) }
+
+        rgShieldStyle.setOnCheckedChangeListener { _, checkedId ->
+            selectedShieldIs3d = (checkedId == R.id.rbShield3dGlass)
+            updateLivePreview()
+        }
+
+        seekBarGlowIntensity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                glowAlphaPercent = progress
+                tvGlowIntensityLabel.text = "ΕΝΤΑΣΗ NEON GLOW: $glowAlphaPercent%"
+                previewGlowHalo.alpha = glowAlphaPercent / 100f
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+
+        btnApplyTheme.setOnClickListener {
+            CyberThemeManager.setActiveTheme(this, currentPreset)
+            prefs.putBoolean("use_3d_glass_shield", selectedShieldIs3d)
+            prefs.putInt("glow_intensity_percent", glowAlphaPercent)
+
+            Toast.makeText(this, "🛡️ Η νέα αισθητική CyberShield κλειδώθηκε!", Toast.LENGTH_SHORT).show()
+            finish()
+        }
+    }
+
+    private fun selectPreset(preset: CyberThemeManager.ThemePreset) {
+        currentPreset = preset
+        updatePresetCardBorders()
+        updateLivePreview()
+    }
+
+    private fun updatePresetCardBorders() {
+        val inactiveBorder = Color.parseColor("#1E293B")
+
+        cardPresetCyan.strokeColor = if (currentPreset == CyberThemeManager.ThemePreset.CYBER_CYAN) Color.parseColor("#52D7F6") else inactiveBorder
+        cardPresetEmerald.strokeColor = if (currentPreset == CyberThemeManager.ThemePreset.NEON_EMERALD) Color.parseColor("#00FF66") else inactiveBorder
+        cardPresetCrimson.strokeColor = if (currentPreset == CyberThemeManager.ThemePreset.CRIMSON_ALERT) Color.parseColor("#FF1744") else inactiveBorder
+        cardPresetSynthwave.strokeColor = if (currentPreset == CyberThemeManager.ThemePreset.SYNTH_PURPLE) Color.parseColor("#A855F7") else inactiveBorder
+    }
+
+    private fun updateLivePreview() {
+        val primaryColor = Color.parseColor(currentPreset.primaryColorHex)
+        val cardBg = Color.parseColor(currentPreset.cardBgHex)
+
+        cardLivePreview.setCardBackgroundColor(cardBg)
+        cardLivePreview.strokeColor = primaryColor
+
+        btnPreviewAction.backgroundTintList = ColorStateList.valueOf(primaryColor)
+        btnApplyTheme.backgroundTintList = ColorStateList.valueOf(primaryColor)
+
+        previewGlowHalo.alpha = glowAlphaPercent / 100f
+
+        if (selectedShieldIs3d) {
+            ivPreviewShield.setImageResource(R.drawable.bg_cyber_shield)
+        } else {
+            ivPreviewShield.setImageResource(R.drawable.bg_cyber_shield)
+        }
+    }
+}

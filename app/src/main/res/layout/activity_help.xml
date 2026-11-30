@@ -18,6 +18,11 @@
             android:id="@+id/btnBackHelp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
             android:padding="4dp"
             android:text="←"
             android:textColor="#FFFFFF"
@@ -25,9 +30,10 @@
             android:textStyle="bold" />
 
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
             android:text="@string/help_title"
             android:textColor="#00E5FF"
             android:textSize="18sp"
@@ -36,13 +42,15 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
 
             <!-- Αντιγραφή ID -->
             <TextView
@@ -51,6 +59,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="48dp"
                 android:padding="16dp"
                 android:text="@string/help_user_id_title"
                 android:textColor="#FFFFFF"
@@ -63,6 +74,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="48dp"
                 android:padding="16dp"
                 android:text="@string/btn_google_settings"
                 android:textColor="#FFFFFF"
@@ -75,6 +89,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="48dp"
                 android:padding="16dp"
                 android:text="@string/help_battery_opt_desc"
                 android:textColor="#FFFFFF"
@@ -87,6 +104,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="48dp"
                 android:padding="16dp"
                 android:text="@string/help_pattern_lock_desc"
                 android:textColor="#FFFFFF"
@@ -99,6 +119,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="48dp"
                 android:padding="16dp"
                 android:text="@string/help_revoke_google_desc"
                 android:textColor="#FFFFFF"
@@ -111,6 +134,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 android:background="@drawable/dialog_cyber_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="48dp"
                 android:padding="16dp"
                 android:text="@string/faq_contact_title"
                 android:textColor="#FFFFFF"
@@ -147,6 +173,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:lineSpacingExtra="2dp"
                     android:text="@string/faq_ios_answer"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />
@@ -173,6 +200,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:lineSpacingExtra="2dp"
                     android:text="@string/faq_reboot_answer"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />
@@ -199,6 +227,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:lineSpacingExtra="2dp"
                     android:text="@string/faq_admin_answer"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />
@@ -225,6 +254,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:lineSpacingExtra="2dp"
                     android:text="@string/faq_camera_answer"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />
@@ -251,6 +281,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:lineSpacingExtra="2dp"
                     android:text="@string/faq_multi_answer"
                     android:textColor="#FFFFFF"
                     android:textSize="14sp" />

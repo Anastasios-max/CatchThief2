@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Switch ON - ΟΛΟΚΛΗΡΟΣ πράσινος -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FF00A84D" />
+    <stroke android:width="0.5dp" android:color="#8CFFD700" />
+    <corners android:radius="999dp" />
+</shape>

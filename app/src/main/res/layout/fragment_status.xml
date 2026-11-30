@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_cyber_shield">
+    android:background="#08090C">
 
     <!-- Τίτλος CyberShield στην κορυφή -->
     <TextView
@@ -12,15 +12,15 @@
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="75dp"
-        android:text="CyberShield"
-        android:textColor="#52D7F6"
-        android:textSize="40sp"
-        android:textStyle="bold|italic"
+        android:layout_marginTop="48dp"
         android:shadowColor="#8000E5FF"
         android:shadowDx="0"
         android:shadowDy="0"
-        android:shadowRadius="15" />
+        android:shadowRadius="15"
+        android:text="@string/app_name"
+        android:textColor="#52D7F6"
+        android:textSize="38sp"
+        android:textStyle="bold|italic" />
 
     <!-- Κάτω ενότητα ελέγχου και επιλογών -->
     <LinearLayout
@@ -28,48 +28,48 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:layout_marginBottom="70dp"
+        android:layout_marginBottom="36dp"
         android:orientation="vertical"
         android:paddingHorizontal="24dp">
 
         <!-- Γραμμή Κατάστασης Προστασίας & Switch -->
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="22dp">
+            android:layout_marginBottom="22dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/tvProtectionStatus"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:text="Πλήρως Ενεργό (Active)"
-                android:textColor="#00FF66"
-                android:textSize="20sp"
-                android:textStyle="bold|italic"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:maxLines="2"
                 android:shadowColor="#8000FF66"
                 android:shadowDx="0"
                 android:shadowDy="0"
-                android:shadowRadius="10" />
+                android:shadowRadius="10"
+                android:text="Πλήρως Ενεργό (Active)"
+                android:textColor="#00FF66"
+                android:textSize="20sp"
+                android:textStyle="bold|italic" />
 
             <androidx.appcompat.widget.SwitchCompat
                 android:id="@+id/switchProtectionState"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
                 app:thumbTint="#6CE5D9"
                 app:trackTint="#406CE5D9" />
-        </RelativeLayout>
+        </LinearLayout>
 
         <!-- Πρώτη σειρά κουμπιών: Help & About App -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:orientation="horizontal"
-            android:weightSum="2">
+            android:orientation="horizontal">
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnHelp"
@@ -79,10 +79,10 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_cyber_button"
                 android:text="Help"
+                android:textAllCaps="false"
                 android:textColor="#E8F9FF"
                 android:textSize="18sp"
-                android:textStyle="italic"
-                android:textAllCaps="false" />
+                android:textStyle="italic" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnAbout"
@@ -92,23 +92,23 @@
                 android:layout_weight="1"
                 android:background="@drawable/bg_cyber_button"
                 android:text="About App"
+                android:textAllCaps="false"
                 android:textColor="#E8F9FF"
                 android:textSize="18sp"
-                android:textStyle="italic"
-                android:textAllCaps="false" />
+                android:textStyle="italic" />
         </LinearLayout>
 
-        <!-- Δεύτερη σειρά: Uninstall CyberShield (πλήρες πλάτος) -->
+        <!-- Δεύτερη σειρά: Uninstall CyberShield -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnUninstallShield"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:background="@drawable/bg_cyber_button"
             android:text="Uninstall CyberShield"
+            android:textAllCaps="false"
             android:textColor="#E8F9FF"
             android:textSize="18sp"
-            android:textStyle="italic"
-            android:textAllCaps="false" />
+            android:textStyle="italic" />
 
     </LinearLayout>
 

@@ -6,10 +6,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 
-class LibraryAdapter(private val items: List<LibraryItem>) :
-    RecyclerView.Adapter<LibraryAdapter.LibraryViewHolder>() {
+class LibraryAdapter(
+    private val items: List<LibraryItem>,
+    private val onItemClick: ((LibraryItem) -> Unit)? = null
+) : RecyclerView.Adapter<LibraryAdapter.LibraryViewHolder>() {
 
     class LibraryViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvName: TextView = view.findViewById(R.id.tvLibraryName)
@@ -27,13 +30,31 @@ class LibraryAdapter(private val items: List<LibraryItem>) :
         val item = items[position]
         holder.tvName.text = item.name
         holder.tvAuthor.text = item.author
+        holder.tvWebsite.text = item.url
+
+        holder.itemView.setOnClickListener {
+            if (onItemClick != null) {
+                onItemClick.invoke(item)
+            } else {
+                openUrl(holder.itemView, item.url)
+            }
+        }
 
         holder.tvWebsite.setOnClickListener {
-            val context = holder.itemView.context
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(item.url))
-            context.startActivity(intent)
+            openUrl(holder.itemView, item.url)
         }
     }
 
-    override fun getItemCount() = items.size
+    private fun openUrl(view: View, url: String) {
+        if (url.isBlank()) return
+        val context = view.context
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            context.startActivity(intent)
+        } catch (_: Exception) {
+            Toast.makeText(context, "Unable to open link", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    override fun getItemCount(): Int = items.size
 }

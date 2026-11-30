@@ -28,9 +28,13 @@ object LocaleHelper {
         return applyLocale(context, language)
     }
 
+    fun applyAppLocale(context: Context, language: String): Context {
+        return setLocale(context, language)
+    }
+
     fun applyLocale(context: Context, language: String): Context {
         val targetLocale = when {
-            language == "system" -> {
+            language == "system" || language.isBlank() -> {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                     Resources.getSystem().configuration.locales[0]
                 } else {
@@ -40,6 +44,10 @@ object LocaleHelper {
             }
             language.contains("-r") -> {
                 val parts = language.split("-r")
+                Locale(parts[0], parts[1])
+            }
+            language.contains("-") -> {
+                val parts = language.split("-")
                 Locale(parts[0], parts[1])
             }
             else -> Locale(language)
@@ -71,6 +79,9 @@ object LocaleHelper {
         LocaleList.setDefault(localeList)
         configuration.setLocales(localeList)
         configuration.setLayoutDirection(locale)
+
+        @Suppress("DEPRECATION")
+        context.resources.updateConfiguration(configuration, context.resources.displayMetrics)
 
         return context.createConfigurationContext(configuration)
     }

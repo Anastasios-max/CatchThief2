@@ -1,0 +1,901 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x000000754e085040, pid=24878, tid=0x000000754d8141f0
+#
+# JRE version: Java(TM) SE Runtime Environment (8.0_212-b10) (build 1.8.0_212-b10)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.212-b10 mixed mode linux-aarch64 compressed oops)
+# Problematic frame:
+# V  [libjvm.so+0x7b6040]  SharedRuntime::resolve_sub_helper(JavaThread*, bool, bool, Thread*)+0x3a8
+#
+# Failed to write core dump. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.java.com/bugreport/crash.jsp
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000000754800b800):  JavaThread "main" [_thread_in_vm, id=24880, stack(0x000000754d715000,0x000000754d815000)]
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+
+Registers:
+  x0  = 0x000000754e2c147e
+  x1  = 0x0000000000000007
+  x2  = 0x0000000000000000
+  x3  = 0x0000000000000001
+  x4  = 0x0000000000000001
+  x5  = 0x000000753cb95288
+  x6  = 0x0000000000000007
+  x7  = 0x000000754800c700
+  x8  = 0x000000753cb95288
+  x9  = 0x000000753cc08c50
+  x10 = 0xfefefefefefefeff
+  x11 = 0x7f7f7f7f7f7f7f7f
+  x12 = 0x676e616c2f617661
+  x13 = 0x3b7463656a624f2f
+  x14 = 0x0000000000000011
+  x15 = 0x00000000f2062bd5
+  x16 = 0x000000754e282250
+  x17 = 0x000000754e4a43b0
+  x18 = 0x0000000790522a0c
+  x19 = 0x000000754d8104f0
+  x20 = 0x000000754800c1a0
+  x21 = 0x00000075453f0dd0
+  x22 = 0x000000754d810500
+  x23 = 0x000000754d810690
+  x24 = 0x000000754800c1e0
+  x25 = 0x000000754800b800
+  x26 = 0x00000000000003d8
+  x27 = 0x000000754800c1f0
+  x28 = 0x000000754800c5c8
+  fp  = 0x000000754d80fe20
+  lr  = 0x000000754e085024
+  sp  = 0x000000754d80fe20
+  pc  = 0x000000754e085040
+  pstate = 0x0000000080001000
+
+Top of Stack: (sp=0x000000754d80fe20)
+0x000000754d80fe20:   000000754d810630 000000754e0851dc
+0x000000754d80fe30:   000000754d8109a0 000000754d810700
+0x000000754d80fe40:   000000754d810710 0000000000000001
+0x000000754d80fe50:   0000000000000001 000000753cbee216
+0x000000754d80fe60:   000000754800b800 000000754800b800
+0x000000754d80fe70:   0000000000000000 000000754800b800
+0x000000754d80fe80:   000000754800b800 000000754800c5c8
+0x000000754d80fe90:   000000754e293b04 000000754e293b04
+0x000000754d80fea0:   000000754d80ff00 000000754dc462dc
+0x000000754d80feb0:   000000754d810728 000000754800c1a0
+0x000000754d80fec0:   00000075299f6a20 00000075453367d0
+0x000000754d80fed0:   000000754d80ff50 000000754e0865b4
+0x000000754d80fee0:   000000754d810660 000000754800c1a0
+0x000000754d80fef0:   000000754d8107f0 000000754800c1e0
+0x000000754d80ff00:   000000754800c1e0 000000754800c5c8
+0x000000754d80ff10:   000000754800c5c8 000000754800c1e0
+0x000000754d80ff20:   000000754d80ff50 000000754e086618
+0x000000754d80ff30:   000000754d810660 000000754800c1a0
+0x000000754d80ff40:   000000754d8107f0 000000754d8106b0
+0x000000754d80ff50:   000000754d8107b0 000000754e086738
+0x000000754d80ff60:   000000754d810af0 000000754800b800
+0x000000754d80ff70:   000000754d810800 000000754e2e1be0
+0x000000754d80ff80:   000000754d810b78 000000752963bf03
+0x000000754d80ff90:   000000754d810af0 000000754e26d560
+0x000000754d80ffa0:   0000000000000000 000000754800b800
+0x000000754d80ffb0:   000000752a4a34f0 000000754800b800
+0x000000754d80ffc0:   00000075453367d0 0000007500000000
+0x000000754d80ffd0:   0000000797c34800 000000754d810a20
+0x000000754d80ffe0:   000000754800b800 0000000000000000
+0x000000754d80fff0:   00000007c0317b80 00000007c0317b80
+0x000000754d810000:   0000000790519e50 00000075451b7580
+0x000000754d810010:   000000034851c267 0000000790519e50 
+
+Instructions: (pc=0x000000754e085040)
+0x000000754e085020:   97ec24d0 b947aba0 f94403a2 7103a41f
+0x000000754e085030:   f943ffa3 54000600 90000fe0 f9405400
+0x000000754e085040:   f9400041 39400000 340004c0 d0000fc0
+0x000000754e085050:   f9407800 b9400822 b9400801 f9400000 
+
+Register to memory mapping:
+
+  x0  = 0x000000754e2c147e
+0x000000754e2c147e: <offset 0x9f247e> in /opt/java/jdk1.8.0_212/jre/lib/aarch64/server/libjvm.so at 0x000000754d8cf000
+
+  x1  = 0x0000000000000007
+0x0000000000000007 is an unknown value
+
+  x2  = 0x0000000000000000
+0x0000000000000000 is an unknown value
+
+  x3  = 0x0000000000000001
+0x0000000000000001 is an unknown value
+
+  x4  = 0x0000000000000001
+0x0000000000000001 is an unknown value
+
+  x5  = 0x000000753cb95288
+{method} {0x000000753cb95288} 'linkToSpecial' '(Ljava/lang/Object;Ljava/lang/Object;JLjava/lang/invoke/MemberName;)Ljava/lang/Object;' in 'java/lang/invoke/MethodHandle'
+
+  x6  = 0x0000000000000007
+0x0000000000000007 is an unknown value
+
+  x7  = 0x000000754800c700
+0x000000754800c700 is an unknown value
+
+  x8  = 0x000000753cb95288
+{method} {0x000000753cb95288} 'linkToSpecial' '(Ljava/lang/Object;Ljava/lang/Object;JLjava/lang/invoke/MemberName;)Ljava/lang/Object;' in 'java/lang/invoke/MethodHandle'
+
+  x9  = 0x000000753cc08c50
+0x000000753cc08c50 is pointing into metadata
+
+  x10 = 0xfefefefefefefeff
+0xfefefefefefefeff is an unknown value
+
+  x11 = 0x7f7f7f7f7f7f7f7f
+0x7f7f7f7f7f7f7f7f is an unknown value
+
+  x12 = 0x676e616c2f617661
+0x676e616c2f617661 is an unknown value
+
+  x13 = 0x3b7463656a624f2f
+0x3b7463656a624f2f is an unknown value
+
+  x14 = 0x0000000000000011
+0x0000000000000011 is an unknown value
+
+  x15 = 0x00000000f2062bd5
+0x00000000f2062bd5 is an unknown value
+
+  x16 = 0x000000754e282250
+0x000000754e282250: <offset 0x9b3250> in /opt/java/jdk1.8.0_212/jre/lib/aarch64/server/libjvm.so at 0x000000754d8cf000
+
+  x17 = 0x000000754e4a43b0
+0x000000754e4a43b0: pthread_getspecific+0 in /lib/aarch64-linux-gnu/libpthread.so.0 at 0x000000754e496000
+
+  x18 = 0x0000000790522a0c
+0x0000000790522a0c is an unknown value
+
+  x19 = 0x000000754d8104f0
+0x000000754d8104f0 is pointing into the stack for thread: 0x000000754800b800
+
+  x20 = 0x000000754800c1a0
+0x000000754800c1a0 is an unknown value
+
+  x21 = 0x00000075453f0dd0
+0x00000075453f0dd0 is at entry_point+-320 in (nmethod*)0x00000075453f0dd0
+
+  x22 = 0x000000754d810500
+0x000000754d810500 is pointing into the stack for thread: 0x000000754800b800
+
+  x23 = 0x000000754d810690
+0x000000754d810690 is pointing into the stack for thread: 0x000000754800b800
+
+  x24 = 0x000000754800c1e0
+0x000000754800c1e0 is an unknown value
+
+  x25 = 0x000000754800b800
+0x000000754800b800 is a thread
+
+  x26 = 0x00000000000003d8
+0x00000000000003d8 is an unknown value
+
+  x27 = 0x000000754800c1f0
+0x000000754800c1f0 is an unknown value
+
+  x28 = 0x000000754800c5c8
+0x000000754800c5c8 is an unknown value
+
+  fp  = 0x000000754d80fe20
+0x000000754d80fe20 is pointing into the stack for thread: 0x000000754800b800
+
+  lr  = 0x000000754e085024
+0x000000754e085024: <offset 0x7b6024> in /opt/java/jdk1.8.0_212/jre/lib/aarch64/server/libjvm.so at 0x000000754d8cf000
+
+  pc  = 0x000000754e085040
+0x000000754e085040: <offset 0x7b6040> in /opt/java/jdk1.8.0_212/jre/lib/aarch64/server/libjvm.so at 0x000000754d8cf000
+
+
+
+Stack: [0x000000754d715000,0x000000754d815000],  sp=0x000000754d80fe20,  free space=1003k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0x7b6040]  SharedRuntime::resolve_sub_helper(JavaThread*, bool, bool, Thread*)+0x3a8
+V  [libjvm.so+0x7b61dc]  SharedRuntime::resolve_helper(JavaThread*, bool, bool, Thread*)+0x48
+V  [libjvm.so+0x7b68a0]  SharedRuntime::resolve_opt_virtual_call_C(JavaThread*)+0x44
+v  ~RuntimeStub::resolve_opt_virtual_call
+C  0x00000000e8d412a1
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+v  ~RuntimeStub::resolve_opt_virtual_call
+J 2019 C2 java.lang.invoke.LambdaForm$BMH.reinvoke(Ljava/lang/Object;Ljava/lang/Object;J)Ljava/lang/Object; (36 bytes) @ 0x00000075453f0f2c [0x00000075453f0f10+0x1c]
+J 1940 C2 java.lang.invoke.LambdaForm$MH.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;JLjava/lang/Object;)Ljava/lang/Object; (22 bytes) @ 0x00000075453dc67c [0x00000075453dc5f0+0x8c]
+j  org.jetbrains.kotlin.com.intellij.util.containers.ConcurrentIntObjectHashMap.tabAt([Lorg/jetbrains/kotlin/com/intellij/util/containers/ConcurrentIntObjectHashMap$Node;I)Lorg/jetbrains/kotlin/com/intellij/util/containers/ConcurrentIntObjectHashMap$Node;+14
+j  org.jetbrains.kotlin.com.intellij.util.containers.ConcurrentIntObjectHashMap.get(I)Ljava/lang/Object;+31
+j  org.jetbrains.kotlin.com.intellij.util.containers.ConcurrentIntKeyRefValueHashMap.get(I)Ljava/lang/Object;+5
+j  org.jetbrains.kotlin.com.intellij.openapi.util.Key.getKeyByIndex(I)Lorg/jetbrains/kotlin/com/intellij/openapi/util/Key;+4
+j  org.jetbrains.kotlin.com.intellij.util.keyFMap.ArrayBackedFMap.getKeysByIndices([I)[Lorg/jetbrains/kotlin/com/intellij/openapi/util/Key;+19
+j  org.jetbrains.kotlin.com.intellij.util.keyFMap.ArrayBackedFMap.getKeys()[Lorg/jetbrains/kotlin/com/intellij/openapi/util/Key;+4
+J 1923 C2 org.jetbrains.kotlin.util.slicedMap.SlicedMapImpl.lambda$forEach$0(Lkotlin/jvm/functions/Function3;Ljava/lang/Object;Lorg/jetbrains/kotlin/com/intellij/util/keyFMap/KeyFMap;)V (67 bytes) @ 0x00000075453cb1ac [0x00000075453cb170+0x3c]
+J 1660 C2 org.jetbrains.kotlin.util.slicedMap.OpenAddressLinearProbingHashTable.forEach(Ljava/util/function/BiConsumer;)V (70 bytes) @ 0x000000754521dd78 [0x000000754521dcf0+0x88]
+j  org.jetbrains.kotlin.util.slicedMap.SlicedMapImpl.forEach(Lkotlin/jvm/functions/Function3;)V+26
+j  org.jetbrains.kotlin.resolve.BindingContextUtils.addOwnDataTo(Lorg/jetbrains/kotlin/resolve/BindingTrace;Lorg/jetbrains/kotlin/resolve/TraceEntryFilter;ZLorg/jetbrains/kotlin/util/slicedMap/MutableSlicedMap;Lorg/jetbrains/kotlin/resolve/diagnostics/MutableDiagnosticsWithSuppression;)V+26
+j  org.jetbrains.kotlin.resolve.DelegatingBindingTrace.addOwnDataTo(Lorg/jetbrains/kotlin/resolve/BindingTrace;Lorg/jetbrains/kotlin/resolve/TraceEntryFilter;Z)V+21
+j  org.jetbrains.kotlin.resolve.DelegatingBindingTrace.addOwnDataTo$default(Lorg/jetbrains/kotlin/resolve/DelegatingBindingTrace;Lorg/jetbrains/kotlin/resolve/BindingTrace;Lorg/jetbrains/kotlin/resolve/TraceEntryFilter;ZILjava/lang/Object;)V+38
+j  org.jetbrains.kotlin.resolve.DelegatingBindingTrace.addOwnDataTo(Lorg/jetbrains/kotlin/resolve/BindingTrace;)V+14
+j  org.jetbrains.kotlin.resolve.TemporaryBindingTrace.commit()V+5
+j  org.jetbrains.kotlin.resolve.calls.context.TemporaryTraceAndCache.commit()V+4
+j  org.jetbrains.kotlin.resolve.calls.CallExpressionResolver.getCallExpressionTypeInfoWithoutFinalTypeCheck(Lorg/jetbrains/kotlin/psi/KtCallExpression;Lorg/jetbrains/kotlin/resolve/scopes/receivers/Receiver;Lorg/jetbrains/kotlin/com/intellij/lang/ASTNode;Lorg/jetbrains/kotlin/types/expressions/ExpressionTypingContext;Lorg/jetbrains/kotlin/resolve/calls/smartcasts/DataFlowInfo;)Lorg/jetbrains/kotlin/types/expressions/KotlinTypeInfo;+113
+j  org.jetbrains.kotlin.resolve.calls.CallExpressionResolver.getCallExpressionTypeInfo(Lorg/jetbrains/kotlin/psi/KtCallExpression;Lorg/jetbrains/kotlin/types/expressions/ExpressionTypingContext;)Lorg/jetbrains/kotlin/types/expressions/KotlinTypeInfo;+30
+j  org.jetbrains.kotlin.types.expressions.BasicExpressionTypingVisitor.visitCallExpression(Lorg/jetbrains/kotlin/psi/KtCallExpression;Lorg/jetbrains/kotlin/types/expressions/ExpressionTypingContext;)Lorg/jetbrains/kotlin/types/expressions/KotlinTypeInfo;+20
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingVisitorDispatcher.visitCallExpression(Lorg/jetbrains/kotlin/psi/KtCallExpression;Lorg/jetbrains/kotlin/types/expressions/ExpressionTypingContext;)Lorg/jetbrains/kotlin/types/expressions/KotlinTypeInfo;+15
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingVisitorDispatcher$ForDeclarations.visitCallExpression(Lorg/jetbrains/kotlin/psi/KtCallExpression;Ljava/lang/Object;)Ljava/lang/Object;+6
+j  org.jetbrains.kotlin.psi.KtCallExpression.accept(Lorg/jetbrains/kotlin/psi/KtVisitor;Ljava/lang/Object;)Ljava/lang/Object;+11
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingVisitorDispatcher.lambda$getTypeInfo$0(Lorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/types/expressions/ExpressionTypingContext;Lorg/jetbrains/kotlin/psi/KtVisitor;)Lorg/jetbrains/kotlin/types/expressions/KotlinTypeInfo;+43
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingVisitorDispatcher$$Lambda$162.invoke()Ljava/lang/Object;+16
+j  org.jetbrains.kotlin.util.PerformanceCounter.time(Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;+25
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingVisitorDispatcher.getTypeInfo(Lorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/types/expressions/ExpressionTypingContext;Lorg/jetbrains/kotlin/psi/KtVisitor;)Lorg/jetbrains/kotlin/types/expressions/KotlinTypeInfo;+24
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingVisitorDispatcher.getTypeInfo(Lorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/types/expressions/ExpressionTypingContext;)Lorg/jetbrains/kotlin/types/expressions/KotlinTypeInfo;+13
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingVisitorDispatcher.getTypeInfo(Lorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/types/expressions/ExpressionTypingContext;Z)Lorg/jetbrains/kotlin/types/expressions/KotlinTypeInfo;+34
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingServices.getTypeInfo(Lorg/jetbrains/kotlin/resolve/scopes/LexicalScope;Lorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/types/KotlinType;Lorg/jetbrains/kotlin/resolve/calls/smartcasts/DataFlowInfo;Lorg/jetbrains/kotlin/resolve/calls/components/InferenceSession;Lorg/jetbrains/kotlin/resolve/BindingTrace;ZLorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/resolve/calls/context/ContextDependency;)Lorg/jetbrains/kotlin/types/expressions/KotlinTypeInfo;+140
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingServices.getTypeInfo(Lorg/jetbrains/kotlin/resolve/scopes/LexicalScope;Lorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/types/KotlinType;Lorg/jetbrains/kotlin/resolve/calls/smartcasts/DataFlowInfo;Lorg/jetbrains/kotlin/resolve/calls/components/InferenceSession;Lorg/jetbrains/kotlin/resolve/BindingTrace;Z)Lorg/jetbrains/kotlin/types/expressions/KotlinTypeInfo;+73
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingServices.getType(Lorg/jetbrains/kotlin/resolve/scopes/LexicalScope;Lorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/types/KotlinType;Lorg/jetbrains/kotlin/resolve/calls/smartcasts/DataFlowInfo;Lorg/jetbrains/kotlin/resolve/calls/components/InferenceSession;Lorg/jetbrains/kotlin/resolve/BindingTrace;)Lorg/jetbrains/kotlin/types/KotlinType;+68
+j  org.jetbrains.kotlin.types.expressions.ExpressionTypingServices.safeGetType(Lorg/jetbrains/kotlin/resolve/scopes/LexicalScope;Lorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/types/KotlinType;Lorg/jetbrains/kotlin/resolve/calls/smartcasts/DataFlowInfo;Lorg/jetbrains/kotlin/resolve/calls/components/InferenceSession;Lorg/jetbrains/kotlin/resolve/BindingTrace;)Lorg/jetbrains/kotlin/types/KotlinType;+67
+j  org.jetbrains.kotlin.resolve.VariableTypeAndInitializerResolver.resolveInitializerType(Lorg/jetbrains/kotlin/resolve/scopes/LexicalScope;Lorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/resolve/calls/smartcasts/DataFlowInfo;Lorg/jetbrains/kotlin/resolve/calls/components/InferenceSession;Lorg/jetbrains/kotlin/resolve/BindingTrace;Z)Lorg/jetbrains/kotlin/types/KotlinType;+17
+j  org.jetbrains.kotlin.resolve.VariableTypeAndInitializerResolver.access$resolveInitializerType(Lorg/jetbrains/kotlin/resolve/VariableTypeAndInitializerResolver;Lorg/jetbrains/kotlin/resolve/scopes/LexicalScope;Lorg/jetbrains/kotlin/psi/KtExpression;Lorg/jetbrains/kotlin/resolve/calls/smartcasts/DataFlowInfo;Lorg/jetbrains/kotlin/resolve/calls/components/InferenceSession;Lorg/jetbrains/kotlin/resolve/BindingTrace;Z)Lorg/jetbrains/kotlin/types/KotlinType;+10
+j  org.jetbrains.kotlin.resolve.VariableTypeAndInitializerResolver$resolveTypeNullable$1.invoke()Lorg/jetbrains/kotlin/types/KotlinType;+70
+j  org.jetbrains.kotlin.resolve.VariableTypeAndInitializerResolver$resolveTypeNullable$1.invoke()Ljava/lang/Object;+1
+J 1265 C2 org.jetbrains.kotlin.storage.LockBasedStorageManager$LockBasedLazyValue.invoke()Ljava/lang/Object; (257 bytes) @ 0x000000754522c518 [0x000000754522c390+0x188]
+J 933 C2 org.jetbrains.kotlin.storage.LockBasedStorageManager$LockBasedNotNullLazyValue.invoke()Ljava/lang/Object; (35 bytes) @ 0x000000754523be48 [0x000000754523be10+0x38]
+j  org.jetbrains.kotlin.types.DeferredType.getDelegate()Lorg/jetbrains/kotlin/types/KotlinType;+4
+j  org.jetbrains.kotlin.types.WrappedType.getAnnotations()Lorg/jetbrains/kotlin/descriptors/annotations/Annotations;+1
+J 1429 C2 org.jetbrains.kotlin.resolve.lazy.ForceResolveUtil.doForceResolveAllContents(Ljava/lang/Object;)V (222 bytes) @ 0x00000075452c022c [0x00000075452bfee0+0x34c]
+J 1843 C2 org.jetbrains.kotlin.resolve.lazy.ForceResolveUtil.forceResolveAllContents(Ljava/lang/Object;)Ljava/lang/Object; (14 bytes) @ 0x0000007545397a30 [0x0000007545397a10+0x20]
+j  org.jetbrains.kotlin.resolve.lazy.ForceResolveUtil.forceResolveAllContents(Ljava/lang/Iterable;)V+35
+j  org.jetbrains.kotlin.resolve.lazy.ForceResolveUtil.forceResolveAllContents(Lorg/jetbrains/kotlin/resolve/scopes/MemberScope;)V+12
+j  org.jetbrains.kotlin.resolve.lazy.descriptors.LazyClassDescriptor.doForceResolveAllContents()V+36
+j  org.jetbrains.kotlin.resolve.lazy.descriptors.LazyClassDescriptor.lambda$new$4()Ljava/lang/Void;+1
+j  org.jetbrains.kotlin.resolve.lazy.descriptors.LazyClassDescriptor$$Lambda$122.invoke()Ljava/lang/Object;+4
+J 1265 C2 org.jetbrains.kotlin.storage.LockBasedStorageManager$LockBasedLazyValue.invoke()Ljava/lang/Object; (257 bytes) @ 0x000000754522c518 [0x000000754522c390+0x188]
+j  org.jetbrains.kotlin.resolve.lazy.descriptors.LazyClassDescriptor.forceResolveAllContents()V+4
+J 1429 C2 org.jetbrains.kotlin.resolve.lazy.ForceResolveUtil.doForceResolveAllContents(Ljava/lang/Object;)V (222 bytes) @ 0x00000075452bff68 [0x00000075452bfee0+0x88]
+J 1843 C2 org.jetbrains.kotlin.resolve.lazy.ForceResolveUtil.forceResolveAllContents(Ljava/lang/Object;)Ljava/lang/Object; (14 bytes) @ 0x0000007545397a30 [0x0000007545397a10+0x20]
+j  org.jetbrains.kotlin.resolve.jvm.extensions.PartialAnalysisHandlerExtension$doAnalysis$1.invoke(Lorg/jetbrains/kotlin/psi/KtDeclaration;)V+31
+j  org.jetbrains.kotlin.resolve.jvm.extensions.PartialAnalysisHandlerExtension$doAnalysis$1.invoke(Ljava/lang/Object;)Ljava/lang/Object;+5
+j  org.jetbrains.kotlin.resolve.jvm.extensions.PartialAnalysisHandlerExtension.doForEachDeclaration(Lorg/jetbrains/kotlin/psi/KtDeclaration;Lkotlin/jvm/functions/Function1;)V+9
+j  org.jetbrains.kotlin.resolve.jvm.extensions.PartialAnalysisHandlerExtension.doForEachDeclaration(Ljava/util/Collection;Lkotlin/jvm/functions/Function1;)V+82
+j  org.jetbrains.kotlin.resolve.jvm.extensions.PartialAnalysisHandlerExtension.doAnalysis(Lorg/jetbrains/kotlin/com/intellij/openapi/project/Project;Lorg/jetbrains/kotlin/descriptors/ModuleDescriptor;Lorg/jetbrains/kotlin/context/ProjectContext;Ljava/util/Collection;Lorg/jetbrains/kotlin/resolve/BindingTrace;Lorg/jetbrains/kotlin/container/ComponentProvider;)Lorg/jetbrains/kotlin/analyzer/AnalysisResult;+217
+j  org.jetbrains.kotlin.kapt3.AbstractKapt3Extension.doAnalysis(Lorg/jetbrains/kotlin/com/intellij/openapi/project/Project;Lorg/jetbrains/kotlin/descriptors/ModuleDescriptor;Lorg/jetbrains/kotlin/context/ProjectContext;Ljava/util/Collection;Lorg/jetbrains/kotlin/resolve/BindingTrace;Lorg/jetbrains/kotlin/container/ComponentProvider;)Lorg/jetbrains/kotlin/analyzer/AnalysisResult;+69
+j  org.jetbrains.kotlin.cli.jvm.compiler.TopDownAnalyzerFacadeForJVM.analyzeFilesWithJavaIntegration(Lorg/jetbrains/kotlin/com/intellij/openapi/project/Project;Ljava/util/Collection;Lorg/jetbrains/kotlin/resolve/BindingTrace;Lorg/jetbrains/kotlin/config/CompilerConfiguration;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lorg/jetbrains/kotlin/com/intellij/psi/search/GlobalSearchScope;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jetbrains/kotlin/resolve/TargetEnvironment;)Lorg/jetbrains/kotlin/analyzer/AnalysisResult;+215
+j  org.jetbrains.kotlin.cli.jvm.compiler.TopDownAnalyzerFacadeForJVM.analyzeFilesWithJavaIntegration$default(Lorg/jetbrains/kotlin/com/intellij/openapi/project/Project;Ljava/util/Collection;Lorg/jetbrains/kotlin/resolve/BindingTrace;Lorg/jetbrains/kotlin/config/CompilerConfiguration;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function2;Lorg/jetbrains/kotlin/com/intellij/psi/search/GlobalSearchScope;Ljava/util/List;Ljava/util/List;Ljava/util/List;Lorg/jetbrains/kotlin/resolve/TargetEnvironment;ILjava/lang/Object;)Lorg/jetbrains/kotlin/analyzer/AnalysisResult;+111
+j  org.jetbrains.kotlin.cli.jvm.compiler.KotlinToJVMBytecodeCompiler$analyze$1.invoke()Lorg/jetbrains/kotlin/analyzer/AnalysisResult;+273
+j  org.jetbrains.kotlin.cli.jvm.compiler.KotlinToJVMBytecodeCompiler$analyze$1.invoke()Ljava/lang/Object;+1
+j  org.jetbrains.kotlin.cli.common.messages.AnalyzerWithCompilerReport.analyzeAndReport(Ljava/util/Collection;Lkotlin/jvm/functions/Function0;)V+16
+j  org.jetbrains.kotlin.cli.jvm.compiler.KotlinToJVMBytecodeCompiler.analyze(Lorg/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment;)Lorg/jetbrains/kotlin/analyzer/AnalysisResult;+143
+j  org.jetbrains.kotlin.cli.jvm.compiler.KotlinToJVMBytecodeCompiler.compileModules$cli(Lorg/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment;Ljava/io/File;Ljava/util/List;Z)Z+420
+j  org.jetbrains.kotlin.cli.jvm.compiler.KotlinToJVMBytecodeCompiler.compileModules$cli$default(Lorg/jetbrains/kotlin/cli/jvm/compiler/KotlinToJVMBytecodeCompiler;Lorg/jetbrains/kotlin/cli/jvm/compiler/KotlinCoreEnvironment;Ljava/io/File;Ljava/util/List;ZILjava/lang/Object;)Z+17
+j  org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecute(Lorg/jetbrains/kotlin/cli/common/arguments/K2JVMCompilerArguments;Lorg/jetbrains/kotlin/config/CompilerConfiguration;Lorg/jetbrains/kotlin/com/intellij/openapi/Disposable;Lorg/jetbrains/kotlin/utils/KotlinPaths;)Lorg/jetbrains/kotlin/cli/common/ExitCode;+1223
+j  org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.doExecute(Lorg/jetbrains/kotlin/cli/common/arguments/CommonCompilerArguments;Lorg/jetbrains/kotlin/config/CompilerConfiguration;Lorg/jetbrains/kotlin/com/intellij/openapi/Disposable;Lorg/jetbrains/kotlin/utils/KotlinPaths;)Lorg/jetbrains/kotlin/cli/common/ExitCode;+9
+j  org.jetbrains.kotlin.cli.common.CLICompiler.execImpl(Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;Lorg/jetbrains/kotlin/config/Services;Lorg/jetbrains/kotlin/cli/common/arguments/CommonCompilerArguments;)Lorg/jetbrains/kotlin/cli/common/ExitCode;+219
+j  org.jetbrains.kotlin.cli.common.CLICompiler.execImpl(Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;Lorg/jetbrains/kotlin/config/Services;Lorg/jetbrains/kotlin/cli/common/arguments/CommonToolArguments;)Lorg/jetbrains/kotlin/cli/common/ExitCode;+7
+j  org.jetbrains.kotlin.cli.common.CLITool.exec(Lorg/jetbrains/kotlin/cli/common/messages/MessageCollector;Lorg/jetbrains/kotlin/config/Services;Lorg/jetbrains/kotlin/cli/common/arguments/CommonToolArguments;)Lorg/jetbrains/kotlin/cli/common/ExitCode;+76
+j  org.jetbrains.kotlin.cli.common.CLITool.exec(Ljava/io/PrintStream;Lorg/jetbrains/kotlin/config/Services;Lorg/jetbrains/kotlin/cli/common/messages/MessageRenderer;[Ljava/lang/String;)Lorg/jetbrains/kotlin/cli/common/ExitCode;+209
+j  org.jetbrains.kotlin.cli.common.CLITool.exec(Ljava/io/PrintStream;Lorg/jetbrains/kotlin/cli/common/messages/MessageRenderer;[Ljava/lang/String;)Lorg/jetbrains/kotlin/cli/common/ExitCode;+25
+j  org.jetbrains.kotlin.cli.common.CLITool$Companion.doMainNoExit(Lorg/jetbrains/kotlin/cli/common/CLITool;[Ljava/lang/String;Lorg/jetbrains/kotlin/cli/common/messages/MessageRenderer;)Lorg/jetbrains/kotlin/cli/common/ExitCode;+39
+j  org.jetbrains.kotlin.cli.common.CLITool$Companion.doMainNoExit$default(Lorg/jetbrains/kotlin/cli/common/CLITool$Companion;Lorg/jetbrains/kotlin/cli/common/CLITool;[Ljava/lang/String;Lorg/jetbrains/kotlin/cli/common/messages/MessageRenderer;ILjava/lang/Object;)Lorg/jetbrains/kotlin/cli/common/ExitCode;+16
+j  org.jetbrains.kotlin.cli.common.CLITool$Companion.doMain(Lorg/jetbrains/kotlin/cli/common/CLITool;[Ljava/lang/String;)V+57
+j  org.jetbrains.kotlin.cli.jvm.K2JVMCompiler$Companion.main([Ljava/lang/String;)V+20
+j  org.jetbrains.kotlin.cli.jvm.K2JVMCompiler.main([Ljava/lang/String;)V+4
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+  0x00000075480d8800 JavaThread "Service Thread" daemon [_thread_blocked, id=24891, stack(0x000000753f071000,0x000000753f171000)]
+  0x00000075480bb800 JavaThread "C2 CompilerThread1" daemon [_thread_blocked, id=24890, stack(0x000000753f172000,0x000000753f272000)]
+  0x00000075480b8800 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=24889, stack(0x000000753f273000,0x000000753f373000)]
+  0x00000075480b7000 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=24888, stack(0x000000753f373000,0x000000753f473000)]
+  0x0000007548085800 JavaThread "Finalizer" daemon [_thread_blocked, id=24887, stack(0x000000753f473000,0x000000753f573000)]
+  0x0000007548083000 JavaThread "Reference Handler" daemon [_thread_blocked, id=24886, stack(0x000000753f573000,0x000000753f673000)]
+=>0x000000754800b800 JavaThread "main" [_thread_in_vm, id=24880, stack(0x000000754d715000,0x000000754d815000)]
+
+Other Threads:
+  0x0000007548079000 VMThread [stack: 0x000000753f674000,0x000000753f774000] [id=24885]
+  0x00000075480db000 WatcherThread [stack: 0x000000753ef71000,0x000000753f071000] [id=24892]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+heap address: 0x0000000712400000, size: 2780 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 3
+Compressed class space size: 1073741824 Address: 0x00000007c0000000
+
+Heap:
+ PSYoungGen      total 268800K, used 195435K [0x0000000786180000, 0x000000079c380000, 0x00000007c0000000)
+  eden space 244224K, 69% used [0x0000000786180000,0x000000079085c188,0x0000000795000000)
+  from space 24576K, 99% used [0x0000000797500000,0x0000000798cfebe8,0x0000000798d00000)
+  to   space 37888K, 0% used [0x0000000795000000,0x0000000795000000,0x0000000797500000)
+ ParOldGen       total 122368K, used 43393K [0x0000000712400000, 0x0000000719b80000, 0x0000000786180000)
+  object space 122368K, 35% used [0x0000000712400000,0x0000000714e607d0,0x0000000719b80000)
+ Metaspace       used 53416K, capacity 54638K, committed 54744K, reserved 1097728K
+  class space    used 7048K, capacity 7375K, committed 7384K, reserved 1048576K
+
+Card table byte_map: [0x000000754cfc6000,0x000000754d535000] byte_map_base: 0x0000007549734000
+
+Marking Bits: (ParMarkBitMap*) 0x000000754e2cfff8
+ Begin Bits: [0x000000752a920000, 0x000000752d490000)
+ End Bits:   [0x000000752d490000, 0x0000007530000000)
+
+Polling page: 0x000000754e4c8000
+
+CodeCache: size=49152Kb used=4036Kb max_used=4048Kb free=45115Kb
+ bounds [0x0000007545000000, 0x0000007545400000, 0x0000007548000000]
+ total_blobs=2281 nmethods=1774 adapters=458
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 11.791 Thread 0x00000075480b8800 2015             org.jetbrains.kotlin.name.FqNameUnsafe::equals (39 bytes)
+Event: 11.793 Thread 0x00000075480b8800 nmethod 2015 0x00000075453f8890 code [0x00000075453f89d0, 0x00000075453f8c88]
+Event: 11.796 Thread 0x00000075480b8800 2016             org.jetbrains.kotlin.types.checker.ClassicTypeSystemContext$DefaultImpls::asDefinitelyNotNullType (86 bytes)
+Event: 11.797 Thread 0x00000075480b8800 nmethod 2016 0x00000075453f8550 code [0x00000075453f8690, 0x00000075453f8778]
+Event: 11.801 Thread 0x00000075480b8800 2017             org.jetbrains.kotlin.resolve.calls.tower.SimpleScopeTowerProcessor$DefaultImpls::process (46 bytes)
+Event: 11.802 Thread 0x00000075480b8800 nmethod 2017 0x00000075453f80d0 code [0x00000075453f8220, 0x00000075453f8388]
+Event: 11.802 Thread 0x00000075480bb800 nmethod 2014 0x00000075453fd110 code [0x00000075453fd380, 0x00000075453fe258]
+Event: 11.803 Thread 0x00000075480b8800 2018             org.jetbrains.kotlin.com.intellij.util.keyFMap.ArrayBackedFMap::getKeysByIndices (40 bytes)
+Event: 11.805 Thread 0x00000075480bb800 2019             java.lang.invoke.LambdaForm$BMH/724608044::reinvoke (36 bytes)
+Event: 11.806 Thread 0x00000075480bb800 nmethod 2019 0x00000075453f0dd0 code [0x00000075453f0f10, 0x00000075453f0f88]
+
+GC Heap History (10 events):
+Event: 1.792 GC heap before
+{Heap before GC invocations=4 (full 1):
+ PSYoungGen      total 97280K, used 5962K [0x0000000786180000, 0x0000000791f80000, 0x00000007c0000000)
+  eden space 90112K, 0% used [0x0000000786180000,0x0000000786180000,0x000000078b980000)
+  from space 7168K, 83% used [0x000000078b980000,0x000000078bf528a8,0x000000078c080000)
+  to   space 7168K, 0% used [0x0000000791880000,0x0000000791880000,0x0000000791f80000)
+ ParOldGen       total 118784K, used 17205K [0x0000000712400000, 0x0000000719800000, 0x0000000786180000)
+  object space 118784K, 14% used [0x0000000712400000,0x00000007134cd4c8,0x0000000719800000)
+ Metaspace       used 20607K, capacity 21106K, committed 21248K, reserved 1067008K
+  class space    used 2589K, capacity 2755K, committed 2816K, reserved 1048576K
+Event: 1.836 GC heap after
+Heap after GC invocations=4 (full 1):
+ PSYoungGen      total 97280K, used 0K [0x0000000786180000, 0x0000000791f80000, 0x00000007c0000000)
+  eden space 90112K, 0% used [0x0000000786180000,0x0000000786180000,0x000000078b980000)
+  from space 7168K, 0% used [0x000000078b980000,0x000000078b980000,0x000000078c080000)
+  to   space 7168K, 0% used [0x0000000791880000,0x0000000791880000,0x0000000791f80000)
+ ParOldGen       total 83456K, used 13488K [0x0000000712400000, 0x0000000717580000, 0x0000000786180000)
+  object space 83456K, 16% used [0x0000000712400000,0x000000071312c270,0x0000000717580000)
+ Metaspace       used 20607K, capacity 21106K, committed 21248K, reserved 1067008K
+  class space    used 2589K, capacity 2755K, committed 2816K, reserved 1048576K
+}
+Event: 3.384 GC heap before
+{Heap before GC invocations=5 (full 1):
+ PSYoungGen      total 97280K, used 90112K [0x0000000786180000, 0x0000000791f80000, 0x00000007c0000000)
+  eden space 90112K, 100% used [0x0000000786180000,0x000000078b980000,0x000000078b980000)
+  from space 7168K, 0% used [0x000000078b980000,0x000000078b980000,0x000000078c080000)
+  to   space 7168K, 0% used [0x0000000791880000,0x0000000791880000,0x0000000791f80000)
+ ParOldGen       total 83456K, used 13488K [0x0000000712400000, 0x0000000717580000, 0x0000000786180000)
+  object space 83456K, 16% used [0x0000000712400000,0x000000071312c270,0x0000000717580000)
+ Metaspace       used 32029K, capacity 32670K, committed 33152K, reserved 1077248K
+  class space    used 4471K, capacity 4681K, committed 4736K, reserved 1048576K
+Event: 3.412 GC heap after
+Heap after GC invocations=5 (full 1):
+ PSYoungGen      total 159232K, used 7149K [0x0000000786180000, 0x0000000791f80000, 0x00000007c0000000)
+  eden space 152064K, 0% used [0x0000000786180000,0x0000000786180000,0x000000078f600000)
+  from space 7168K, 99% used [0x0000000791880000,0x0000000791f7b6a8,0x0000000791f80000)
+  to   space 7168K, 0% used [0x0000000791180000,0x0000000791180000,0x0000000791880000)
+ ParOldGen       total 83456K, used 27326K [0x0000000712400000, 0x0000000717580000, 0x0000000786180000)
+  object space 83456K, 32% used [0x0000000712400000,0x0000000713eaf988,0x0000000717580000)
+ Metaspace       used 32029K, capacity 32670K, committed 33152K, reserved 1077248K
+  class space    used 4471K, capacity 4681K, committed 4736K, reserved 1048576K
+}
+Event: 3.603 GC heap before
+{Heap before GC invocations=6 (full 1):
+ PSYoungGen      total 159232K, used 22234K [0x0000000786180000, 0x0000000791f80000, 0x00000007c0000000)
+  eden space 152064K, 9% used [0x0000000786180000,0x000000078703b288,0x000000078f600000)
+  from space 7168K, 99% used [0x0000000791880000,0x0000000791f7b6a8,0x0000000791f80000)
+  to   space 7168K, 0% used [0x0000000791180000,0x0000000791180000,0x0000000791880000)
+ ParOldGen       total 83456K, used 27326K [0x0000000712400000, 0x0000000717580000, 0x0000000786180000)
+  object space 83456K, 32% used [0x0000000712400000,0x0000000713eaf988,0x0000000717580000)
+ Metaspace       used 34474K, capacity 35104K, committed 35416K, reserved 1079296K
+  class space    used 4663K, capacity 4874K, committed 4952K, reserved 1048576K
+Event: 3.615 GC heap after
+Heap after GC invocations=6 (full 1):
+ PSYoungGen      total 187392K, used 7165K [0x0000000786180000, 0x0000000798d00000, 0x00000007c0000000)
+  eden space 180224K, 0% used [0x0000000786180000,0x0000000786180000,0x0000000791180000)
+  from space 7168K, 99% used [0x0000000791180000,0x000000079187f6a8,0x0000000791880000)
+  to   space 24576K, 0% used [0x0000000797500000,0x0000000797500000,0x0000000798d00000)
+ ParOldGen       total 83456K, used 31720K [0x0000000712400000, 0x0000000717580000, 0x0000000786180000)
+  object space 83456K, 38% used [0x0000000712400000,0x00000007142fa180,0x0000000717580000)
+ Metaspace       used 34474K, capacity 35104K, committed 35416K, reserved 1079296K
+  class space    used 4663K, capacity 4874K, committed 4952K, reserved 1048576K
+}
+Event: 3.615 GC heap before
+{Heap before GC invocations=7 (full 2):
+ PSYoungGen      total 187392K, used 7165K [0x0000000786180000, 0x0000000798d00000, 0x00000007c0000000)
+  eden space 180224K, 0% used [0x0000000786180000,0x0000000786180000,0x0000000791180000)
+  from space 7168K, 99% used [0x0000000791180000,0x000000079187f6a8,0x0000000791880000)
+  to   space 24576K, 0% used [0x0000000797500000,0x0000000797500000,0x0000000798d00000)
+ ParOldGen       total 83456K, used 31720K [0x0000000712400000, 0x0000000717580000, 0x0000000786180000)
+  object space 83456K, 38% used [0x0000000712400000,0x00000007142fa180,0x0000000717580000)
+ Metaspace       used 34474K, capacity 35104K, committed 35416K, reserved 1079296K
+  class space    used 4663K, capacity 4874K, committed 4952K, reserved 1048576K
+Event: 3.678 GC heap after
+Heap after GC invocations=7 (full 2):
+ PSYoungGen      total 187392K, used 0K [0x0000000786180000, 0x0000000798d00000, 0x00000007c0000000)
+  eden space 180224K, 0% used [0x0000000786180000,0x0000000786180000,0x0000000791180000)
+  from space 7168K, 0% used [0x0000000791180000,0x0000000791180000,0x0000000791880000)
+  to   space 24576K, 0% used [0x0000000797500000,0x0000000797500000,0x0000000798d00000)
+ ParOldGen       total 122368K, used 27525K [0x0000000712400000, 0x0000000719b80000, 0x0000000786180000)
+  object space 122368K, 22% used [0x0000000712400000,0x0000000713ee1460,0x0000000719b80000)
+ Metaspace       used 34474K, capacity 35104K, committed 35416K, reserved 1079296K
+  class space    used 4663K, capacity 4874K, committed 4952K, reserved 1048576K
+}
+Event: 7.885 GC heap before
+{Heap before GC invocations=8 (full 2):
+ PSYoungGen      total 187392K, used 180224K [0x0000000786180000, 0x0000000798d00000, 0x00000007c0000000)
+  eden space 180224K, 100% used [0x0000000786180000,0x0000000791180000,0x0000000791180000)
+  from space 7168K, 0% used [0x0000000791180000,0x0000000791180000,0x0000000791880000)
+  to   space 24576K, 0% used [0x0000000797500000,0x0000000797500000,0x0000000798d00000)
+ ParOldGen       total 122368K, used 27525K [0x0000000712400000, 0x0000000719b80000, 0x0000000786180000)
+  object space 122368K, 22% used [0x0000000712400000,0x0000000713ee1460,0x0000000719b80000)
+ Metaspace       used 45544K, capacity 46434K, committed 46680K, reserved 1089536K
+  class space    used 5991K, capacity 6221K, committed 6232K, reserved 1048576K
+Event: 7.915 GC heap after
+Heap after GC invocations=8 (full 2):
+ PSYoungGen      total 268800K, used 24570K [0x0000000786180000, 0x000000079c380000, 0x00000007c0000000)
+  eden space 244224K, 0% used [0x0000000786180000,0x0000000786180000,0x0000000795000000)
+  from space 24576K, 99% used [0x0000000797500000,0x0000000798cfebe8,0x0000000798d00000)
+  to   space 37888K, 0% used [0x0000000795000000,0x0000000795000000,0x0000000797500000)
+ ParOldGen       total 122368K, used 43393K [0x0000000712400000, 0x0000000719b80000, 0x0000000786180000)
+  object space 122368K, 35% used [0x0000000712400000,0x0000000714e607d0,0x0000000719b80000)
+ Metaspace       used 45544K, capacity 46434K, committed 46680K, reserved 1089536K
+  class space    used 5991K, capacity 6221K, committed 6232K, reserved 1048576K
+}
+
+Deoptimization events (10 events):
+Event: 11.781 Thread 0x000000754800b800 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00000075453963b8 method=org.jetbrains.kotlin.descriptors.impl.ValueParameterDescriptorImpl.declaresDefaultValue()Z @ 14
+Event: 11.781 Thread 0x000000754800b800 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00000075453963b8 method=org.jetbrains.kotlin.descriptors.impl.ValueParameterDescriptorImpl.declaresDefaultValue()Z @ 14
+Event: 11.781 Thread 0x000000754800b800 Uncommon trap: reason=bimorphic action=maybe_recompile pc=0x00000075453963b8 method=org.jetbrains.kotlin.descriptors.impl.ValueParameterDescriptorImpl.declaresDefaultValue()Z @ 14
+Event: 11.787 Thread 0x000000754800b800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x0000007545313aec method=org.jetbrains.kotlin.types.TypeUtils.contains(Lorg/jetbrains/kotlin/types/KotlinType;Lkotlin/jvm/functions/Function1;Lorg/jetbrains/kotlin/utils/SmartSet;)Z @ 95
+Event: 11.789 Thread 0x000000754800b800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x0000007545399018 method=org.jetbrains.kotlin.com.google.common.collect.AbstractMapBasedMultimap.get(Ljava/lang/Object;)Ljava/util/Collection; @ 5
+Event: 11.789 Thread 0x000000754800b800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x000000754535dee0 method=org.jetbrains.kotlin.com.google.common.collect.AbstractMapBasedMultimap$WrappedCollection.refreshIfEmpty()V @ 59
+Event: 11.789 Thread 0x000000754800b800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x0000007545399018 method=org.jetbrains.kotlin.com.google.common.collect.AbstractMapBasedMultimap.get(Ljava/lang/Object;)Ljava/util/Collection; @ 5
+Event: 11.789 Thread 0x000000754800b800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x000000754535dee0 method=org.jetbrains.kotlin.com.google.common.collect.AbstractMapBasedMultimap$WrappedCollection.refreshIfEmpty()V @ 59
+Event: 11.802 Thread 0x000000754800b800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x0000007545166a68 method=kotlin.collections.CollectionsKt__MutableCollectionsKt.addAll(Ljava/util/Collection;Ljava/lang/Iterable;)Z @ 49
+Event: 11.802 Thread 0x000000754800b800 Uncommon trap: reason=class_check action=maybe_recompile pc=0x0000007545166a68 method=kotlin.collections.CollectionsKt__MutableCollectionsKt.addAll(Ljava/util/Collection;Ljava/lang/Iterable;)Z @ 49
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (10 events):
+Event: 8.152 Thread 0x000000754800b800 Exception <a 'java/lang/IncompatibleClassChangeError': Found class java.lang.Object, but interface was expected> (0x00000007873b38c8) thrown at [/HUDSON/workspace/8-2-build-glinux-arm64/jdk8u212/12974/hotspot/src/share/vm/interpreter/linkResolver.cpp, lin
+Event: 8.166 Thread 0x000000754800b800 Exception <a 'java/lang/NoSuchMethodError': java.lang.Object.lambda$static$0(I)[Lorg/jetbrains/kotlin/com/intellij/psi/PsiImportStatementBase;> (0x000000078747fe38) thrown at [/HUDSON/workspace/8-2-build-glinux-arm64/jdk8u212/12974/hotspot/src/share/vm/in
+Event: 8.239 Thread 0x000000754800b800 Exception <a 'java/lang/NoSuchMethodError': java.lang.Object.lambda$identity$2(I)I> (0x000000078786eec0) thrown at [/HUDSON/workspace/8-2-build-glinux-arm64/jdk8u212/12974/hotspot/src/share/vm/interpreter/linkResolver.cpp, line 620]
+Event: 8.561 Thread 0x000000754800b800 Implicit null exception at 0x0000007545084d6c to 0x0000007545085110
+Event: 8.575 Thread 0x000000754800b800 Exception <a 'java/lang/IncompatibleClassChangeError': Found class java.lang.Object, but interface was expected> (0x00000007887ef250) thrown at [/HUDSON/workspace/8-2-build-glinux-arm64/jdk8u212/12974/hotspot/src/share/vm/interpreter/linkResolver.cpp, lin
+Event: 8.585 Thread 0x000000754800b800 Implicit null exception at 0x00000075450820ac to 0x0000007545082450
+Event: 8.804 Thread 0x000000754800b800 Implicit null exception at 0x000000754508ffe8 to 0x00000075450901e8
+Event: 9.880 Thread 0x000000754800b800 Implicit null exception at 0x000000754530a590 to 0x000000754530ab0c
+Event: 10.088 Thread 0x000000754800b800 Implicit null exception at 0x00000075453231a0 to 0x0000007545323650
+Event: 10.297 Thread 0x000000754800b800 Implicit null exception at 0x00000075453356d8 to 0x0000007545337c80
+
+Events (10 events):
+Event: 11.802 Thread 0x000000754800b800 Uncommon trap: trap_request=0xffffffde fr.pc=0x0000007545166a68
+Event: 11.802 Thread 0x000000754800b800 DEOPT PACKING pc=0x0000007545166a68 sp=0x000000754d80c2f0
+Event: 11.802 Thread 0x000000754800b800 DEOPT UNPACKING pc=0x0000007545002684 sp=0x000000754d80c2b0 mode 2
+Event: 11.802 Thread 0x000000754800b800 Uncommon trap: trap_request=0xffffffde fr.pc=0x0000007545166a68
+Event: 11.802 Thread 0x000000754800b800 DEOPT PACKING pc=0x0000007545166a68 sp=0x000000754d80c2f0
+Event: 11.802 Thread 0x000000754800b800 DEOPT UNPACKING pc=0x0000007545002684 sp=0x000000754d80c2b0 mode 2
+Event: 11.803 Executing VM operation: ForceSafepoint
+Event: 11.803 Executing VM operation: ForceSafepoint done
+Event: 11.805 Executing VM operation: ForceSafepoint
+Event: 11.805 Executing VM operation: ForceSafepoint done
+
+
+Dynamic libraries:
+00400000-00401000 r-xp 00000000 fe:51 592306                             /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/bin/java
+00410000-00411000 r--p 00000000 fe:51 592306                             /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/bin/java
+00411000-00412000 rw-p 00001000 fe:51 592306                             /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/bin/java
+00412000-00434000 rw-p 00000000 00:00 0 
+712400000-719b80000 rw-p 00000000 00:00 0 
+719b80000-786180000 ---p 00000000 00:00 0 
+786180000-79c380000 rw-p 00000000 00:00 0 
+79c380000-7c0000000 ---p 00000000 00:00 0 
+7c0000000-7c0736000 rw-p 00000000 00:00 0 
+7c0736000-800000000 ---p 00000000 00:00 0 
+2000000000-2000001000 r-xp 00000000 fe:51 1540630                        /data/app/~~uJ_ZFDD6Kb5C7ULC6rinQw==/com.m4coding.ide-cePAg4rll-geryfdcB3dgg==/lib/arm64/lib_loader.so
+3f00000000-3f0001d000 r-xp 00000000 fe:51 591465                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/ld-2.27.so
+3f0002c000-3f0002d000 r--p 0001c000 fe:51 591465                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/ld-2.27.so
+3f0002d000-3f0002f000 rw-p 0001d000 fe:51 591465                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/ld-2.27.so
+7504000000-7504021000 rw-p 00000000 00:00 0 
+7504021000-7508000000 ---p 00000000 00:00 0 
+750c000000-750d301000 rw-p 00000000 00:00 0 
+750d301000-7510000000 ---p 00000000 00:00 0 
+7510000000-7510021000 rw-p 00000000 00:00 0 
+7510021000-7514000000 ---p 00000000 00:00 0 
+7514000000-7514021000 rw-p 00000000 00:00 0 
+7514021000-7518000000 ---p 00000000 00:00 0 
+7518000000-75194f4000 rw-p 00000000 00:00 0 
+75194f4000-751c000000 ---p 00000000 00:00 0 
+751c000000-751c021000 rw-p 00000000 00:00 0 
+751c021000-7520000000 ---p 00000000 00:00 0 
+7520000000-7520021000 rw-p 00000000 00:00 0 
+7520021000-7524000000 ---p 00000000 00:00 0 
+7524000000-7524021000 rw-p 00000000 00:00 0 
+7524021000-7528000000 ---p 00000000 00:00 0 
+75289e8000-7528a28000 rw-p 00000000 00:00 0 
+7528a28000-7528be8000 ---p 00000000 00:00 0 
+7528be8000-7528da8000 rw-p 00000000 00:00 0 
+7528da8000-7528fa8000 rw-p 00000000 00:00 0 
+7528fa8000-75291a8000 rw-p 00000000 00:00 0 
+75291a8000-75293a8000 rw-p 00000000 00:00 0 
+75293a8000-75295a8000 rw-p 00000000 00:00 0 
+75295a8000-75297e8000 rw-p 00000000 00:00 0 
+75297e8000-75297ee000 r--s 000c8000 fe:51 1175432                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/2b084a783d8a286acf9c28d33418deba/recyclerview-1.1.0-api.jar
+7529963000-7529965000 r--s 00003000 fe:51 173102                         /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/5f03dd4747375fcf344edc3283ecfeb3/jetified-kotlin-stdlib-jdk8-1.6.21.jar
+7529965000-7529967000 r--s 00011000 fe:51 1175657                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/87e1b0ae1fb97145c07cd0c739438ce7/lifecycle-viewmodel-2.5.1-api.jar
+7529967000-7529968000 r--s 00005000 fe:51 1221388                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/androidx.lifecycle/lifecycle-common/2.5.1/1fdb7349701e9cf2f0a69fc10642b6fef6bb3e12/lifecycle-common-2.5.1.jar
+7529968000-7529972000 r--s 000a7000 fe:51 1911724                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/33b2114b870586df7f210f5670dc612e/jetified-play-services-basement-18.2.0-api.jar
+752997c000-7529984000 r--s 0014c000 fe:51 1191236                        /data/data/com.m4coding.ide/files/storage/project/WeZdRaGoN_CatchThief/app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/R.jar
+7529984000-7529985000 r--s 00011000 fe:51 1194917                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/83d5afab198c08382049322e9ab19591/jetified-activity-ktx-1.6.1-api.jar
+7529985000-7529988000 r--s 00038000 fe:51 1151286                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/f425538dd196ecc337b92689251558c5/jetified-activity-1.6.1-api.jar
+7529988000-752998b000 r--s 00023000 fe:51 1147231                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/d9dae5160978f92bc14aa784cf46f9d6/jetified-viewpager2-1.0.0-api.jar
+7529995000-75299a0000 r--s 000fd000 fe:51 2129489                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/46ff076fb960979875a46c0d02e8a6ec/jetified-play-services-base-18.0.1-api.jar
+75299a0000-75299a5000 r--s 0009d000 fe:51 1220694                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/e9e6202fff80ac500b3f4c022418fb95/fragment-1.5.5-api.jar
+75299a9000-75299b5000 r--s 001a0000 fe:51 1559273                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/8b56e0143ccad8841111d9fbceaec56e/appcompat-1.6.1-api.jar
+75299b5000-75299cc000 r--s 00259000 fe:51 1175586                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/413f516cd9871aeedb97fc4aecd4489a/core-1.9.0-api.jar
+75299cc000-7529b8c000 rw-p 00000000 00:00 0 
+7529b8c000-7529d8c000 rw-p 00000000 00:00 0 
+7529d8c000-7529f8c000 rw-p 00000000 00:00 0 
+7529f8c000-752a18c000 rw-p 00000000 00:00 0 
+752a18c000-752a38c000 rw-p 00000000 00:00 0 
+752a38c000-752a5cc000 rw-p 00000000 00:00 0 
+752a5cc000-752a707000 r--s 017e9000 fe:51 1539499                        /data/data/com.m4coding.ide/files/0/opt/android_sdk/platforms/android-34/android.jar
+752a707000-752a71c000 r--s 0015c000 fe:51 1176016                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/d76b97f3e7c07f557ba7653858e3e879/jetified-kotlin-stdlib-1.6.21.jar
+752a71c000-752a720000 r--s 0004b000 fe:51 1175823                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/c7c634d3539e8a0cab6337f41f2d802f/room-runtime-2.4.3-api.jar
+752a720000-752a8e0000 rw-p 00000000 00:00 0 
+752a8e0000-7530000000 rw-p 00000000 00:00 0 
+7530000000-7530021000 rw-p 00000000 00:00 0 
+7530021000-7534000000 ---p 00000000 00:00 0 
+7534000000-7534021000 rw-p 00000000 00:00 0 
+7534021000-7538000000 ---p 00000000 00:00 0 
+7538000000-7538021000 rw-p 00000000 00:00 0 
+7538021000-753c000000 ---p 00000000 00:00 0 
+753c005000-753c006000 r--s 00004000 fe:51 1175911                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/b94da6ce2092bf3a49531aeaab0eff49/lifecycle-livedata-core-2.5.1-api.jar
+753c006000-753c009000 r--s 0003f000 fe:51 658642                         /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/f7a151503ee5c27e664d598980331ea1/biometric-1.1.0-api.jar
+753c009000-753c00a000 r--s 0000e000 fe:51 1175888                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/9ffd2688e43c0fbcaa8c715e5038b81a/sqlite-2.3.0-api.jar
+753c00a000-753c00c000 r--s 00005000 fe:51 1217519                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/androidx.room/room-common/2.4.3/63d9f9cb245ee9b4c8ebb8aca201661f99583ffa/room-common-2.4.3.jar
+753c00c000-753c00d000 r--s 0000a000 fe:51 2136102                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/androidx.collection/collection/1.1.0/1f27220b47669781457de0d600849a5de0e89909/collection-1.1.0.jar
+753c00d000-753c00e000 r--s 00005000 fe:51 1175783                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/9a153b371d742731c3d810496c089cc8/lifecycle-runtime-2.5.1-api.jar
+753c00e000-753c010000 r--s 00013000 fe:51 1175560                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/0f36e7c530f78776faf20957bd18442e/customview-1.1.0-api.jar
+753c010000-753c012000 r--s 00012000 fe:51 1175417                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/5f26fd72dbe491c161ffff2e7449b035/drawerlayout-1.1.1-api.jar
+753c012000-753c014000 r--s 00008000 fe:51 1174664                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/70c09c44db8eb4622db0ee72ceface06/jetified-savedstate-1.2.0-api.jar
+753c014000-753c017000 r--s 0000b000 fe:51 1176000                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/8abcaa8f2bb93d8e24b08110cb225136/jetified-annotation-jvm-1.6.0.jar
+753c017000-753c019000 r--s 00015000 fe:51 1212088                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/45367180eeb39c7b3ec638a7b9a935d2/jetified-play-services-tasks-18.0.1-api.jar
+753c019000-753c01a000 r--s 00002000 fe:51 1203687                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/androidx.arch.core/core-common/2.1.0/b3152fc64428c9354344bd89848ecddc09b6f07e/core-common-2.1.0.jar
+753c01a000-753c01b000 r--s 00014000 fe:51 1175480                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/29a7861f65a860126de1b21ecf0933f8/loader-1.0.0-api.jar
+753c01b000-753c1db000 rw-p 00000000 00:00 0 
+753c1db000-753c6cd000 rw-p 00000000 00:00 0 
+753c6cd000-753c90d000 rw-p 00000000 00:00 0 
+753c90d000-753c914000 r--s 0006a000 fe:51 1553845                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-annotation-processing-gradle/1.6.21/c2b826e81bfd36bf8409f6704302f75e56466156/kotlin-annotation-processing-gradle-1.6.21.jar
+753c914000-753cad4000 rw-p 00000000 00:00 0 
+753cad4000-753ccd4000 rw-p 00000000 00:00 0 
+753ccd4000-753ced4000 rw-p 00000000 00:00 0 
+753ced4000-753eb15000 rw-p 00000000 00:00 0 
+753eb15000-753eb29000 r-xp 00000000 fe:51 592210                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libnet.so
+753eb29000-753eb38000 ---p 00014000 fe:51 592210                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libnet.so
+753eb38000-753eb39000 r--p 00013000 fe:51 592210                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libnet.so
+753eb39000-753eb3a000 rw-p 00014000 fe:51 592210                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libnet.so
+753eb3a000-753eb48000 r-xp 00000000 fe:51 592223                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libnio.so
+753eb48000-753eb58000 ---p 0000e000 fe:51 592223                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libnio.so
+753eb58000-753eb59000 r--p 0000e000 fe:51 592223                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libnio.so
+753eb59000-753eb5a000 rw-p 0000f000 fe:51 592223                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libnio.so
+753eb5a000-753ebd4000 r--s 010fd000 fe:51 592327                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/lib/tools.jar
+753ebd4000-753ebdc000 r--s 00029000 fe:51 1176020                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-common/1.6.21/5e5b55c26dbc80372a920aef60eb774b714559b8/kotlin-stdlib-common-1.6.21.jar
+753ebdc000-753ec1a000 r--s 002ad000 fe:51 1191339                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-reflect/1.6.21/5dc3574d9b7bebfcb4ec6b10ada4aaa9e140bd0b/kotlin-reflect-1.6.21.jar
+753ec1a000-753ec7e000 rw-p 00000000 00:00 0 
+753ec7e000-753ef70000 r--s 02ea0000 fe:51 1152014                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/1.6.21/97bdd5a752ce73b58ef16c17bc7f0ea2faff7a2e/kotlin-compiler-embeddable-1.6.21.jar
+753ef70000-753ef71000 ---p 00000000 00:00 0 
+753ef71000-753f071000 rw-p 00000000 00:00 0 
+753f071000-753f074000 ---p 00000000 00:00 0 
+753f074000-753f171000 rw-p 00000000 00:00 0 
+753f171000-753f172000 ---p 00000000 00:00 0 
+753f172000-753f175000 ---p 00000000 00:00 0 
+753f175000-753f272000 rw-p 00000000 00:00 0 
+753f272000-753f273000 ---p 00000000 00:00 0 
+753f273000-753f276000 ---p 00000000 00:00 0 
+753f276000-753f373000 rw-p 00000000 00:00 0 
+753f373000-753f376000 ---p 00000000 00:00 0 
+753f376000-753f473000 rw-p 00000000 00:00 0 
+753f473000-753f476000 ---p 00000000 00:00 0 
+753f476000-753f573000 rw-p 00000000 00:00 0 
+753f573000-753f576000 ---p 00000000 00:00 0 
+753f576000-753f673000 rw-p 00000000 00:00 0 
+753f673000-753f674000 ---p 00000000 00:00 0 
+753f674000-7540000000 rw-p 00000000 00:00 0 
+7540000000-7540021000 rw-p 00000000 00:00 0 
+7540021000-7544000000 ---p 00000000 00:00 0 
+7544000000-754400b000 r--s 00081000 fe:51 1195251                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.intellij.deps/trove4j/1.0.20200330/3afb14d5f9ceb459d724e907a21145e8ff394f02/trove4j-1.0.20200330.jar
+754400b000-7544020000 r--s 0015c000 fe:51 1176006                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/1.6.21/11ef67f1900634fd951bad28c53ec957fabbe5b8/kotlin-stdlib-1.6.21.jar
+7544020000-7544626000 rw-p 00000000 00:00 0 
+7544626000-7544800000 r--s 03d6d000 fe:51 592258                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/rt.jar
+7544800000-7545000000 rw-p 00000000 00:00 0 
+7545000000-7545400000 rwxp 00000000 00:00 0 
+7545400000-7548000000 ---p 00000000 00:00 0 
+7548000000-7549830000 rw-p 00000000 00:00 0 
+7549830000-754c000000 ---p 00000000 00:00 0 
+754c000000-754c001000 r--s 00002000 fe:51 1175635                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/transforms-2/files-2.1/42a6e4624261e4eb7ee201369c502513/jetified-annotation-experimental-1.3.0-api.jar
+754c001000-754c006000 r--s 000a3000 fe:51 592253                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/jsse.jar
+754c006000-754c014000 r--s 000a4000 fe:51 2070442                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-daemon-embeddable/1.6.21/46b78cf392e1c4f10854c3cadba44abb7b82250f/kotlin-daemon-embeddable-1.6.21.jar
+754c014000-754c823000 rw-p 00000000 00:00 0 
+754c823000-754c824000 ---p 00000000 00:00 0 
+754c824000-754c924000 rw-p 00000000 00:00 0 
+754c924000-754c925000 ---p 00000000 00:00 0 
+754c925000-754ca25000 rw-p 00000000 00:00 0 
+754ca25000-754ca26000 ---p 00000000 00:00 0 
+754ca26000-754cb26000 rw-p 00000000 00:00 0 
+754cb26000-754cb27000 ---p 00000000 00:00 0 
+754cb27000-754cc63000 rw-p 00000000 00:00 0 
+754cc63000-754cfc6000 ---p 00000000 00:00 0 
+754cfc6000-754d002000 rw-p 00000000 00:00 0 
+754d002000-754d364000 ---p 00000000 00:00 0 
+754d364000-754d416000 rw-p 00000000 00:00 0 
+754d416000-754d534000 ---p 00000000 00:00 0 
+754d534000-754d545000 rw-p 00000000 00:00 0 
+754d545000-754d5f5000 ---p 00000000 00:00 0 
+754d5f5000-754d60c000 r-xp 00000000 fe:51 592231                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libzip.so
+754d60c000-754d61b000 ---p 00017000 fe:51 592231                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libzip.so
+754d61b000-754d61c000 r--p 00016000 fe:51 592231                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libzip.so
+754d61c000-754d61d000 rw-p 00017000 fe:51 592231                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libzip.so
+754d61d000-754d625000 rw-s 00000000 fe:51 1193860                        /data/data/com.m4coding.ide/files/0/tmp/hsperfdata_test/24878
+754d625000-754d62f000 r-xp 00000000 fe:51 591412                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_files-2.27.so
+754d62f000-754d63e000 ---p 0000a000 fe:51 591412                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_files-2.27.so
+754d63e000-754d63f000 r--p 00009000 fe:51 591412                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_files-2.27.so
+754d63f000-754d640000 rw-p 0000a000 fe:51 591412                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_files-2.27.so
+754d640000-754d646000 rw-p 00000000 00:00 0 
+754d646000-754d658000 r-xp 00000000 fe:51 591452                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnsl-2.27.so
+754d658000-754d667000 ---p 00012000 fe:51 591452                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnsl-2.27.so
+754d667000-754d668000 r--p 00011000 fe:51 591452                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnsl-2.27.so
+754d668000-754d669000 rw-p 00012000 fe:51 591452                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnsl-2.27.so
+754d669000-754d66b000 rw-p 00000000 00:00 0 
+754d66b000-754d675000 r-xp 00000000 fe:51 591544                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_nis-2.27.so
+754d675000-754d684000 ---p 0000a000 fe:51 591544                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_nis-2.27.so
+754d684000-754d685000 r--p 00009000 fe:51 591544                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_nis-2.27.so
+754d685000-754d686000 rw-p 0000a000 fe:51 591544                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_nis-2.27.so
+754d686000-754d68d000 r-xp 00000000 fe:51 591538                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_compat-2.27.so
+754d68d000-754d69c000 ---p 00007000 fe:51 591538                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_compat-2.27.so
+754d69c000-754d69d000 r--p 00006000 fe:51 591538                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_compat-2.27.so
+754d69d000-754d69e000 rw-p 00007000 fe:51 591538                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libnss_compat-2.27.so
+754d69e000-754d69f000 r--s 00010000 fe:51 592146                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/ext/zipfs.jar
+754d69f000-754d6a3000 r--s 0016d000 fe:51 1593049                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.6.0/330f2244e9030119ab3030fc3fededc86713d9cc/jna-5.6.0.jar
+754d6a3000-754d6cc000 r-xp 00000000 fe:51 592211                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libjava.so
+754d6cc000-754d6dc000 ---p 00029000 fe:51 592211                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libjava.so
+754d6dc000-754d6dd000 r--p 00029000 fe:51 592211                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libjava.so
+754d6dd000-754d6df000 rw-p 0002a000 fe:51 592211                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libjava.so
+754d6df000-754d6eb000 r-xp 00000000 fe:51 592188                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libverify.so
+754d6eb000-754d6fa000 ---p 0000c000 fe:51 592188                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libverify.so
+754d6fa000-754d6fc000 r--p 0000b000 fe:51 592188                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libverify.so
+754d6fc000-754d6fd000 rw-p 0000d000 fe:51 592188                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/libverify.so
+754d6fd000-754d703000 r-xp 00000000 fe:51 591406                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/librt-2.27.so
+754d703000-754d712000 ---p 00006000 fe:51 591406                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/librt-2.27.so
+754d712000-754d713000 r--p 00005000 fe:51 591406                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/librt-2.27.so
+754d713000-754d714000 rw-p 00006000 fe:51 591406                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/librt-2.27.so
+754d714000-754d715000 ---p 00000000 00:00 0 
+754d715000-754d718000 ---p 00000000 00:00 0 
+754d718000-754d815000 rw-p 00000000 00:00 0 
+754d815000-754d8be000 r-xp 00000000 fe:51 591533                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libm-2.27.so
+754d8be000-754d8cd000 ---p 000a9000 fe:51 591533                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libm-2.27.so
+754d8cd000-754d8ce000 r--p 000a8000 fe:51 591533                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libm-2.27.so
+754d8ce000-754d8cf000 rw-p 000a9000 fe:51 591533                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libm-2.27.so
+754d8cf000-754e1fc000 r-xp 00000000 fe:51 592198                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/server/libjvm.so
+754e1fc000-754e20c000 ---p 0092d000 fe:51 592198                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/server/libjvm.so
+754e20c000-754e282000 r--p 0092d000 fe:51 592198                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/server/libjvm.so
+754e282000-754e2b2000 rw-p 009a3000 fe:51 592198                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/server/libjvm.so
+754e2b2000-754e302000 rw-p 00000000 00:00 0 
+754e302000-754e442000 r-xp 00000000 fe:51 591545                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libc-2.27.so
+754e442000-754e451000 ---p 00140000 fe:51 591545                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libc-2.27.so
+754e451000-754e455000 r--p 0013f000 fe:51 591545                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libc-2.27.so
+754e455000-754e457000 rw-p 00143000 fe:51 591545                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libc-2.27.so
+754e457000-754e45b000 rw-p 00000000 00:00 0 
+754e45b000-754e45e000 r-xp 00000000 fe:51 591387                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libdl-2.27.so
+754e45e000-754e46e000 ---p 00003000 fe:51 591387                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libdl-2.27.so
+754e46e000-754e46f000 r--p 00003000 fe:51 591387                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libdl-2.27.so
+754e46f000-754e470000 rw-p 00004000 fe:51 591387                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libdl-2.27.so
+754e470000-754e485000 r-xp 00000000 fe:51 592192                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/jli/libjli.so
+754e485000-754e494000 ---p 00015000 fe:51 592192                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/jli/libjli.so
+754e494000-754e495000 r--p 00014000 fe:51 592192                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/jli/libjli.so
+754e495000-754e496000 rw-p 00015000 fe:51 592192                         /data/data/com.m4coding.ide/files/0/opt/java/jdk1.8.0_212/jre/lib/aarch64/jli/libjli.so
+754e496000-754e4ad000 r-xp 00000000 fe:51 591438                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libpthread-2.27.so
+754e4ad000-754e4bc000 ---p 00017000 fe:51 591438                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libpthread-2.27.so
+754e4bc000-754e4bd000 r--p 00016000 fe:51 591438                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libpthread-2.27.so
+754e4bd000-754e4be000 rw-p 00017000 fe:51 591438                         /data/data/com.m4coding.ide/files/0/lib/aarch64-linux-gnu/libpthread-2.27.so
+754e4be000-754e4c4000 rw-p 00000000 00:00 0 
+754e4c4000-754e4c6000 r--s 00003000 fe:51 1172459                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar
+754e4c6000-754e4c8000 r--s 00009000 fe:51 1191377                        /data/data/com.m4coding.ide/files/0/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-script-runtime/1.6.21/99c6675100da5d6d5b1c5a1032f27f28008d101b/kotlin-script-runtime-1.6.21.jar
+754e4c8000-754e4c9000 r--p 00000000 00:00 0 
+754e4c9000-754e4cb000 r--p 00000000 00:00 0                              [vvar]
+754e4cb000-754e4cc000 r-xp 00000000 00:00 0                              [vdso]
+7fc51d7000-7fc51f8000 rw-p 00000000 00:00 0                              [stack]
+
+VM Arguments:
+java_command: org.jetbrains.kotlin.cli.jvm.K2JVMCompiler @/storage/internal_new/project/WeZdRaGoN_CatchThief/app/build/20261105_5552212172583717449.compiler.options
+java_class_path (initial): /home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-compiler-embeddable/1.6.21/97bdd5a752ce73b58ef16c17bc7f0ea2faff7a2e/kotlin-compiler-embeddable-1.6.21.jar:/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-reflect/1.6.21/5dc3574d9b7bebfcb4ec6b10ada4aaa9e140bd0b/kotlin-reflect-1.6.21.jar:/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/1.6.21/11ef67f1900634fd951bad28c53ec957fabbe5b8/kotlin-stdlib-1.6.21.jar:/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-script-runtime/1.6.21/99c6675100da5d6d5b1c5a1032f27f28008d101b/kotlin-script-runtime-1.6.21.jar:/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-daemon-embeddable/1.6.21/46b78cf392e1c4f10854c3cadba44abb7b82250f/kotlin-daemon-embeddable-1.6.21.jar:/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.intellij.deps/trove4j/1.0.20200330/3afb14d5f9ceb459d724e907a21145e8ff394f02/trove4j-1.0.20200330.jar:/home/test/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.6.0/330f2244e9030119ab3030fc3fededc86713d9cc/jna-5.6.0.jar:/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-common/1.6.21/5e5b55c26dbc80372a920aef60eb774b714559b8/kotlin-stdlib-common-1.6.21.jar:/home/test/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/13.0/919f0dfe192fb4e063e7dacadee7f8bb9a2672a9/annotations-13.0.jar:/opt/java/jdk1.8.0_212/lib/tools.jar
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+JAVA_HOME=/opt/java/jdk1.8.0_212
+JRE_HOME=/opt/java/jdk1.8.0_212/jre
+CLASSPATH=/opt/gradle/gradle-6.1.1/lib/gradle-launcher-6.1.1.jar
+PATH=/opt/android_sdk/platform-tools:/opt/android_sdk/tools/bin:/opt/android_sdk/tools:/opt/java/jdk1.8.0_212/bin:/opt/java/jdk1.8.0_212/jre/bin:/opt/gradle/gradle-6.1.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+SHELL=/bin/bash
+
+Signal Handlers:
+SIGSEGV: [libjvm.so+0x88d8b8], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGBUS: [libjvm.so+0x88d8b8], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGFPE: [libjvm.so+0x715108], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGPIPE: [libjvm.so+0x715108], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGXFSZ: [libjvm.so+0x715108], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGILL: [libjvm.so+0x715108], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGUSR1: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGUSR2: [libjvm.so+0x714fe4], sa_mask[0]=00100000010010000000000000000000, sa_flags=SA_RESTART|SA_SIGINFO
+SIGHUP: [libjvm.so+0x7151d0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGINT: [libjvm.so+0x7151d0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGTERM: [libjvm.so+0x7151d0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGQUIT: [libjvm.so+0x7151d0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+
+
+---------------  S Y S T E M  ---------------
+
+OS:DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=18.04
+DISTRIB_CODENAME=bionic
+DISTRIB_DESCRIPTION="Ubuntu 18.04.2 LTS"
+
+uname:Linux 6.6.127-android15-8-p87b1ce1-abogkiS938BXXSDDZJ1-4k #1 SMP PREEMPT Wed Oct  7 08:09:52 UTC 2026 aarch64
+libc:glibc 2.27 NPTL 2.27 
+rlimit: STACK 8192k, CORE 0k, NPROC 38967, NOFILE 524288, AS infinity
+load average:0.00 0.00 -nan
+
+/proc/meminfo:
+MemTotal:       11379708 kB
+MemFree:          491756 kB
+MemAvailable:    1736184 kB
+Buffers:            1460 kB
+Cached:          1269700 kB
+SwapCached:         2504 kB
+Active:          3814360 kB
+Inactive:        2044432 kB
+Active(anon):    3073368 kB
+Inactive(anon):  1631532 kB
+Active(file):     740992 kB
+Inactive(file):   412900 kB
+Unevictable:      338960 kB
+Mlocked:            5028 kB
+SwapTotal:       4194300 kB
+SwapFree:            176 kB
+Dirty:              1328 kB
+Writeback:             0 kB
+AnonPages:       4668796 kB
+Mapped:           910992 kB
+Shmem:             41812 kB
+KReclaimable:     371300 kB
+Slab:            1005856 kB
+SReclaimable:     218024 kB
+SUnreclaim:       787832 kB
+KernelStack:      215032 kB
+ShadowCallStack:       0 kB
+PageTables:       467084 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     9679352 kB
+Committed_AS:   905109264 kB
+VmallocTotal:   257687552 kB
+VmallocUsed:      398832 kB
+VmallocChunk:          0 kB
+Percpu:            14528 kB
+AnonHugePages:     40960 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+CmaTotal:         638976 kB
+CmaFree:             160 kB
+system:           589948 kB
+RbinTotal:        409600 kB
+RbinAlloced:        2472 kB
+RbinFree:         332052 kB
+RbinCached:        75076 kB
+DmaHeapPool:      152564 kB
+HugepagePool:          0 kB
+zram0:           1377852 kB
+GpuTotal:         375760 kB
+KgslShmemUsage:   331716 kB
+GpuSwap:               0 kB
+
+
+CPU:total 8 (initial active 4) AArch64
+
+/proc/cpuinfo:
+processor	: 0
+BogoMIPS	: 38.40
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres
+CPU implementer	: 0x51
+CPU architecture: 8
+CPU variant	: 0x4
+CPU part	: 0x001
+CPU revision	: 4
+
+processor	: 1
+BogoMIPS	: 38.40
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres
+CPU implementer	: 0x51
+CPU architecture: 8
+CPU variant	: 0x4
+CPU part	: 0x001
+CPU revision	: 4
+
+processor	: 2
+BogoMIPS	: 38.40
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres
+CPU implementer	: 0x51
+CPU architecture: 8
+CPU variant	: 0x4
+CPU part	: 0x001
+CPU revision	: 4
+
+processor	: 3
+BogoMIPS	: 38.40
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres
+CPU implementer	: 0x51
+CPU architecture: 8
+CPU variant	: 0x4
+CPU part	: 0x001
+CPU revision	: 4
+
+processor	: 4
+BogoMIPS	: 38.40
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres
+CPU implementer	: 0x51
+CPU architecture: 8
+CPU variant	: 0x4
+CPU part	: 0x001
+CPU revision	: 4
+
+processor	: 5
+BogoMIPS	: 38.40
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres
+CPU implementer	: 0x51
+CPU architecture: 8
+CPU variant	: 0x4
+CPU part	: 0x001
+CPU revision	: 4
+
+processor	: 6
+BogoMIPS	: 38.40
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres
+CPU implementer	: 0x51
+CPU architecture: 8
+CPU variant	: 0x3
+CPU part	: 0x001
+CPU revision	: 4
+
+processor	: 7
+BogoMIPS	: 38.40
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 asimdfhm dit uscat ilrcpc flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres
+CPU implementer	: 0x51
+CPU architecture: 8
+CPU variant	: 0x3
+CPU part	: 0x001
+CPU revision	: 4
+
+
+
+Memory: 4k page, physical 11379708k(491756k free), swap 4194300k(176k free)
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (25.212-b10) for linux-aarch64 JRE (1.8.0_212-b10), built on Apr  1 2019 22:39:45 by "fedora" with gcc 4.8.3 20131111 (prerelease)
+
+time: Thu Nov  5 01:08:16 2026
+timezone: UTC
+elapsed time: 11 seconds (0d 0h 0m 11s)
+

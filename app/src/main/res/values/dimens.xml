@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_outer">16dp</dimen>
+    <dimen name="padding_card">16dp</dimen>
+    <dimen name="padding_section">16dp</dimen>
+    <dimen name="layout_max_width">420dp</dimen>
+    
+    <dimen name="logo_size">72dp</dimen>
+    <dimen name="logo_to_title">16dp</dimen>
+    
+    <dimen name="card_corner">12dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+    <dimen name="card_stroke">1dp</dimen>
+    
+    <dimen name="icon_alert">28dp</dimen>
+    <dimen name="text_title_alert">16sp</dimen>
+    <dimen name="text_subtitle">12sp</dimen>
+    <dimen name="text_label">11sp</dimen>
+    <dimen name="text_code">12sp</dimen>
+    <dimen name="text_body">13sp</dimen>
+    <dimen name="text_badge">11sp</dimen>
+    <dimen name="text_button">14sp</dimen>
+    
+    <dimen name="breach_box_padding">16dp</dimen>
+    <dimen name="breach_row_gap">6dp</dimen>
+    
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    
+    <dimen name="pattern_max_width">260dp</dimen>
+    <dimen name="pattern_grid_size">260dp</dimen>
+    <dimen name="dot_hit_area">64dp</dimen>
+    <dimen name="dot_size">18dp</dimen>
+    
+    <dimen name="button_height">44dp</dimen>
+    <dimen name="button_corner">8dp</dimen>
+</resources>

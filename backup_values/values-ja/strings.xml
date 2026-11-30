@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_copy">コピー</string>
+    <string name="btn_clear_logs">消去</string>
+    <string name="not_set">未設定</string>
+    <string name="toast_saved">保存しました</string>
+    <string name="copied_to_clipboard">クリップボードにコピーしました</string>
+    <string name="share_via">共有方法</string>
+    <string name="share_text">CyberShieldで端末を保護しましょう: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">CyberShieldで端末を保護しましょう: </string>
+    <string name="msg_device_monitored">端末を監視中！</string>
+
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">CyberShield 管理者</string>
+    <string name="device_admin_description">画面ロック解除の失敗試行を検知するため、端末管理者の権限を有効にします。</string>
+    <string name="device_admin_active">有効</string>
+    <string name="device_admin_inactive">無効</string>
+    <string name="device_admin_desc">盗難防止およびリモートセキュリティコマンド。</string>
+    <string name="dialog_admin_enabled_msg">有効化が完了しました。不正な侵入試行から端末が完全に保護されています。\n\n後でCyberShieldをアンインストールする場合は、まず管理者権限を無効化してください。</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">有効</string>
+    <string name="status_disabled">無効</string>
+    <string name="btn_help">ヘルプ</string>
+    <string name="btn_uninstall_app">CyberShieldのアンインストール</string>
+    <string name="admin_explanation">保護機能を動作させるには端末管理者権限が必要です。</string>
+    <string name="admin_disable_warning">管理者権限を無効にすると保護が一時停止されます。</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">イベントログは見つかりませんでした</string>
+    <string name="logs_show_toggle">ログを表示</string>
+    <string name="column_single">1列</string>
+    <string name="columns_multiple">%d列</string>
+    <string name="title_layout_selection">表示レイアウト</string>
+
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">残念です 🥺</string>
+    <string name="uninstall_subtitle">アンインストールする理由をお聞かせください：</string>
+    <string name="uninstall_reason_prompt">CyberShieldの保護を解除する理由は何ですか？</string>
+    <string name="uninstall_feedback_prompt">セキュリティ向上のため、改善点をお知らせください：</string>
+    <string name="uninstall_reason_1">もう必要なくなった</string>
+    <string name="uninstall_reason_2">PRO版が高すぎる</string>
+    <string name="uninstall_reason_3">広告が多すぎる</string>
+    <string name="uninstall_reason_4">正常に動作しない</string>
+    <string name="uninstall_reason_5">その他の理由</string>
+
+    <string name="uninstall_reason_not_needed">もう必要なくなった</string>
+    <string name="uninstall_reason_expensive">PRO版が高すぎる</string>
+    <string name="uninstall_reason_ads">広告が多すぎる</string>
+    <string name="uninstall_reason_not_working">正常に動作しない</string>
+    <string name="uninstall_reason_other">その他の理由</string>
+    <string name="uninstall_support_note">サポートが必要ですか？連絡先: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">端末の使用頻度が低い 📱</string>
+    <string name="uninstall_reason_alt_method">別のセキュリティ対策を利用する 🔐</string>
+    <string name="uninstall_reason_incompatibility">システム設定との競合</string>
+    <string name="uninstall_reason_needs_changed">セキュリティ要件が変わった 🔄</string>
+    <string name="uninstall_reason_other_custom">その他の理由 📝</string>
+    <string name="uninstall_feedback_hint">ご意見をご記入ください…</string>
+    <string name="uninstall_hint_write_reason">理由をここに入力…</string>
+    <string name="uninstall_support_info">サポートが必要ですか？連絡先: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">CyberShieldをお試しいただきありがとうございました。</string>
+    <string name="uninstall_keep_grinding">今後のご活躍を応援しています！ Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">キャンセル</string>
+    <string name="uninstall_btn_confirm">アンインストール</string>
+    <string name="uninstall_footer_note">お別れは残念ですが、デジタルの安全を守ることができ光栄でした。安全をお祈りします、WeZdRaGoN。😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">トリガー</string>
+    <string name="title_failed_attempts">失敗試行のしきい値</string>
+    <string name="title_break_in">侵入検知</string>
+    <string name="desc_break_in">失敗試行後にロック解除された場合にアクションを実行</string>
+    <string name="title_experimental">実験的機能</string>
+    <string name="desc_experimental">電源メニューと通知パネルの操作をブロック</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">データ取得</string>
+    <string name="title_camera_select">カメラの選択</string>
+    <string name="camera_front">フロント（インカメラ）</string>
+    <string name="camera_back">リア（背面カメラ）</string>
+    <string name="camera_both">両方</string>
+    <string name="title_record_video">短い動画を録画</string>
+    <string name="desc_record_video">写真の代わりに音声付きショート動画を撮影</string>
+    <string name="title_gps_tracking">GPS座標</string>
+    <string name="desc_gps_tracking">FusedLocationProviderによる正確な位置情報の取得</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">データ送信</string>
+    <string name="title_email_delivery">メールアラート</string>
+    <string name="desc_email_delivery">SMTP経由で写真と位置情報を送信</string>
+    <string name="title_recipient_email">送信先メールアドレス</string>
+    <string name="title_telegram_bot">Telegramボット</string>
+    <string name="desc_telegram_bot">Bot APIで写真・動画の証拠を即座に送信</string>
+    <string name="title_gdrive">Google ドライブバックアップ</string>
+    <string name="desc_gdrive">証拠データをクラウドへ自動アップロード</string>
+    <string name="title_sms_delivery">緊急SMS（オフライン）</string>
+    <string name="desc_sms_delivery">ネット接続がない環境でも位置座標を送信</string>
+    <string name="title_sim_alert">SIMカード変更アラート</string>
+    <string name="desc_sim_alert">新しいSIMからのSMS送信とTelegram通知</string>
+    <string name="title_emergency_1">緊急連絡先1</string>
+    <string name="title_emergency_2">緊急連絡先2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">端末の応答</string>
+    <string name="title_alarm_sound">音声アラーム</string>
+    <string name="desc_alarm_sound">侵入発生時に最大音量でサイレンを鳴らす</string>
+    <string name="title_fake_home">偽のホーム画面</string>
+    <string name="desc_fake_home">侵入者を欺くためのダミー画面を表示</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">アプリのセキュリティ</string>
+    <string name="title_lock_type">ロックの種類</string>
+    <string name="title_biometrics">生体認証ロック解除</string>
+    <string name="desc_biometrics">指紋認証による素早いロック解除</string>
+    <string name="title_stealth">ステルスモード</string>
+    <string name="desc_stealth">アプリ一覧からアイコンを非表示にする</string>
+    <string name="title_stealth_mode">ステルスモード</string>
+    <string name="desc_stealth_mode">アプリ一覧からアイコンを非表示にする</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">システムおよびその他</string>
+    <string name="title_language">アプリの言語</string>
+    <string name="title_app_language">アプリの言語</string>
+    <string name="title_user_guide">ユーザーガイド &amp; よくある質問</string>
+    <string name="desc_user_guide">使用方法、権限、およびトラブルシューティング</string>
+    <string name="title_help_guide">ユーザーガイド &amp; よくある質問</string>
+    <string name="desc_help_guide">使用方法、権限、およびトラブルシューティング</string>
+    <string name="title_uninstall">CyberShieldのアンインストール</string>
+    <string name="desc_uninstall">管理者権限を取り消してアプリを削除</string>
+    <string name="uninstall_prompt">アンインストール前に端末管理者権限が無効化されます。続行しますか？</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">アプリについて</string>
+    <string name="about_rate_app">アプリを評価</string>
+    <string name="about_share_app">アプリを共有</string>
+    <string name="about_terms">利用規約</string>
+    <string name="about_privacy_policy">プライバシーポリシー</string>
+    <string name="about_open_source">オープンソースライセンス</string>
+    <string name="btn_about_rate">★   アプリを評価する</string>
+    <string name="btn_about_share">🔗   アプリを共有する</string>
+    <string name="btn_about_website">🌐   ウェブサイトへアクセス</string>
+    <string name="btn_about_terms">📄   利用規約</string>
+    <string name="btn_about_privacy">🛡️   プライバシーポリシー</string>
+    <string name="btn_about_open_source">📦   オープンソースライブラリ</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">戻る</string>
+    <string name="exp_toolbar_title">実験的機能</string>
+    <string name="exp_warning_title">注意</string>
+    <string name="exp_warning_desc">これらの機能にはユーザー補助権限が必要な場合があります。</string>
+    <string name="exp_block_power_title">電源メニューのブロック</string>
+    <string name="exp_block_power_desc">ロック画面での電源オフを防止</string>
+    <string name="exp_block_qs_title">クイック設定のブロック</string>
+    <string name="exp_block_qs_desc">通知シェードの引き下げを防止</string>
+    <string name="msg_protection_disabled">保護が無効になりました</string>
+    <string name="msg_blocking_disabled">ブロックが無効になりました</string>
+    <string name="msg_auth_failed">認証に失敗しました</string>
+    <string name="dialog_accessibility_title">ユーザー補助権限が必要です</string>
+    <string name="dialog_accessibility_desc">ユーザー補助設定でCyberShieldを有効にしてください。</string>
+    <string name="btn_goto_settings">設定へ</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">ヘルプとサポート</string>
+    <string name="help_screen_title">❓ よくある質問 (FAQ)</string>
+    <string name="help_contact_title">お問い合わせとテクニカルサポート</string>
+    <string name="help_contact_subtitle">ご不明な点は wezdragon.security@gmail.com までご連絡ください</string>
+    <string name="faq_admin_title">❓ なぜ端末管理者権限が必要なのですか？</string>
+    <string name="faq_admin_answer">解除失敗の検知および即座に画面を再ロックするために必須の権限です。</string>
+    <string name="faq_camera_title">❓ バッテリー消費への影響は？</string>
+    <string name="faq_camera_answer">バックグラウンドで超低消費電力で動作するため、バッテリーを浪費しません。</string>
+    <string name="faq_multi_title">❓ 暗証番号やパターンを間違えるとどうなりますか？</string>
+    <string name="faq_multi_answer">アプリが即座にエラーを記録し、設定されたプロトコルで証拠を送信します。</string>
+    <string name="help_pattern_lock_title">セキュリティと画面設定</string>
+    <string name="help_pattern_lock_desc">🔒   セキュリティと画面設定</string>
+    <string name="help_revoke_google_title">連携中のGoogleアプリ</string>
+    <string name="help_revoke_google_desc">🌐   連携中のGOOGLEアプリ</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY定期購入と支払い</string>
+    <string name="faq_reboot_title">❓ ロック状態で端末の電源を切ることはできますか？</string>
+    <string name="faq_reboot_answer">CyberShieldはロック中の電源メニュー表示および通知バーの引き下げをブロックします。</string>
+    <string name="help_battery_opt_desc">🔋   バッテリー最適化設定 (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">パスワードを忘れた場合は？</string>
+    <string name="help_forgot_pass_desc">リカバリーキーまたは確認済みのメールアドレスをご使用ください。</string>
+    <string name="help_delete_data_title">データ削除とプライバシー</string>
+    <string name="help_delete_data_desc">撮影された写真やログは、端末内のローカルストレージにのみ保存されます。</string>
+    <string name="faq_internet_title">インターネット接続は必須ですか？</string>
+    <string name="faq_internet_answer">いいえ、基本防御やイベントログ記録は完全にオフラインで動作します。</string>
+    <string name="faq_ios_title">❓ iOS版はありますか？</string>
+    <string name="faq_ios_answer">Androidのディープなシステム権限を使用するため、Android専用に設計されています。</string>
+    <string name="faq_contact_title">✉️   お問い合わせとサポート</string>
+    <string name="faq_contact_answer">サポートが必要ですか？連絡先: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   ユーザーIDをコピー (Billing ID)</string>
+    <string name="help_user_id_subtitle">サポートへのお問い合わせ時にこのIDをご提示ください。</string>
+    <string name="err_no_email_app">メールアプリが見つかりません</string>
+    <string name="err_no_browser_app">ブラウザが見つかりません</string>
+    <string name="toast_billing_copied">請求IDをコピーしました！</string>
+    <string name="email_uninstall_subject">CyberShieldアンインストールに関するフィードバック</string>
+    <string name="email_uninstall_body_intro">ユーザーによるアンインストール理由：</string>
+    <string name="email_support_subject">CyberShieldサポート依頼 [%1$s]</string>
+    <string name="website_label">ウェブサイト</string>
+    <string name="faq_uninstall_title">❓ 安全にアンインストールする方法は？</string>
+    <string name="faq_uninstall_answer">削除する前に、アプリ内設定から端末管理者権限を解除してください。</string>
+    
+	<string name="smart_tracking_title">スマート追跡</string>
+    <string name="smart_tracking_desc">大音量アラーム（SMS起動可）、GPS追跡、SIMカード変更アラート。</string>
+
+	
+	</resources>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">ตกลง</string>
+    <string name="btn_cancel">ยกเลิก</string>
+    <string name="btn_copy">คัดลอก</string>
+    <string name="btn_clear_logs">ล้าง</string>
+    <string name="not_set">ไม่ได้ตั้งค่า</string>
+    <string name="toast_saved">บันทึกเรียบร้อย</string>
+    <string name="copied_to_clipboard">คัดลอกไปยังคลิปบอร์ดแล้ว</string>
+    <string name="share_via">แชร์ผ่าน</string>
+    <string name="share_text">ปกป้องอุปกรณ์ของคุณด้วย CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">ปกป้องอุปกรณ์ของคุณด้วย CyberShield: </string>
+    <string name="msg_device_monitored">อุปกรณ์อยู่ภายใต้การเฝ้าระวัง!</string>
+
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">ผู้ดูแลระบบ CyberShield</string>
+    <string name="device_admin_description">เปิดใช้งานสิทธิ์ผู้ดูแลอุปกรณ์เพื่อตรวจจับความพยายามปลดล็อกที่ล้มเหลว</string>
+    <string name="device_admin_active">เปิดใช้งาน</string>
+    <string name="device_admin_inactive">ปิดใช้งาน</string>
+    <string name="device_admin_desc">การป้องกันการโจรกรรมและคำสั่งความปลอดภัยระยะไกล</string>
+    <string name="dialog_admin_enabled_msg">การเปิดใช้งานเสร็จสมบูรณ์ ระบบของคุณได้รับการปกป้องอย่างเต็มที่จากความพยายามที่ไม่ได้รับอนุญาต\n\nหากต้องการถอนการติดตั้ง CyberShield ในภายหลัง คุณต้องปิดใช้งานสิทธิ์ผู้ดูแลก่อน</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">เปิดใช้งาน</string>
+    <string name="status_disabled">ปิดใช้งาน</string>
+    <string name="btn_help">ช่วยเหลือ</string>
+    <string name="btn_uninstall_app">ถอนการติดตั้ง CyberShield</string>
+    <string name="admin_explanation">จำเป็นต้องมีสิทธิ์ผู้ดูแลอุปกรณ์เพื่อการป้องกัน</string>
+    <string name="admin_disable_warning">การปิดใช้งานสิทธิ์ผู้ดูแลจะระงับการทำงานของการป้องกัน</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">ไม่พบบันทึกเหตุการณ์</string>
+    <string name="logs_show_toggle">แสดงบันทึก</string>
+    <string name="column_single">1 คอลัมน์</string>
+    <string name="columns_multiple">%d คอลัมน์</string>
+    <string name="title_layout_selection">เค้าโครงมุมมอง</string>
+
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">เราเสียใจอย่างยิ่ง 🥺</string>
+    <string name="uninstall_subtitle">เหตุใดคุณจึงต้องการถอนการติดตั้งแอปพลิเคชัน?</string>
+    <string name="uninstall_reason_prompt">ทำไมคุณถึงต้องการยกเลิกการปกป้องของ CyberShield?</string>
+    <string name="uninstall_feedback_prompt">โปรดแจ้งให้เราทราบเพื่อปรับปรุงความปลอดภัยในโลกดิจิทัลของคุณ:</string>
+    <string name="uninstall_reason_1">ฉันไม่ต้องการใช้งานอีกต่อไป</string>
+    <string name="uninstall_reason_2">เวอร์ชัน PRO มีราคาสูงเกินไป</string>
+    <string name="uninstall_reason_3">มีโฆษณามากเกินไป</string>
+    <string name="uninstall_reason_4">แอปทำงานไม่ถูกต้อง</string>
+    <string name="uninstall_reason_5">เหตุผลอื่น</string>
+
+    <string name="uninstall_reason_not_needed">ฉันไม่ต้องการใช้งานอีกต่อไป</string>
+    <string name="uninstall_reason_expensive">เวอร์ชัน PRO มีราคาสูงเกินไป</string>
+    <string name="uninstall_reason_ads">มีโฆษณามากเกินไป</string>
+    <string name="uninstall_reason_not_working">แอปทำงานไม่ถูกต้อง</string>
+    <string name="uninstall_reason_other">เหตุผลอื่น</string>
+    <string name="uninstall_support_note">ต้องการความช่วยเหลือ? ติดต่อเราได้ที่: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">การใช้อุปกรณ์มีจำกัด 📱</string>
+    <string name="uninstall_reason_alt_method">ต้องการใช้วิธีความปลอดภัยอื่น 🔐</string>
+    <string name="uninstall_reason_incompatibility">เข้ากันไม่ได้กับการตั้งค่าระบบ</string>
+    <string name="uninstall_reason_needs_changed">ความต้องการการป้องกันเปลี่ยนแปลงไป 🔄</string>
+    <string name="uninstall_reason_other_custom">เหตุผลอื่น 📝</string>
+    <string name="uninstall_feedback_hint">ร่วมแสดงความคิดเห็นของคุณ…</string>
+    <string name="uninstall_hint_write_reason">เขียนเหตุผลของคุณที่นี่…</string>
+    <string name="uninstall_support_info">ต้องการความช่วยเหลือ? ติดต่อเราได้ที่: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">ขอบคุณที่ทดลองใช้งาน CyberShield</string>
+    <string name="uninstall_keep_grinding">ขอให้โชคดีในทุกเส้นทาง! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">ยกเลิก</string>
+    <string name="uninstall_btn_confirm">ถอนการติดตั้ง</string>
+    <string name="uninstall_footer_note">เราเสียใจที่เห็นคุณจากไป รู้สึกเป็นเกียรติที่ได้ปกป้องโลกดิจิทัลของคุณ ขอให้ปลอดภัยเสมอ, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">การทริกเกอร์</string>
+    <string name="title_failed_attempts">เกณฑ์ความพยายามที่ล้มเหลว</string>
+    <string name="title_break_in">ตรวจจับการบุกรุก</string>
+    <string name="desc_break_in">ดำเนินการหากอุปกรณ์ถูกปลดล็อกหลังจากมีความพยายามที่ผิดพลาด</string>
+    <string name="title_experimental">คุณสมบัติการทดลอง</string>
+    <string name="desc_experimental">บล็อกเมนูปิดเครื่องและแผงการแจ้งเตือน</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">การเก็บข้อมูล</string>
+    <string name="title_camera_select">การเลือกกล้อง</string>
+    <string name="camera_front">ด้านหน้า (เซลฟี่)</string>
+    <string name="camera_back">ด้านหลัง</string>
+    <string name="camera_both">ทั้งสองกล้อง</string>
+    <string name="title_record_video">บันทึกวิดีโอสั้น</string>
+    <string name="desc_record_video">บันทึกวิดีโอคลิปพร้อมเสียงแทนการถ่ายภาพนิ่ง</string>
+    <string name="title_gps_tracking">พิกัด GPS</string>
+    <string name="desc_gps_tracking">ตำแหน่งที่แม่นยำผ่าน FusedLocationProvider</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">การส่งข้อมูล</string>
+    <string name="title_email_delivery">แจ้งเตือนทางอีเมล</string>
+    <string name="desc_email_delivery">ส่งรูปภาพและตำแหน่งผ่าน SMTP</string>
+    <string name="title_recipient_email">อีเมลผู้รับ</string>
+    <string name="title_telegram_bot">บอท Telegram</string>
+    <string name="desc_telegram_bot">ส่งหลักฐานรูปถ่ายและวิดีโอผ่าน Bot API ทันที</string>
+    <string name="title_gdrive">สำรองข้อมูล Google Drive</string>
+    <string name="desc_gdrive">อัปโหลดหลักฐานไปยังระบบคลาวด์โดยอัตโนมัติ</string>
+    <string name="title_sms_delivery">SMS ฉุกเฉิน (ออฟไลน์)</string>
+    <string name="desc_sms_delivery">ส่งพิกัดตำแหน่งโดยไม่ต้องเชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="title_sim_alert">แจ้งเตือนเปลี่ยนซิมการ์ด</string>
+    <string name="desc_sim_alert">ส่ง SMS จากซิมใหม่และแจ้งเตือนผ่าน Telegram</string>
+    <string name="title_emergency_1">หมายเลขฉุกเฉิน 1</string>
+    <string name="title_emergency_2">หมายเลขฉุกเฉิน 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">การตอบสนองของอุปกรณ์</string>
+    <string name="title_alarm_sound">สัญญาณเตือนเสียง</string>
+    <string name="desc_alarm_sound">เปิดเสียงไซเรนดังสุดเมื่อมีการบุกรุก</string>
+    <string name="title_fake_home">หน้าจอหลักปลอม</string>
+    <string name="desc_fake_home">แสดงหน้าจอจำลองเพื่อหลอกผู้บุกรุก</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">ความปลอดภัยของแอป</string>
+    <string name="title_lock_type">ประเภทการล็อก</string>
+    <string name="title_biometrics">ปลดล็อกด้วยไบโอเมตริก</string>
+    <string name="desc_biometrics">ปลดล็อกอย่างรวดเร็วด้วยลายนิ้วมือ</string>
+    <string name="title_stealth">โหมดล่องหน</string>
+    <string name="desc_stealth">ซ่อนไอคอนจากหน้ารวมแอปพลิเคชัน</string>
+    <string name="title_stealth_mode">โหมดล่องหน</string>
+    <string name="desc_stealth_mode">ซ่อนไอคอนจากหน้ารวมแอปพลิเคชัน</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">ระบบและอื่นๆ</string>
+    <string name="title_language">ภาษาของแอปพลิเคชัน</string>
+    <string name="title_app_language">ภาษาของแอปพลิเคชัน</string>
+    <string name="title_user_guide">คู่มือการใช้งานและคำถามที่พบบ่อย</string>
+    <string name="desc_user_guide">คำแนะนำ สิทธิ์การใช้งาน และการแก้ไขปัญหา</string>
+    <string name="title_help_guide">คู่มือการใช้งานและคำถามที่พบบ่อย</string>
+    <string name="desc_help_guide">คำแนะนำ สิทธิ์การใช้งาน และการแก้ไขปัญหา</string>
+    <string name="title_uninstall">ถอนการติดตั้ง CyberShield</string>
+    <string name="desc_uninstall">เพิกถอนสิทธิ์ผู้ดูแลและลบแอปพลิเคชัน</string>
+    <string name="uninstall_prompt">สิทธิ์ผู้ดูแลจะถูกปิดใช้งานก่อนการถอนการติดตั้ง ดำเนินการต่อหรือไม่?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">เกี่ยวกับ</string>
+    <string name="about_rate_app">ให้คะแนนแอปพลิเคชัน</string>
+    <string name="about_share_app">แชร์แอปพลิเคชัน</string>
+    <string name="about_terms">เงื่อนไขการใช้งาน</string>
+    <string name="about_privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="about_open_source">สัญญาอนุญาตโอเพนซอร์ส</string>
+    <string name="btn_about_rate">★   ให้คะแนนแอปพลิเคชัน</string>
+    <string name="btn_about_share">🔗   แชร์แอปพลิเคชัน</string>
+    <string name="btn_about_website">🌐   เยี่ยมชมเว็บไซต์</string>
+    <string name="btn_about_terms">📄   เงื่อนไขการให้บริการ</string>
+    <string name="btn_about_privacy">🛡️   นโยบายความเป็นส่วนตัว</string>
+    <string name="btn_about_open_source">📦   ไลบรารีโอเพนซอร์ส</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">ย้อนกลับ</string>
+    <string name="exp_toolbar_title">คุณสมบัติการทดลอง</string>
+    <string name="exp_warning_title">ข้อควรระวัง</string>
+    <string name="exp_warning_desc">คุณสมบัติเหล่านี้อาจต้องใช้สิทธิ์การเข้าถึงพิเศษ (Accessibility)</string>
+    <string name="exp_block_power_title">บล็อกเมนูปิดเครื่อง</string>
+    <string name="exp_block_power_desc">ป้องกันการปิดเครื่องขณะหน้าจอล็อก</string>
+    <string name="exp_block_qs_title">บล็อกการตั้งค่าด่วน</string>
+    <string name="exp_block_qs_desc">ป้องกันการดึงแถบการแจ้งเตือนลงมา</string>
+    <string name="msg_protection_disabled">ปิดการป้องกันแล้ว</string>
+    <string name="msg_blocking_disabled">ปิดการบล็อกแล้ว</string>
+    <string name="msg_auth_failed">การตรวจสอบสิทธิ์ล้มเหลว</string>
+    <string name="dialog_accessibility_title">จำเป็นต้องใช้สิทธิ์การเข้าถึง</string>
+    <string name="dialog_accessibility_desc">โปรดเปิดใช้งานบริการ CyberShield ในการตั้งค่าการเข้าถึง</string>
+    <string name="btn_goto_settings">ไปที่การตั้งค่า</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">ความช่วยเหลือและการสนับสนุน</string>
+    <string name="help_screen_title">❓ คำถามที่พบบ่อย (FAQ)</string>
+    <string name="help_contact_title">ติดต่อและฝ่ายสนับสนุนด้านเทคนิค</string>
+    <string name="help_contact_subtitle">ต้องการความช่วยเหลือ? ติดต่อ wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ ทำไมต้องใช้สิทธิ์ผู้ดูแลอุปกรณ์?</string>
+    <string name="faq_admin_answer">จำเป็นสำหรับการตรวจจับความพยายามปลดล็อกที่ล้มเหลวและสั่งล็อกหน้าจอทันที</string>
+    <string name="faq_camera_title">❓ มีผลกระทบต่อแบตเตอรี่หรือไม่?</string>
+    <string name="faq_camera_answer">แอปทำงานอยู่เบื้องหลังโดยใช้พลังงานต่ำมาก จึงไม่ทำให้แบตเตอรี่หมดไว</string>
+    <string name="faq_multi_title">❓ จะเกิดอะไรขึ้นหากใส่รหัส PIN หรือวาดรูปแบบผิด?</string>
+    <string name="faq_multi_answer">แอปจะบันทึกข้อผิดพลาดทันทีและเริ่มกระบวนการรักษาความปลอดภัยพร้อมส่งหลักฐาน</string>
+    <string name="help_pattern_lock_title">การตั้งค่าความปลอดภัยและหน้าจอ</string>
+    <string name="help_pattern_lock_desc">🔒   การตั้งค่าความปลอดภัยและหน้าจอ</string>
+    <string name="help_revoke_google_title">แอป Google ที่เชื่อมต่อ</string>
+    <string name="help_revoke_google_desc">🌐   แอป GOOGLE ที่เชื่อมต่อ</string>
+    <string name="btn_google_settings">💳   การสมัครและการชำระเงิน GOOGLE PLAY</string>
+    <string name="faq_reboot_title">❓ สามารถปิดเครื่องขณะล็อกอยู่ได้หรือไม่?</string>
+    <string name="faq_reboot_answer">CyberShield ป้องกันการเข้าถึงเมนูปิดเครื่องและแผงการแจ้งเตือนโดยไม่ได้รับอนุญาตขณะล็อก</string>
+    <string name="help_battery_opt_desc">🔋   การปรับแต่งแบตเตอรี่ (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">ควรทำอย่างไรหากลืมรหัสผ่าน?</string>
+    <string name="help_forgot_pass_desc">ใช้คีย์กู้คืนข้อมูลหรือที่อยู่อีเมลที่ยืนยันแล้วของคุณ</string>
+    <string name="help_delete_data_title">การลบข้อมูลและความเป็นส่วนตัว</string>
+    <string name="help_delete_data_desc">รูปภาพและบันทึกทั้งหมดจะถูกเก็บไว้เฉพาะในอุปกรณ์ของคุณเท่านั้น</string>
+    <string name="faq_internet_title">จำเป็นต้องเชื่อมต่ออินเทอร์เน็ตหรือไม่?</string>
+    <string name="faq_internet_answer">ไม่จำเป็น ระบบป้องกันพื้นฐานและการบันทึกเหตุการณ์ทำงานแบบออฟไลน์ได้อย่างสมบูรณ์</string>
+    <string name="faq_ios_title">❓ มีเวอร์ชันสำหรับ iOS หรือไม่?</string>
+    <string name="faq_ios_answer">CyberShield ได้รับการออกแบบมาเฉพาะสำหรับ Android เนื่องจากจำเป็นต้องใช้สิทธิ์ระบบเชิงลึก</string>
+    <string name="faq_contact_title">✉️   ติดต่อและสนับสนุนด้านเทคนิค</string>
+    <string name="faq_contact_answer">ต้องการความช่วยเหลือ? ส่งอีเมลถึงเราได้ที่: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   คัดลอกรหัสผู้ใช้ (Billing ID)</string>
+    <string name="help_user_id_subtitle">โปรดแจ้งรหัสนี้เมื่อติดต่อฝ่ายสนับสนุนด้านเทคนิค</string>
+    <string name="err_no_email_app">ไม่พบแอปพลิเคชันอีเมล</string>
+    <string name="err_no_browser_app">ไม่พบเว็บเบราว์เซอร์</string>
+    <string name="toast_billing_copied">คัดลอกรหัสการเรียกเก็บเงินแล้ว!</string>
+    <string name="email_uninstall_subject">ข้อเสนอแนะในการถอนการติดตั้ง CyberShield</string>
+    <string name="email_uninstall_body_intro">เหตุผลในการถอนการติดตั้งจากผู้ใช้:</string>
+    <string name="email_support_subject">คำขอรับการสนับสนุน CyberShield [%1$s]</string>
+    <string name="website_label">เว็บไซต์</string>
+    <string name="faq_uninstall_title">❓ จะถอนการติดตั้งแอปพลิเคชันอย่างปลอดภัยได้อย่างไร?</string>
+    <string name="faq_uninstall_answer">ก่อนลบแอป คุณต้องปิดใช้งานสิทธิ์ผู้ดูแลอุปกรณ์ในการตั้งค่าของแอปก่อนเสมอ</string>
+    
+    <string name="smart_tracking_title">การติดตามอัจฉริยะ</string>
+    <string name="smart_tracking_desc">เสียงสัญญาณเตือนดัง (สั่งงานผ่าน SMS ได้), ระบุพิกัด GPS และแจ้งเตือนเมื่อเปลี่ยนซิม</string>
+
+	
+	</resources>

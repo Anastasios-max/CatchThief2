@@ -18,6 +18,14 @@ class InvisibleActivity : Activity() {
     private val TAG = "InvisibleActivity"
     private var capturedLocation: Location? = null
     private var isCaptureDone = false
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private val safetyTimeoutRunnable = Runnable {
+        if (!isCaptureDone) {
+            Log.w(TAG, "⏱️ Timeout λήψης πειστηρίων — ολοκλήρωση με όσα αρχεία υπάρχουν.")
+            finishAndDispatch(emptyList(), SecurityPreferences(this))
+        }
+    }
 
     companion object {
         @Volatile
@@ -26,7 +34,7 @@ class InvisibleActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
+
         synchronized(Companion) {
             if (isAnyInstanceActive) {
                 Log.w(TAG, "⚠️ Η InvisibleActivity τρέχει ήδη! Αυτή η παρουσία κλείνει αμέσως.")
@@ -45,10 +53,13 @@ class InvisibleActivity : Activity() {
             @Suppress("DEPRECATION")
             window.addFlags(
                 WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON or
-                WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON or
+                    WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
             )
         }
+
+        // Ασφάλεια 35 δευτερολέπτων ώστε να μην κλειδώσει ποτέ το isAnyInstanceActive
+        mainHandler.postDelayed(safetyTimeoutRunnable, 35_000L)
 
         // 1. Ξεκινάμε την καταγραφή πειστηρίων
         startEvidenceCapture()
@@ -60,31 +71,39 @@ class InvisibleActivity : Activity() {
                     capturedLocation = location
                 }
             })
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+        }
     }
 
     private fun startEvidenceCapture() {
         val prefs = SecurityPreferences(this)
-        
-        Log.d(TAG, "Ξεκινάει ο EvidenceCaptureEngine...")
-        val engine = EvidenceCaptureEngine(this)
-        engine.startFullCaptureSequence(object : EvidenceCaptureEngine.CaptureCallback {
-            override fun onComplete(capturedFiles: List<File>) {
-                Log.d(TAG, "✅ Ολοκληρώθηκε η λήψη αρχείων: ${capturedFiles.size}")
-                val validFiles = capturedFiles.filter { it.exists() && it.length() > 0L }
-                finishAndDispatch(validFiles, prefs)
-            }
 
-            override fun onError(e: Exception) {
-                Log.e(TAG, "❌ Σφάλμα στον engine: ${e.message}")
-                finishAndDispatch(emptyList(), prefs)
-            }
-        })
+        Log.d(TAG, "Ξεκινάει ο EvidenceCaptureEngine...")
+        try {
+            val engine = EvidenceCaptureEngine(this)
+            engine.startFullCaptureSequence(object : EvidenceCaptureEngine.CaptureCallback {
+                override fun onComplete(capturedFiles: List<File>) {
+                    Log.d(TAG, "✅ Ολοκληρώθηκε η λήψη αρχείων: ${capturedFiles.size}")
+                    val validFiles = capturedFiles.filter { it.exists() && it.length() > 0L }
+                    finishAndDispatch(validFiles, prefs)
+                }
+
+                override fun onError(e: Exception) {
+                    Log.e(TAG, "❌ Σφάλμα στον engine: ${e.message}")
+                    finishAndDispatch(emptyList(), prefs)
+                }
+            })
+        } catch (e: Exception) {
+            Log.e(TAG, "❌ Εξαίρεση κατά την εκκίνηση EvidenceCaptureEngine: ${e.message}")
+            finishAndDispatch(emptyList(), prefs)
+        }
     }
 
     private fun finishAndDispatch(files: List<File>, prefs: SecurityPreferences) {
         if (isCaptureDone) return
         isCaptureDone = true
+        mainHandler.removeCallbacks(safetyTimeoutRunnable)
+        prefs.pendingBreachCapture = false
 
         val timeStamp = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault()).format(Date())
         val lat = capturedLocation?.latitude
@@ -100,23 +119,33 @@ class InvisibleActivity : Activity() {
 
         // 1. Αποστολή στο Telegram
         if (prefs.telegramBotToken.isNotBlank() && prefs.telegramChatId.isNotBlank()) {
-            TelegramDispatcher(this).dispatchAllEvidence(files, alertText, lat, lon)
+            try {
+                TelegramDispatcher(this).dispatchAllEvidence(files, alertText, lat, lon)
+            } catch (e: Exception) {
+                Log.e(TAG, "Σφάλμα TelegramDispatcher: ${e.message}")
+            }
         }
 
-        // 2. Αποστολή στο Gmail
-        if (prefs.senderEmail.isNotBlank() && prefs.targetEmail.isNotBlank()) {
-            GmailDispatcher(this).sendEvidence(files, alertText)
+        // 2. Αποστολή στο Gmail (εφόσον είναι ενεργός ο διακόπτης ή συνδεδεμένος λογαριασμός)
+        val effectiveTarget = prefs.targetEmail.ifBlank { prefs.senderEmail }
+        if (prefs.gmailDispatchEnabled && effectiveTarget.isNotBlank()) {
+            try {
+                GmailDispatcher(this).sendEvidence(files, alertText)
+            } catch (e: Exception) {
+                Log.e(TAG, "Σφάλμα GmailDispatcher: ${e.message}")
+            }
         }
 
-        Handler(Looper.getMainLooper()).postDelayed({
+        mainHandler.postDelayed({
             synchronized(Companion) {
                 isAnyInstanceActive = false
             }
-            finish()
+            if (!isFinishing) finish()
         }, 8000L)
     }
 
     override fun onDestroy() {
+        mainHandler.removeCallbacks(safetyTimeoutRunnable)
         super.onDestroy()
         synchronized(Companion) {
             isAnyInstanceActive = false

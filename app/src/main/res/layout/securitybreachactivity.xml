@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#030712">
+
+    <!-- Φόντο Ασπίδας / Cyber Circuit Ambient -->
+    <ImageView
+        android:id="@+id/imgBreachBackground"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:alpha="0.25"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- AI Diagnostic Badge -->
+    <TextView
+        android:id="@+id/txtAiEvaluationBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp"
+        android:background="@drawable/bg_cyber_chip_green"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:text="AI SENTINEL: ΠΑΡΑΒΙΑΣΗ ΣΕ ΕΞΕΛΙΞΗ"
+        android:textColor="#FF1744"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Τίτλος Συναγερμού -->
+    <TextView
+        android:id="@+id/txtAlertTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="SECURITY BREACH"
+        android:textColor="#FF1744"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.05"
+        android:shadowColor="#FF1744"
+        android:shadowRadius="14"
+        app:layout_constraintTop_toBottomOf="@id/txtAiEvaluationBadge"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/txtAlertSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Εισάγετε το μοτίβο εξουσιοδότησης"
+        android:textColor="#38BDF8"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/txtAlertTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Πλαίσιο Μοτίβου (CardAuth) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardAuth"
+        android:layout_width="290dp"
+        android:layout_height="290dp"
+        app:cardBackgroundColor="#0D192E"
+        app:cardCornerRadius="20dp"
+        app:strokeColor="#1E293B"
+        app:strokeWidth="1.2dp"
+        app:layout_constraintTop_toBottomOf="@id/txtAlertSubtitle"
+        app:layout_constraintBottom_toTopOf="@id/txtAttempts"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:columnCount="3"
+            android:rowCount="3"
+            android:padding="16dp"
+            android:alignmentMode="alignMargins">
+
+            <View android:id="@+id/dot1" android:layout_width="52dp" android:layout_height="52dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="center" android:background="@drawable/bg_dot_inactive" />
+            <View android:id="@+id/dot2" android:layout_width="52dp" android:layout_height="52dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="center" android:background="@drawable/bg_dot_inactive" />
+            <View android:id="@+id/dot3" android:layout_width="52dp" android:layout_height="52dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="center" android:background="@drawable/bg_dot_inactive" />
+
+            <View android:id="@+id/dot4" android:layout_width="52dp" android:layout_height="52dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="center" android:background="@drawable/bg_dot_inactive" />
+            <View android:id="@+id/dot5" android:layout_width="52dp" android:layout_height="52dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="center" android:background="@drawable/bg_dot_inactive" />
+            <View android:id="@+id/dot6" android:layout_width="52dp" android:layout_height="52dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="center" android:background="@drawable/bg_dot_inactive" />
+
+            <View android:id="@+id/dot7" android:layout_width="52dp" android:layout_height="52dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="center" android:background="@drawable/bg_dot_inactive" />
+            <View android:id="@+id/dot8" android:layout_width="52dp" android:layout_height="52dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="center" android:background="@drawable/bg_dot_inactive" />
+            <View android:id="@+id/dot9" android:layout_width="52dp" android:layout_height="52dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="center" android:background="@drawable/bg_dot_inactive" />
+        </GridLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Ένδειξη Προσπαθειών -->
+    <TextView
+        android:id="@+id/txtAttempts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:text="Απομένουν 5 προσπάθειες"
+        android:textColor="#94A3B8"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomBreachControls"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Κάτω Κονσόλα Ενεργειών -->
+    <LinearLayout
+        android:id="@+id/layoutBottomBreachControls"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:layout_marginBottom="28dp"
+        android:weightSum="2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnEmergency"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_cyber_button"
+            android:text="Emergency SOS"
+            android:textColor="#FF1744"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textAllCaps="false" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSupport"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_cyber_button"
+            android:text="Support Safe"
+            android:textColor="#52D7F6"
+            android:textSize="14sp"
+            android:textAllCaps="false" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

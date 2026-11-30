@@ -6,6 +6,7 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <!-- Header / Τίτλος -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -17,6 +18,11 @@
             android:id="@+id/btnBackAbout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="48dp"
+            android:minHeight="48dp"
             android:padding="4dp"
             android:text="←"
             android:textColor="#FFFFFF"
@@ -24,11 +30,11 @@
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/txtHeaderTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:text="@string/btn_about"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="@string/about_title"
             android:textColor="#00E5FF"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -36,79 +42,119 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
 
+            <!-- Κάρτα ταυτότητας & έκδοσης -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/dialog_cyber_bg"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvAboutAppName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="#00F2FE"
+                    android:textSize="24sp"
+                    android:textStyle="bold|italic" />
+
+                <TextView
+                    android:id="@+id/tvAboutVersion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Version 1.0"
+                    android:textColor="#BCEBFF"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvAboutOperator"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="#00FF66"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvAboutRuntimeSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="#E8F9FF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Περιγραφή εφαρμογής -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/dialog_cyber_bg"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="@string/about_mission_title"
+                    android:textColor="#00E5FF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAboutDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/about_mission_desc"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <!-- Ενέργειες -->
             <TextView
-                android:id="@+id/itemRateApp"
+                android:id="@+id/btnAboutPrivacyPolicy"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="8dp"
                 android:background="@drawable/dialog_cyber_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="48dp"
                 android:padding="16dp"
-                android:text="@string/btn_about_rate"
+                android:text="@string/about_store_page"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
 
             <TextView
-                android:id="@+id/itemShareApp"
+                android:id="@+id/btnAboutShareApp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="12dp"
                 android:background="@drawable/dialog_cyber_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:minHeight="48dp"
                 android:padding="16dp"
-                android:text="@string/btn_about_share"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/itemWebsite"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/dialog_cyber_bg"
-                android:padding="16dp"
-                android:text="@string/btn_about_website"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/itemTerms"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/dialog_cyber_bg"
-                android:padding="16dp"
-                android:text="@string/btn_about_terms"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/itemPrivacy"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/dialog_cyber_bg"
-                android:padding="16dp"
-                android:text="@string/btn_about_privacy"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/itemLicenses"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:background="@drawable/dialog_cyber_bg"
-                android:padding="16dp"
-                android:text="@string/btn_about_open_source"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp" />
+                android:text="@string/about_share_app"
+                android:textColor="#00F2FE"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
     </ScrollView>

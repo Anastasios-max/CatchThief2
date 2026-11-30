@@ -1,464 +1,365 @@
 package com.wezdragon.catchthief
 
 import android.accessibilityservice.AccessibilityService
-import android.accessibilityservice.AccessibilityServiceInfo
-import android.app.KeyguardManager
-import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.app.PendingIntent
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
-import android.graphics.PixelFormat
-import android.media.AudioManager
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
-import android.os.VibrationEffect
-import android.os.Vibrator
-import android.util.Log
-import android.view.Gravity
-import android.view.KeyEvent
-import android.view.LayoutInflater
-import android.view.MotionEvent
-import android.view.View
-import android.view.WindowManager
+import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
-import android.widget.LinearLayout
-import androidx.core.app.NotificationCompat
-import java.lang.reflect.Method
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.core.content.ContextCompat
 
 class CyberAccessibilityService : AccessibilityService() {
 
+    private lateinit var prefs: SecurityPreferences
+
+    @Volatile
+    private var lastTriggerTimeMs: Long = 0L
+
+    @Volatile
+    private var lastLockGuardTimeMs: Long = 0L
+
+    @Volatile
+    private var allowPowerMenuUntilMs: Long = 0L
+
     companion object {
+        private const val TRIGGER_COOLDOWN_MS = 2500L
+        private const val LOCK_GUARD_COOLDOWN_MS = 350L
+        private const val POWER_MENU_ALLOW_WINDOW_MS = 4500L
+
+        private val SYSTEM_SECURITY_PACKAGES = setOf(
+            "com.android.settings",
+            "com.samsung.android.settings",
+            "com.google.android.packageinstaller",
+            "com.android.packageinstaller",
+            "com.sec.android.app.packageinstaller"
+        )
+
+        private val TAMPER_KEYWORDS = listOf(
+            "απεγκατάσταση",
+            "απενεργοποίηση",
+            "αναγκαστική διακοπή",
+            "πληροφορίες εφαρμογής",
+            "διαχειριστής συσκευής",
+            "uninstall",
+            "disable",
+            "force stop",
+            "app info",
+            "device admin"
+        )
+
+        private val POWER_MENU_PRIMARY_KEYWORDS = listOf(
+            "απενεργοποίηση",
+            "επανεκκίνηση",
+            "λειτουργία έκτακτης ανάγκης",
+            "μενού απενεργοποίησης",
+            "power off",
+            "restart",
+            "reboot",
+            "emergency mode",
+            "power menu",
+            "shut down",
+            "shutdown"
+        )
+
+        private val POWER_MENU_SECONDARY_KEYWORDS = listOf(
+            "έκτακτη ανάγκη",
+            "κλείδωμα",
+            "emergency",
+            "lockdown",
+            "medical info",
+            "ιατρικές πληροφορίες"
+        )
+
+        private val SHADE_KEYWORDS = listOf(
+            "λειτουργία πτήσης",
+            "δεδομένα κινητής",
+            "γρήγορες ρυθμίσεις",
+            "διαγραφή όλων",
+            "ρυθμίσεις ειδοποιήσεων",
+            "airplane mode",
+            "flight mode",
+            "mobile data",
+            "quick settings",
+            "clear all",
+            "notification settings",
+            "wi-fi",
+            "bluetooth"
+        )
+
+        @Volatile
         var instance: CyberAccessibilityService? = null
             private set
-        const val ACTION_ACCESSIBILITY_STATE_CHANGED = "com.wezdragon.catchthief.ACCESSIBILITY_STATE_CHANGED"
-        private const val NOTIFICATION_ID = 1984
-        private const val CHANNEL_ID = "cyber_accessibility_channel"
-        private const val DOUBLE_TAP_TIMEOUT = 500L
-        private const val EXIT_COOLDOWN_MS = 1000L
+
+        @Volatile
+        var isServiceConnected: Boolean = false
+            private set
     }
 
-    private val TAG = "CyberAccessibility"
-    private var keyguardManager: KeyguardManager? = null
-    private var windowManager: WindowManager? = null
-    private var audioManager: AudioManager? = null
-
-    // Fake Shutdown Overlay
-    private var fakeShutdownView: View? = null
-    private var isFakeShutdownActive = false
-    private var lastTwoFingerTapTime = 0L
-    private var lastExitTimestamp = 0L
-
-    // Επαναφορά ήχου
-    private var previousRingerMode: Int = AudioManager.RINGER_MODE_NORMAL
-    private var previousVolume: Int = 0
-
-    // Χρονισμοί & Κουμπιά
-    private var lastPowerTriggerTime = 0L
-    private var lastCollapseTime = 0L
-    private var lastVolumeDownTime = 0L
-    private var isVolumeDownPressed = false
-    private var isVolumeUpPressed = false
-    private var allowPowerMenuTemporarily = false
-
-    private val mainHandler = Handler(Looper.getMainLooper())
-
-    private val screenStateReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent?) {
-            try {
-                when (intent?.action) {
-                    Intent.ACTION_SCREEN_ON -> {
-                        val km = keyguardManager ?: (getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager)
-                        if (km?.isKeyguardLocked == true && !isFakeShutdownActive) {
-                            snapNotificationShadeUp()
-                        }
-                    }
-                    Intent.ACTION_USER_PRESENT -> {
-                        if (isFakeShutdownActive) {
-                            exitFakeShutdown()
-                        }
-                    }
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Σφάλμα ScreenReceiver: ${e.message}")
-            }
-        }
-    }
-
-    private val volumeChangeReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context?, intent: Intent?) {
-            if (intent?.action == "android.media.VOLUME_CHANGED_ACTION") {
-                lastVolumeDownTime = System.currentTimeMillis()
-            }
-        }
+    override fun onCreate() {
+        super.onCreate()
+        instance = this
+        prefs = SecurityPreferences(this)
     }
 
     override fun onServiceConnected() {
         super.onServiceConnected()
-        try {
-            instance = this
-            keyguardManager = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
-            windowManager = getSystemService(Context.WINDOW_SERVICE) as? WindowManager
-            audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-
-            val info = serviceInfo ?: AccessibilityServiceInfo()
-            info.flags = info.flags or
-                    AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS or
-                    AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
-            serviceInfo = info
-
-            startMeAsForeground()
-
-            val prefs = SecurityPreferences(this)
-            prefs.isProtectionEnabled = true
-
-            val screenFilter = IntentFilter().apply {
-                addAction(Intent.ACTION_SCREEN_OFF)
-                addAction(Intent.ACTION_SCREEN_ON)
-                addAction(Intent.ACTION_USER_PRESENT)
-            }
-            val volFilter = IntentFilter("android.media.VOLUME_CHANGED_ACTION")
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                registerReceiver(screenStateReceiver, screenFilter, Context.RECEIVER_EXPORTED)
-                registerReceiver(volumeChangeReceiver, volFilter, Context.RECEIVER_EXPORTED)
-            } else {
-                registerReceiver(screenStateReceiver, screenFilter)
-                registerReceiver(volumeChangeReceiver, volFilter)
-            }
-
-            Log.d(TAG, "🛡️ CyberAccessibilityService συνδέθηκε επιτυχώς.")
-        } catch (e: Exception) {
-            Log.e(TAG, "Σφάλμα Εκκίνησης: ${e.message}")
+        instance = this
+        if (!::prefs.isInitialized) {
+            prefs = SecurityPreferences(this)
         }
-    }
-
-    override fun onKeyEvent(event: KeyEvent?): Boolean {
-        if (event == null) return false
-
-        when (event.keyCode) {
-            KeyEvent.KEYCODE_VOLUME_UP -> {
-                isVolumeUpPressed = (event.action == KeyEvent.ACTION_DOWN)
-                checkHardwareExitCombo()
-                if (isFakeShutdownActive) return true
-            }
-            KeyEvent.KEYCODE_VOLUME_DOWN -> {
-                lastVolumeDownTime = System.currentTimeMillis()
-                isVolumeDownPressed = (event.action == KeyEvent.ACTION_DOWN)
-                checkHardwareExitCombo()
-                if (isFakeShutdownActive) return true
-            }
-            KeyEvent.KEYCODE_POWER -> {
-                if (isFakeShutdownActive) return true
-            }
-        }
-        return super.onKeyEvent(event)
-    }
-
-    private fun checkHardwareExitCombo() {
-        if (isVolumeUpPressed && isVolumeDownPressed && isFakeShutdownActive) {
-            exitFakeShutdown()
-        }
+        isServiceConnected = true
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event == null) return
-        try {
-            if (event.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
-
-            val prefs = SecurityPreferences(this)
-            val pkg = event.packageName?.toString() ?: ""
-            val cls = event.className?.toString() ?: ""
-
-            val km = keyguardManager ?: (getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager)
-            val isLocked = km?.isKeyguardLocked == true
-
-            if (isFakeShutdownActive) {
-                if (isPowerMenuTriggered(event, pkg, cls)) {
-                    performGlobalAction(GLOBAL_ACTION_BACK)
-                }
-                return
-            }
-
-            if ((prefs.fakeShutdownEnabled || prefs.blockPowerMenu) && !allowPowerMenuTemporarily) {
-                if (isPowerMenuTriggered(event, pkg, cls)) {
-                    handlePowerInterception(prefs)
-                    return
-                }
-            }
-
-            if (isLocked && prefs.blockNotificationShade) {
-                val lowerPkg = pkg.lowercase()
-                val lowerCls = cls.lowercase()
-                if (lowerPkg.contains("systemui")) {
-                    val isShade = lowerCls.contains("notification") || lowerCls.contains("shade") ||
-                            lowerCls.contains("panel") || lowerCls.contains("quick") ||
-                            lowerCls.contains("qs") || lowerCls.contains("statusbar")
-                    if (isShade && !isBouncerPresent(cls)) {
-                        snapNotificationShadeUp()
-                    }
-                }
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "Σφάλμα onAccessibilityEvent: ${e.message}")
+        if (!::prefs.isInitialized) {
+            prefs = SecurityPreferences(this)
         }
-    }
 
-    private fun handlePowerInterception(prefs: SecurityPreferences) {
-        val now = System.currentTimeMillis()
-        if (now - lastPowerTriggerTime < 800L) return
-        lastPowerTriggerTime = now
-
-        if (now - lastExitTimestamp < EXIT_COOLDOWN_MS) {
+        if (!prefs.isShieldActive || UninstallActivity.isAuthorizedUninstall) {
             return
         }
 
-        performGlobalAction(GLOBAL_ACTION_BACK)
-
-        val isVolumeDownCombo = isVolumeDownPressed || (now - lastVolumeDownTime < 4000L)
-
-        if (isVolumeDownCombo) {
-            isVolumeDownPressed = false
-            lastVolumeDownTime = 0L
-
-            mainHandler.postDelayed({
-                performGlobalAction(GLOBAL_ACTION_BACK)
-                launchBiometricUnlock()
-            }, 300L) 
-        } else if (prefs.fakeShutdownEnabled) {
-            showFakeShutdownOverlay()
-        } else if (prefs.blockPowerMenu) {
-            mainHandler.postDelayed({
-                launchBiometricUnlock()
-            }, 300L)
-        }
-    }
-
-    private fun showFakeShutdownOverlay() {
-        if (isFakeShutdownActive) return
-        isFakeShutdownActive = true
-
-        mainHandler.post {
-            try {
-                silenceDevice()
-                simulateShutdownHaptics()
-
-                val params = WindowManager.LayoutParams().apply {
-                    type = WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
-                    format = PixelFormat.TRANSLUCENT
-                    flags = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-                            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
-                            WindowManager.LayoutParams.FLAG_FULLSCREEN or
-                            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-                    width = WindowManager.LayoutParams.MATCH_PARENT
-                    height = WindowManager.LayoutParams.MATCH_PARENT
-                    gravity = Gravity.FILL
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                        layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-                    }
-                    screenBrightness = 0.001f
-                }
-
-                val inflater = LayoutInflater.from(this)
-                fakeShutdownView = inflater.inflate(R.layout.activity_fake_shutdown, null)
-
-                fakeShutdownView?.setOnTouchListener { _, event ->
-                    if (event.actionMasked == MotionEvent.ACTION_POINTER_DOWN && event.pointerCount == 2) {
-                        val currentTime = System.currentTimeMillis()
-                        if (currentTime - lastTwoFingerTapTime <= DOUBLE_TAP_TIMEOUT) {
-                            lastTwoFingerTapTime = 0L
-                            exitFakeShutdown()
-                        } else {
-                            lastTwoFingerTapTime = currentTime
-                        }
-                    }
-                    true
-                }
-
-                windowManager?.addView(fakeShutdownView, params)
-
-                val dialog = fakeShutdownView?.findViewById<LinearLayout>(R.id.layoutShuttingDownDialog)
-                mainHandler.postDelayed({
-                    dialog?.visibility = View.GONE
-                }, 1200L)
-
-            } catch (e: Exception) {
-                isFakeShutdownActive = false
+        when (event.eventType) {
+            AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED,
+            AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED,
+            AccessibilityEvent.TYPE_WINDOWS_CHANGED,
+            AccessibilityEvent.TYPE_VIEW_CLICKED -> {
+                handleSystemOverlayShield(event)
+                handleSecurityEvent(event)
             }
         }
     }
 
-    fun exitFakeShutdown() {
-        if (!isFakeShutdownActive) return
-        isFakeShutdownActive = false
-        lastExitTimestamp = System.currentTimeMillis()
+    override fun onInterrupt() {
+    }
 
-        temporarilyAllowPowerMenu()
-
-        mainHandler.post {
-            try {
-                fakeShutdownView?.let {
-                    windowManager?.removeViewImmediate(it)
-                    fakeShutdownView = null
-                }
-                restoreDeviceAudio()
-                performGlobalAction(GLOBAL_ACTION_BACK)
-            } catch (e: Exception) {}
+    override fun onUnbind(intent: Intent?): Boolean {
+        isServiceConnected = false
+        if (instance == this) {
+            instance = null
         }
+        return super.onUnbind(intent)
     }
 
-    private fun silenceDevice() {
-        try {
-            audioManager?.let { am ->
-                previousRingerMode = am.ringerMode
-                previousVolume = am.getStreamVolume(AudioManager.STREAM_RING)
-                am.ringerMode = AudioManager.RINGER_MODE_SILENT
-            }
-        } catch (_: Exception) {}
-    }
-
-    private fun restoreDeviceAudio() {
-        try {
-            audioManager?.let { am ->
-                am.ringerMode = previousRingerMode
-                am.setStreamVolume(AudioManager.STREAM_RING, previousVolume, 0)
-            }
-        } catch (_: Exception) {}
-    }
-
-    private fun simulateShutdownHaptics() {
-        val vibrator = getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator ?: return
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                vibrator.vibrate(VibrationEffect.createOneShot(120, VibrationEffect.DEFAULT_AMPLITUDE))
-            } else {
-                @Suppress("DEPRECATION")
-                vibrator.vibrate(120)
-            }
-        } catch (_: Exception) {}
-    }
-
-    private fun launchBiometricUnlock() {
-        try {
-            val intent = Intent(this, PowerUnlockBiometricActivity::class.java).apply {
-                addFlags(
-                    Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                    Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
-                    Intent.FLAG_ACTIVITY_NO_ANIMATION
-                )
-            }
-            startActivity(intent)
-        } catch (e: Exception) {}
+    override fun onDestroy() {
+        isServiceConnected = false
+        if (instance == this) {
+            instance = null
+        }
+        super.onDestroy()
     }
 
     fun temporarilyAllowPowerMenu() {
-        allowPowerMenuTemporarily = true
-        mainHandler.postDelayed({ allowPowerMenuTemporarily = false }, 2000L)
+        allowPowerMenuUntilMs = SystemClock.elapsedRealtime() + POWER_MENU_ALLOW_WINDOW_MS
     }
-    
-    // Η μέθοδος που έλειπε για το MyAdminReceiver!
+
+    fun isPowerMenuTemporarilyAllowed(): Boolean {
+        return SystemClock.elapsedRealtime() < allowPowerMenuUntilMs
+    }
+
     fun onPasswordFailed() {
-        snapNotificationShadeUp()
-    }
-
-    private fun snapNotificationShadeUp() {
-        val now = System.currentTimeMillis()
-        if (now - lastCollapseTime < 50L) return
-        lastCollapseTime = now
-
-        try {
-            val statusBarService = getSystemService("statusbar")
-            val statusBarManagerClass = Class.forName("android.app.StatusBarManager")
-            val collapseMethod: Method = statusBarManagerClass.getMethod("collapsePanels")
-            collapseMethod.isAccessible = true
-            collapseMethod.invoke(statusBarService)
-        } catch (_: Exception) {}
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            performGlobalAction(GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE)
+        if (!::prefs.isInitialized) {
+            prefs = SecurityPreferences(this)
         }
+        if (!prefs.isShieldActive || UninstallActivity.isAuthorizedUninstall) {
+            return
+        }
+        lastTriggerTimeMs = SystemClock.elapsedRealtime()
     }
 
-    private fun isBouncerPresent(className: String): Boolean {
-        val lowerCls = className.lowercase()
-        return lowerCls.contains("bouncer") || lowerCls.contains("patternview") ||
-                lowerCls.contains("lockpattern") || lowerCls.contains("pinview") ||
-                lowerCls.contains("credentialview")
-    }
-
-    private fun isPowerMenuTriggered(event: AccessibilityEvent, pkg: String, cls: String): Boolean {
-        if (pkg == packageName) return false
-        val lowerPkg = pkg.lowercase()
-        val lowerCls = cls.lowercase()
-
-        if (isBouncerPresent(cls)) return false
-
-        if (lowerPkg.contains("globalactions") || lowerCls.contains("globalactions") ||
-            lowerCls.contains("powerdialog") || lowerCls.contains("shutdowndialog")) {
-            return true
+    private fun handleSystemOverlayShield(event: AccessibilityEvent) {
+        if (!prefs.blockPowerMenu && !prefs.blockNotificationShade && !prefs.fakeShutdownEnabled) {
+            return
         }
 
-        val rootNode = rootInActiveWindow ?: event.source
-        if (rootNode != null) {
-            val hasPower = !rootNode.findAccessibilityNodeInfosByText("απενεργοποίηση").isNullOrEmpty() ||
-                           !rootNode.findAccessibilityNodeInfosByText("Power off").isNullOrEmpty()
-            
-            val hasRestart = !rootNode.findAccessibilityNodeInfosByText("επανεκκίνηση").isNullOrEmpty() ||
-                             !rootNode.findAccessibilityNodeInfosByText("Restart").isNullOrEmpty()
+        val packageName = event.packageName?.toString().orEmpty()
+        if (packageName == this.packageName) return
 
-            if (hasPower && hasRestart) return true
+        // Αγνόησε τις Ρυθμίσεις Android ώστε να μην μπερδεύεται το κουμπί "Απενεργοποίηση" εφαρμογής με το Power Menu
+        val isSettingsPackage = packageName in SYSTEM_SECURITY_PACKAGES ||
+            packageName.contains("settings", ignoreCase = true) ||
+            packageName.contains("packageinstaller", ignoreCase = true)
+        if (isSettingsPackage) return
+
+        val isSystemSurface = packageName.isEmpty() ||
+            packageName == "com.android.systemui" ||
+            packageName == "android" ||
+            packageName.contains("systemui", ignoreCase = true) ||
+            packageName.contains("globalactions", ignoreCase = true) ||
+            packageName.contains("shutdown", ignoreCase = true)
+
+        if (!isSystemSurface) return
+
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastLockGuardTimeMs < LOCK_GUARD_COOLDOWN_MS) {
+            return
         }
 
-        return false
-    }
+        val screenTexts = collectScreenTexts(event)
+        if (screenTexts.isEmpty()) return
 
-    private fun startMeAsForeground() {
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                val channel = NotificationChannel(
-                    CHANNEL_ID,
-                    "CatchThief Security Active",
-                    NotificationManager.IMPORTANCE_LOW
-                ).apply {
-                    description = "Κρατάει την υπηρεσία ασφαλείας ενεργή στο παρασκήνιο"
+        val combinedText = screenTexts.joinToString(separator = " ").lowercase()
+
+        // 1. Έλεγχος Power Menu / Fake Shutdown (Samsung One UI & Android)
+        val hasPrimaryPower = POWER_MENU_PRIMARY_KEYWORDS.any { combinedText.contains(it) }
+        val secondaryCount = POWER_MENU_SECONDARY_KEYWORDS.count { combinedText.contains(it) }
+        val className = event.className?.toString().orEmpty().lowercase()
+        val isGlobalActionsClass = className.contains("globalactions") || className.contains("shutdown")
+
+        val isPowerMenuVisible = isGlobalActionsClass ||
+            hasPrimaryPower ||
+            secondaryCount >= 2
+
+        if (isPowerMenuVisible && !isPowerMenuTemporarilyAllowed() && !FakeShutdownActivity.isCoolingDown()) {
+            if (prefs.fakeShutdownEnabled) {
+                lastLockGuardTimeMs = now
+                performGlobalAction(GLOBAL_ACTION_BACK)
+                FakeShutdownLauncher.launch(this)
+                return
+            } else if (prefs.blockPowerMenu) {
+                lastLockGuardTimeMs = now
+                performGlobalAction(GLOBAL_ACTION_BACK)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
                 }
-                val manager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
-                manager?.createNotificationChannel(channel)
+                return
             }
+        }
 
-            val notificationIntent = Intent(this, MainActivity::class.java)
-            val pendingIntent = PendingIntent.getActivity(
-                this, 0, notificationIntent,
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-            )
+        // 2. Έλεγχος Κουρτίνας Ειδοποιήσεων / Quick Settings
+        if (prefs.blockNotificationShade) {
+            val shadeMatches = SHADE_KEYWORDS.count { combinedText.contains(it) }
+            val isShadeClass = className.contains("notificationpanel") ||
+                className.contains("statusbarwindow") ||
+                className.contains("quicksettings")
 
-            val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
-                .setContentTitle("CatchThief Προστασία")
-                .setContentText("Η ασπίδα ασφαλείας λειτουργεί στο παρασκήνιο.")
-                .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentIntent(pendingIntent)
-                .setOngoing(true)
-                .build()
-
-            startForeground(NOTIFICATION_ID, notification)
-        } catch (e: Exception) {}
+            if (isShadeClass || shadeMatches >= 2) {
+                lastLockGuardTimeMs = now
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    performGlobalAction(GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE)
+                } else {
+                    performGlobalAction(GLOBAL_ACTION_BACK)
+                }
+            }
+        }
     }
 
-    override fun onInterrupt() {}
+    private fun handleSecurityEvent(event: AccessibilityEvent) {
+        if (UninstallActivity.isAuthorizedUninstall) return
 
-    override fun onDestroy() {
-        exitFakeShutdown()
-        mainHandler.removeCallbacksAndMessages(null)
-        try { unregisterReceiver(screenStateReceiver) } catch (_: Exception) {}
-        try { unregisterReceiver(volumeChangeReceiver) } catch (_: Exception) {}
-        super.onDestroy()
-        if (instance == this) instance = null
+        val packageName = event.packageName?.toString().orEmpty()
+        if (packageName.isBlank() || packageName == this.packageName) {
+            return
+        }
+
+        val isSystemTarget = packageName in SYSTEM_SECURITY_PACKAGES ||
+            packageName.contains("packageinstaller", ignoreCase = true) ||
+            packageName.contains("settings", ignoreCase = true)
+
+        if (!isSystemTarget) return
+
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastTriggerTimeMs < TRIGGER_COOLDOWN_MS) {
+            return
+        }
+
+        val screenTexts = collectScreenTexts(event)
+        if (screenTexts.isEmpty()) return
+
+        val combinedText = screenTexts.joinToString(separator = " ").lowercase()
+        val appNameLower = getString(R.string.app_name).lowercase()
+
+        val mentionsApp = combinedText.contains("cybershield") ||
+            combinedText.contains("catchthief") ||
+            (appNameLower.isNotBlank() && combinedText.contains(appNameLower))
+
+        if (!mentionsApp) return
+
+        val hasTamperAction = TAMPER_KEYWORDS.any { keyword ->
+            combinedText.contains(keyword)
+        }
+
+        val isPackageInstallerPrompt = packageName.contains("packageinstaller", ignoreCase = true) &&
+            (combinedText.contains("uninstall") || combinedText.contains("απεγκατάσταση"))
+
+        if (hasTamperAction || isPackageInstallerPrompt) {
+            lastTriggerTimeMs = now
+            onTamperAttemptDetected()
+        }
+    }
+
+    private fun collectScreenTexts(event: AccessibilityEvent): List<String> {
+        val result = mutableListOf<String>()
+
+        event.text?.forEach { charSeq ->
+            val str = charSeq?.toString()?.trim()
+            if (!str.isNullOrEmpty()) {
+                result.add(str)
+            }
+        }
+
+        event.contentDescription?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let {
+            result.add(it)
+        }
+
+        try {
+            rootInActiveWindow?.let { root ->
+                traverseNodeText(root, result, 0)
+            }
+        } catch (_: Exception) {
+        }
+
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                windows?.forEach { windowInfo ->
+                    windowInfo.root?.let { winRoot ->
+                        traverseNodeText(winRoot, result, 0)
+                    }
+                }
+            }
+        } catch (_: Exception) {
+        }
+
+        return result
+    }
+
+    private fun traverseNodeText(node: AccessibilityNodeInfo, out: MutableList<String>, depth: Int) {
+        if (depth > 12) return
+        try {
+            node.text?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let { out.add(it) }
+            node.contentDescription?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let { out.add(it) }
+
+            for (i in 0 until node.childCount) {
+                val child = node.getChild(i) ?: continue
+                try {
+                    traverseNodeText(child, out, depth + 1)
+                } finally {
+                    @Suppress("DEPRECATION")
+                    child.recycle()
+                }
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun onTamperAttemptDetected() {
+        if (UninstallActivity.isAuthorizedUninstall) return
+
+        try {
+            val alarmIntent = Intent(this, SoundAlarmService::class.java).apply {
+                action = SoundAlarmService.ACTION_START_ALARM
+            }
+            ContextCompat.startForegroundService(this, alarmIntent)
+        } catch (_: Exception) {
+        }
+
+        try {
+            val alertIntent = Intent(this, MainActivity::class.java).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            }
+            startActivity(alertIntent)
+        } catch (_: Exception) {
+        }
     }
 }

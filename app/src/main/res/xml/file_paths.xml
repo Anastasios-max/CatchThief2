@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<paths xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Καλύπτει ολόκληρο το context.getExternalFilesDir(null) και όλους τους υποφακέλους (evidence, exports κ.λπ.) -->
-    <external-files-path
-        name="external_files"
-        path="." />
-
-    <!-- Καλύπτει το context.filesDir (εσωτερική ιδιωτική μνήμη) -->
-    <files-path
-        name="internal_files"
-        path="." />
-
-    <!-- Καλύπτει το context.cacheDir (προσωρινά αρχεία καταγραφής / previews) -->
-    <cache-path
-        name="internal_cache"
-        path="." />
+<paths>
+    <files-path name="internal_files" path="." />
+    <files-path name="captures" path="captures/" />
+    <external-files-path name="external_captures" path="." />
 </paths>

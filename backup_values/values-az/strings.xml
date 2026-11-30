@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Ləğv et</string>
+    <string name="btn_copy">Kopyala</string>
+    <string name="btn_clear_logs">Təmizlə</string>
+    <string name="not_set">Təyin edilməyib</string>
+    <string name="toast_saved">Yadda saxlanıldı</string>
+    <string name="copied_to_clipboard">Mübadilə buferinə kopyalandı</string>
+    <string name="share_via">Bununla paylaş</string>
+    <string name="share_text">Cihazınızı CyberShield ilə qoruyun: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Cihazınızı CyberShield ilə qoruyun: </string>
+    <string name="msg_device_monitored">Cihaz nəzarət altındadır!</string>
+
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">CyberShield İnzibatçısı</string>
+    <string name="device_admin_description">Uğursuz kilidaçma cəhdlərini aşkar etmək üçün cihaz inzibatçısı icazəsini aktivləşdirin.</string>
+    <string name="device_admin_active">Aktiv</string>
+    <string name="device_admin_inactive">Qeyri-aktiv</string>
+    <string name="device_admin_desc">Oğurluqdan mühafizə və məsafədən təhlükəsizlik əmrləri.</string>
+    <string name="dialog_admin_enabled_msg">Aktivləşdirmə tamamlandı. Sisteminiz icazəsiz müdaxilələrdən tam qorunur.\n\nCyberShield tətbiqini silmək istəsəniz, əvvəlcə inzibatçı icazəsini söndürməlisiniz.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Aktiv</string>
+    <string name="status_disabled">Qeyri-aktiv</string>
+    <string name="btn_help">Kömək</string>
+    <string name="btn_uninstall_app">CyberShield-i sil</string>
+    <string name="admin_explanation">Qorunmanı təmin etmək üçün cihaz inzibatçısı icazəsi tələb olunur.</string>
+    <string name="admin_disable_warning">İnzibatçı hüquqlarının ləğvi qoruma xidmətlərini dayandıracaq.</string>
+
+    <!-- Logs Fragment (Καταγραφικό Πειστηρίων) -->
+    <string name="title_evidence_logs">SÜBUTLAR JURNALI</string>
+    <string name="title_logs">Sübutlar Jurnalı</string>
+    <string name="empty_logs_state">Hadisə qeydləri tapılmadı</string>
+    <string name="logs_show_toggle">Qeydləri göstər</string>
+    <string name="btn_show_log_files">Qeyd fayllarını göstər</string>
+    <string name="column_single">1 Sütun</string>
+    <string name="columns_multiple">%d Sütun</string>
+    <string name="columns_format">%d Sütun</string>
+    <string name="title_layout_selection">Görünüş düzümü</string>
+
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">Getdiyiniz üçün təəssüflənirik 🥺</string>
+    <string name="uninstall_subtitle">Tətbiqi niyə silmək istəyirsiniz?</string>
+    <string name="uninstall_reason_prompt">CyberShield mühafizəsini niyə silmək istəyirsiniz?</string>
+    <string name="uninstall_feedback_prompt">Rəqəmsal dünyanızı daha yaxşı qorumaq üçün fikrinizi bildirin:</string>
+    <string name="uninstall_reason_1">Artıq ehtiyacım yoxdur</string>
+    <string name="uninstall_reason_2">PRO versiyası çox bahadır</string>
+    <string name="uninstall_reason_3">Çox sayda reklam var</string>
+    <string name="uninstall_reason_4">Düzgün işləmir</string>
+    <string name="uninstall_reason_5">Digər səbəb</string>
+
+    <string name="uninstall_reason_not_needed">Artıq ehtiyacım yoxdur</string>
+    <string name="uninstall_reason_expensive">PRO versiyası çox bahadır</string>
+    <string name="uninstall_reason_ads">Çox sayda reklam var</string>
+    <string name="uninstall_reason_not_working">Düzgün işləmir</string>
+    <string name="uninstall_reason_other">Digər səbəb</string>
+    <string name="uninstall_support_note">Kömək lazımdır? Bizə yazın: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">Məhdud cihaz istifadəsi 📱</string>
+    <string name="uninstall_reason_alt_method">Alternativ təhlükəsizlik metoduna üstünlük verirəm 🔐</string>
+    <string name="uninstall_reason_incompatibility">Sistem parametrləri ilə uyğunsuzluq</string>
+    <string name="uninstall_reason_needs_changed">Təhlükəsizlik tələblərim dəyişdi 🔄</string>
+    <string name="uninstall_reason_other_custom">Digər səbəb 📝</string>
+    <string name="uninstall_feedback_hint">Rəyinizi yazmaqdan çəkinməyin…</string>
+    <string name="uninstall_hint_write_reason">Səbəbi bura yazın…</string>
+    <string name="uninstall_support_info">Kömək lazımdır? E-poçt: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">CyberShield-i sınadığınız üçün təşəkkür edirik.</string>
+    <string name="uninstall_keep_grinding">Uğurlar arzulayırıq! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">Ləğv et</string>
+    <string name="uninstall_btn_confirm">Sil</string>
+    <string name="uninstall_footer_note">Ayrılmağınıza kədərlənirik. Rəqəmsal dünyanızı qorumaq bizim üçün şərəf idi. Təhlükəsiz qalın, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">TƏTİKLƏYİCİLƏR</string>
+    <string name="title_failed_attempts">Uğursuz cəhdlər həddi</string>
+    <string name="desc_failed_attempts_default">1 cəhd (Dərhal qeydə alma)</string>
+    <string name="title_break_in">Müdaxilənin aşkarlanması</string>
+    <string name="desc_break_in">Uğursuz cəhdlərdən sonra kilid açılarsa tədbir gör</string>
+    <string name="title_experimental">Eksperimental funksiyalar</string>
+    <string name="desc_experimental">Söndürmə menyusunu və bildiriş panelini blokla</string>
+
+    <!-- Settings: Immediate Alert (Section 1) -->
+    <string name="section_instant_alert">1. DƏRHAL XƏBƏRDARLIQ</string>
+    <string name="title_instant_alert">Dərhal Xəbərdarlıq</string>
+    <string name="desc_instant_alert">İlk səhv kilidaçma cəhdində foto, video, audio və GPS məkanı aşağıdakı ünvanlara göndərilir.</string>
+    <string name="label_photo_quality">Şəkil Keyfiyyəti (Aydınlıq)</string>
+    <string name="label_camera_selection">Çəkiliş sayı və kombinasiyası (Ön / Arxa)</string>
+    <string name="label_video_duration">MP4 Video və Audio Müddəti (5 - 20 san)</string>
+    <string name="label_continuous_gps">Davamlı GPS Məkan Yeniləməsi</string>
+    <string name="desc_continuous_gps">Telegram və E-poçta mütəmadi olaraq coğrafi mövqe və vaxt göndərilməsi.</string>
+
+    <!-- Settings: Delivery Settings -->
+    <string name="section_delivery_settings">QƏBULEDİCİ VƏ ƏLAQƏ PARAMETRLƏRİ</string>
+    <string name="label_email_delivery">E-poçt Parametrləri (Gmail / SMTP)</string>
+    <string name="hint_recipient_email">Qəbuledici E-poçt (sübutların çatacağı ünvan)</string>
+    <string name="hint_sender_email">Göndərən Gmail (məs. myaccount@gmail.com)</string>
+    <string name="hint_app_password">Google Tətbiq Şifrəsi (16 simvol)</string>
+    <string name="label_telegram_settings">Telegram Bot Parametrləri</string>
+    <string name="hint_telegram_token">Telegram Bot Token (@BotFather-dən)</string>
+    <string name="hint_telegram_chat_id">Telegram Chat ID (@userinfobot-dan)</string>
+    <string name="label_gdrive_settings">Google Drive Nüsxəsi (Cloud Archiving)</string>
+    <string name="gdrive_not_connected">Qoşulmamış hesab</string>
+    <string name="btn_connect_google">GOOGLE-A QOŞUL</string>
+    <string name="label_gdrive_sync">Qovluğu avtomatik Google Drive ilə sinxronlaşdır</string>
+    <string name="btn_save_delivery_info">QƏBULEDİCİ MƏLUMATLARINI YADDA SAXLA</string>
+
+    <!-- Settings: Smart Tracking (Section 2) -->
+    <string name="section_smart_tracking">2. AĞILLI İZLƏMƏ</string>
+    <string name="smart_tracking_title">Ağıllı İzləmə</string>
+    <string name="smart_tracking_desc">Uca səsli siqnal (SMS ilə də), GPS izləmə və SIM kart dəyişikliyi xəbərdarlığı.</string>
+    <string name="btn_pick_sound">Səs Seçin</string>
+    <string name="btn_test_alarm_sound">Siqnalı Sınaqdan Keçir</string>
+
+    <!-- Settings: System & Tests -->
+    <string name="section_system_tests">SİSTEM VƏ TESTLƏR</string>
+    <string name="label_app_language">Tətbiq Dili</string>
+    <string name="btn_test_evidence">SÜBUTLARI SINAQ ÜÇÜN GÖNDƏR</string>
+    <string name="btn_safe_uninstall">TƏHLÜKƏSİZ SİLMƏ</string>
+
+    <!-- Legacy / Preserved Keys -->
+    <string name="title_section_capture">Məlumatların Toplanması</string>
+    <string name="title_camera_select">Kamera Seçimi</string>
+    <string name="camera_front">Ön (Selfi)</string>
+    <string name="camera_back">Arxa</string>
+    <string name="camera_both">Hər ikisi</string>
+    <string name="title_record_video">Qısa video qeyd et</string>
+    <string name="desc_record_video">Şəkil əvəzinə səsli video çək</string>
+    <string name="title_gps_tracking">GPS Koordinatları</string>
+    <string name="desc_gps_tracking">FusedLocationProvider vasitəsilə dəqiq məkan</string>
+    <string name="title_section_delivery">Məlumatların Çatdırılması</string>
+    <string name="title_email_delivery">E-poçt Xəbərdarlığı</string>
+    <string name="desc_email_delivery">Foto və məkanı SMTP ilə göndər</string>
+    <string name="title_recipient_email">Qəbuledici E-poçt</string>
+    <string name="title_telegram_bot">Telegram Botu</string>
+    <string name="desc_telegram_bot">Bot API vasitəsilə dərhal foto və video çatdırılması</string>
+    <string name="title_gdrive">Google Drive Nüsxəsi</string>
+    <string name="desc_gdrive">Sübutları avtomatik buluda yüklə</string>
+    <string name="title_sms_delivery">Təcili SMS (Oflayn)</string>
+    <string name="desc_sms_delivery">İnternet olmadan koordinatları göndər</string>
+    <string name="title_sim_alert">SIM Kart Dəyişikliyi Xəbərdarlığı</string>
+    <string name="desc_sim_alert">Yeni SIM-dən SMS ve Telegram bildirişi</string>
+    <string name="title_emergency_1">Fövqəladə Nömrə 1</string>
+    <string name="title_emergency_2">Fövqəladə Nömrə 2</string>
+    <string name="title_section_response">Cihazın Reaksiyası</string>
+    <string name="title_alarm_sound">Səsli Siqnal</string>
+    <string name="desc_alarm_sound">Müdaxilə zamanı maksimal səslə siqnal işə sal</string>
+    <string name="title_fake_home">Saxta Əsas Ekran</string>
+    <string name="desc_fake_home">Müdaxilə edəni çaşdırmaq üçün yalançı interfeys göstər</string>
+    <string name="title_section_security">Tətbiq Təhlükəsizliyi</string>
+    <string name="title_lock_type">Kilid Növü</string>
+    <string name="title_biometrics">Biometrik Kilidaçma</string>
+    <string name="desc_biometrics">Barmaq izi ilə sürətli açılma</string>
+    <string name="title_stealth">Gizli Rejim</string>
+    <string name="desc_stealth">Nişanı tətbiq menyusundan gizlət</string>
+    <string name="title_stealth_mode">Gizli Rejim</string>
+    <string name="desc_stealth_mode">Nişanı tətbiq menyusundan gizlət</string>
+    <string name="title_section_system">Sistem və Digər</string>
+    <string name="title_language">Tətbiq Dili</string>
+    <string name="title_app_language">Tətbiq Dili</string>
+    <string name="title_user_guide">İstifadəçi Təlimatı və FAQ</string>
+    <string name="desc_user_guide">Təlimatlar, icazələr və problemlərin həlli</string>
+    <string name="title_help_guide">İstifadəçi Təlimatı və FAQ</string>
+    <string name="desc_help_guide">Təlimatlar, icazələr və problemlərin həlli</string>
+    <string name="title_uninstall">CyberShield-i sil</string>
+    <string name="desc_uninstall">İnzibatçı hüquqlarını ləğv et və tətbiqi sil</string>
+    <string name="uninstall_prompt">Silinmədən əvvəl inzibatçı icazəsi ləğv ediləcək. Davam edilsin?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">Tətbiq Haqqında</string>
+    <string name="about_rate_app">Tətbiqi Qiymətləndir</string>
+    <string name="about_share_app">Tətbiqi Paylaş</string>
+    <string name="about_terms">İstifadə Şərtləri</string>
+    <string name="about_privacy_policy">Məxfilik Siyasəti</string>
+    <string name="about_open_source">Açıq Mənbə Lisenziyaları</string>
+    <string name="btn_about_rate">★   Tətbiqi Qiymətləndir</string>
+    <string name="btn_about_share">🔗   Tətbiqi Paylaş</string>
+    <string name="btn_about_website">🌐   Veb-sayta Daxil Ol</string>
+    <string name="btn_about_terms">📄   İstifadə Şərtləri</string>
+    <string name="btn_about_privacy">🛡️   Məxfilik Siyasəti</string>
+    <string name="btn_about_open_source">📦   Açıq Mənbə Kitabxanaları</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Geri</string>
+    <string name="exp_toolbar_title">Eksperimental Funksiyalar</string>
+    <string name="exp_warning_title">Diqqət</string>
+    <string name="exp_warning_desc">Bu funksiyalar xüsusi əlçatanlıq xidməti icazəsi tələb edə bilər.</string>
+    <string name="exp_block_power_title">Söndürmə Menyusunu Blokla</string>
+    <string name="exp_block_power_desc">Cihaz kilidli olarkən söndürülməsinin qarşısını al</string>
+    <string name="exp_block_qs_title">Cəld Parametrləri Blokla</string>
+    <string name="exp_block_qs_desc">Bildiriş panelinin aşağı çəkilməsinin qarşısını al</string>
+    <string name="msg_protection_disabled">Qoruma dayandırıldı</string>
+    <string name="msg_blocking_disabled">Bloklama ləğv edildi</string>
+    <string name="msg_auth_failed">Autentifikasiya uğursuz oldu</string>
+    <string name="dialog_accessibility_title">Əlçatanlıq Tələb Olunur</string>
+    <string name="dialog_accessibility_desc">Zəhmət olmasa, əlçatanlıq parametrlərində CyberShield-i aktivləşdirin.</string>
+    <string name="btn_goto_settings">Parametrlər</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">Kömək və Dəstək</string>
+    <string name="help_screen_title">❓ Tez-tez Verilən Suallar (FAQ)</string>
+    <string name="help_contact_title">Əlaqə və Dəstək</string>
+    <string name="help_contact_subtitle">Kömək lazımdır? E-poçt: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Cihaz İnzibatçısı icazəsi niyə tələb olunur?</string>
+    <string name="faq_admin_answer">Səhv kilidaçma cəhdlərini aşkar etmək və məlumatlarınızı qorumaq üçün cihazı dərhal kilidləmək məqsədilə vacibdir.</string>
+    <string name="faq_camera_title">❓ Tətbiq batareyaya necə təsir edir?</string>
+    <string name="faq_camera_answer">Tətbiq arxa fonda minimal enerji sərfiyyatı ilə işləyir və batareyanı tükəndirmir.</string>
+    <string name="faq_multi_title">❓ Səhv PIN və ya naxış daxil edildikdə nə baş verir?</string>
+    <string name="faq_multi_answer">Dərhal cəhdi qeydə alır, təhlükəsizlik protokollarını işə salır və sübutları istifadəçiyə göndərir.</string>
+    <string name="help_pattern_lock_title">Təhlükəsizlik və Ekran Parametrləri</string>
+    <string name="help_pattern_lock_desc">🔒   Təhlükəsizlik və Ekran Parametrləri</string>
+    <string name="help_revoke_google_title">Qoşulmuş Google Tətbiqləri</string>
+    <string name="help_revoke_google_desc">🌐   Qoşulmuş GOOGLE Tətbiqləri</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY ABUNƏLİKLƏRİ</string>
+    <string name="faq_reboot_title">❓ Cihaz kilidli olarkən söndürülə bilərmi?</string>
+    <string name="faq_reboot_answer">CyberShield kilidli vəziyyətdə söndürmə menyusuna və bildiriş panelinə icazəsiz girişi bloklayır.</string>
+    <string name="help_battery_opt_desc">🔋   Batareya Optimizasiyası (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Şifrəni unutduqda nə etməli?</string>
+    <string name="help_forgot_pass_desc">Bərpa açarınızdan və ya təsdiqlənmiş e-poçtunuzdan istifadə edin.</string>
+    <string name="help_delete_data_title">Məlumatların Silinməsi və Məxfilik</string>
+    <string name="help_delete_data_desc">Çəkilmiş bütün şəkillər və məlumatlar yalnız cihazınızda yerli olaraq saxlanılır.</string>
+    <string name="faq_internet_title">İnternet bağlantısı məcburidirmi?</string>
+    <string name="faq_internet_answer">Xeyr, əsas qorunma, qeydə almalar və hadisə jurnalları tamamilə oflayn rejimdə işləyir.</string>
+    <string name="faq_ios_title">❓ iOS üçün versiya mövcuddurmu?</string>
+    <string name="faq_ios_answer">CyberShield tələb olunan dərin sistem icazələrinə görə yalnız Android üçün hazırlanmışdır.</string>
+    <string name="faq_contact_title">✉️   Əlaqə və Dəstək</string>
+    <string name="faq_contact_answer">Kömək lazımdır? Bizimlə əlaqə: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   İstifadəçi ID-sini Kopyala (Billing ID)</string>
+    <string name="help_user_id_subtitle">Texniki dəstəklə əlaqə saxlayarkən bu ID-ni təqdim edin.</string>
+    <string name="err_no_email_app">E-poçt tətbiqi tapılmadı</string>
+    <string name="err_no_browser_app">Veb brauzer tapılmadı</string>
+    <string name="toast_billing_copied">Ödəniş ID-si kopyalandı!</string>
+    <string name="email_uninstall_subject">CyberShield Silinmə Əks-əlaqəsi</string>
+    <string name="email_uninstall_body_intro">İstifadəçi tərəfindən seçilmiş silinmə səbəbləri:</string>
+    <string name="email_support_subject">CyberShield Dəstək [%1$s]</string>
+    <string name="website_label">Veb-sayt</string>
+    <string name="faq_uninstall_title">❓ Tətbiqi necə təhlükəsiz silə bilərəm?</string>
+    <string name="faq_uninstall_answer">Silməzdən əvvəl tətbiq parametrlərindən Cihaz İnzibatçısı icazəsini söndürməlisiniz.</string>
+</resources>

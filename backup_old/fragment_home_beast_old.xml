@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cyber_dark_bg"
+    android:fillViewport="true">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_gold_glass"
+        android:paddingStart="14dp"
+        android:paddingEnd="10dp">
+        <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_shield_gold" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="CyberShield AI" android:textColor="@color/cyber_yellow" android:textSize="20sp" android:textStyle="bold" android:gravity="center" />
+        <ImageView android:id="@+id/homeMic" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_settings" android:background="@drawable/bg_gold_glass" android:padding="6dp" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/bg_gold_glass"
+        android:layout_marginTop="12dp"
+        android:padding="16dp">
+        <FrameLayout android:layout_width="220dp" android:layout_height="220dp">
+            <View android:id="@+id/homeShieldGlow" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_shield_glow" />
+            <ImageView android:id="@+id/homeShield" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ic_shield_on" android:scaleType="fitCenter" />
+        </FrameLayout>
+        <TextView android:id="@+id/homeProtectionText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/protection_active" android:textSize="20sp" android:textStyle="bold" android:layout_marginTop="10dp" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_gold_glass"
+        android:layout_marginTop="12dp"
+        android:padding="14dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_shield_blue" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/threats_blocked" android:textColor="@color/cyber_text_primary" android:textSize="13sp" android:layout_marginStart="6dp" />
+            </LinearLayout>
+            <TextView android:id="@+id/homeThreatsBlocked" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#29C6FF" android:textSize="30sp" android:textStyle="bold" android:layout_marginStart="24dp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_settings" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/last_scan" android:textColor="@color/cyber_text_primary" android:textSize="13sp" android:layout_marginStart="6dp" />
+            </LinearLayout>
+            <TextView android:id="@+id/homeLastScan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/last_scan_today" android:textColor="@color/cyber_text_primary" android:textSize="14sp" android:layout_marginStart="24dp" android:layout_marginTop="6dp" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/security_overview" android:textColor="@color/cyber_yellow" android:textSize="14sp" android:textStyle="bold" android:layout_marginTop="14dp" android:layout_marginBottom="8dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_gold_glass" android:padding="14dp">
+        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_shield_blue" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/realtime_protection" android:textColor="@color/cyber_text_primary" android:textSize="14sp" android:layout_marginStart="10dp" />
+        <TextView android:id="@+id/homeRealtimeState" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/active" android:textSize="12sp" android:textStyle="bold" android:padding="6dp" android:background="@drawable/bg_gold_glass" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_gold_glass" android:layout_marginTop="8dp" android:padding="14dp">
+        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_settings" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/firewall" android:textColor="@color/cyber_text_primary" android:textSize="14sp" android:layout_marginStart="10dp" />
+        <TextView android:id="@+id/homeFirewallState" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/enabled" android:textSize="14sp" android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_gold_glass" android:layout_marginTop="8dp" android:padding="14dp">
+        <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_settings" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/network_scan" android:textColor="@color/cyber_text_primary" android:textSize="14sp" android:layout_marginStart="10dp" />
+        <TextView android:id="@+id/homeNetworkState" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/secure" android:textSize="14sp" android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="72dp" android:orientation="horizontal" android:background="@drawable/bg_gold_glass" android:layout_marginTop="14dp" android:padding="8dp">
+        <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_home_blue" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home" android:textColor="#29C6FF" android:textSize="12sp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_settings" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings" android:textColor="@color/cyber_yellow" android:textSize="12sp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navEvidence" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+            <ImageView android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_evidence_thief" android:scaleType="centerCrop" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/evidence" android:textColor="@color/cyber_yellow" android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
+</ScrollView>

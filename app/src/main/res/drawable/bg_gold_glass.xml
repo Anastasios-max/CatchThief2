@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LOCKED - Rich glass, gold outline brighter #FFD700 2dp -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#26000000" />
+    <stroke android:width="2dp" android:color="#FFD700" />
+    <corners android:radius="20dp" />
+</shape>

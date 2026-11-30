@@ -1,294 +1,558 @@
 package com.wezdragon.catchthief
 
+import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
+import android.app.admin.DevicePolicyManager
+import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
+import android.media.AudioAttributes
+import android.media.MediaPlayer
+import android.media.RingtoneManager
+import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import android.os.PowerManager
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.util.Log
-import android.widget.Toast
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import java.io.File
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.util.concurrent.Executors
 
 class SecurityService : Service() {
 
-    private val CHANNEL_ID = "SecurityServiceChannel"
-    private val NOTIFICATION_ID = 1001
-    private val TAG = "SecurityService"
+    private lateinit var prefs: SecurityPreferences
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val bgExecutor = Executors.newSingleThreadExecutor()
 
-    private var wakeLock: PowerManager.WakeLock? = null
-    private var capturedLocation: Location? = null
+    private var locationManager: LocationManager? = null
+    private var alarmMediaPlayer: MediaPlayer? = null
+    private var lastKnownLocation: Location? = null
+    private var isReceiverRegistered = false
+    private var isAlarmPlaying = false
 
-    private var isMediaDone = false
-    private var isLocationDone = false
-    private var isDispatched = false
+    private val alarmRawResourceCandidates = arrayOf(
+        arrayOf("voice_security_warning", "alarm_voice", "security_warning"),
+        arrayOf("nikkolaos_door_alarm", "door_alarm", "nikkolaos_alarm"),
+        arrayOf("outlaw_alarm_loop", "outlaw_alarm", "alarm_loop"),
+        arrayOf("sirena_explosio_mina", "explosio_mina", "sirena_mina")
+    )
 
-    private val timeoutHandler = Handler(Looper.getMainLooper())
-    private val fallbackRunnable = Runnable {
-        Log.w(TAG, "Timeout καταγραφής. Εκτέλεση αποστολής διαθέσιμων δεδομένων...")
-        val prefs = SecurityPreferences(this)
-        isMediaDone = true
-        isLocationDone = true
-        checkCompletionAndDispatch(prefs)
+    private val settingsSyncReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (!::prefs.isInitialized) return
+            applyCurrentProtectionState()
+        }
     }
 
-    companion object {
-        @Volatile
-        private var isServiceRunning = false
+    private val gpsLocationListener = object : LocationListener {
+        override fun onLocationChanged(location: Location) {
+            lastKnownLocation = location
+            try {
+                prefs.putString(
+                    "last_known_gps_url",
+                    "https://maps.google.com/?q=${location.latitude},${location.longitude}"
+                )
+                prefs.putString("last_known_gps_time", System.currentTimeMillis().toString())
+            } catch (_: Exception) {
+            }
+        }
+
+        @Deprecated("Deprecated in Android API")
+        override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+
+        override fun onProviderEnabled(provider: String) {}
+        override fun onProviderDisabled(provider: String) {}
+    }
+
+    private val stopAlarmRunnable = Runnable {
+        stopAlarmSiren()
     }
 
     override fun onCreate() {
         super.onCreate()
-        Log.d(TAG, "SecurityService: onCreate()")
-        createNotificationChannel()
-        acquireWakeLock()
-
-        val initialNotification = buildNotification(
-            "CyberShield Active",
-            "Η προστασία παραβίασης καταγράφει πειστήρια."
-        )
-
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                val fgsTypes = ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION or
-                        ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA or
-                        ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
-                startForeground(NOTIFICATION_ID, initialNotification, fgsTypes)
-            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                startForeground(NOTIFICATION_ID, initialNotification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
-            } else {
-                startForeground(NOTIFICATION_ID, initialNotification)
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "Fallback σε βασικό Foreground Service: ${e.message}")
-            startForeground(NOTIFICATION_ID, initialNotification)
-        }
+        prefs = SecurityPreferences(this)
+        ensureNotificationChannel()
+        registerSettingsReceiver()
+        startForegroundWithPolicy()
+        applyCurrentProtectionState()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val action = intent?.action ?: "ACTION_DEFAULT"
-        Log.d(TAG, "SecurityService onStartCommand: $action")
-
-        if (action == "ACTION_STOP_PROTECTION") {
-            cleanupAndStop()
-            return START_NOT_STICKY
+        if (!::prefs.isInitialized) {
+            prefs = SecurityPreferences(this)
         }
+        ensureNotificationChannel()
+        registerSettingsReceiver()
+        startForegroundWithPolicy()
 
-        val prefs = SecurityPreferences(this)
-
-        if (action == "ACTION_TEST_DISPATCH") {
-            Handler(Looper.getMainLooper()).post {
-                Toast.makeText(this, "⚙️ Εκτέλεση Test Dispatch...", Toast.LENGTH_SHORT).show()
-            }
-            executeTestDispatch(prefs)
-            return START_NOT_STICKY
-        }
-
-        synchronized(Companion) {
-            if (isServiceRunning && action != "ACTION_TEST_DISPATCH") {
-                Log.w(TAG, "⚠️ Η SecurityService εκτελείται ήδη! Αγνοείται η νέα κλήση.")
+        when (intent?.action) {
+            ACTION_STOP_SHIELD -> {
+                prefs.isShieldActive = false
+                prefs.isProtectionEnabled = false
+                stopAlarmSiren()
+                stopLocationUpdates()
+                broadcastSettingsUpdated()
+                stopForeground(STOP_FOREGROUND_REMOVE)
+                stopSelf()
                 return START_NOT_STICKY
             }
-            isServiceRunning = true
+
+            ACTION_START_SHIELD -> {
+                prefs.isShieldActive = true
+                prefs.isProtectionEnabled = true
+                applyCurrentProtectionState()
+                broadcastSettingsUpdated()
+            }
+
+            ACTION_SYNC_SETTINGS -> {
+                applyCurrentProtectionState()
+            }
+
+            ACTION_TRIGGER_ALARM -> {
+                startAlarmSiren()
+            }
+
+            ACTION_STOP_ALARM -> {
+                stopAlarmSiren()
+            }
+
+            ACTION_PANIC_LOCK -> {
+                prefs.panicLockEnabled = true
+                triggerDeviceLockNow()
+            }
+
+            ACTION_FAKE_SHUTDOWN -> {
+                prefs.fakeShutdownEnabled = true
+                prefs.blockPowerMenu = true
+                launchFakeShutdownScreen()
+            }
+
+            ACTION_LOCATE_NOW -> {
+                requestImmediateLocationFix()
+            }
+
+            ACTION_SECURITY_BREACH -> {
+                val silent = intent.getBooleanExtra("silent_mode", false)
+                val reason = intent.getStringExtra("trigger_reason") ?: "SECURITY_BREACH"
+                handleSecurityBreach(reason, silent)
+            }
+
+            else -> {
+                applyCurrentProtectionState()
+            }
         }
 
-        capturedLocation = null
-        isMediaDone = false
-        isLocationDone = false
-        isDispatched = false
+        return START_STICKY
+    }
 
-        timeoutHandler.postDelayed(fallbackRunnable, 45000L)
+    private fun handleSecurityBreach(reason: String, silentMode: Boolean) {
+        Log.w("CyberShield_SecService", "Εκτέλεση πρωτοκόλλου παραβίασης: $reason (silent=$silentMode)")
+        requestImmediateLocationFix()
 
-        if (prefs.locationEnabled) {
+        if (!silentMode && prefs.panicLockEnabled) {
+            startAlarmSiren()
+        }
+
+        // Αποστολή ειδοποίησης σε Gmail / Telegram στο παρασκήνιο
+        bgExecutor.execute {
             try {
-                Log.d(TAG, "Εκκίνηση λήψης τοποθεσίας...")
-                LocationHelper(this).fetchBestLocation(object : LocationHelper.LocationResultListener {
-                    override fun onLocationObtained(location: Location?) {
-                        Log.d(TAG, "Τοποθεσία ελήφθη επιτυχώς.")
-                        capturedLocation = location
-                        isLocationDone = true
-                        checkCompletionAndDispatch(prefs)
+                val gpsUrl = prefs.getString("last_known_gps_url", "Μη διαθέσιμο στίγμα GPS")
+                val report = "🚨 CYBERSHIELD ALERT ($reason)\n" +
+                    "Αποτυχημένες προσπάθειες: ${prefs.currentFailedAttempts}\n" +
+                    "Τοποθεσία: $gpsUrl"
+
+                if (prefs.gmailDispatchEnabled) {
+                    try {
+                        GmailDispatcher(applicationContext).sendEvidence(emptyList(), report)
+                    } catch (e: Exception) {
+                        Log.e("CyberShield_SecService", "Gmail error: ${e.message}")
                     }
-                })
-            } catch (e: Exception) {
-                Log.e(TAG, "Σφάλμα LocationHelper: ${e.message}")
-                isLocationDone = true
-                checkCompletionAndDispatch(prefs)
-            }
-        } else {
-            isLocationDone = true
-        }
-
-        try {
-            Log.d(TAG, "Εκκίνηση EvidenceCaptureEngine...")
-            val engine = EvidenceCaptureEngine(this)
-            engine.startFullCaptureSequence(object : EvidenceCaptureEngine.CaptureCallback {
-                override fun onComplete(capturedFiles: List<File>) {
-                    Log.d(TAG, "Ολοκληρώθηκε η λήψη. Αρχεία στον engine: ${capturedFiles.size}")
-                    isMediaDone = true
-                    checkCompletionAndDispatch(prefs)
                 }
-
-                override fun onError(e: Exception) {
-                    Log.e(TAG, "Σφάλμα στο EvidenceCaptureEngine: ${e.message}", e)
-                    isMediaDone = true
-                    checkCompletionAndDispatch(prefs)
-                }
-            })
-        } catch (e: Exception) {
-            Log.e(TAG, "Αποτυχία έναρξης καταγραφής: ${e.message}", e)
-            isMediaDone = true
-            checkCompletionAndDispatch(prefs)
-        }
-
-        return START_NOT_STICKY
-    }
-
-    private fun buildNotification(title: String, text: String): Notification {
-        return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle(title)
-            .setContentText(text)
-            .setSmallIcon(R.mipmap.ic_launcher)
-            .setPriority(NotificationCompat.PRIORITY_LOW)
-            .setSilent(true)
-            .build()
-    }
-
-    private fun executeTestDispatch(prefs: SecurityPreferences) {
-        val timeStamp = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault()).format(Date())
-        if (prefs.locationEnabled) {
-            try {
-                LocationHelper(this).fetchBestLocation(object : LocationHelper.LocationResultListener {
-                    override fun onLocationObtained(location: Location?) {
-                        sendTestAlert(prefs, timeStamp, location)
-                    }
-                })
-            } catch (e: Exception) {
-                sendTestAlert(prefs, timeStamp, null)
+            } catch (_: Exception) {
             }
-        } else {
-            sendTestAlert(prefs, timeStamp, null)
         }
-    }
-
-    private fun sendTestAlert(prefs: SecurityPreferences, timeStamp: String, location: Location?) {
-        val lat = location?.latitude
-        val lon = location?.longitude
-        val locationUrl = if (lat != null && lon != null) "https://maps.google.com/?q=$lat,$lon" else "Μη διαθέσιμη"
-
-        val testAlertText = """
-            🛡️ <b>CyberShield // Δοκιμαστικό Σήμα</b>
-            ✅ <b>Κατάσταση:</b> Σύνδεση επιτυχής!
-            🕒 <b>Ώρα:</b> $timeStamp
-            📍 <b>GPS:</b> $locationUrl
-        """.trimIndent()
-
-        if (prefs.telegramBotToken.isNotBlank() && prefs.telegramChatId.isNotBlank()) {
-            TelegramDispatcher(this).dispatchAllEvidence(emptyList(), testAlertText, lat, lon)
-        }
-
-        if (prefs.gmailDispatchEnabled && prefs.senderEmail.isNotBlank()) {
-            GmailDispatcher(this).sendEvidence(emptyList(), "Δοκιμαστικό μήνυμα ελέγχου.\n\n$testAlertText")
-        }
-    }
-
-    private fun checkCompletionAndDispatch(prefs: SecurityPreferences) {
-        if (isMediaDone && isLocationDone && !isDispatched) {
-            isDispatched = true
-            timeoutHandler.removeCallbacks(fallbackRunnable)
-
-            val timeStamp = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault()).format(Date())
-            val lat = capturedLocation?.latitude
-            val lon = capturedLocation?.longitude
-            val locationUrl = if (lat != null && lon != null) "https://maps.google.com/?q=$lat,$lon" else "Μη διαθέσιμη"
-
-            val evidenceDir = File(filesDir, "evidence")
-            val currentFiles = if (evidenceDir.exists()) {
-                evidenceDir.listFiles()
-                    ?.filter { it.exists() && it.length() > 0L }
-                    ?.sortedByDescending { it.lastModified() }
-                    ?.take(4)
-                    ?: emptyList()
-            } else {
-                emptyList()
-            }
-
-            val alertText = """
-                ⚠️ <b>ΠΡΟΣΟΧΗ: Αυτός ο κερατάς έχει εισβάλλει στη συσκευή!</b>
-                🕒 <b>Ώρα:</b> $timeStamp
-                📍 <b>Τοποθεσία:</b> $locationUrl
-                📁 <b>Συνολικά Πειστήρια:</b> ${currentFiles.size} αρχεία
-            """.trimIndent()
-
-            if (prefs.telegramBotToken.isNotBlank() && prefs.telegramChatId.isNotBlank()) {
-                TelegramDispatcher(this).dispatchAllEvidence(currentFiles, alertText, lat, lon)
-            }
-
-            if (prefs.gmailDispatchEnabled) {
-                val emailBody = "Προσοχή! Εντοπίστηκε μη εξουσιοδοτημένη πρόσβαση.\n\nΏρα: $timeStamp\nΤοποθεσία: $locationUrl"
-                GmailDispatcher(this).sendEvidence(currentFiles, emailBody)
-            }
-
-            Handler(Looper.getMainLooper()).postDelayed({
-                synchronized(Companion) {
-                    isServiceRunning = false
-                }
-                stopSelf()
-            }, 15000L)
-        }
-    }
-
-    private fun cleanupAndStop() {
-        timeoutHandler.removeCallbacks(fallbackRunnable)
-        releaseWakeLock()
-        synchronized(Companion) {
-            isServiceRunning = false
-        }
-        stopForeground(STOP_FOREGROUND_REMOVE)
-        stopSelf()
-    }
-
-    private fun acquireWakeLock() {
-        try {
-            val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
-            wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "CatchThief:WakeLock").apply { 
-                acquire(90 * 1000L) 
-            }
-        } catch (_: Exception) {}
-    }
-
-    private fun releaseWakeLock() {
-        try { 
-            if (wakeLock?.isHeld == true) wakeLock?.release()
-            wakeLock = null 
-        } catch (_: Exception) {}
-    }
-
-    override fun onDestroy() {
-        cleanupAndStop()
-        super.onDestroy()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
-    private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_ID, "Security Channel", NotificationManager.IMPORTANCE_LOW).apply {
-                setSound(null, null)
-                enableVibration(false)
-            }
-            (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(channel)
+    override fun onDestroy() {
+        stopAlarmSiren()
+        stopLocationUpdates()
+        mainHandler.removeCallbacksAndMessages(null)
+        unregisterSettingsReceiver()
+        try {
+            bgExecutor.shutdownNow()
+        } catch (_: Exception) {
         }
+        super.onDestroy()
+    }
+
+    private fun ensureNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+            val existing = nm.getNotificationChannel(CHANNEL_ID)
+            if (existing == null) {
+                val channel = NotificationChannel(
+                    CHANNEL_ID,
+                    "CyberShield AI Protection",
+                    NotificationManager.IMPORTANCE_LOW
+                ).apply {
+                    description = "Ενεργή προστασία συσκευής, εντοπισμός και ειδοποιήσεις ασφαλείας"
+                    setShowBadge(false)
+                }
+                nm.createNotificationChannel(channel)
+            }
+        }
+    }
+
+    private fun buildServiceNotification(): Notification {
+        val active = prefs.isShieldActive || prefs.isProtectionEnabled
+        val title = if (active) {
+            "🛡️ CyberShield AI — Ενεργή Προστασία"
+        } else {
+            "⚠️ CyberShield AI — Αναμονή Προστασίας"
+        }
+
+        val statusParts = mutableListOf<String>()
+        if (active) statusParts.add("Ασπίδα Ενεργή")
+        if (prefs.locationEnabled) statusParts.add("GPS")
+        if (prefs.smartTrackingEnabled) statusParts.add("SMS SOS")
+        if (prefs.immediateAlertEnabled) statusParts.add("Παραβίαση")
+        if (prefs.blockPowerMenu || prefs.blockNotificationShade || prefs.fakeShutdownEnabled) {
+            statusParts.add("Θωράκιση UI")
+        }
+
+        val contentText = if (statusParts.isNotEmpty()) {
+            statusParts.joinToString(" • ")
+        } else {
+            "Πατήστε για άνοιγμα του πίνακα ελέγχου"
+        }
+
+        val openIntent = Intent(this, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        }
+        val pendingFlags = PendingIntent.FLAG_UPDATE_CURRENT or
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
+        val contentPendingIntent = PendingIntent.getActivity(this, 1001, openIntent, pendingFlags)
+
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_lock_idle_lock)
+            .setContentTitle(title)
+            .setContentText(contentText)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(contentText))
+            .setContentIntent(contentPendingIntent)
+            .setOngoing(active)
+            .setSilent(true)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .setCategory(NotificationCompat.CATEGORY_SERVICE)
+            .build()
+    }
+
+    private fun startForegroundWithPolicy() {
+        val notification = buildServiceNotification()
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(
+                    NOTIFICATION_ID,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+                )
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+        } catch (_: Exception) {
+            try {
+                startForeground(NOTIFICATION_ID, notification)
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    private fun updateServiceNotification() {
+        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+        try {
+            nm.notify(NOTIFICATION_ID, buildServiceNotification())
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun registerSettingsReceiver() {
+        if (isReceiverRegistered) return
+        val filter = IntentFilter(ACTION_SETTINGS_UPDATED)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(settingsSyncReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                registerReceiver(settingsSyncReceiver, filter)
+            }
+            isReceiverRegistered = true
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun unregisterSettingsReceiver() {
+        if (!isReceiverRegistered) return
+        try {
+            unregisterReceiver(settingsSyncReceiver)
+        } catch (_: Exception) {
+        }
+        isReceiverRegistered = false
+    }
+
+    private fun applyCurrentProtectionState() {
+        val active = prefs.isShieldActive || prefs.isProtectionEnabled
+        updateServiceNotification()
+
+        if (!active) {
+            stopLocationUpdates()
+            return
+        }
+
+        if (prefs.locationEnabled) {
+            startLocationUpdates()
+        } else {
+            stopLocationUpdates()
+        }
+    }
+
+    private fun hasLocationPermission(): Boolean {
+        val fine = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
+        val coarse = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
+        return fine || coarse
+    }
+
+    private fun startLocationUpdates() {
+        if (!hasLocationPermission()) return
+        try {
+            if (locationManager == null) {
+                locationManager = getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+            }
+            val lm = locationManager ?: return
+
+            val providers = listOfNotNull(
+                LocationManager.GPS_PROVIDER.takeIf { lm.isProviderEnabled(it) },
+                LocationManager.NETWORK_PROVIDER.takeIf { lm.isProviderEnabled(it) }
+            )
+
+            for (provider in providers) {
+                try {
+                    val last = lm.getLastKnownLocation(provider)
+                    if (last != null) {
+                        lastKnownLocation = last
+                        prefs.putString(
+                            "last_known_gps_url",
+                            "https://maps.google.com/?q=${last.latitude},${last.longitude}"
+                        )
+                    }
+                    lm.requestLocationUpdates(
+                        provider,
+                        15_000L,
+                        10f,
+                        gpsLocationListener,
+                        Looper.getMainLooper()
+                    )
+                } catch (_: SecurityException) {
+                } catch (_: Exception) {
+                }
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun requestImmediateLocationFix() {
+        if (!hasLocationPermission()) return
+        startLocationUpdates()
+        try {
+            val lm = locationManager ?: return
+            val providers = listOfNotNull(
+                LocationManager.GPS_PROVIDER.takeIf { lm.isProviderEnabled(it) },
+                LocationManager.NETWORK_PROVIDER.takeIf { lm.isProviderEnabled(it) }
+            )
+            for (provider in providers) {
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        lm.getCurrentLocation(
+                            provider,
+                            null,
+                            ContextCompat.getMainExecutor(this)
+                        ) { loc ->
+                            if (loc != null) {
+                                lastKnownLocation = loc
+                                prefs.putString(
+                                    "last_known_gps_url",
+                                    "https://maps.google.com/?q=${loc.latitude},${loc.longitude}"
+                                )
+                            }
+                        }
+                    } else {
+                        @Suppress("DEPRECATION")
+                        lm.requestSingleUpdate(provider, gpsLocationListener, Looper.getMainLooper())
+                    }
+                } catch (_: Exception) {
+                }
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun stopLocationUpdates() {
+        try {
+            locationManager?.removeUpdates(gpsLocationListener)
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun resolveAlarmUri(): Uri? {
+        val customScreenAudio = prefs.fakeScreenAudioUri
+        if (customScreenAudio.isNotBlank() && File(customScreenAudio).exists()) {
+            return Uri.fromFile(File(customScreenAudio))
+        }
+
+        val customAlarm = prefs.customAlarmSoundUri
+        if (customAlarm.isNotBlank() && File(customAlarm).exists()) {
+            return Uri.fromFile(File(customAlarm))
+        }
+
+        val idx = prefs.alarmSoundIndex.coerceIn(0, alarmRawResourceCandidates.size - 1)
+        for (resName in alarmRawResourceCandidates[idx]) {
+            val resId = resources.getIdentifier(resName, "raw", packageName)
+            if (resId != 0) {
+                return Uri.parse("android.resource://$packageName/$resId")
+            }
+        }
+
+        return RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
+    }
+
+    private fun startAlarmSiren() {
+        mainHandler.removeCallbacks(stopAlarmRunnable)
+        stopAlarmSiren()
+
+        val uri = resolveAlarmUri() ?: return
+        try {
+            alarmMediaPlayer = MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build()
+                )
+                setDataSource(this@SecurityService, uri)
+                isLooping = true
+                setOnPreparedListener { mp ->
+                    try {
+                        mp.start()
+                        isAlarmPlaying = true
+                        triggerAlarmVibration()
+                    } catch (_: Exception) {
+                    }
+                }
+                prepareAsync()
+            }
+
+            val durationSec = prefs.alarmDurationSec.coerceIn(10, 600)
+            mainHandler.postDelayed(stopAlarmRunnable, durationSec * 1000L)
+        } catch (_: Exception) {
+            isAlarmPlaying = false
+        }
+    }
+
+    private fun stopAlarmSiren() {
+        mainHandler.removeCallbacks(stopAlarmRunnable)
+        isAlarmPlaying = false
+        try {
+            alarmMediaPlayer?.run {
+                if (isPlaying) stop()
+                reset()
+                release()
+            }
+        } catch (_: Exception) {
+        }
+        alarmMediaPlayer = null
+    }
+
+    private fun triggerAlarmVibration() {
+        try {
+            val pattern = longArrayOf(0L, 600L, 300L, 600L, 300L)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val vm = getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+                vm?.defaultVibrator?.vibrate(
+                    VibrationEffect.createWaveform(pattern, 0)
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                val vib = getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    vib?.vibrate(VibrationEffect.createWaveform(pattern, 0))
+                } else {
+                    @Suppress("DEPRECATION")
+                    vib?.vibrate(pattern, 0)
+                }
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun triggerDeviceLockNow() {
+        try {
+            val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager ?: return
+            val adminComp = ComponentName(this, MyAdminReceiver::class.java)
+            if (dpm.isAdminActive(adminComp)) {
+                dpm.lockNow()
+            }
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun launchFakeShutdownScreen() {
+        try {
+            FakeShutdownLauncher.launch(this)
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun broadcastSettingsUpdated() {
+        try {
+            sendBroadcast(Intent(ACTION_SETTINGS_UPDATED).apply {
+                setPackage(packageName)
+            })
+        } catch (_: Exception) {
+        }
+    }
+
+    companion object {
+        const val CHANNEL_ID = "cybershield_protection_channel"
+        const val NOTIFICATION_ID = 2026
+
+        const val ACTION_SETTINGS_UPDATED = "com.wezdragon.catchthief.SETTINGS_UPDATED"
+        const val ACTION_START_SHIELD = "com.wezdragon.catchthief.ACTION_START_SHIELD"
+        const val ACTION_STOP_SHIELD = "com.wezdragon.catchthief.ACTION_STOP_SHIELD"
+        const val ACTION_SYNC_SETTINGS = "com.wezdragon.catchthief.ACTION_SYNC_SETTINGS"
+        const val ACTION_TRIGGER_ALARM = "com.wezdragon.catchthief.ACTION_TRIGGER_ALARM"
+        const val ACTION_STOP_ALARM = "com.wezdragon.catchthief.ACTION_STOP_ALARM"
+        const val ACTION_PANIC_LOCK = "com.wezdragon.catchthief.ACTION_PANIC_LOCK"
+        const val ACTION_FAKE_SHUTDOWN = "com.wezdragon.catchthief.ACTION_FAKE_SHUTDOWN"
+        const val ACTION_LOCATE_NOW = "com.wezdragon.catchthief.ACTION_LOCATE_NOW"
+        const val ACTION_SECURITY_BREACH = "ACTION_SECURITY_BREACH"
     }
 }

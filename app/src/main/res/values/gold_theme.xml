@@ -1,0 +1,6 @@
+<resources>
+    <style name="GoldSwitchTheme" parent="Theme.AppCompat.Light">
+        <item name="colorControlActivated">#D4AF37</item>
+        <item name="colorSwitchThumbNormal">#D4AF37</item>
+    </style>
+</resources>

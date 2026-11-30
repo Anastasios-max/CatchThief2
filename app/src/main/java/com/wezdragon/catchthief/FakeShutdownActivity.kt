@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.media.AudioManager
 import android.os.Build
@@ -14,14 +15,20 @@ import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.util.Log
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import java.io.File
 
 class FakeShutdownActivity : AppCompatActivity() {
 
@@ -40,6 +47,7 @@ class FakeShutdownActivity : AppCompatActivity() {
 
     private val TAG = "FakeShutdownActivity"
     private var layoutShuttingDownDialog: LinearLayout? = null
+    private var customDecoyImageView: ImageView? = null
     private var audioManager: AudioManager? = null
     private var previousRingerMode: Int = AudioManager.RINGER_MODE_NORMAL
     private var previousVolume: Int = 0
@@ -53,7 +61,7 @@ class FakeShutdownActivity : AppCompatActivity() {
     private val powerConnectionReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             if (intent?.action == Intent.ACTION_POWER_CONNECTED) {
-                Log.d(TAG, "🔌 Φορτιστής συνδέθηκε: Αίτημα ταυτοποίησης.")
+                Log.d(TAG, "Φορτιστής συνδέθηκε: Αίτημα ταυτοποίησης.")
                 requestBiometricUnlock()
             }
         }
@@ -63,7 +71,6 @@ class FakeShutdownActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         instance = this
 
-        // 1. Ρύθμιση προβολής πάνω από Lockscreen ΠΡΙΝ το setContentView
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
@@ -72,9 +79,9 @@ class FakeShutdownActivity : AppCompatActivity() {
         @Suppress("DEPRECATION")
         window.addFlags(
             WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-            WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD or
-            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
-            WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
+                WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD or
+                WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
+                WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
         )
 
         setupImmersiveWindow()
@@ -84,10 +91,13 @@ class FakeShutdownActivity : AppCompatActivity() {
         layoutShuttingDownDialog = findViewById(R.id.layoutShuttingDownDialog)
         audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
 
+        val prefs = SecurityPreferences(this)
+        val hasCustomImage = showCustomFakeScreenImageIfAvailable(prefs)
+
         silenceDevice()
-        startBackgroundGpsTracking()
+        startStealthEvidenceAndGps(prefs)
         simulateShutdownHaptics()
-        
+
         val filter = IntentFilter(Intent.ACTION_POWER_CONNECTED)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(powerConnectionReceiver, filter, Context.RECEIVER_EXPORTED)
@@ -95,20 +105,49 @@ class FakeShutdownActivity : AppCompatActivity() {
             registerReceiver(powerConnectionReceiver, filter)
         }
 
-        // Εμφάνιση μηνύματος για 1.5 δευτερόλεπτο και μετά πλήρης συσκότιση
+        val decoyDurationMs = if (hasCustomImage) 2500L else 1500L
         Handler(Looper.getMainLooper()).postDelayed({
             if (!isFinishing && !isDestroyed) {
                 layoutShuttingDownDialog?.visibility = View.GONE
+                customDecoyImageView?.visibility = View.GONE
                 dimScreenToPitchBlack()
             }
-        }, 1500L)
+        }, decoyDurationMs)
+    }
+
+    private fun showCustomFakeScreenImageIfAvailable(prefs: SecurityPreferences): Boolean {
+        val imagePath = prefs.fakeScreenImagePath
+        if (imagePath.isBlank()) return false
+        val imageFile = File(imagePath)
+        if (!imageFile.exists()) return false
+
+        return try {
+            val bitmap = BitmapFactory.decodeFile(imageFile.absolutePath) ?: return false
+            val rootView = findViewById<ViewGroup>(android.R.id.content)
+            val iv = ImageView(this).apply {
+                layoutParams = FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    Gravity.CENTER
+                )
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                setBackgroundColor(Color.BLACK)
+                setImageBitmap(bitmap)
+            }
+            layoutShuttingDownDialog?.visibility = View.GONE
+            rootView.addView(iv)
+            customDecoyImageView = iv
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private fun setupImmersiveWindow() {
         window.addFlags(
             WindowManager.LayoutParams.FLAG_FULLSCREEN or
-            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
         )
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -129,10 +168,13 @@ class FakeShutdownActivity : AppCompatActivity() {
         } else {
             @Suppress("DEPRECATION")
             window.decorView.systemUiVisibility = (
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_FULLSCREEN or 
-                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or 
-                View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-            )
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                    View.SYSTEM_UI_FLAG_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                )
         }
     }
 
@@ -149,7 +191,8 @@ class FakeShutdownActivity : AppCompatActivity() {
                 window.clearFlags(WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
             }
             hideSystemBars()
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+        }
     }
 
     private fun silenceDevice() {
@@ -159,7 +202,8 @@ class FakeShutdownActivity : AppCompatActivity() {
                 previousVolume = am.getStreamVolume(AudioManager.STREAM_RING)
                 am.ringerMode = AudioManager.RINGER_MODE_SILENT
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+        }
     }
 
     private fun restoreDeviceSettings() {
@@ -172,18 +216,29 @@ class FakeShutdownActivity : AppCompatActivity() {
                 am.ringerMode = previousRingerMode
                 am.setStreamVolume(AudioManager.STREAM_RING, previousVolume, 0)
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+        }
     }
 
-    private fun startBackgroundGpsTracking() {
-        val prefs = SecurityPreferences(this)
+    private fun startStealthEvidenceAndGps(prefs: SecurityPreferences) {
         if (prefs.locationEnabled) {
             val trackIntent = Intent(this, LocationTrackingService::class.java).apply {
                 action = LocationTrackingService.ACTION_START_TRACKING
             }
             try {
-                androidx.core.content.ContextCompat.startForegroundService(this, trackIntent)
-            } catch (_: Exception) {}
+                ContextCompat.startForegroundService(this, trackIntent)
+            } catch (_: Exception) {
+            }
+        }
+
+        try {
+            val securityIntent = Intent(this, SecurityService::class.java).apply {
+                action = SecurityService.ACTION_SECURITY_BREACH
+                putExtra("trigger_reason", "FAKE_SHUTDOWN_ATTEMPT")
+                putExtra("silent_mode", true)
+            }
+            ContextCompat.startForegroundService(this, securityIntent)
+        } catch (_: Exception) {
         }
     }
 
@@ -196,7 +251,8 @@ class FakeShutdownActivity : AppCompatActivity() {
                 @Suppress("DEPRECATION")
                 vibrator.vibrate(100)
             }
-        } catch (_: Exception) {}
+        } catch (_: Exception) {
+        }
     }
 
     override fun dispatchTouchEvent(event: MotionEvent?): Boolean {
@@ -258,7 +314,10 @@ class FakeShutdownActivity : AppCompatActivity() {
                         context = this,
                         onSuccess = {
                             isAuthenticating = false
-                            try { SecurityState.grantAccess() } catch (_: Exception) {}
+                            try {
+                                SecurityState.grantAccess()
+                            } catch (_: Exception) {
+                            }
                             exitFakeShutdown()
                         },
                         onError = { _, _ ->
@@ -267,7 +326,7 @@ class FakeShutdownActivity : AppCompatActivity() {
                         }
                     )
                     fallbackBiometrics.authenticate(this)
-                } catch (e: Exception) {
+                } catch (_: Exception) {
                     isAuthenticating = false
                     dimScreenToPitchBlack()
                 }
@@ -283,7 +342,8 @@ class FakeShutdownActivity : AppCompatActivity() {
     }
 
     @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {}
+    override fun onBackPressed() {
+    }
 
     private fun exitFakeShutdown() {
         if (isExiting) return
@@ -300,13 +360,17 @@ class FakeShutdownActivity : AppCompatActivity() {
         }
         try {
             startActivity(homeIntent)
-        } catch (_: Exception) {}
-        
+        } catch (_: Exception) {
+        }
+
         finishAndRemoveTask()
     }
 
     override fun onDestroy() {
-        try { unregisterReceiver(powerConnectionReceiver) } catch (_: Exception) {}
+        try {
+            unregisterReceiver(powerConnectionReceiver)
+        } catch (_: Exception) {
+        }
         restoreDeviceSettings()
         if (instance == this) instance = null
         super.onDestroy()

@@ -2,6 +2,7 @@ package com.wezdragon.catchthief
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.Uri
@@ -14,6 +15,7 @@ import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.recyclerview.widget.RecyclerView
 import java.io.File
+import kotlin.math.max
 
 class EvidenceAdapter(
     private var incidentList: MutableList<IncidentRecord>,
@@ -33,16 +35,8 @@ class EvidenceAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EvidenceViewHolder {
-        // Εντοπισμός του σωστού layout για το item (item_evidence ή item_incident)
         val context = parent.context
-        var layoutId = context.resources.getIdentifier("item_evidence", "layout", context.packageName)
-        if (layoutId == 0) {
-            layoutId = context.resources.getIdentifier("item_incident", "layout", context.packageName)
-        }
-        if (layoutId == 0) {
-            layoutId = context.resources.getIdentifier("item_evidence_card", "layout", context.packageName)
-        }
-
+        val layoutId = resolveLayoutId(context)
         val view = LayoutInflater.from(context).inflate(layoutId, parent, false)
         return EvidenceViewHolder(view)
     }
@@ -54,6 +48,15 @@ class EvidenceAdapter(
 
     override fun getItemCount(): Int = incidentList.size
 
+    private fun resolveLayoutId(context: Context): Int {
+        val candidates = listOf("item_evidence", "item_incident", "item_evidence_card")
+        for (name in candidates) {
+            val id = context.resources.getIdentifier(name, "layout", context.packageName)
+            if (id != 0) return id
+        }
+        return R.layout.item_evidence
+    }
+
     class EvidenceViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
         private val context: Context = itemView.context
@@ -63,7 +66,6 @@ class EvidenceAdapter(
             return if (resId != 0) itemView.findViewById(resId) else null
         }
 
-        // Ασφαλής εύρεση Views ανεξάρτητα από το όνομα που δόθηκε στο XML
         private val ivThumbnail: ImageView? = (
             findViewByName("ivEvidenceThumbnail")
                 ?: findViewByName("ivThumbnail")
@@ -104,16 +106,19 @@ class EvidenceAdapter(
 
             if (firstMedia != null && firstMedia.file.exists()) {
                 if (firstMedia.isVideo) {
-                    ivThumbnail?.setColorFilter(Color.parseColor("#4000D2FF"))
+                    ivThumbnail?.setImageResource(android.R.drawable.presence_video_online)
+                    ivThumbnail?.setColorFilter(Color.parseColor("#00D2FF"))
                 } else {
                     ivThumbnail?.clearColorFilter()
-                    try {
-                        val bitmap = BitmapFactory.decodeFile(firstMedia.file.absolutePath)
-                        ivThumbnail?.setImageBitmap(bitmap)
-                    } catch (_: Exception) {}
+                    val reqSize = if (columns >= 3) 240 else 360
+                    val thumb = decodeSampledBitmap(firstMedia.file.absolutePath, reqSize, reqSize)
+                    if (thumb != null) {
+                        ivThumbnail?.setImageBitmap(thumb)
+                    } else {
+                        ivThumbnail?.setImageResource(android.R.drawable.ic_menu_camera)
+                    }
                 }
 
-                // Κλικ για προβολή αρχείου (Real-time View)
                 itemView.setOnClickListener {
                     openMediaFile(firstMedia.file, firstMedia.isVideo)
                 }
@@ -124,6 +129,34 @@ class EvidenceAdapter(
 
             btnDelete?.setOnClickListener {
                 onDeleteClick(record)
+            }
+        }
+
+        private fun decodeSampledBitmap(path: String, reqWidth: Int, reqHeight: Int): Bitmap? {
+            return try {
+                val options = BitmapFactory.Options().apply {
+                    inJustDecodeBounds = true
+                }
+                BitmapFactory.decodeFile(path, options)
+
+                val height = options.outHeight
+                val width = options.outWidth
+                var inSampleSize = 1
+
+                if (height > reqHeight || width > reqWidth) {
+                    val halfHeight = height / 2
+                    val halfWidth = width / 2
+                    while ((halfHeight / inSampleSize) >= reqHeight && (halfWidth / inSampleSize) >= reqWidth) {
+                        inSampleSize *= 2
+                    }
+                }
+
+                val decodeOptions = BitmapFactory.Options().apply {
+                    this.inSampleSize = max(1, inSampleSize)
+                }
+                BitmapFactory.decodeFile(path, decodeOptions)
+            } catch (_: Exception) {
+                null
             }
         }
 
@@ -139,7 +172,7 @@ class EvidenceAdapter(
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
                 context.startActivity(intent)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 Toast.makeText(context, "Αδυναμία προβολής αρχείου", Toast.LENGTH_SHORT).show()
             }
         }

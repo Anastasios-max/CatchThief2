@@ -1,0 +1,68 @@
+package com.wezdragon.catchthief.alarm
+
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioManager
+import android.media.MediaPlayer
+import android.net.Uri
+import android.util.Log
+
+class AlarmAudioController(private val context: Context) {
+
+    private var mediaPlayer: MediaPlayer? = null
+    private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    private var originalVolume: Int = -1
+
+    fun triggerMaxVolumeSiren(customSoundUri: Uri? = null, rawResId: Int? = null) {
+        try {
+            // 1. Αποθήκευση αρχικής έντασης για επαναφορά μετά το ξεκλείδωμα
+            originalVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
+
+            // 2. Εξαναγκασμός της έντασης στο 100%
+            val maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM)
+            audioManager.setStreamVolume(AudioManager.STREAM_ALARM, maxVolume, 0)
+
+            // 3. Αρχικοποίηση MediaPlayer με STREAM_ALARM attributes
+            mediaPlayer = MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build()
+                )
+
+                // Πηγή Ήχου: Είτε URI αρχείου χρήστη, είτε ενσωματωμένο res/raw
+                if (customSoundUri != null) {
+                    setDataSource(context, customSoundUri)
+                } else if (rawResId != null) {
+                    val afd = context.resources.openRawResourceFd(rawResId)
+                    setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                    afd.close()
+                }
+
+                isLooping = true
+                prepare()
+                start()
+            }
+        } catch (e: Exception) {
+            Log.e("AlarmAudioController", "Σφάλμα εκκίνησης σειρήνας: ${e.message}")
+        }
+    }
+
+    fun stopAlarm() {
+        try {
+            mediaPlayer?.let {
+                if (it.isPlaying) it.stop()
+                it.release()
+            }
+            mediaPlayer = null
+
+            // Επαναφορά της αρχικής έντασης
+            if (originalVolume != -1) {
+                audioManager.setStreamVolume(AudioManager.STREAM_ALARM, originalVolume, 0)
+            }
+        } catch (e: Exception) {
+            Log.e("AlarmAudioController", "Σφάλμα κατά τη διακοπή: ${e.message}")
+        }
+    }
+}

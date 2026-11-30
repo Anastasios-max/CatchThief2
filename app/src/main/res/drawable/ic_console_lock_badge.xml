@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+
+    <!-- Αψίδα λουκέτου -->
+    <path
+        android:pathData="M12,16V11.5C12,7.91 14.69,5 18,5C21.31,5 24,7.91 24,11.5V16"
+        android:strokeColor="#FDE047"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Σώμα λουκέτου -->
+    <path
+        android:pathData="M10,16H26C27.1,16 28,16.9 28,18V28C28,29.1 27.1,30 26,30H10C8.9,30 8,29.1 8,28V18C8,16.9 8.9,16 10,16Z"
+        android:fillColor="#FACC15" />
+
+    <!-- Κλειδαρότρυπα -->
+    <path
+        android:pathData="M18,20.5A1.8,1.8 0 0,0 16.2,22.3C16.2,23.0 16.6,23.6 17.2,23.9L16.7,26.5H19.3L18.8,23.9C19.4,23.6 19.8,23.0 19.8,22.3A1.8,1.8 0 0,0 18,20.5Z"
+        android:fillColor="#09101C" />
+</vector>

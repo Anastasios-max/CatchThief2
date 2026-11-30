@@ -10,6 +10,8 @@ class SecurityPreferences(context: Context) {
 
     companion object {
         private const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
+        private const val KEY_USER_NAME = "user_name"
+        private const val KEY_USER_FEAR = "user_fear"
         private const val KEY_PROTECTION_ENABLED = "is_protection_enabled"
         private const val KEY_FAILED_ATTEMPTS_THRESHOLD = "failed_attempts_threshold"
         private const val KEY_CURRENT_FAILED_ATTEMPTS = "current_failed_attempts"
@@ -17,6 +19,7 @@ class SecurityPreferences(context: Context) {
         private const val KEY_LOCATION_ENABLED = "location_enabled"
         private const val KEY_SMART_TRACKING_ENABLED = "smart_tracking_enabled"
         private const val KEY_EMERGENCY_PHONE = "emergency_phone_number"
+        private const val KEY_EMERGENCY_EMAIL = "emergency_email"
         private const val KEY_SAVED_SIM_ID = "saved_sim_id"
         private const val KEY_ALARM_SOUND_INDEX = "alarm_sound_index"
         private const val KEY_CUSTOM_ALARM_URI = "custom_alarm_sound_uri"
@@ -32,7 +35,7 @@ class SecurityPreferences(context: Context) {
         private const val KEY_BLOCK_POWER_MENU = "block_power_menu"
         private const val KEY_BLOCK_NOTIFICATION_SHADE = "block_notification_shade"
         private const val KEY_FAKE_SHUTDOWN_ENABLED = "fake_shutdown_enabled"
-        private const val KEY_PANIC_LOCK_ENABLED = "panic_lock_enabled" // 👈 Νέο κλειδί
+        private const val KEY_PANIC_LOCK_ENABLED = "panic_lock_enabled"
         private const val KEY_BIOMETRIC_LOCK_ENABLED = "biometric_lock_enabled"
         private const val KEY_REMOTE_WIPE_ENABLED = "remote_wipe_enabled"
         private const val KEY_IS_DISGUISED = "is_disguised"
@@ -47,22 +50,41 @@ class SecurityPreferences(context: Context) {
         private const val KEY_ADVANCED_ROOT_HOOKS = "advanced_root_hooks"
         private const val KEY_PENDING_BREACH_CAPTURE = "pending_breach_capture"
         private const val KEY_APP_LANGUAGE = "app_language"
-        
         private const val KEY_FAKE_SCREEN_MESSAGE = "fake_screen_message"
         private const val KEY_FAKE_SCREEN_IMAGE_PATH = "fake_screen_image_path"
         private const val KEY_FAKE_SCREEN_AUDIO_URI = "fake_screen_audio_uri"
         private const val KEY_AUTH_METHOD = "auth_method"
         private const val KEY_AUTH_SECRET = "auth_secret"
         private const val KEY_LAST_EMAIL_TELEMETRY_TIME = "last_email_telemetry_time"
+        private const val KEY_TILE_ADDED = "tile_added"
+        private const val KEY_AI_SMART_FILTER = "ai_smart_filter"
+
+        private const val DEFAULT_PIN = "1234"
     }
 
     var onboardingCompleted: Boolean
         get() = prefs.getBoolean(KEY_ONBOARDING_COMPLETED, false)
         set(value) = prefs.edit().putBoolean(KEY_ONBOARDING_COMPLETED, value).apply()
 
+    var userName: String?
+        get() = prefs.getString(KEY_USER_NAME, "")
+        set(value) = prefs.edit().putString(KEY_USER_NAME, value ?: "").apply()
+
+    var userFear: String?
+        get() = prefs.getString(KEY_USER_FEAR, "")
+        set(value) = prefs.edit().putString(KEY_USER_FEAR, value ?: "").apply()
+
     var isProtectionEnabled: Boolean
         get() = prefs.getBoolean(KEY_PROTECTION_ENABLED, false)
-        set(value) = prefs.edit().putBoolean(KEY_PROTECTION_ENABLED, value).apply()
+        set(value) {
+            prefs.edit().putBoolean(KEY_PROTECTION_ENABLED, value).commit()
+        }
+
+    var isShieldActive: Boolean
+        get() = isProtectionEnabled
+        set(value) {
+            isProtectionEnabled = value
+        }
 
     var failedAttemptsThreshold: Int
         get() = prefs.getInt(KEY_FAILED_ATTEMPTS_THRESHOLD, 1)
@@ -73,13 +95,13 @@ class SecurityPreferences(context: Context) {
         set(value) = prefs.edit().putInt(KEY_CURRENT_FAILED_ATTEMPTS, value).apply()
 
     fun incrementFailedAttempts(): Int {
-        val current = currentFailedAttempts + 1
-        currentFailedAttempts = current
-        return current
+        val nextValue = currentFailedAttempts + 1
+        currentFailedAttempts = nextValue
+        return nextValue
     }
 
     fun resetFailedAttempts() {
-        currentFailedAttempts = 0
+        prefs.edit().putInt(KEY_CURRENT_FAILED_ATTEMPTS, 0).commit()
     }
 
     var immediateAlertEnabled: Boolean
@@ -97,6 +119,10 @@ class SecurityPreferences(context: Context) {
     var emergencyPhoneNumber: String
         get() = prefs.getString(KEY_EMERGENCY_PHONE, "") ?: ""
         set(value) = prefs.edit().putString(KEY_EMERGENCY_PHONE, value).apply()
+
+    var emergencyEmail: String
+        get() = prefs.getString(KEY_EMERGENCY_EMAIL, targetEmail) ?: targetEmail
+        set(value) = prefs.edit().putString(KEY_EMERGENCY_EMAIL, value).apply()
 
     var savedSimId: String
         get() = prefs.getString(KEY_SAVED_SIM_ID, "") ?: ""
@@ -158,7 +184,7 @@ class SecurityPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_FAKE_SHUTDOWN_ENABLED, false)
         set(value) = prefs.edit().putBoolean(KEY_FAKE_SHUTDOWN_ENABLED, value).apply()
 
-    var panicLockEnabled: Boolean // 👈 Νέα ιδιότητα
+    var panicLockEnabled: Boolean
         get() = prefs.getBoolean(KEY_PANIC_LOCK_ENABLED, false)
         set(value) = prefs.edit().putBoolean(KEY_PANIC_LOCK_ENABLED, value).apply()
 
@@ -175,7 +201,8 @@ class SecurityPreferences(context: Context) {
         set(value) = prefs.edit().putBoolean(KEY_IS_DISGUISED, value).apply()
 
     var targetEmail: String
-        get() = prefs.getString(KEY_TARGET_EMAIL, "wezdragon.security@gmail.com") ?: "wezdragon.security@gmail.com"
+        get() = prefs.getString(KEY_TARGET_EMAIL, "wezdragon.security@gmail.com")
+            ?: "wezdragon.security@gmail.com"
         set(value) = prefs.edit().putString(KEY_TARGET_EMAIL, value).apply()
 
     var senderEmail: String
@@ -235,10 +262,42 @@ class SecurityPreferences(context: Context) {
         set(value) = prefs.edit().putString(KEY_AUTH_METHOD, value).apply()
 
     var authSecret: String
-        get() = prefs.getString(KEY_AUTH_SECRET, "1234") ?: "1234"
+        get() = prefs.getString(KEY_AUTH_SECRET, DEFAULT_PIN) ?: DEFAULT_PIN
         set(value) = prefs.edit().putString(KEY_AUTH_SECRET, value).apply()
+
+    var userPin: String
+        get() = authSecret
+        set(value) {
+            authSecret = value
+        }
+
+    fun hasCustomUserPin(): Boolean {
+        return authSecret.isNotBlank() && authSecret != DEFAULT_PIN
+    }
 
     var lastEmailTelemetryTime: Long
         get() = prefs.getLong(KEY_LAST_EMAIL_TELEMETRY_TIME, 0L)
         set(value) = prefs.edit().putLong(KEY_LAST_EMAIL_TELEMETRY_TIME, value).apply()
+
+    var tileAdded: Boolean
+        get() = prefs.getBoolean(KEY_TILE_ADDED, false)
+        set(value) = prefs.edit().putBoolean(KEY_TILE_ADDED, value).apply()
+
+    var aiSmartFilter: Boolean
+        get() = prefs.getBoolean(KEY_AI_SMART_FILTER, true)
+        set(value) = prefs.edit().putBoolean(KEY_AI_SMART_FILTER, value).apply()
+
+    fun getString(key: String, defaultValue: String = ""): String =
+        prefs.getString(key, defaultValue) ?: defaultValue
+
+    fun putString(key: String, value: String) {
+        prefs.edit().putString(key, value).apply()
+    }
+
+    fun getBoolean(key: String, defaultValue: Boolean = false): Boolean =
+        prefs.getBoolean(key, defaultValue)
+
+    fun putBoolean(key: String, value: Boolean) {
+        prefs.edit().putBoolean(key, value).apply()
+    }
 }

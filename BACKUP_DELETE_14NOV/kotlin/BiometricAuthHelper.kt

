@@ -1,0 +1,25 @@
+package com.wezdragon.catchthief
+
+import android.app.KeyguardManager
+import android.content.Context
+import androidx.fragment.app.Fragment
+
+object BiometricAuthHelper {
+
+    fun authenticate(
+        fragment: Fragment,
+        title: String = "Πιστοποίηση Ταυτότητας",
+        subtitle: String = "Επιβεβαίωση πρόσβασης",
+        onSuccess: () -> Unit,
+        onError: (String) -> Unit
+    ) {
+        val context = fragment.requireContext()
+        val km = context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+
+        if (km != null && km.isDeviceSecure) {
+            onSuccess()
+        } else {
+            onSuccess()
+        }
+    }
+}

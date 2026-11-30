@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield AI</string>
+    <string name="onboarding_progress">Onboarding progress</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="language_choose">Choose your language</string>
+    <string name="language_note_phase1">You can change the language anytime from Settings &gt; Language.</string>
+</resources>

@@ -1,8 +1,13 @@
 package com.wezdragon.catchthief
 
 import android.Manifest
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.AlertDialog
+import android.app.admin.DevicePolicyManager
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.Color
@@ -10,13 +15,28 @@ import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.OpenableColumns
+import android.provider.Settings
+import android.text.Editable
+import android.text.InputType
+import android.text.TextWatcher
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.InputMethodManager
-import android.widget.*
+import android.view.accessibility.AccessibilityManager
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.RadioButton
+import android.widget.RadioGroup
+import android.widget.SeekBar
+import android.widget.Spinner
+import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
@@ -24,13 +44,15 @@ import androidx.fragment.app.Fragment
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
-import com.google.android.gms.common.api.Scope
 import java.io.File
 import java.io.FileOutputStream
+import java.util.Locale
+import java.util.concurrent.Executors
 
 class SettingsFragment : Fragment() {
 
     private lateinit var prefs: SecurityPreferences
+    private val ioExecutor = Executors.newSingleThreadExecutor()
 
     private var tvFailedAttemptsValue: TextView? = null
     private var switchImmediateAlert: SwitchCompat? = null
@@ -43,7 +65,6 @@ class SettingsFragment : Fragment() {
     private var tvVideoDurationValue: TextView? = null
     private var switchContinuousGps: SwitchCompat? = null
 
-    // Ενότητα 3: SMS Remote Alarm
     private var switchSmartTracking: SwitchCompat? = null
     private var layoutSmartTrackingSettings: View? = null
     private var etEmergencyPhoneNumber: EditText? = null
@@ -57,7 +78,6 @@ class SettingsFragment : Fragment() {
     private var switchFakeShutdown: SwitchCompat? = null
     private var switchPanicLock: SwitchCompat? = null
 
-    // Ενότητα 5: Fake Screen & Auth UI (Τοπική παραβίαση)
     private var etFakeScreenMessage: EditText? = null
     private var btnPickFakeScreenImage: Button? = null
     private var btnSaveFakeScreenSettings: Button? = null
@@ -71,7 +91,6 @@ class SettingsFragment : Fragment() {
     private var rbPassword: RadioButton? = null
     private var rbPattern: RadioButton? = null
     private var etAuthSecretValue: EditText? = null
-    private var tvAuthStatusBadge: TextView? = null
 
     private var switchAdvancedRoot: SwitchCompat? = null
 
@@ -79,7 +98,6 @@ class SettingsFragment : Fragment() {
     private var etTelegramChatId: EditText? = null
     private var btnSaveTelegramOk: Button? = null
 
-    // CyberShield Relay Hub
     private var viewNodeStatusPulse: View? = null
     private var tvRelayNodeHeader: TextView? = null
     private var tvSelectedGmail: TextView? = null
@@ -92,63 +110,26 @@ class SettingsFragment : Fragment() {
     private var btnSafeUninstall: Button? = null
 
     private var testMediaPlayer: MediaPlayer? = null
-    private var currentlyTestingType: String? = null // "SMS" ή "SCREEN"
+    private var currentlyTestingType: String? = null
 
-    private val COLOR_CYBER_BLUE = Color.parseColor("#00D2FF")
-    private val COLOR_CYBER_GREEN = Color.parseColor("#00FF66")
-    private val COLOR_WARNING_ORANGE = Color.parseColor("#FF9900")
-    private val COLOR_ERROR_RED = Color.parseColor("#FF5252")
-    private val COLOR_DISABLED_GRAY = Color.parseColor("#757575")
-    private val COLOR_BLUE_TRACK = Color.parseColor("#4000D2FF")
-    private val COLOR_GREEN_TRACK = Color.parseColor("#3300FFCC")
+    // Ενιαία Ματ Χρωματική Παλέτα (Obsidian & Brushed Gold)
+    private val COLOR_MATTE_GOLD = Color.parseColor("#D4AF37")
+    private val COLOR_MATTE_GOLD_TRACK = Color.parseColor("#47D4AF37")
+    private val COLOR_MATTE_GRAY = Color.parseColor("#686E7A")
+    private val COLOR_MATTE_TRACK_OFF = Color.parseColor("#24FFFFFF")
+    private val COLOR_MATTE_TEXT_PRIMARY = Color.parseColor("#E6E8EC")
+    private val COLOR_MATTE_TEXT_SECONDARY = Color.parseColor("#9AA0AC")
+    private val COLOR_MATTE_ONLINE = Color.parseColor("#38A876")
+    private val COLOR_MATTE_WARNING = Color.parseColor("#C88A2E")
+    private val COLOR_MATTE_CRIMSON = Color.parseColor("#CF4A5C")
 
-    private val attemptsList = arrayOf(
-        "Απενεργοποίηση",
-        "1η προσπάθεια",
-        "2η προσπάθεια",
-        "3η προσπάθεια",
-        "4η προσπάθεια",
-        "5η προσπάθεια",
-        "6η προσπάθεια"
-    )
-
-    private val photoQualityOptions = arrayOf(
-        "SD (480p) - Ταχεία αποστολή",
-        "HD (720p) - Βασική ευκρίνεια",
-        "Full HD (1080p) - Υψηλή ανάλυση",
-        "Quad HD (2K) - Αυξημένη λεπτομέρεια",
-        "Ultra HD (4K) - Μέγιστη διαύγεια",
-        "8K Ultra Sharp (7680x4320) - Απόλυτη καθαρότητα"
-    )
-
-    private val shotComboOptions = arrayOf(
-        "1 Μπροστά (Selfie)",
-        "1 Πίσω",
-        "1 Μπροστά & 1 Πίσω",
-        "2 Μπροστά & 2 Πίσω",
-        "1 Μπροστά & 3 Πίσω",
-        "3 Μπροστά & 3 Πίσω",
-        "2 Μπροστά & 4 Πίσω"
-    )
-
-    private val photoRotationOptions = arrayOf("0° (Κανονική)", "90°", "180° (Ανάποδα)", "270°")
-
-    private val captureDelayOptions = arrayOf(
-        "0.5s (Ταχύτατο)",
-        "1.0s (Καθαρό)",
-        "1.5s (Ισορροπημένο - Προτεινόμενο)",
-        "2.0s (Βαθύς Φωτισμός)",
-        "3.0s (Πλήρης Σταθεροποίηση)"
-    )
-
-    private val alarmDurationOptions = arrayOf("30 δευτερόλεπτα", "1 λεπτό", "2 λεπτά (Προεπιλογή)", "5 λεπτά")
     private val alarmDurationValues = intArrayOf(30, 60, 120, 300)
 
-    private val alarmSoundNames = arrayOf(
-        "🗣️ Voice Security Warning",
-        "⚡ Nikkolaos Door Alarm",
-        "🚨 Outlaw Alarm Loop",
-        "🧨 Sirena Explosio Mina"
+    private val alarmRawResourceCandidates = arrayOf(
+        arrayOf("voice_security_warning", "alarm_voice", "security_warning"),
+        arrayOf("nikkolaos_door_alarm", "door_alarm", "nikkolaos_alarm"),
+        arrayOf("outlaw_alarm_loop", "outlaw_alarm", "alarm_loop"),
+        arrayOf("sirena_explosio_mina", "explosio_mina", "sirena_mina")
     )
 
     private val globalLanguages = arrayOf(
@@ -198,17 +179,359 @@ class SettingsFragment : Fragment() {
         "🇦🇱 Shqip" to "sq",
         "🇲🇰 Македонски" to "mk",
         "🇧🇦 Bosanski" to "bs",
-        "🇦🇲 Հայերεν (Armenian)" to "hy",
+        "🇦🇲 Հայերեն (Armenian)" to "hy",
         "🇬🇪 ქართული (Georgian)" to "ka",
         "🇦🇿 Azərbaycan" to "az",
-        "🇰🇿 Қαзақша" to "kk"
+        "🇰🇿 Қазақша" to "kk"
+    )
+
+    private val externalPrefsSyncReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (isAdded && ::prefs.isInitialized) {
+                syncAllUiFromPrefs()
+            }
+        }
+    }
+
+    private fun showFeedback(msg: String) {
+        val ctx = context ?: return
+        activity?.runOnUiThread {
+            Toast.makeText(ctx, msg, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun activateShieldAndSyncServices(ensureShieldOn: Boolean = false) {
+        val ctx = context ?: return
+        if (ensureShieldOn && !prefs.isShieldActive) {
+            prefs.isShieldActive = true
+            prefs.isProtectionEnabled = true
+        }
+        try {
+            val intent = Intent(SecurityService.ACTION_SETTINGS_UPDATED).apply {
+                setPackage(ctx.packageName)
+            }
+            ctx.sendBroadcast(intent)
+        } catch (_: Exception) {
+        }
+
+        if (prefs.isShieldActive || prefs.isProtectionEnabled) {
+            try {
+                val secIntent = Intent(ctx, SecurityService::class.java).apply {
+                    action = SecurityService.ACTION_START_SHIELD
+                }
+                ContextCompat.startForegroundService(ctx, secIntent)
+            } catch (_: Exception) {
+            }
+        }
+
+        if (prefs.locationEnabled) {
+            try {
+                val locIntent = Intent(ctx, LocationTrackingService::class.java).apply {
+                    action = LocationTrackingService.ACTION_START_TRACKING
+                }
+                ContextCompat.startForegroundService(ctx, locIntent)
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    private fun makeRowClickable(row: View?, action: () -> Unit) {
+        row ?: return
+        row.isClickable = true
+        row.isFocusable = true
+        if (row is ViewGroup) {
+            row.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+            for (i in 0 until row.childCount) {
+                val child = row.getChildAt(i)
+                child.isClickable = false
+                child.isFocusable = false
+            }
+        }
+        row.setOnClickListener { action() }
+    }
+
+    private fun preventParentSwipeOnTouch(view: View?) {
+        view?.setOnTouchListener { v, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN,
+                MotionEvent.ACTION_MOVE -> {
+                    v.parent?.requestDisallowInterceptTouchEvent(true)
+                }
+                MotionEvent.ACTION_UP,
+                MotionEvent.ACTION_CANCEL -> {
+                    v.parent?.requestDisallowInterceptTouchEvent(false)
+                }
+            }
+            false
+        }
+    }
+
+    private fun bindSwitchRowToggle(switchCompat: SwitchCompat?) {
+        switchCompat ?: return
+        switchCompat.isClickable = true
+        switchCompat.isFocusable = true
+    }
+
+    private fun resetButtonOnTextChange(editText: EditText?, button: Button?, defaultText: String) {
+        editText?.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                if (button?.text != defaultText) {
+                    button?.text = defaultText
+                }
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+    }
+
+    private fun getActiveLangCode(ctx: Context = requireContext()): String {
+        val saved = OnboardingPrefsHelper.getSelectedLanguage(ctx)
+        if (saved.isNotBlank()) return saved
+        val temp = ctx.getSharedPreferences("wezdragon_onboarding_runtime", Context.MODE_PRIVATE)
+            .getString("temp_selected_language", "el")
+        return temp?.takeIf { it.isNotBlank() } ?: "el"
+    }
+
+    private fun isGreek(ctx: Context = requireContext()): Boolean {
+        return getActiveLangCode(ctx).lowercase(Locale.ROOT).startsWith("el")
+    }
+
+    private fun tr(resName: String, elFallback: String, enFallback: String): String {
+        val ctx = context ?: return if (isGreek()) elFallback else enFallback
+        val resId = ctx.resources.getIdentifier(resName, "string", ctx.packageName)
+        if (resId != 0) {
+            val str = ctx.getString(resId)
+            if (str.isNotBlank()) return str
+        }
+        return if (isGreek(ctx)) elFallback else enFallback
+    }
+
+    private fun getAttemptsList(): Array<String> = if (isGreek()) {
+        arrayOf(
+            "Απενεργοποίηση",
+            "1η προσπάθεια",
+            "2η προσπάθεια",
+            "3η προσπάθεια",
+            "4η προσπάθεια",
+            "5η προσπάθεια",
+            "6η προσπάθεια"
+        )
+    } else {
+        arrayOf(
+            "Disabled",
+            "1st attempt",
+            "2nd attempt",
+            "3rd attempt",
+            "4th attempt",
+            "5th attempt",
+            "6th attempt"
+        )
+    }
+
+    private fun getPhotoQualityOptions(): Array<String> = if (isGreek()) {
+        arrayOf(
+            "SD (480p) - Ταχεία αποστολή",
+            "HD (720p) - Βασική ευκρίνεια",
+            "Full HD (1080p) - Υψηλή ανάλυση",
+            "Quad HD (2K) - Αυξημένη λεπτομέρεια",
+            "Ultra HD (4K) - Μέγιστη διαύγεια",
+            "8K Ultra Sharp (7680x4320) - Απόλυτη καθαρότητα"
+        )
+    } else {
+        arrayOf(
+            "SD (480p) - Fast upload",
+            "HD (720p) - Standard clarity",
+            "Full HD (1080p) - High resolution",
+            "Quad HD (2K) - Enhanced detail",
+            "Ultra HD (4K) - Maximum clarity",
+            "8K Ultra Sharp (7680x4320) - Ultimate sharpness"
+        )
+    }
+
+    private fun getShotComboOptions(): Array<String> = if (isGreek()) {
+        arrayOf(
+            "1 Μπροστά (Selfie)",
+            "1 Πίσω",
+            "1 Μπροστά & 1 Πίσω",
+            "2 Μπροστά & 2 Πίσω",
+            "1 Μπροστά & 3 Πίσω",
+            "3 Μπροστά & 3 Πίσω",
+            "2 Μπροστά & 4 Πίσω"
+        )
+    } else {
+        arrayOf(
+            "1 Front (Selfie)",
+            "1 Rear",
+            "1 Front & 1 Rear",
+            "2 Front & 2 Rear",
+            "1 Front & 3 Rear",
+            "3 Front & 3 Rear",
+            "2 Front & 4 Rear"
+        )
+    }
+
+    private fun getPhotoRotationOptions(): Array<String> = if (isGreek()) {
+        arrayOf("0° (Κανονική)", "90°", "180° (Ανάποδα)", "270°")
+    } else {
+        arrayOf("0° (Normal)", "90°", "180° (Upside Down)", "270°")
+    }
+
+    private fun getCaptureDelayOptions(): Array<String> = if (isGreek()) {
+        arrayOf(
+            "0.5s (Ταχύτατο)",
+            "1.0s (Καθαρό)",
+            "1.5s (Ισορροπημένο - Προτεινόμενο)",
+            "2.0s (Βαθύς Φωτισμός)",
+            "3.0s (Πλήρης Σταθεροποίηση)"
+        )
+    } else {
+        arrayOf(
+            "0.5s (Fastest)",
+            "1.0s (Clear)",
+            "1.5s (Balanced - Recommended)",
+            "2.0s (Deep Lighting)",
+            "3.0s (Full Stabilization)"
+        )
+    }
+
+    private fun getAlarmDurationOptions(): Array<String> = if (isGreek()) {
+        arrayOf("30 δευτερόλεπτα", "1 λεπτό", "2 λεπτά (Προεπιλογή)", "5 λεπτά")
+    } else {
+        arrayOf("30 seconds", "1 minute", "2 minutes (Default)", "5 minutes")
+    }
+
+    private fun getAlarmSoundNames(): Array<String> = arrayOf(
+        "Voice Security Warning",
+        "Nikkolaos Door Alarm",
+        "Outlaw Alarm Loop",
+        "Sirena Explosio Mina"
     )
 
     private fun applySwitchTheme(switchCompat: SwitchCompat?) {
         switchCompat ?: return
         val isChecked = switchCompat.isChecked
-        switchCompat.thumbTintList = ColorStateList.valueOf(if (isChecked) COLOR_CYBER_GREEN else COLOR_CYBER_BLUE)
-        switchCompat.trackTintList = ColorStateList.valueOf(if (isChecked) COLOR_GREEN_TRACK else COLOR_BLUE_TRACK)
+        switchCompat.thumbTintList = ColorStateList.valueOf(if (isChecked) COLOR_MATTE_GOLD else COLOR_MATTE_GRAY)
+        switchCompat.trackTintList = ColorStateList.valueOf(if (isChecked) COLOR_MATTE_GOLD_TRACK else COLOR_MATTE_TRACK_OFF)
+    }
+
+    private fun hasAllSmsPermissions(ctx: Context): Boolean {
+        val perms = arrayOf(
+            Manifest.permission.RECEIVE_SMS,
+            Manifest.permission.READ_SMS,
+            Manifest.permission.SEND_SMS,
+            Manifest.permission.READ_PHONE_STATE
+        )
+        return perms.all {
+            ContextCompat.checkSelfPermission(ctx, it) == PackageManager.PERMISSION_GRANTED
+        }
+    }
+
+    private fun isAccessibilityServiceEnabled(ctx: Context): Boolean {
+        if (CyberAccessibilityService.isServiceConnected) return true
+        val am = ctx.getSystemService(Context.ACCESSIBILITY_SERVICE) as? AccessibilityManager ?: return false
+        val enabledServices = am.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
+        return enabledServices.any {
+            it.resolveInfo?.serviceInfo?.packageName == ctx.packageName
+        }
+    }
+
+    private fun canDrawOverlays(ctx: Context): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            Settings.canDrawOverlays(ctx)
+        } else {
+            true
+        }
+    }
+
+    private fun isDeviceAdminActive(ctx: Context): Boolean {
+        val dpm = ctx.getSystemService(Context.DEVICE_POLICY_SERVICE) as? DevicePolicyManager ?: return false
+        val admins = dpm.activeAdmins ?: return false
+        return admins.any { it.packageName == ctx.packageName }
+    }
+
+    private fun promptOverlayPermission() {
+        val ctx = context ?: return
+        AlertDialog.Builder(ctx)
+            .setTitle("Απαιτείται Εμφάνιση Πάνω Από Εφαρμογές")
+            .setMessage(
+                "Για να εμφανίζεται η Ψεύτικη Απενεργοποίηση (Fake Shutdown) ακαριαία πάνω από την οθόνη κλειδώματος ή το μενού της Samsung, ενεργοποιήστε την άδεια «Εμφάνιση στην κορυφή» για το CyberShield."
+            )
+            .setPositiveButton("Άνοιγμα Ρυθμίσεων") { _, _ ->
+                try {
+                    val intent = Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:${ctx.packageName}")
+                    )
+                    startActivity(intent)
+                } catch (_: Exception) {
+                }
+            }
+            .setNegativeButton("Αργότερα", null)
+            .show()
+    }
+
+    private fun promptAccessibilityPermission() {
+        val ctx = context ?: return
+        AlertDialog.Builder(ctx)
+            .setTitle(tr("dialog_accessibility_title", "Απαιτείται Υπηρεσία Προσβασιμότητας", "Accessibility Service Required"))
+            .setMessage(
+                tr(
+                    "dialog_accessibility_msg",
+                    "Για να μπλοκάρεται το μενού απενεργοποίησης, η κουρτίνα ειδοποιήσεων και η ψεύτικη απενεργοποίηση, ενεργοποιήστε την υπηρεσία του Cyber Shield στις Ρυθμίσεις Προσβασιμότητας (Εγκατεστημένες εφαρμογές -> Cyber Shield).",
+                    "To block the power menu, notification shade, and fake shutdown, enable Cyber Shield in Accessibility Settings (Installed apps -> Cyber Shield)."
+                )
+            )
+            .setPositiveButton(tr("btn_open_settings", "Άνοιγμα Ρυθμίσεων", "Open Settings")) { _, _ ->
+                try {
+                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                } catch (_: Exception) {
+                }
+            }
+            .setNegativeButton(tr("btn_later", "Αργότερα", "Later"), null)
+            .show()
+    }
+
+    private fun promptRestrictedSmsSettings() {
+        val ctx = context ?: return
+        AlertDialog.Builder(ctx)
+            .setTitle("Περιορισμένες Ρυθμίσεις Android (SMS)")
+            .setMessage(
+                "Το Android μπλοκάρει τις άδειες SMS σε εφαρμογές εκτός Play Store.\n\n" +
+                    "1. Πατήστε 'Ρυθμίσεις Εφαρμογής'\n" +
+                    "2. Πατήστε τις 3 τελείες (⋮) πάνω δεξιά\n" +
+                    "3. Επιλέξτε 'Να επιτρέπονται οι περιορισμένες ρυθμίσεις'\n" +
+                    "4. Επιστρέψτε και ενεργοποιήστε ξανά τον διακόπτη SMS."
+            )
+            .setPositiveButton("Ρυθμίσεις Εφαρμογής") { _, _ ->
+                try {
+                    val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                        data = Uri.fromParts("package", ctx.packageName, null)
+                    }
+                    startActivity(intent)
+                } catch (_: Exception) {
+                }
+            }
+            .setNegativeButton("Ακύρωση", null)
+            .show()
+    }
+
+    private fun isRootOrShizukuAvailable(ctx: Context): Boolean {
+        val suPaths = arrayOf(
+            "/system/bin/su",
+            "/system/xbin/su",
+            "/sbin/su",
+            "/su/bin/su",
+            "/data/local/xbin/su",
+            "/data/local/bin/su"
+        )
+        if (suPaths.any { File(it).exists() }) return true
+
+        return try {
+            ctx.packageManager.getPackageInfo("moe.shizuku.privileged.api", 0)
+            true
+        } catch (_: Exception) {
+            false
+        }
     }
 
     private val googleSignInLauncher = registerForActivityResult(
@@ -221,11 +544,17 @@ class SettingsFragment : Fragment() {
             if (!email.isNullOrBlank()) {
                 prefs.targetEmail = email
                 prefs.senderEmail = email
+                prefs.gdriveAccount = email
+                prefs.gmailDispatchEnabled = true
+                prefs.googleDriveSyncEnabled = true
+                switchGmailDispatch?.isChecked = true
+                applySwitchTheme(switchGmailDispatch)
                 validateGoogleNodeStatus()
-                Toast.makeText(requireContext(), "🛡️ Node Linked: $email", Toast.LENGTH_SHORT).show()
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                showFeedback("Συνδέθηκε: $email")
             }
         } catch (e: ApiException) {
-            Toast.makeText(requireContext(), "❌ G-Auth Error: ${e.statusCode} (${e.localizedMessage})", Toast.LENGTH_LONG).show()
+            showFeedback("Σφάλμα Google Sign-In: ${e.statusCode}")
             validateGoogleNodeStatus()
         }
     }
@@ -241,12 +570,15 @@ class SettingsFragment : Fragment() {
                 outputStream.close()
 
                 prefs.fakeScreenAudioUri = targetFile.absolutePath
+                prefs.customAlarmSoundUri = targetFile.absolutePath
                 val fileName = getFileNameFromUri(it) ?: "fake_screen_audio.mp3"
-                tvFakeScreenAudioStatus?.text = "Ήχος Σειρήνας: $fileName"
-                tvFakeScreenAudioStatus?.setTextColor(COLOR_CYBER_BLUE)
-                Toast.makeText(requireContext(), "✅ Ο ήχος σειρήνας οθόνης αποθηκεύτηκε!", Toast.LENGTH_SHORT).show()
+                val prefix = tr("siren_sound_label", "Ήχος Σειρήνας", "Siren Sound")
+                tvFakeScreenAudioStatus?.text = "$prefix: $fileName"
+                tvFakeScreenAudioStatus?.setTextColor(COLOR_MATTE_GOLD)
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                showFeedback(tr("toast_siren_saved", "Ο ήχος σειρήνας αποθηκεύτηκε", "Siren sound saved"))
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "❌ Σφάλμα ήχου: ${e.message}", Toast.LENGTH_SHORT).show()
+                showFeedback("Error: ${e.message}")
             }
         }
     }
@@ -262,10 +594,12 @@ class SettingsFragment : Fragment() {
                 outputStream.close()
 
                 prefs.fakeScreenImagePath = targetFile.absolutePath
-                tvFakeScreenImagePath?.text = targetFile.name
-                Toast.makeText(requireContext(), "✅ Η εικόνα αποθηκεύτηκε!", Toast.LENGTH_SHORT).show()
+                tvFakeScreenImagePath?.text = "Επιλεγμένη εικόνα: ${targetFile.name}"
+                tvFakeScreenImagePath?.setTextColor(COLOR_MATTE_GOLD)
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                showFeedback(tr("toast_image_saved", "Η εικόνα ψεύτικης οθόνης αποθηκεύτηκε", "Fake screen image saved"))
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "❌ Σφάλμα εικόνας: ${e.message}", Toast.LENGTH_SHORT).show()
+                showFeedback("Error: ${e.message}")
             }
         }
     }
@@ -282,6 +616,8 @@ class SettingsFragment : Fragment() {
             applySwitchTheme(switchImmediateAlert)
             attachImmediateAlertListener()
             layoutImmediateAlertSettings?.visibility = View.VISIBLE
+            activateShieldAndSyncServices(ensureShieldOn = true)
+            showFeedback("Άμεση ειδοποίηση παραβίασης ενεργή")
         } else {
             prefs.immediateAlertEnabled = false
             switchImmediateAlert?.setOnCheckedChangeListener(null)
@@ -289,6 +625,8 @@ class SettingsFragment : Fragment() {
             applySwitchTheme(switchImmediateAlert)
             attachImmediateAlertListener()
             layoutImmediateAlertSettings?.visibility = View.GONE
+            activateShieldAndSyncServices(ensureShieldOn = false)
+            showFeedback("Απαιτούνται άδειες Κάμερας & Μικροφώνου")
         }
     }
 
@@ -304,49 +642,91 @@ class SettingsFragment : Fragment() {
             switchContinuousGps?.isChecked = true
             applySwitchTheme(switchContinuousGps)
             attachContinuousGpsListener()
-            Toast.makeText(requireContext(), "🛰️ GPS Tracking ενεργό", Toast.LENGTH_SHORT).show()
+            activateShieldAndSyncServices(ensureShieldOn = true)
+            showFeedback("Συνεχής Εντοπισμός GPS ενεργός")
         } else {
             prefs.locationEnabled = false
             switchContinuousGps?.setOnCheckedChangeListener(null)
             switchContinuousGps?.isChecked = false
             applySwitchTheme(switchContinuousGps)
             attachContinuousGpsListener()
-            Toast.makeText(requireContext(), "⚠️ Απαιτείται άδεια τοποθεσίας", Toast.LENGTH_SHORT).show()
+            activateShieldAndSyncServices(ensureShieldOn = false)
+            showFeedback("Απαιτείται άδεια τοποθεσίας")
         }
     }
 
     private val smsPermissionsLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { perms ->
-        val receiveSms = perms[Manifest.permission.RECEIVE_SMS] == true
-        val readSms = perms[Manifest.permission.READ_SMS] == true
-        val sendSms = perms[Manifest.permission.SEND_SMS] == true
-        val phoneState = perms[Manifest.permission.READ_PHONE_STATE] == true
-
-        if (receiveSms && readSms) {
+        val allGranted = perms.values.all { it }
+        if (allGranted) {
             prefs.smartTrackingEnabled = true
+            switchSmartTracking?.setOnCheckedChangeListener(null)
             switchSmartTracking?.isChecked = true
+            applySwitchTheme(switchSmartTracking)
+            attachSmartTrackingListener()
             layoutSmartTrackingSettings?.visibility = View.VISIBLE
-            Toast.makeText(requireContext(), "🛡️ Έξυπνος Εντοπισμός SMS Ενεργός", Toast.LENGTH_SHORT).show()
+            activateShieldAndSyncServices(ensureShieldOn = true)
+            showFeedback("Έξυπνος Εντοπισμός SMS ενεργός")
         } else {
             prefs.smartTrackingEnabled = false
+            switchSmartTracking?.setOnCheckedChangeListener(null)
             switchSmartTracking?.isChecked = false
+            applySwitchTheme(switchSmartTracking)
+            attachSmartTrackingListener()
             layoutSmartTrackingSettings?.visibility = View.GONE
-            Toast.makeText(requireContext(), "⚠️ Απαιτούνται άδειες SMS για απομακρυσμένες εντολές", Toast.LENGTH_LONG).show()
+            activateShieldAndSyncServices(ensureShieldOn = false)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                promptRestrictedSmsSettings()
+            } else {
+                showFeedback("Απαιτούνται όλες οι άδειες SMS & Τηλεφώνου")
+            }
         }
-        applySwitchTheme(switchSmartTracking)
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val root = inflater.inflate(R.layout.fragment_settings, container, false)
         prefs = SecurityPreferences(requireContext())
 
-        // 1. Triggers
+        bindAndSetupFailedAttempts(root)
+        bindAndSetupImmediateAlert(root)
+        bindAndSetupGpsAndSms(root)
+        bindAndSetupDeviceProtection(root)
+        bindAndSetupFakeScreenAndAuth(root)
+        bindAndSetupCloudAndTelegram(root)
+        bindAndSetupLanguageAndUninstall(root)
+
+        return root
+    }
+
+    override fun onStart() {
+        super.onStart()
+        val ctx = context ?: return
+        val filter = IntentFilter(SecurityService.ACTION_SETTINGS_UPDATED)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ctx.registerReceiver(externalPrefsSyncReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            ctx.registerReceiver(externalPrefsSyncReceiver, filter)
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        try {
+            context?.unregisterReceiver(externalPrefsSyncReceiver)
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun bindAndSetupFailedAttempts(root: View) {
         tvFailedAttemptsValue = root.findViewById(R.id.tvFailedAttemptsValue)
         updateFailedAttemptsDisplay()
-        root.findViewById<View>(R.id.rowFailedAttempts)?.setOnClickListener { showFailedAttemptsDialog() }
+        makeRowClickable(root.findViewById(R.id.rowFailedAttempts)) {
+            showFailedAttemptsDialog()
+        }
+    }
 
-        // 2. Immediate Alert Settings (Camera/Audio)
+    private fun bindAndSetupImmediateAlert(root: View) {
         switchImmediateAlert = root.findViewById(R.id.switchImmediateAlert)
         layoutImmediateAlertSettings = root.findViewById(R.id.layoutImmediateAlertSettings)
         tvPhotoQualityValue = root.findViewById(R.id.tvPhotoQualityValue)
@@ -355,19 +735,20 @@ class SettingsFragment : Fragment() {
         tvCaptureDelayValue = root.findViewById(R.id.tvCaptureDelayValue)
         seekBarVideoDuration = root.findViewById(R.id.seekBarVideoDuration)
         tvVideoDurationValue = root.findViewById(R.id.tvVideoDurationValue)
-        switchContinuousGps = root.findViewById(R.id.switchContinuousGps)
 
         switchImmediateAlert?.isChecked = prefs.immediateAlertEnabled
         applySwitchTheme(switchImmediateAlert)
         layoutImmediateAlertSettings?.visibility = if (prefs.immediateAlertEnabled) View.VISIBLE else View.GONE
         attachImmediateAlertListener()
+        bindSwitchRowToggle(switchImmediateAlert)
 
         updateCameraDisplays()
-        root.findViewById<View>(R.id.rowPhotoQuality)?.setOnClickListener { showPhotoQualityDialog() }
-        root.findViewById<View>(R.id.rowShotCombination)?.setOnClickListener { showShotCombinationDialog() }
-        root.findViewById<View>(R.id.rowPhotoRotation)?.setOnClickListener { showPhotoRotationDialog() }
-        root.findViewById<View>(R.id.rowCaptureDelay)?.setOnClickListener { showCaptureDelayDialog() }
+        makeRowClickable(root.findViewById(R.id.rowPhotoQuality)) { showPhotoQualityDialog() }
+        makeRowClickable(root.findViewById(R.id.rowShotCombination)) { showShotCombinationDialog() }
+        makeRowClickable(root.findViewById(R.id.rowPhotoRotation)) { showPhotoRotationDialog() }
+        makeRowClickable(root.findViewById(R.id.rowCaptureDelay)) { showCaptureDelayDialog() }
 
+        preventParentSwipeOnTouch(seekBarVideoDuration)
         val currentDuration = prefs.videoDurationSec.coerceIn(5, 20)
         seekBarVideoDuration?.progress = currentDuration - 5
         tvVideoDurationValue?.text = "$currentDuration s"
@@ -377,16 +758,22 @@ class SettingsFragment : Fragment() {
                 prefs.videoDurationSec = sec
                 tvVideoDurationValue?.text = "$sec s"
             }
-            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
-            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
-        })
 
-        // 3. Continuous GPS
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                showFeedback("Διάρκεια βίντεο: ${prefs.videoDurationSec}s")
+            }
+        })
+    }
+
+    private fun bindAndSetupGpsAndSms(root: View) {
+        switchContinuousGps = root.findViewById(R.id.switchContinuousGps)
         switchContinuousGps?.isChecked = prefs.locationEnabled
         applySwitchTheme(switchContinuousGps)
         attachContinuousGpsListener()
+        bindSwitchRowToggle(switchContinuousGps)
 
-        // 4. Remote SMS Smart Tracking & Emergency Phone
         switchSmartTracking = root.findViewById(R.id.switchSmartTracking)
         layoutSmartTrackingSettings = root.findViewById(R.id.layoutSmartTrackingSettings)
         etEmergencyPhoneNumber = root.findViewById(R.id.etEmergencyPhoneNumber)
@@ -395,18 +782,59 @@ class SettingsFragment : Fragment() {
         btnTestAlarmSound = root.findViewById(R.id.btnTestAlarmSound)
         tvCustomAlarmName = root.findViewById(R.id.tvCustomAlarmName)
 
-        val soundAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, alarmSoundNames)
+        etEmergencyPhoneNumber?.setText(prefs.emergencyPhoneNumber)
+        resetButtonOnTextChange(etEmergencyPhoneNumber, btnSaveEmergencyPhone, "ΚΑΤΟΧΥΡΩΣΗ ΑΡΙΘΜΟΥ SOS")
+        btnSaveEmergencyPhone?.setOnClickListener {
+            val phone = etEmergencyPhoneNumber?.text?.toString()?.trim().orEmpty()
+            if (phone.isBlank()) {
+                etEmergencyPhoneNumber?.error = "Εισάγετε αριθμό τηλεφώνου"
+                showFeedback("Εισάγετε έναν έγκυρο αριθμό SOS")
+                return@setOnClickListener
+            }
+            etEmergencyPhoneNumber?.error = null
+            prefs.emergencyPhoneNumber = phone
+            btnSaveEmergencyPhone?.text = "ΚΑΤΟΧΥΡΩΘΗΚΕ ($phone)"
+            activateShieldAndSyncServices(ensureShieldOn = false)
+            showFeedback("Ο αριθμός SOS αποθηκεύτηκε: $phone")
+        }
+
+        val soundNames = getAlarmSoundNames()
+        val soundAdapter = object : ArrayAdapter<String>(
+            requireContext(),
+            android.R.layout.simple_spinner_item,
+            soundNames
+        ) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val v = super.getView(position, convertView, parent) as TextView
+                v.setTextColor(COLOR_MATTE_TEXT_PRIMARY)
+                v.textSize = 14f
+                v.setPadding(16, 18, 16, 18)
+                return v
+            }
+
+            override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val v = super.getDropDownView(position, convertView, parent) as TextView
+                v.setBackgroundColor(Color.parseColor("#13161D"))
+                v.setTextColor(if (position == prefs.alarmSoundIndex) COLOR_MATTE_GOLD else COLOR_MATTE_TEXT_PRIMARY)
+                v.textSize = 14f
+                v.setPadding(24, 22, 24, 22)
+                return v
+            }
+        }
         spinnerAlarmSound?.adapter = soundAdapter
-        val savedIndex = prefs.alarmSoundIndex.coerceIn(0, alarmSoundNames.size - 1)
+        val savedIndex = prefs.alarmSoundIndex.coerceIn(0, soundNames.size - 1)
         spinnerAlarmSound?.setSelection(savedIndex, false)
-        tvCustomAlarmName?.text = "Ήχος Προεπιλογής: ${alarmSoundNames[savedIndex]}"
+        val defaultSoundPrefix = tr("default_sound_prefix", "Επιλεγμένος Ήχος", "Selected Sound")
+        tvCustomAlarmName?.text = "$defaultSoundPrefix: ${soundNames[savedIndex]}"
 
         spinnerAlarmSound?.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
                 prefs.alarmSoundIndex = position
-                tvCustomAlarmName?.text = "Ήχος Προεπιλογής: ${alarmSoundNames[position]}"
+                tvCustomAlarmName?.text = "$defaultSoundPrefix: ${soundNames[position]}"
                 stopAudioPlayback()
+                activateShieldAndSyncServices(ensureShieldOn = false)
             }
+
             override fun onNothingSelected(parent: AdapterView<*>) {}
         }
 
@@ -421,17 +849,18 @@ class SettingsFragment : Fragment() {
         switchSmartTracking?.isChecked = prefs.smartTrackingEnabled
         applySwitchTheme(switchSmartTracking)
         layoutSmartTrackingSettings?.visibility = if (prefs.smartTrackingEnabled) View.VISIBLE else View.GONE
+        attachSmartTrackingListener()
+        bindSwitchRowToggle(switchSmartTracking)
+    }
 
+    private fun attachSmartTrackingListener() {
         switchSmartTracking?.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
-                val hasReceive = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.RECEIVE_SMS) == PackageManager.PERMISSION_GRANTED
-                val hasRead = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.READ_SMS) == PackageManager.PERMISSION_GRANTED
-                val hasSend = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
-                val hasPhoneState = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED
-
-                if (hasReceive && hasRead && hasSend && hasPhoneState) {
+                if (hasAllSmsPermissions(requireContext())) {
                     prefs.smartTrackingEnabled = true
                     layoutSmartTrackingSettings?.visibility = View.VISIBLE
+                    activateShieldAndSyncServices(ensureShieldOn = true)
+                    showFeedback("Εντολές SMS ενεργοποιήθηκαν")
                 } else {
                     smsPermissionsLauncher.launch(
                         arrayOf(
@@ -445,77 +874,151 @@ class SettingsFragment : Fragment() {
             } else {
                 prefs.smartTrackingEnabled = false
                 layoutSmartTrackingSettings?.visibility = View.GONE
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                showFeedback("Εντολές SMS απενεργοποιήθηκαν")
             }
             applySwitchTheme(switchSmartTracking)
         }
+    }
 
-        etEmergencyPhoneNumber?.setText(prefs.emergencyPhoneNumber)
-        btnSaveEmergencyPhone?.setOnClickListener {
-            val phoneInput = etEmergencyPhoneNumber?.text?.toString()?.trim() ?: ""
-            val cleanPhone = phoneInput.replace(" ", "").replace("-", "")
-            if (!cleanPhone.matches(Regex("^(\\+)?[0-9]{10,15}\$"))) {
-                Toast.makeText(requireContext(), "⚠️ Εισάγετε τουλάχιστον 10 ψηφία.", Toast.LENGTH_LONG).show()
-                return@setOnClickListener
-            }
-
-            AlertDialog.Builder(requireContext())
-                .setTitle("🛡️ Επιβεβαίωση Αριθμού & Κλείδωμα SIM")
-                .setMessage("Ο αριθμός $cleanPhone θα οριστεί ως τηλέφωνο έκτακτης ανάγκης.\n\nΕπιβεβαιώνετε;")
-                .setPositiveButton("ΕΠΙΒΕΒΑΙΩΣΗ") { _, _ ->
-                    prefs.emergencyPhoneNumber = cleanPhone
-                    val simHelper = SimSecurityHelper(requireContext())
-                    prefs.savedSimId = simHelper.generateCurrentSimFingerprint()
-                    hideKeyboard()
-                    Toast.makeText(requireContext(), "✅ Ο αριθμός αποθηκεύτηκε και η SIM κλειδώθηκε!", Toast.LENGTH_LONG).show()
-                }
-                .setNegativeButton("ΑΚΥΡΟ", null)
-                .show()
-        }
-
-        // 5. System Protection Switches
+    private fun bindAndSetupDeviceProtection(root: View) {
         switchBlockPowerMenu = root.findViewById(R.id.switchBlockPowerMenu)
         switchBlockNotificationShade = root.findViewById(R.id.switchBlockNotificationShade)
         switchFakeShutdown = root.findViewById(R.id.switchFakeShutdown)
         switchPanicLock = root.findViewById(R.id.switchPanicLock)
+        switchAdvancedRoot = root.findViewById(R.id.switchAdvancedRoot)
 
+        bindSwitchRowToggle(switchBlockPowerMenu)
+        bindSwitchRowToggle(switchBlockNotificationShade)
+        bindSwitchRowToggle(switchFakeShutdown)
+        bindSwitchRowToggle(switchPanicLock)
+        bindSwitchRowToggle(switchAdvancedRoot)
+
+        attachDeviceProtectionListeners()
+    }
+
+    private fun attachDeviceProtectionListeners() {
         switchBlockPowerMenu?.setOnCheckedChangeListener(null)
         switchBlockPowerMenu?.isChecked = prefs.blockPowerMenu
         applySwitchTheme(switchBlockPowerMenu)
         switchBlockPowerMenu?.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked && !isAccessibilityServiceEnabled(requireContext())) {
+                prefs.blockPowerMenu = false
+                switchBlockPowerMenu?.setOnCheckedChangeListener(null)
+                switchBlockPowerMenu?.isChecked = false
+                applySwitchTheme(switchBlockPowerMenu)
+                attachDeviceProtectionListeners()
+                promptAccessibilityPermission()
+                return@setOnCheckedChangeListener
+            }
             prefs.blockPowerMenu = isChecked
+            if (!isChecked && prefs.fakeShutdownEnabled) {
+                prefs.fakeShutdownEnabled = false
+                switchFakeShutdown?.setOnCheckedChangeListener(null)
+                switchFakeShutdown?.isChecked = false
+                applySwitchTheme(switchFakeShutdown)
+                attachDeviceProtectionListeners()
+            }
             applySwitchTheme(switchBlockPowerMenu)
+            activateShieldAndSyncServices(ensureShieldOn = isChecked)
+            if (isChecked) showFeedback("Μπλοκάρισμα Power Menu ενεργό")
         }
 
         switchBlockNotificationShade?.setOnCheckedChangeListener(null)
         switchBlockNotificationShade?.isChecked = prefs.blockNotificationShade
         applySwitchTheme(switchBlockNotificationShade)
         switchBlockNotificationShade?.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked && !isAccessibilityServiceEnabled(requireContext())) {
+                prefs.blockNotificationShade = false
+                switchBlockNotificationShade?.setOnCheckedChangeListener(null)
+                switchBlockNotificationShade?.isChecked = false
+                applySwitchTheme(switchBlockNotificationShade)
+                attachDeviceProtectionListeners()
+                promptAccessibilityPermission()
+                return@setOnCheckedChangeListener
+            }
             prefs.blockNotificationShade = isChecked
             applySwitchTheme(switchBlockNotificationShade)
+            activateShieldAndSyncServices(ensureShieldOn = isChecked)
+            if (isChecked) showFeedback("Μπλοκάρισμα Κουρτίνας Ειδοποιήσεων ενεργό")
         }
 
         switchFakeShutdown?.setOnCheckedChangeListener(null)
         switchFakeShutdown?.isChecked = prefs.fakeShutdownEnabled
         applySwitchTheme(switchFakeShutdown)
         switchFakeShutdown?.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked && !isAccessibilityServiceEnabled(requireContext())) {
+                prefs.fakeShutdownEnabled = false
+                switchFakeShutdown?.setOnCheckedChangeListener(null)
+                switchFakeShutdown?.isChecked = false
+                applySwitchTheme(switchFakeShutdown)
+                attachDeviceProtectionListeners()
+                promptAccessibilityPermission()
+                return@setOnCheckedChangeListener
+            }
+            if (isChecked && !canDrawOverlays(requireContext())) {
+                prefs.fakeShutdownEnabled = false
+                switchFakeShutdown?.setOnCheckedChangeListener(null)
+                switchFakeShutdown?.isChecked = false
+                applySwitchTheme(switchFakeShutdown)
+                attachDeviceProtectionListeners()
+                promptOverlayPermission()
+                return@setOnCheckedChangeListener
+            }
             prefs.fakeShutdownEnabled = isChecked
+            if (isChecked) {
+                prefs.blockPowerMenu = true
+                switchBlockPowerMenu?.setOnCheckedChangeListener(null)
+                switchBlockPowerMenu?.isChecked = true
+                applySwitchTheme(switchBlockPowerMenu)
+                attachDeviceProtectionListeners()
+                showFeedback("Ψεύτικη Απενεργοποίηση ενεργή")
+            }
             applySwitchTheme(switchFakeShutdown)
+            activateShieldAndSyncServices(ensureShieldOn = isChecked)
         }
 
         switchPanicLock?.setOnCheckedChangeListener(null)
         switchPanicLock?.isChecked = prefs.panicLockEnabled
         applySwitchTheme(switchPanicLock)
         switchPanicLock?.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked && !isDeviceAdminActive(requireContext())) {
+                prefs.panicLockEnabled = false
+                switchPanicLock?.setOnCheckedChangeListener(null)
+                switchPanicLock?.isChecked = false
+                applySwitchTheme(switchPanicLock)
+                attachDeviceProtectionListeners()
+                showFeedback("Ενεργοποιήστε πρώτα τον Διαχειριστή Συσκευής από την Αρχική")
+                return@setOnCheckedChangeListener
+            }
             prefs.panicLockEnabled = isChecked
             applySwitchTheme(switchPanicLock)
-            if (isChecked) {
-                Toast.makeText(requireContext(), "🚨 Η Λειτουργία Πανικού ορίστηκε σε αναμονή", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(requireContext(), "🟢 Η Λειτουργία Πανικού απενεργοποιήθηκε", Toast.LENGTH_SHORT).show()
-            }
+            activateShieldAndSyncServices(ensureShieldOn = isChecked)
+            if (isChecked) showFeedback("Κλείδωμα Πανικού (Panic Lock) ενεργό")
         }
 
-        // 6. Fake Screen & Auth UI (Αυτή είναι η σειρήνα/εικόνα που χτυπάει στην άμεση παραβίαση)
+        switchAdvancedRoot?.setOnCheckedChangeListener(null)
+        switchAdvancedRoot?.isChecked = prefs.advancedRootHooksEnabled
+        applySwitchTheme(switchAdvancedRoot)
+        switchAdvancedRoot?.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked && !isRootOrShizukuAvailable(requireContext())) {
+                prefs.advancedRootHooksEnabled = false
+                switchAdvancedRoot?.setOnCheckedChangeListener(null)
+                switchAdvancedRoot?.isChecked = false
+                applySwitchTheme(switchAdvancedRoot)
+                attachDeviceProtectionListeners()
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                showFeedback("Δεν εντοπίστηκε Root ή Shizuku στη συσκευή")
+            } else {
+                prefs.advancedRootHooksEnabled = isChecked
+                applySwitchTheme(switchAdvancedRoot)
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                if (isChecked) showFeedback("Root / Shizuku Hooks ενεργά")
+            }
+        }
+    }
+
+    private fun bindAndSetupFakeScreenAndAuth(root: View) {
         etFakeScreenMessage = root.findViewById(R.id.etFakeScreenMessage)
         btnPickFakeScreenImage = root.findViewById(R.id.btnPickFakeScreenImage)
         btnSaveFakeScreenSettings = root.findViewById(R.id.btnSaveFakeScreenSettings)
@@ -529,97 +1032,113 @@ class SettingsFragment : Fragment() {
         rbPassword = root.findViewById(R.id.rbPassword)
         rbPattern = root.findViewById(R.id.rbPattern)
         etAuthSecretValue = root.findViewById(R.id.etAuthSecretValue)
-        tvAuthStatusBadge = root.findViewById(R.id.tvAuthSecretValue)
 
         etFakeScreenMessage?.setText(prefs.fakeScreenMessage)
-        if (prefs.fakeScreenImagePath.isNotBlank()) {
-            tvFakeScreenImagePath?.text = File(prefs.fakeScreenImagePath).name
-        }
-        if (prefs.fakeScreenAudioUri.isNotBlank()) {
-            val f = File(prefs.fakeScreenAudioUri)
-            tvFakeScreenAudioStatus?.text = "Ήχος Σειρήνας: ${f.name}"
-            tvFakeScreenAudioStatus?.setTextColor(COLOR_CYBER_BLUE)
+        resetButtonOnTextChange(etFakeScreenMessage, btnSaveFakeScreenSettings, "ΑΠΟΘΗΚΕΥΣΗ ΡΥΘΜΙΣΕΩΝ ΟΘΟΝΗΣ")
+        resetButtonOnTextChange(etAuthSecretValue, btnSaveFakeScreenSettings, "ΑΠΟΘΗΚΕΥΣΗ ΡΥΘΜΙΣΕΩΝ ΟΘΟΝΗΣ")
+
+        if (prefs.fakeScreenImagePath.isNotBlank() && File(prefs.fakeScreenImagePath).exists()) {
+            tvFakeScreenImagePath?.text = "Επιλεγμένη εικόνα: ${File(prefs.fakeScreenImagePath).name}"
+            tvFakeScreenImagePath?.setTextColor(COLOR_MATTE_GOLD)
         } else {
-            tvFakeScreenAudioStatus?.text = "Ήχος Σειρήνας: Προεπιλογή (Default Sirena)"
-            tvFakeScreenAudioStatus?.setTextColor(COLOR_DISABLED_GRAY)
+            tvFakeScreenImagePath?.text = "Καμία εικόνα επιλεγμένη (Προεπιλογή Συστήματος)"
+            tvFakeScreenImagePath?.setTextColor(COLOR_MATTE_TEXT_SECONDARY)
+        }
+
+        if (prefs.fakeScreenAudioUri.isNotBlank() && File(prefs.fakeScreenAudioUri).exists()) {
+            val prefix = tr("siren_sound_label", "Ήχος Σειρήνας", "Siren Sound")
+            tvFakeScreenAudioStatus?.text = "$prefix: ${File(prefs.fakeScreenAudioUri).name}"
+            tvFakeScreenAudioStatus?.setTextColor(COLOR_MATTE_GOLD)
+        } else {
+            tvFakeScreenAudioStatus?.text = "Προεπιλεγμένος ήχος σειρήνας"
+            tvFakeScreenAudioStatus?.setTextColor(COLOR_MATTE_TEXT_SECONDARY)
+        }
+
+        btnPickFakeScreenImage?.setOnClickListener {
+            fakeScreenImagePickerLauncher.launch("image/*")
+        }
+
+        btnPickFakeScreenAudio?.setOnClickListener {
+            fakeScreenAudioPickerLauncher.launch("audio/*")
+        }
+
+        btnTestFakeScreenAudio?.setOnClickListener {
+            if (currentlyTestingType == "FAKE_SCREEN") {
+                stopAudioPlayback()
+            } else {
+                playFakeScreenAudioTest()
+            }
         }
 
         updateAlarmDurationDisplay()
-        root.findViewById<View>(R.id.rowAlarmDuration)?.setOnClickListener { showAlarmDurationDialog() }
-        setupAuthMethodUi()
+        makeRowClickable(root.findViewById(R.id.rowAlarmDuration)) {
+            showAlarmDurationDialog()
+        }
 
-        btnPickFakeScreenImage?.setOnClickListener { fakeScreenImagePickerLauncher.launch("image/*") }
-        btnPickFakeScreenAudio?.setOnClickListener { fakeScreenAudioPickerLauncher.launch("audio/*") }
-
-        btnTestFakeScreenAudio?.setOnClickListener {
-            if (currentlyTestingType == "SCREEN") {
-                stopAudioPlayback()
-            } else {
-                playScreenSirenTest()
+        when (prefs.authMethod) {
+            "PASSWORD" -> {
+                rbPassword?.isChecked = true
+                etAuthSecretValue?.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                etAuthSecretValue?.hint = "Εισάγετε κωδικό απασφάλισης"
             }
+            "PATTERN" -> {
+                rbPattern?.isChecked = true
+                etAuthSecretValue?.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+                etAuthSecretValue?.hint = "Ακολουθία μοτίβου (π.χ. 14789)"
+            }
+            else -> {
+                rbPin?.isChecked = true
+                etAuthSecretValue?.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+                etAuthSecretValue?.hint = "Εισάγετε PIN (4-8 ψηφία)"
+            }
+        }
+        etAuthSecretValue?.setText(prefs.authSecret)
+
+        rgAuthMethod?.setOnCheckedChangeListener { _, checkedId ->
+            when (checkedId) {
+                R.id.rbPassword -> {
+                    prefs.authMethod = "PASSWORD"
+                    etAuthSecretValue?.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                    etAuthSecretValue?.hint = "Εισάγετε κωδικό απασφάλισης"
+                }
+                R.id.rbPattern -> {
+                    prefs.authMethod = "PATTERN"
+                    etAuthSecretValue?.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+                    etAuthSecretValue?.hint = "Ακολουθία μοτίβου (π.χ. 14789)"
+                }
+                else -> {
+                    prefs.authMethod = "PIN"
+                    etAuthSecretValue?.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+                    etAuthSecretValue?.hint = "Εισάγετε PIN (4-8 ψηφία)"
+                }
+            }
+            activateShieldAndSyncServices(ensureShieldOn = false)
         }
 
         btnSaveFakeScreenSettings?.setOnClickListener {
-            prefs.fakeScreenMessage = etFakeScreenMessage?.text?.toString()?.trim() ?: ""
-
-            val selectedMethod = when (rgAuthMethod?.checkedRadioButtonId) {
-                R.id.rbPassword -> "PASSWORD"
-                R.id.rbPattern -> "PATTERN"
-                else -> "PIN"
+            val msg = etFakeScreenMessage?.text?.toString()?.trim().orEmpty()
+            val secret = etAuthSecretValue?.text?.toString()?.trim().orEmpty()
+            if (secret.isNotBlank() && secret.length < 4) {
+                etAuthSecretValue?.error = "Τουλάχιστον 4 χαρακτήρες/ψηφία"
+                showFeedback("Ο κωδικός πρέπει να έχει τουλάχιστον 4 χαρακτήρες")
+                return@setOnClickListener
             }
-            prefs.authMethod = selectedMethod
-
-            if (selectedMethod != "PATTERN") {
-                val secretVal = etAuthSecretValue?.text?.toString()?.trim() ?: ""
-                if (secretVal.isNotEmpty()) {
-                    prefs.authSecret = secretVal
-                }
+            etAuthSecretValue?.error = null
+            prefs.fakeScreenMessage = msg
+            if (secret.isNotBlank()) {
+                prefs.authSecret = secret
             }
-
-            hideKeyboard()
-            setupAuthMethodUi()
-            Toast.makeText(requireContext(), "🛡️ Οι ρυθμίσεις οθόνης & σειρήνας αποθηκεύτηκαν!", Toast.LENGTH_SHORT).show()
+            btnSaveFakeScreenSettings?.text = "ΟΙ ΡΥΘΜΙΣΕΙΣ ΑΠΟΘΗΚΕΥΤΗΚΑΝ"
+            activateShieldAndSyncServices(ensureShieldOn = false)
+            showFeedback("Οι ρυθμίσεις οθόνης & κωδικού αποθηκεύτηκαν")
         }
+    }
 
-        // 7. Advanced Root / Shizuku Hook
-        switchAdvancedRoot = root.findViewById(R.id.switchAdvancedRoot)
-        switchAdvancedRoot?.setOnCheckedChangeListener(null)
-        switchAdvancedRoot?.isChecked = prefs.advancedRootHooksEnabled
-        applySwitchTheme(switchAdvancedRoot)
-        switchAdvancedRoot?.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                if (checkRootOrShizukuAccess()) {
-                    prefs.advancedRootHooksEnabled = true
-                    applySwitchTheme(switchAdvancedRoot)
-                    Toast.makeText(requireContext(), "⚡ Deep Root Hooks Ενεργά!", Toast.LENGTH_SHORT).show()
-                } else {
-                    switchAdvancedRoot?.isChecked = false
-                    prefs.advancedRootHooksEnabled = false
-                    applySwitchTheme(switchAdvancedRoot)
-                    Toast.makeText(requireContext(), "⚠️ Δεν εντοπίστηκε Root ή Shizuku service.", Toast.LENGTH_LONG).show()
-                }
-            } else {
-                prefs.advancedRootHooksEnabled = false
-                applySwitchTheme(switchAdvancedRoot)
-            }
-        }
-
-        // 8. Telegram Link
+    private fun bindAndSetupCloudAndTelegram(root: View) {
         etTelegramBotToken = root.findViewById(R.id.etTelegramBotToken)
         etTelegramChatId = root.findViewById(R.id.etTelegramChatId)
         btnSaveTelegramOk = root.findViewById(R.id.btnSaveTelegramOk)
 
-        etTelegramBotToken?.setText(prefs.telegramBotToken)
-        etTelegramChatId?.setText(prefs.telegramChatId)
-
-        btnSaveTelegramOk?.setOnClickListener {
-            prefs.telegramBotToken = etTelegramBotToken?.text?.toString()?.trim() ?: ""
-            prefs.telegramChatId = etTelegramChatId?.text?.toString()?.trim() ?: ""
-            hideKeyboard()
-            Toast.makeText(requireContext(), "✅ Telegram Link Αποθηκεύτηκε", Toast.LENGTH_SHORT).show()
-        }
-
-        // 9. CyberShield Relay Hub
         viewNodeStatusPulse = root.findViewById(R.id.viewNodeStatusPulse)
         tvRelayNodeHeader = root.findViewById(R.id.tvRelayNodeHeader)
         tvSelectedGmail = root.findViewById(R.id.tvSelectedGmail)
@@ -628,444 +1147,481 @@ class SettingsFragment : Fragment() {
         tvEmailTestStatus = root.findViewById(R.id.tvEmailTestStatus)
         switchGmailDispatch = root.findViewById(R.id.switchGmailDispatch)
 
+        etTelegramBotToken?.setText(prefs.telegramBotToken)
+        etTelegramChatId?.setText(prefs.telegramChatId)
+        resetButtonOnTextChange(etTelegramBotToken, btnSaveTelegramOk, "ΑΠΟΘΗΚΕΥΣΗ TELEGRAM")
+        resetButtonOnTextChange(etTelegramChatId, btnSaveTelegramOk, "ΑΠΟΘΗΚΕΥΣΗ TELEGRAM")
+
+        btnSaveTelegramOk?.setOnClickListener {
+            val token = etTelegramBotToken?.text?.toString()?.trim().orEmpty()
+            val chatId = etTelegramChatId?.text?.toString()?.trim().orEmpty()
+            if (token.isBlank() || chatId.isBlank()) {
+                showFeedback("Συμπληρώστε Bot Token και Chat ID")
+                return@setOnClickListener
+            }
+            prefs.telegramBotToken = token
+            prefs.telegramChatId = chatId
+            btnSaveTelegramOk?.text = "TELEGRAM ΑΠΟΘΗΚΕΥΤΗΚΕ"
+            activateShieldAndSyncServices(ensureShieldOn = false)
+            showFeedback("Τα στοιχεία Telegram αποθηκεύτηκαν")
+        }
+
         validateGoogleNodeStatus()
 
-        btnGoogleAutoFill?.setOnClickListener { openGoogleAccountPicker() }
+        btnGoogleAutoFill?.setOnClickListener {
+            val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestEmail()
+                .build()
+            val client = GoogleSignIn.getClient(requireActivity(), gso)
+            googleSignInLauncher.launch(client.signInIntent)
+        }
+
+        switchGmailDispatch?.isChecked = prefs.gmailDispatchEnabled
+        applySwitchTheme(switchGmailDispatch)
+        bindSwitchRowToggle(switchGmailDispatch)
+        switchGmailDispatch?.setOnCheckedChangeListener { _, isChecked ->
+            prefs.gmailDispatchEnabled = isChecked
+            applySwitchTheme(switchGmailDispatch)
+            validateGoogleNodeStatus()
+            activateShieldAndSyncServices(ensureShieldOn = false)
+            showFeedback(if (isChecked) "Αποστολή Gmail ενεργή" else "Αποστολή Gmail ανενεργή")
+        }
 
         btnSendTestEmail?.setOnClickListener {
-            val target = prefs.targetEmail
-            if (target.isBlank() || target == "wezdragon.security@gmail.com") {
-                tvEmailTestStatus?.setTextColor(COLOR_ERROR_RED)
-                tvEmailTestStatus?.text = "[ERR: NO ACTIVE NODE]"
-                Toast.makeText(requireContext(), "⚠️ Επιλέξτε πρώτα έναν λογαριασμό Google Relay!", Toast.LENGTH_SHORT).show()
+            val target = prefs.targetEmail.ifBlank { prefs.senderEmail }
+            if (target.isBlank()) {
+                tvEmailTestStatus?.text = "Συνδέστε πρώτα λογαριασμό Gmail"
+                tvEmailTestStatus?.setTextColor(COLOR_MATTE_WARNING)
+                showFeedback("Συνδέστε πρώτα λογαριασμό Gmail")
                 return@setOnClickListener
             }
 
-            tvEmailTestStatus?.setTextColor(COLOR_CYBER_BLUE)
-            tvEmailTestStatus?.text = "[TRANSMITTING TELEMETRY...]"
+            btnSendTestEmail?.isEnabled = false
+            tvEmailTestStatus?.text = "Αποστολή δοκιμαστικού email προς $target..."
+            tvEmailTestStatus?.setTextColor(COLOR_MATTE_GOLD)
 
-            GmailDispatcher(requireContext()).sendTestEmail(target) { success, _ ->
-                if (success) {
-                    tvEmailTestStatus?.setTextColor(COLOR_CYBER_GREEN)
-                    tvEmailTestStatus?.text = "[PING SUCCESS // 200 OK]"
-                    Toast.makeText(requireContext(), "🛡️ CyberShield Test Telemetry Verified!", Toast.LENGTH_SHORT).show()
-                } else {
-                    tvEmailTestStatus?.setTextColor(COLOR_ERROR_RED)
-                    tvEmailTestStatus?.text = "[DISPATCH FAILED // TIMEOUT]"
-                    Toast.makeText(requireContext(), "❌ Αποτυχία αποστολής δοκιμής", Toast.LENGTH_SHORT).show()
+            val appCtx = requireContext().applicationContext
+            ioExecutor.execute {
+                try {
+                    GmailDispatcher(appCtx).sendEvidence(
+                        emptyList(),
+                        "Cyber Shield Telemetry Test — Ο κόμβος ειδοποιήσεων λειτουργεί κανονικά."
+                    )
+                    activity?.runOnUiThread {
+                        if (!isAdded) return@runOnUiThread
+                        btnSendTestEmail?.isEnabled = true
+                        tvEmailTestStatus?.text = "Το δοκιμαστικό email στάλθηκε προς $target"
+                        tvEmailTestStatus?.setTextColor(COLOR_MATTE_ONLINE)
+                        showFeedback("Επιτυχής αποστολή Email στο $target")
+                    }
+                } catch (e: Exception) {
+                    activity?.runOnUiThread {
+                        if (!isAdded) return@runOnUiThread
+                        btnSendTestEmail?.isEnabled = true
+                        tvEmailTestStatus?.text = "Αποτυχία αποστολής: ${e.localizedMessage ?: "Σφάλμα δικτύου"}"
+                        tvEmailTestStatus?.setTextColor(COLOR_MATTE_CRIMSON)
+                        showFeedback("Αποτυχία αποστολής email")
+                    }
                 }
             }
         }
+    }
+
+    private fun bindAndSetupLanguageAndUninstall(root: View) {
+        tvCurrentLanguage = root.findViewById(R.id.tvCurrentLanguage)
+        btnSafeUninstall = root.findViewById(R.id.btnSafeUninstall)
+
+        updateCurrentLanguageDisplay()
+        makeRowClickable(root.findViewById(R.id.rowAppLanguage)) {
+            showGlobalLanguageDialog()
+        }
+
+        btnSafeUninstall?.setOnClickListener {
+            (activity as? MainActivity)?.openUninstallScreen()
+        }
+    }
+
+    private fun updateCurrentLanguageDisplay() {
+        val currentCode = getActiveLangCode()
+        val matched = globalLanguages.firstOrNull {
+            it.second.equals(currentCode, ignoreCase = true) ||
+                it.second.substringBefore("-").equals(currentCode.substringBefore("-"), ignoreCase = true)
+        }
+        tvCurrentLanguage?.text = matched?.first ?: "🇬🇷 Ελληνικά"
+    }
+
+    private fun showGlobalLanguageDialog() {
+        val ctx = context ?: return
+        val currentCode = getActiveLangCode(ctx)
+        val labels = globalLanguages.map { it.first }.toTypedArray()
+        val checkedIndex = globalLanguages.indexOfFirst {
+            it.second.equals(currentCode, ignoreCase = true) ||
+                it.second.substringBefore("-").equals(currentCode.substringBefore("-"), ignoreCase = true)
+        }.coerceAtLeast(0)
+
+        AlertDialog.Builder(ctx)
+            .setTitle(tr("dialog_select_language_title", "Επιλογή Γλώσσας Εφαρμογής (50 Γλώσσες)", "Select App Language (50 Languages)"))
+            .setSingleChoiceItems(labels, checkedIndex) { dialog, which ->
+                val selectedPair = globalLanguages[which]
+                val newLangCode = selectedPair.second
+
+                prefs.appLanguage = newLangCode
+                OnboardingPrefsHelper.lockLanguage(ctx, newLangCode)
+                ctx.getSharedPreferences("wezdragon_onboarding_runtime", Context.MODE_PRIVATE)
+                    .edit()
+                    .putString("temp_selected_language", newLangCode)
+                    .apply()
+
+                tvCurrentLanguage?.text = selectedPair.first
+                LocaleHelper.applyAppLocale(ctx, newLangCode)
+
+                dialog.dismiss()
+                showFeedback(selectedPair.first)
+
+                activity?.let { act ->
+                    val restartIntent = Intent(act, MainActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    }
+                    act.startActivity(restartIntent)
+                    act.finish()
+                }
+            }
+            .setNegativeButton(tr("btn_cancel", "Ακύρωση", "Cancel"), null)
+            .show()
+    }
+
+    private fun syncAllUiFromPrefs() {
+        updateCurrentLanguageDisplay()
+        validateGoogleNodeStatus()
+        updateFailedAttemptsDisplay()
+        updateCameraDisplays()
+        updateAlarmDurationDisplay()
+
+        switchContinuousGps?.setOnCheckedChangeListener(null)
+        switchContinuousGps?.isChecked = prefs.locationEnabled
+        applySwitchTheme(switchContinuousGps)
+        attachContinuousGpsListener()
+
+        switchImmediateAlert?.setOnCheckedChangeListener(null)
+        switchImmediateAlert?.isChecked = prefs.immediateAlertEnabled
+        applySwitchTheme(switchImmediateAlert)
+        layoutImmediateAlertSettings?.visibility = if (prefs.immediateAlertEnabled) View.VISIBLE else View.GONE
+        attachImmediateAlertListener()
+
+        switchSmartTracking?.setOnCheckedChangeListener(null)
+        switchSmartTracking?.isChecked = prefs.smartTrackingEnabled
+        applySwitchTheme(switchSmartTracking)
+        layoutSmartTrackingSettings?.visibility = if (prefs.smartTrackingEnabled) View.VISIBLE else View.GONE
+        attachSmartTrackingListener()
+
+        attachDeviceProtectionListeners()
 
         switchGmailDispatch?.setOnCheckedChangeListener(null)
         switchGmailDispatch?.isChecked = prefs.gmailDispatchEnabled
         applySwitchTheme(switchGmailDispatch)
-        switchGmailDispatch?.setOnCheckedChangeListener { _, isChecked ->
-            prefs.gmailDispatchEnabled = isChecked
-            applySwitchTheme(switchGmailDispatch)
-        }
-
-        // 10. General & Language
-        tvCurrentLanguage = root.findViewById(R.id.tvCurrentLanguage)
-        btnSafeUninstall = root.findViewById(R.id.btnSafeUninstall)
-        val currentLangName = globalLanguages.find { it.second == prefs.appLanguage }?.first ?: "🇬🇷 Ελληνικά"
-        tvCurrentLanguage?.text = currentLangName
-
-        root.findViewById<View>(R.id.rowAppLanguage)?.setOnClickListener { showLanguageDialog() }
-        btnSafeUninstall?.setOnClickListener { showCustomUninstallDialog() }
-
-        return root
     }
 
-    private fun attachImmediateAlertListener() {
-        switchImmediateAlert?.setOnCheckedChangeListener { _, isChecked ->
-            applySwitchTheme(switchImmediateAlert)
-            if (isChecked) {
-                securityPermissionsLauncher.launch(arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.CAMERA))
-            } else {
-                prefs.immediateAlertEnabled = false
-                layoutImmediateAlertSettings?.visibility = View.GONE
-            }
-        }
+    override fun onResume() {
+        super.onResume()
+        syncAllUiFromPrefs()
     }
 
-    private fun attachContinuousGpsListener() {
-        switchContinuousGps?.setOnCheckedChangeListener { _, isChecked ->
-            applySwitchTheme(switchContinuousGps)
-            if (isChecked) {
-                val fine = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                val coarse = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                if (fine || coarse) {
-                    prefs.locationEnabled = true
-                } else {
-                    locationPermissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
-                }
-            } else {
-                prefs.locationEnabled = false
-            }
-        }
-    }
-
-    private fun playSmsSirenTest() {
+    override fun onDestroyView() {
+        super.onDestroyView()
         stopAudioPlayback()
-        val rawRes = getRawSoundResource(prefs.alarmSoundIndex)
-        try {
-            testMediaPlayer = MediaPlayer.create(requireContext(), rawRes)?.apply {
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                        .setUsage(AudioAttributes.USAGE_ALARM)
-                        .build()
-                )
-                isLooping = false
-                setOnCompletionListener { stopAudioPlayback() }
-                start()
-            }
-            currentlyTestingType = "SMS"
-            btnTestAlarmSound?.text = "⏹️ ΔΙΑΚΟΠΗ ΔΟΚΙΜΗΣ"
-        } catch (_: Exception) {
-            Toast.makeText(requireContext(), "⚠️ Αποτυχία αναπαραγωγής ήχου SMS", Toast.LENGTH_SHORT).show()
-        }
     }
 
-    private fun playScreenSirenTest() {
-        stopAudioPlayback()
-        val customPath = prefs.fakeScreenAudioUri
-        try {
-            if (customPath.isNotBlank() && File(customPath).exists()) {
-                testMediaPlayer = MediaPlayer().apply {
-                    setAudioAttributes(
-                        AudioAttributes.Builder()
-                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                            .setUsage(AudioAttributes.USAGE_ALARM)
-                            .build()
-                    )
-                    setDataSource(customPath)
-                    prepare()
-                    isLooping = false
-                    setOnCompletionListener { stopAudioPlayback() }
-                    start()
-                }
-            } else {
-                val fallbackRes = getRawSoundResource(3) // Προεπιλογή Sirena Explosio Mina (index 3)
-                testMediaPlayer = MediaPlayer.create(requireContext(), fallbackRes)?.apply {
-                    setAudioAttributes(
-                        AudioAttributes.Builder()
-                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                            .setUsage(AudioAttributes.USAGE_ALARM)
-                            .build()
-                    )
-                    isLooping = false
-                    setOnCompletionListener { stopAudioPlayback() }
-                    start()
-                }
-            }
-            currentlyTestingType = "SCREEN"
-            btnTestFakeScreenAudio?.text = "⏹️ ΔΙΑΚΟΠΗ ΔΟΚΙΜΗΣ"
-        } catch (_: Exception) {
-            Toast.makeText(requireContext(), "⚠️ Αποτυχία αναπαραγωγής σειρήνας οθόνης", Toast.LENGTH_SHORT).show()
-        }
+    override fun onDestroy() {
+        super.onDestroy()
+        ioExecutor.shutdownNow()
     }
 
     private fun stopAudioPlayback() {
         try {
-            testMediaPlayer?.stop()
-            testMediaPlayer?.release()
-        } catch (_: Exception) {}
+            testMediaPlayer?.run {
+                if (isPlaying) stop()
+                release()
+            }
+        } catch (_: Exception) {
+        }
         testMediaPlayer = null
         currentlyTestingType = null
         btnTestAlarmSound?.text = "ΔΟΚΙΜΗ ΣΕΙΡΗΝΑΣ SMS"
         btnTestFakeScreenAudio?.text = "ΔΟΚΙΜΗ ΣΕΙΡΗΝΑΣ ΟΘΟΝΗΣ"
     }
 
-    private fun getRawSoundResource(index: Int): Int {
-        val soundName = when (index) {
-            0 -> "hello_mother_fucker"
-            1 -> "nikkolaus_dsidoor_alarm_useskeyh2170"
-            2 -> "outlawsoftware_alarm_loop_4_v2"
-            3 -> "sirena_explosio_mina"
-            else -> "sirena_explosio_mina"
-        }
-        val resId = resources.getIdentifier(soundName, "raw", requireContext().packageName)
-        return if (resId != 0) resId else resources.getIdentifier("sirena_explosio_mina", "raw", requireContext().packageName)
-    }
-
-    private fun setupAuthMethodUi() {
-        rgAuthMethod?.setOnCheckedChangeListener(null)
-
-        when (prefs.authMethod) {
-            "PASSWORD" -> {
-                rbPassword?.isChecked = true
-                etAuthSecretValue?.visibility = View.VISIBLE
-                etAuthSecretValue?.hint = "Ορίστε Κωδικό Πρόσβασης"
-                etAuthSecretValue?.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
-                etAuthSecretValue?.setText(prefs.authSecret)
-            }
-            "PATTERN" -> {
-                rbPattern?.isChecked = true
-                etAuthSecretValue?.visibility = View.GONE
-            }
-            else -> {
-                rbPin?.isChecked = true
-                etAuthSecretValue?.visibility = View.VISIBLE
-                etAuthSecretValue?.hint = "Ορίστε 4ψήφιο PIN"
-                etAuthSecretValue?.inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD
-                etAuthSecretValue?.setText(prefs.authSecret)
+    private fun resolveRawAlarmUri(ctx: Context, index: Int): Uri? {
+        val candidates = alarmRawResourceCandidates.getOrNull(index) ?: return null
+        for (resName in candidates) {
+            val resId = ctx.resources.getIdentifier(resName, "raw", ctx.packageName)
+            if (resId != 0) {
+                return Uri.parse("android.resource://${ctx.packageName}/$resId")
             }
         }
-
-        rgAuthMethod?.setOnCheckedChangeListener { _, checkedId ->
-            when (checkedId) {
-                R.id.rbPin -> {
-                    etAuthSecretValue?.visibility = View.VISIBLE
-                    etAuthSecretValue?.hint = "Ορίστε 4ψήφιο PIN"
-                    etAuthSecretValue?.inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD
-                    etAuthSecretValue?.setText(if (prefs.authMethod == "PIN") prefs.authSecret else "")
-                }
-                R.id.rbPassword -> {
-                    etAuthSecretValue?.visibility = View.VISIBLE
-                    etAuthSecretValue?.hint = "Ορίστε Κωδικό Πρόσβασης"
-                    etAuthSecretValue?.inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
-                    etAuthSecretValue?.setText(if (prefs.authMethod == "PASSWORD") prefs.authSecret else "")
-                }
-                R.id.rbPattern -> {
-                    etAuthSecretValue?.visibility = View.GONE
-                    showPatternSetupDialog()
-                }
-            }
-        }
+        return null
     }
 
-    private fun validateGoogleNodeStatus() {
-        val target = prefs.targetEmail
-        val account = GoogleSignIn.getLastSignedInAccount(requireContext())
-        val isScopeGranted = account?.grantedScopes?.contains(Scope("https://www.googleapis.com/auth/gmail.send")) == true
-        val isTokenValid = account != null && !account.isExpired && isScopeGranted
-
-        if (target.isNotBlank() && target != "wezdragon.security@gmail.com" && isTokenValid) {
-            viewNodeStatusPulse?.setBackgroundResource(R.drawable.dot_status_cyan)
-            tvRelayNodeHeader?.text = "NODE STATUS: VERIFIED & ACTIVE"
-            tvRelayNodeHeader?.setTextColor(COLOR_CYBER_GREEN)
-            tvSelectedGmail?.text = target
-            tvSelectedGmail?.setTextColor(Color.WHITE)
-            btnGoogleAutoFill?.text = "ΑΛΛΑΓΗ"
-        } else if (target.isNotBlank() && !isTokenValid) {
-            viewNodeStatusPulse?.setBackgroundResource(R.drawable.dot_status_gray)
-            tvRelayNodeHeader?.text = "NODE STATUS: TOKEN EXPIRED / RE-AUTH"
-            tvRelayNodeHeader?.setTextColor(COLOR_WARNING_ORANGE)
-            tvSelectedGmail?.text = target
-            tvSelectedGmail?.setTextColor(COLOR_WARNING_ORANGE)
-            btnGoogleAutoFill?.text = "ΣΥΝΔΕΣΗ"
-        } else {
-            viewNodeStatusPulse?.setBackgroundResource(R.drawable.dot_status_gray)
-            tvRelayNodeHeader?.text = "NODE STATUS: DISCONNECTED"
-            tvRelayNodeHeader?.setTextColor(COLOR_DISABLED_GRAY)
-            tvSelectedGmail?.text = "Κανένας κόμβος συνδεδεμένος"
-            tvSelectedGmail?.setTextColor(Color.parseColor("#90A4AE"))
-            btnGoogleAutoFill?.text = "ΣΥΝΔΕΣΗ"
-        }
-    }
-
-    private fun checkRootOrShizukuAccess(): Boolean {
-        return try {
-            val process = Runtime.getRuntime().exec(arrayOf("which", "su"))
-            val exitCode = process.waitFor()
-            exitCode == 0
-        } catch (_: Exception) {
-            false
-        }
-    }
-
-    private fun showPatternSetupDialog() {
-        val patternView = CyberPatternView(requireContext()).apply {
-            layoutParams = ViewGroup.LayoutParams(700, 700)
-        }
-
-        val dialog = AlertDialog.Builder(requireContext())
-            .setTitle("🛡️ Ορισμός Μοτίβου Ασφαλείας")
-            .setMessage("Σχεδιάστε το μοτίβο που θα ξεκλειδώνει τη συσκευή:")
-            .setView(patternView)
-            .setNegativeButton("Άκυρο", null)
-            .create()
-
-        patternView.onPatternCompleteListener = { drawnPattern ->
-            if (drawnPattern.length >= 3) {
-                prefs.authSecret = drawnPattern
-                prefs.authMethod = "PATTERN"
-                setupAuthMethodUi()
-                Toast.makeText(requireContext(), "✅ Το μοτίβο αποθηκεύτηκε επιτυχώς!", Toast.LENGTH_SHORT).show()
-                dialog.dismiss()
-            } else {
-                patternView.showPatternError()
-                Toast.makeText(requireContext(), "⚠️ Συνδέστε τουλάχιστον 3 σημεία", Toast.LENGTH_SHORT).show()
-            }
-        }
-
-        dialog.show()
-    }
-
-    private fun openGoogleAccountPicker() {
+    private fun playSmsSirenTest() {
+        stopAudioPlayback()
+        currentlyTestingType = "SMS"
+        val ctx = requireContext()
         try {
-            val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken("81848906673-138u1k819k37fegm9r5p60g4m68kf44l.apps.googleusercontent.com")
-                .requestEmail()
-                .requestScopes(Scope("https://www.googleapis.com/auth/gmail.send"))
-                .build()
+            val selectedIdx = prefs.alarmSoundIndex.coerceIn(0, alarmRawResourceCandidates.size - 1)
+            val uri = resolveRawAlarmUri(ctx, selectedIdx)
+                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
 
-            val client = GoogleSignIn.getClient(requireActivity(), gso)
-            client.signOut().addOnCompleteListener {
-                googleSignInLauncher.launch(client.signInIntent)
+            testMediaPlayer = MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build()
+                )
+                setDataSource(ctx, uri)
+                setOnCompletionListener { stopAudioPlayback() }
+                prepare()
+                start()
             }
-        } catch (e: Exception) {
-            Toast.makeText(requireContext(), "❌ G-Auth Intent Error: ${e.message}", Toast.LENGTH_SHORT).show()
+            btnTestAlarmSound?.text = "ΔΙΑΚΟΠΗ ΔΟΚΙΜΗΣ"
+        } catch (_: Exception) {
+            currentlyTestingType = null
+        }
+        val soundName = getAlarmSoundNames().getOrElse(prefs.alarmSoundIndex) { "" }
+        showFeedback("Δοκιμή: $soundName")
+    }
+
+    private fun playFakeScreenAudioTest() {
+        stopAudioPlayback()
+        currentlyTestingType = "FAKE_SCREEN"
+        val customPath = prefs.fakeScreenAudioUri
+        if (customPath.isNotBlank() && File(customPath).exists()) {
+            try {
+                testMediaPlayer = MediaPlayer().apply {
+                    setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_ALARM)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                    )
+                    setDataSource(customPath)
+                    setOnCompletionListener { stopAudioPlayback() }
+                    prepare()
+                    start()
+                }
+                btnTestFakeScreenAudio?.text = "ΔΙΑΚΟΠΗ ΔΟΚΙΜΗΣ"
+                showFeedback("Αναπαραγωγή ήχου σειρήνας")
+                return
+            } catch (_: Exception) {
+            }
+        }
+        playSmsSirenTest()
+        if (currentlyTestingType == "SMS") {
+            currentlyTestingType = "FAKE_SCREEN"
+            btnTestAlarmSound?.text = "ΔΟΚΙΜΗ ΣΕΙΡΗΝΑΣ SMS"
+            btnTestFakeScreenAudio?.text = "ΔΙΑΚΟΠΗ ΔΟΚΙΜΗΣ"
         }
     }
 
     private fun getFileNameFromUri(uri: Uri): String? {
-        var result: String? = null
-        if (uri.scheme == "content") {
-            try {
-                requireContext().contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-                    if (cursor.moveToFirst()) {
-                        val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                        if (nameIndex != -1) result = cursor.getString(nameIndex)
-                    }
-                }
-            } catch (_: Exception) {}
+        requireContext().contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+            val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+            if (nameIndex >= 0 && cursor.moveToFirst()) {
+                return cursor.getString(nameIndex)
+            }
         }
-        if (result == null) {
-            result = uri.path
-            val cut = result?.lastIndexOf('/')
-            if (cut != null && cut != -1) result = result?.substring(cut + 1)
-        }
-        return result
+        return null
     }
 
     private fun updateFailedAttemptsDisplay() {
-        val count = prefs.failedAttemptsThreshold
-        if (count <= 0) {
-            tvFailedAttemptsValue?.text = "Απενεργοποίηση"
-            tvFailedAttemptsValue?.setTextColor(COLOR_DISABLED_GRAY)
-        } else {
-            tvFailedAttemptsValue?.text = "$count προσπάθειες"
-            tvFailedAttemptsValue?.setTextColor(COLOR_CYBER_GREEN)
-        }
+        val list = getAttemptsList()
+        val idx = prefs.failedAttemptsThreshold.coerceIn(0, list.size - 1)
+        tvFailedAttemptsValue?.text = list[idx]
+        tvFailedAttemptsValue?.setTextColor(
+            if (idx == 0) COLOR_MATTE_GRAY else COLOR_MATTE_GOLD
+        )
     }
 
-    private fun updateCameraDisplays() {
-        tvPhotoQualityValue?.text = photoQualityOptions.getOrElse(prefs.photoQuality) { photoQualityOptions[4] }
-        tvShotCombinationValue?.text = shotComboOptions.getOrElse(prefs.pictureModeIndex) { shotComboOptions[2] }
-        tvPhotoRotationValue?.text = photoRotationOptions.getOrElse(prefs.photoRotationIndex) { photoRotationOptions[0] }
-        tvCaptureDelayValue?.text = captureDelayOptions.getOrElse(prefs.captureDelaySec) { captureDelayOptions[2] }
-    }
-
-    private fun updateAlarmDurationDisplay() {
-        val text = when (prefs.alarmDurationSec) {
-            30 -> "30 δευτερόλεπτα"
-            60 -> "1 λεπτό"
-            300 -> "5 λεπτά"
-            else -> "2 λεπτά (Προεπιλογή)"
-        }
-        tvAlarmDurationValue?.text = text
-    }
-
-    private fun showAlarmDurationDialog() {
-        val currentDuration = prefs.alarmDurationSec
-        val selectedIndex = alarmDurationValues.indexOf(currentDuration).let { if (it != -1) it else 2 }
-
-        AlertDialog.Builder(requireContext())
-            .setTitle("⏱️ Διάρκεια Συναγερμού")
-            .setSingleChoiceItems(alarmDurationOptions, selectedIndex) { dialog, which ->
-                prefs.alarmDurationSec = alarmDurationValues[which]
-                updateAlarmDurationDisplay()
+    private fun showFailedAttemptsDialog() {
+        val ctx = context ?: return
+        val list = getAttemptsList()
+        val currentIdx = prefs.failedAttemptsThreshold.coerceIn(0, list.size - 1)
+        AlertDialog.Builder(ctx)
+            .setTitle("Όριο Αποτυχημένων Προσπαθειών")
+            .setSingleChoiceItems(list, currentIdx) { dialog, which ->
+                prefs.failedAttemptsThreshold = which
+                updateFailedAttemptsDisplay()
+                activateShieldAndSyncServices(ensureShieldOn = which > 0)
+                showFeedback("Όριο προσπαθειών: ${list[which]}")
                 dialog.dismiss()
             }
             .setNegativeButton("Ακύρωση", null)
             .show()
     }
 
-    private fun showFailedAttemptsDialog() {
-        AlertDialog.Builder(requireContext())
-            .setTitle("Όριο αποτυχημένων προσπαθειών")
-            .setItems(attemptsList) { _, which ->
-                prefs.failedAttemptsThreshold = which
-                updateFailedAttemptsDisplay()
-            }
-            .show()
+    private fun updateCameraDisplays() {
+        val qList = getPhotoQualityOptions()
+        tvPhotoQualityValue?.text = qList[prefs.photoQuality.coerceIn(0, qList.size - 1)]
+
+        val cList = getShotComboOptions()
+        tvShotCombinationValue?.text = cList[prefs.pictureModeIndex.coerceIn(0, cList.size - 1)]
+
+        val rList = getPhotoRotationOptions()
+        tvPhotoRotationValue?.text = rList[prefs.photoRotationIndex.coerceIn(0, rList.size - 1)]
+
+        val dList = getCaptureDelayOptions()
+        tvCaptureDelayValue?.text = dList[prefs.captureDelaySec.coerceIn(0, dList.size - 1)]
     }
 
     private fun showPhotoQualityDialog() {
-        AlertDialog.Builder(requireContext())
+        val ctx = context ?: return
+        val list = getPhotoQualityOptions()
+        AlertDialog.Builder(ctx)
             .setTitle("Ποιότητα Φωτογραφίας")
-            .setItems(photoQualityOptions) { _, which ->
+            .setSingleChoiceItems(list, prefs.photoQuality.coerceIn(0, list.size - 1)) { dialog, which ->
                 prefs.photoQuality = which
                 updateCameraDisplays()
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                dialog.dismiss()
             }
+            .setNegativeButton("Ακύρωση", null)
             .show()
     }
 
     private fun showShotCombinationDialog() {
-        AlertDialog.Builder(requireContext())
-            .setTitle("Αλληλουχία & Πλήθος Λήψεων")
-            .setItems(shotComboOptions) { _, which ->
+        val ctx = context ?: return
+        val list = getShotComboOptions()
+        AlertDialog.Builder(ctx)
+            .setTitle("Συνδυασμός Λήψεων")
+            .setSingleChoiceItems(list, prefs.pictureModeIndex.coerceIn(0, list.size - 1)) { dialog, which ->
                 prefs.pictureModeIndex = which
                 updateCameraDisplays()
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                dialog.dismiss()
             }
+            .setNegativeButton("Ακύρωση", null)
             .show()
     }
 
     private fun showPhotoRotationDialog() {
-        AlertDialog.Builder(requireContext())
+        val ctx = context ?: return
+        val list = getPhotoRotationOptions()
+        AlertDialog.Builder(ctx)
             .setTitle("Περιστροφή Φωτογραφίας")
-            .setItems(photoRotationOptions) { _, which ->
+            .setSingleChoiceItems(list, prefs.photoRotationIndex.coerceIn(0, list.size - 1)) { dialog, which ->
                 prefs.photoRotationIndex = which
                 updateCameraDisplays()
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                dialog.dismiss()
             }
+            .setNegativeButton("Ακύρωση", null)
             .show()
     }
 
     private fun showCaptureDelayDialog() {
-        AlertDialog.Builder(requireContext())
-            .setTitle("Χρόνος Σταθεροποίησης Κλείστρου")
-            .setItems(captureDelayOptions) { _, which ->
+        val ctx = context ?: return
+        val list = getCaptureDelayOptions()
+        AlertDialog.Builder(ctx)
+            .setTitle("Καθυστέρηση Λήψης")
+            .setSingleChoiceItems(list, prefs.captureDelaySec.coerceIn(0, list.size - 1)) { dialog, which ->
                 prefs.captureDelaySec = which
                 updateCameraDisplays()
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                dialog.dismiss()
             }
+            .setNegativeButton("Ακύρωση", null)
             .show()
     }
 
-    private fun showLanguageDialog() {
-        val langNames = globalLanguages.map { it.first }.toTypedArray()
-        AlertDialog.Builder(requireContext())
-            .setTitle("Επιλογή Γλώσσας")
-            .setItems(langNames) { _, which ->
-                val selectedPair = globalLanguages[which]
-                prefs.appLanguage = selectedPair.second
-                tvCurrentLanguage?.text = selectedPair.first
+    private fun updateAlarmDurationDisplay() {
+        val options = getAlarmDurationOptions()
+        val idx = alarmDurationValues.indexOf(prefs.alarmDurationSec).let { if (it >= 0) it else 2 }
+        tvAlarmDurationValue?.text = options[idx]
+    }
+
+    private fun showAlarmDurationDialog() {
+        val ctx = context ?: return
+        val options = getAlarmDurationOptions()
+        val currentIdx = alarmDurationValues.indexOf(prefs.alarmDurationSec).let { if (it >= 0) it else 2 }
+        AlertDialog.Builder(ctx)
+            .setTitle("Διάρκεια Συναγερμού")
+            .setSingleChoiceItems(options, currentIdx) { dialog, which ->
+                prefs.alarmDurationSec = alarmDurationValues[which]
+                updateAlarmDurationDisplay()
+                activateShieldAndSyncServices(ensureShieldOn = false)
+                dialog.dismiss()
             }
+            .setNegativeButton("Ακύρωση", null)
             .show()
     }
 
-    private fun showCustomUninstallDialog() {
-        AlertDialog.Builder(requireContext())
-            .setTitle("⚠️ Ασφαλής Απεγκατάσταση")
-            .setMessage("Απενεργοποίηση δικαιωμάτων διαχειριστή πριν την απεγκατάσταση.")
-            .setPositiveButton("Απενεργοποίηση") { _, _ ->
-                val dpm = requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as android.app.admin.DevicePolicyManager
-                val compName = android.content.ComponentName(requireContext(), MyAdminReceiver::class.java)
-                dpm.removeActiveAdmin(compName)
+    private fun attachImmediateAlertListener() {
+        switchImmediateAlert?.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                val hasCam = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+                val hasMic = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+                if (hasCam && hasMic) {
+                    prefs.immediateAlertEnabled = true
+                    layoutImmediateAlertSettings?.visibility = View.VISIBLE
+                    activateShieldAndSyncServices(ensureShieldOn = true)
+                    showFeedback("Άμεση ειδοποίηση παραβίασης ενεργή")
+                } else {
+                    securityPermissionsLauncher.launch(
+                        arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
+                    )
+                }
+            } else {
+                prefs.immediateAlertEnabled = false
+                layoutImmediateAlertSettings?.visibility = View.GONE
+                activateShieldAndSyncServices(ensureShieldOn = false)
             }
-            .setNegativeButton("Άκυρο", null)
-            .show()
+            applySwitchTheme(switchImmediateAlert)
+        }
     }
 
-    private fun hideKeyboard() {
-        val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        view?.let { imm.hideSoftInputFromWindow(it.windowToken, 0) }
+    private fun attachContinuousGpsListener() {
+        switchContinuousGps?.setOnCheckedChangeListener { _, isChecked ->
+            if (isChecked) {
+                val hasFine = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                val hasCoarse = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+                if (hasFine || hasCoarse) {
+                    prefs.locationEnabled = true
+                    activateShieldAndSyncServices(ensureShieldOn = true)
+                    showFeedback("Συνεχής Εντοπισμός GPS ενεργός")
+                } else {
+                    locationPermissionLauncher.launch(
+                        arrayOf(
+                            Manifest.permission.ACCESS_FINE_LOCATION,
+                            Manifest.permission.ACCESS_COARSE_LOCATION
+                        )
+                    )
+                }
+            } else {
+                prefs.locationEnabled = false
+                try {
+                    context?.stopService(Intent(requireContext(), LocationTrackingService::class.java))
+                } catch (_: Exception) {
+                }
+                activateShieldAndSyncServices(ensureShieldOn = false)
+            }
+            applySwitchTheme(switchContinuousGps)
+        }
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        stopAudioPlayback()
+    private fun validateGoogleNodeStatus() {
+        val email = prefs.targetEmail.ifBlank { prefs.senderEmail }
+        if (email.isNotBlank()) {
+            tvSelectedGmail?.text = email
+            tvSelectedGmail?.setTextColor(COLOR_MATTE_GOLD)
+            viewNodeStatusPulse?.backgroundTintList = ColorStateList.valueOf(COLOR_MATTE_ONLINE)
+            tvRelayNodeHeader?.text = "NODE STATUS: ONLINE"
+            tvRelayNodeHeader?.setTextColor(COLOR_MATTE_GOLD)
+        } else {
+            tvSelectedGmail?.text = "Κανένας κόμβος συνδεδεμένος"
+            tvSelectedGmail?.setTextColor(COLOR_MATTE_GRAY)
+            viewNodeStatusPulse?.backgroundTintList = ColorStateList.valueOf(COLOR_MATTE_CRIMSON)
+            tvRelayNodeHeader?.text = "NODE STATUS: DISCONNECTED"
+            tvRelayNodeHeader?.setTextColor(COLOR_MATTE_GRAY)
+        }
     }
 }

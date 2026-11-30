@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Peruuta</string>
+    <string name="btn_copy">Kopioi</string>
+    <string name="btn_clear_logs">Tyhjennä</string>
+    <string name="not_set">Ei määritetty</string>
+    <string name="toast_saved">Tallennettu</string>
+    <string name="copied_to_clipboard">Kopioitu leikepöydälle</string>
+    <string name="share_via">Jaa sovelluksella</string>
+    <string name="share_text">Suojaa laitteesi CyberShieldillä: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Suojaa laitteesi CyberShieldillä: </string>
+    <string name="msg_device_monitored">Laitetta valvotaan!</string>
+
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">CyberShield Ylläpitäjä</string>
+    <string name="device_admin_description">Ota laitteen ylläpitäjän oikeudet käyttöön havaitaksesi epäonnistuneet lukituksen avaamiset.</string>
+    <string name="device_admin_active">KÄYTÖSSÄ</string>
+    <string name="device_admin_inactive">POIS KÄYTÖSTÄ</string>
+    <string name="device_admin_desc">Varkaudenesto ja etäturvakomennot.</string>
+    <string name="dialog_admin_enabled_msg">Aktivointi on valmis. Järjestelmäsi on nyt täysin suojattu luvattomilta yrityksiltä.\n\nJos haluat poistaa CyberShieldin myöhemmin, sinun on ensin poistettava ylläpitäjän oikeudet käytöstä.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Päällä</string>
+    <string name="status_disabled">Pois päältä</string>
+    <string name="btn_help">Ohje</string>
+    <string name="btn_uninstall_app">Poista CyberShield</string>
+    <string name="admin_explanation">Laitteen ylläpitäjän oikeudet vaaditaan suojauksen varmistamiseksi.</string>
+    <string name="admin_disable_warning">Ylläpitäjän oikeuksien poistaminen keskeyttää suojauksen toiminnan.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">Tapahtumalokeja ei löytynyt</string>
+    <string name="logs_show_toggle">Näytä lokit</string>
+    <string name="column_single">1 sarake</string>
+    <string name="columns_multiple">%d saraketta</string>
+    <string name="title_layout_selection">Näkymän asettelu</string>
+
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">Olemme pahoillamme 🥺</string>
+    <string name="uninstall_subtitle">Miksi haluat poistaa sovelluksen asennuksen?</string>
+    <string name="uninstall_reason_prompt">Miksi haluat poistaa CyberShield-suojauksen?</string>
+    <string name="uninstall_feedback_prompt">Kerro meille, miten voimme parantaa digitaalisen maailmasi suojausta:</string>
+    <string name="uninstall_reason_1">En tarvitse sitä enää</string>
+    <string name="uninstall_reason_2">PRO-versio on liian kallis</string>
+    <string name="uninstall_reason_3">Liikaa mainoksia</string>
+    <string name="uninstall_reason_4">Ei toimi kunnolla</string>
+    <string name="uninstall_reason_5">Muu syy</string>
+
+    <string name="uninstall_reason_not_needed">En tarvitse sitä enää</string>
+    <string name="uninstall_reason_expensive">PRO-versio on liian kallis</string>
+    <string name="uninstall_reason_ads">Liikaa mainoksia</string>
+    <string name="uninstall_reason_not_working">Ei toimi kunnolla</string>
+    <string name="uninstall_reason_other">Muu syy</string>
+    <string name="uninstall_support_note">Tarvitsetko apua? Kirjoita: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">Laitteen vähäinen käyttö 📱</string>
+    <string name="uninstall_reason_alt_method">Käytän mieluummin toista suojaustapaa 🔐</string>
+    <string name="uninstall_reason_incompatibility">Yhteensopimaton järjestelmäasetusten kanssa</string>
+    <string name="uninstall_reason_needs_changed">Turvallisuustarpeeni ovat muuttuneet 🔄</string>
+    <string name="uninstall_reason_other_custom">Muu syy 📝</string>
+    <string name="uninstall_feedback_hint">Jätä palautteesi tähän…</string>
+    <string name="uninstall_hint_write_reason">Kirjoita syysi tähän…</string>
+    <string name="uninstall_support_info">Tarvitsetko apua? Kirjoita: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">Kiitos, että kokeilit CyberShieldiä.</string>
+    <string name="uninstall_keep_grinding">Kaikkea hyvää jatkoon! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">PERUUTA</string>
+    <string name="uninstall_btn_confirm">POISTA ASENNUS</string>
+    <string name="uninstall_footer_note">Ikävä nähdä sinun lähtevän. Oli kunnia suojata digitaalista laitettasi. Pysy turvassa, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">LAUKAISIMET</string>
+    <string name="title_failed_attempts">Epäonnistuneiden yritysten raja</string>
+    <string name="title_break_in">Murtoyrityksen havaitseminen</string>
+    <string name="desc_break_in">Toimi, jos laite avataan virheellisten yritysten jälkeen</string>
+    <string name="title_experimental">Kokeelliset ominaisuudet</string>
+    <string name="desc_experimental">Sammutusvalikon ja ilmoituspaneelin lukitseminen</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">TIETOJEN TALLENNUS</string>
+    <string name="title_camera_select">Kameran valinta</string>
+    <string name="camera_front">Etukamera (Selfie)</string>
+    <string name="camera_back">Takakamera</string>
+    <string name="camera_both">Molemmat kamerat</string>
+    <string name="title_record_video">Tallenna lyhyt video</string>
+    <string name="desc_record_video">Tallenna videoleike äänellä pelkän valokuvan sijasta</string>
+    <string name="title_gps_tracking">GPS-koordinaatit</string>
+    <string name="desc_gps_tracking">Tarkka sijainti FusedLocationProviderin avulla</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">TIETOJEN LÄHETTÄMINEN</string>
+    <string name="title_email_delivery">Sähköpostihälytys</string>
+    <string name="desc_email_delivery">Lähetä kuva ja sijainti SMTP:llä</string>
+    <string name="title_recipient_email">Vastaanottajan sähköposti</string>
+    <string name="title_telegram_bot">Telegram-botti</string>
+    <string name="desc_telegram_bot">Todisteiden välitön lähetys Bot API:n kautta</string>
+    <string name="title_gdrive">Google Drive -varmuuskopio</string>
+    <string name="desc_gdrive">Lataa todisteet automaattisesti pilveen</string>
+    <string name="title_sms_delivery">Hätä-SMS (Offline)</string>
+    <string name="desc_sms_delivery">Lähetä koordinaatit ilman internetyhteyttä</string>
+    <string name="title_sim_alert">SIM-kortin vaihdon hälytys</string>
+    <string name="desc_sim_alert">Lähetä tekstiviesti uudesta SIM-kortista ja Telegram-ilmoitus</string>
+    <string name="title_emergency_1">Hätänumero 1</string>
+    <string name="title_emergency_2">Hätänumero 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">LAITTEEN REAKTIO</string>
+    <string name="title_alarm_sound">Äänihälytys</string>
+    <string name="desc_alarm_sound">Käynnistä sireeni täydellä äänenvoimakkuudella murron yhteydessä</string>
+    <string name="title_fake_home">Valekotinäyttö</string>
+    <string name="desc_fake_home">Näytä harhautusnäyttö tunkeutujan hämäämiseksi</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">SOVELLUKSEN TURVALLISUUS</string>
+    <string name="title_lock_type">Lukitustyyppi</string>
+    <string name="title_biometrics">Biometrinen lukituksen avaus</string>
+    <string name="desc_biometrics">Nopea avaus sormenjäljellä</string>
+    <string name="title_stealth">Piilotila</string>
+    <string name="desc_stealth">Piilota kuvake sovellusvalikosta</string>
+    <string name="title_stealth_mode">Piilotila</string>
+    <string name="desc_stealth_mode">Piilota kuvake sovellusvalikosta</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">JÄRJESTELMÄ JA MUUT</string>
+    <string name="title_language">Sovelluksen kieli</string>
+    <string name="title_app_language">Sovelluksen kieli</string>
+    <string name="title_user_guide">Käyttöopas ja UKK</string>
+    <string name="desc_user_guide">Ohjeet, luvat ja vianmääritys</string>
+    <string name="title_help_guide">Käyttöopas ja UKK</string>
+    <string name="desc_help_guide">Ohjeet, luvat ja vianmääritys</string>
+    <string name="title_uninstall">Poista CyberShield</string>
+    <string name="desc_uninstall">Kumoa ylläpitäjän oikeudet ja poista sovellus</string>
+    <string name="uninstall_prompt">Laitteen ylläpitäjän oikeudet poistetaan käytöstä ennen poistoa. Jatketaanko?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">Tietoja</string>
+    <string name="about_rate_app">Arvostele sovellus</string>
+    <string name="about_share_app">Jaa sovellus</string>
+    <string name="about_terms">Käyttöehdot</string>
+    <string name="about_privacy_policy">Tietosuojakäytäntö</string>
+    <string name="about_open_source">Avoimen lähdekoodin lisenssit</string>
+    <string name="btn_about_rate">★   ARVOSTELE SOVELLUS</string>
+    <string name="btn_about_share">🔗   JAA SOVELLUS</string>
+    <string name="btn_about_website">🌐   VIERAILE VERKKOSIVUSTOLLA</string>
+    <string name="btn_about_terms">📄   KÄYTTÖEHDOT</string>
+    <string name="btn_about_privacy">🛡️   TIETOSUOJAKÄYTÄNTÖ</string>
+    <string name="btn_about_open_source">📦   AVOIMEN LÄHDEKOODIN KIRJASTOT</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Takaisin</string>
+    <string name="exp_toolbar_title">Kokeelliset ominaisuudet</string>
+    <string name="exp_warning_title">Huomio</string>
+    <string name="exp_warning_desc">Nämä toiminnot saattavat vaatia esteettömyyspalvelun erikoislupia.</string>
+    <string name="exp_block_power_title">Estä virtavalikko</string>
+    <string name="exp_block_power_desc">Estä laitteen sammuttaminen lukitusnäytöltä</string>
+    <string name="exp_block_qs_title">Estä pika-asetukset</string>
+    <string name="exp_block_qs_desc">Estä ilmoituspaneelin avaaminen pyyhkäisemällä</string>
+    <string name="msg_protection_disabled">Suojaus poistettu käytöstä</string>
+    <string name="msg_blocking_disabled">Esto poistettu käytöstä</string>
+    <string name="msg_auth_failed">Todennus epäonnistui</string>
+    <string name="dialog_accessibility_title">Esteettömyyslupa vaaditaan</string>
+    <string name="dialog_accessibility_desc">Ota CyberShield käyttöön esteettömyysasetuksista.</string>
+    <string name="btn_goto_settings">Asetukset</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">Ohje &amp; Tuki</string>
+    <string name="help_screen_title">❓ USEIN KYSYTYT KYSYMYKSET (UKK)</string>
+    <string name="help_contact_title">Yhteystiedot ja tekninen tuki</string>
+    <string name="help_contact_subtitle">Tarvitsetko apua? Kirjoita meille: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Miksi laitteen ylläpitäjän oikeudet tarvitaan?</string>
+    <string name="faq_admin_answer">Vaaditaan epäonnistuneiden avausyritysten tunnistamiseen ja laitteen välittömään uudelleenlukitsemiseen.</string>
+    <string name="faq_camera_title">❓ Miten sovellus vaikuttaa akun kestoon?</string>
+    <string name="faq_camera_answer">Sovellus toimii taustalla minimaalisella virrankulutuksella eikä tyhjennä akkua.</string>
+    <string name="faq_multi_title">❓ Mitä tapahtuu, kun syötetään väärä PIN tai kuvio?</string>
+    <string name="faq_multi_answer">Sovellus kirjaa yrityksen heti ja käynnistää suojausprotokollat lähettäen todistusaineiston.</string>
+    <string name="help_pattern_lock_title">Turvallisuus- ja näyttöasetukset</string>
+    <string name="help_pattern_lock_desc">🔒   TURVALLISUUS- JA NÄYTTÖASETUKSET</string>
+    <string name="help_revoke_google_title">Yhdistetyt Google-sovellukset</string>
+    <string name="help_revoke_google_desc">🌐   YHDISTETYT GOOGLE-SOVELLUKSET</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY -TILAUKSET JA -MAKSUT</string>
+    <string name="faq_reboot_title">❓ Voiko laitteen sammuttaa sen ollessa lukittuna?</string>
+    <string name="faq_reboot_answer">CyberShield estää luvattoman pääsyn virtavalikkoon ja ilmoituspaneeliin näytön ollessa lukittuna.</string>
+    <string name="help_battery_opt_desc">🔋   AKUN OPTIMOINTIASETUKSET (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Mitä teen, jos unohdan salasanan?</string>
+    <string name="help_forgot_pass_desc">Käytä palautusavaintasi tai vahvistettua sähköpostiosoitettasi.</string>
+    <string name="help_delete_data_title">Tietojen poistaminen ja yksityisyys</string>
+    <string name="help_delete_data_desc">Kaikki tallennetut kuvat ja lokitiedot säilytetään ainoastaan laitteesi paikallisessa muistissa.</string>
+    <string name="faq_internet_title">Onko internetyhteys pakollinen?</string>
+    <string name="faq_internet_answer">Ei, perussuojaus ja tapahtumalokit toimivat täysin offline-tilassa ilman verkkoyhteyttä.</string>
+    <string name="faq_ios_title">❓ Onko sovelluksesta iOS-versiota?</string>
+    <string name="faq_ios_answer">CyberShield on suunniteltu yksinomaan Androidille, koska se hyödyntää syvällisiä järjestelmälupia.</string>
+    <string name="faq_contact_title">✉️   YHTEYSTIEDOT JA TUKI</string>
+    <string name="faq_contact_answer">Tarvitsetko apua? Kirjoita osoitteeseen: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   KOPIOI KÄYTTÄJÄN TUNNUS (Billing ID)</string>
+    <string name="help_user_id_subtitle">Anna tämä tunniste ottaessasi yhteyttä asiakastukeen.</string>
+    <string name="err_no_email_app">Sähköpostisovellusta ei löytynyt</string>
+    <string name="err_no_browser_app">Verkkoselainta ei löytynyt</string>
+    <string name="toast_billing_copied">Laskutustunnus kopioitu!</string>
+    <string name="email_uninstall_subject">Palautetta CyberShieldin poistamisesta</string>
+    <string name="email_uninstall_body_intro">Käyttäjän valitsemat poistosyyt:</string>
+    <string name="email_support_subject">CyberShield-tukipyyntö [%1$s]</string>
+    <string name="website_label">Verkkosivusto</string>
+    <string name="faq_uninstall_title">❓ Miten sovelluksen asennus poistetaan turvallisesti?</string>
+    <string name="faq_uninstall_answer">Ennen sovelluksen poistamista laitteen ylläpitäjän oikeus on ensin kytkettävä pois päältä asetuksista.</string>
+     
+	<string name="smart_tracking_title">Älykäs seuranta</string>
+    <string name="smart_tracking_desc">Kovaääninen hälytys (myös tekstiviestillä), GPS-paikannus ja ilmoitus SIM-kortin vaihdosta.</string>
+
+	
+	</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Σκούρο navy-obsidian φόντο που δένει με την οθόνη -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#E60A1120"
+                android:centerColor="#F0070C17"
+                android:endColor="#F5050811" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+
+    <!-- Διάχυτη χρυσή λάμψη που βγαίνει από την ασπίδα στα αριστερά -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:gradientRadius="220dp"
+                android:centerX="0.16"
+                android:centerY="0.50"
+                android:startColor="#70FFAE00"
+                android:centerColor="#28FFD700"
+                android:endColor="#00000000" />
+            <corners android:radius="8dp" />
+        </shape>
+    </item>
+</layer-list>

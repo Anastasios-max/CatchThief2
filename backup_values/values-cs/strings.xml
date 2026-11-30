@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Zrušit</string>
+    <string name="btn_copy">Kopírovat</string>
+    <string name="btn_clear_logs">Vymazat</string>
+    <string name="not_set">Nenastaveno</string>
+    <string name="toast_saved">Uloženo</string>
+    <string name="copied_to_clipboard">Zkopírováno do schránky</string>
+    <string name="share_via">Sdílet přes</string>
+    <string name="share_text">Chraňte své zařízení pomocí CyberShield: https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">Chraňte své zařízení pomocí CyberShield: </string>
+    <string name="msg_device_monitored">Zařízení je monitorováno!</string>
+
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">Správce CyberShield</string>
+    <string name="device_admin_description">Aktivujte oprávnění správce zařízení pro detekci neúspěšných pokusů o odemknutí.</string>
+    <string name="device_admin_active">AKTIVOVÁNO</string>
+    <string name="device_admin_inactive">DEAKTIVOVÁNO</string>
+    <string name="device_admin_desc">Ochrana proti krádeži a vzdálené bezpečnostní příkazy.</string>
+    <string name="dialog_admin_enabled_msg">Aktivace byla dokončena. Váš systém je nyní plně chráněn před neoprávněnými pokusy.\n\nPokud budete chtít CyberShield později odinstalovat, musíte nejprve zrušit oprávnění správce.</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">Aktivováno</string>
+    <string name="status_disabled">Deaktivováno</string>
+    <string name="btn_help">Nápověda</string>
+    <string name="btn_uninstall_app">Odinstalovat CyberShield</string>
+    <string name="admin_explanation">K ochraně je vyžadováno oprávnění správce zařízení.</string>
+    <string name="admin_disable_warning">Deaktivace oprávnění správce pozastaví ochranu.</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">Nenalezeny žádné záznamy událostí</string>
+    <string name="logs_show_toggle">Zobrazit protokoly</string>
+    <string name="column_single">1 Sloupec</string>
+    <string name="columns_multiple">%d Sloupce</string>
+    <string name="title_layout_selection">Rozvržení zobrazení</string>
+
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">To nás mrzí 🥺</string>
+    <string name="uninstall_subtitle">Proč si přejete aplikaci odinstalovat?</string>
+    <string name="uninstall_reason_prompt">Proč chcete odstranit ochranu CyberShield?</string>
+    <string name="uninstall_feedback_prompt">Dejte nám vědět, jak můžeme zabezpečení vašeho digitálního světa zlepšit:</string>
+    <string name="uninstall_reason_1">Již ji nepotřebuji</string>
+    <string name="uninstall_reason_2">Verze PRO je příliš drahá</string>
+    <string name="uninstall_reason_3">Příliš mnoho reklam</string>
+    <string name="uninstall_reason_4">Nefunguje správně</string>
+    <string name="uninstall_reason_5">Jiný důvod</string>
+
+    <string name="uninstall_reason_not_needed">Již ji nepotřebuji</string>
+    <string name="uninstall_reason_expensive">Verze PRO je příliš drahá</string>
+    <string name="uninstall_reason_ads">Příliš mnoho reklam</string>
+    <string name="uninstall_reason_not_working">Nefunguje správně</string>
+    <string name="uninstall_reason_other">Jiný důvod</string>
+    <string name="uninstall_support_note">Potřebujete pomoci? Napište nám: wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">Omezené využívání zařízení 📱</string>
+    <string name="uninstall_reason_alt_method">Dávám přednost alternativní bezpečnostní metodě 🔐</string>
+    <string name="uninstall_reason_incompatibility">Nekompatibilita se systémovým nastavením</string>
+    <string name="uninstall_reason_needs_changed">Moje bezpečnostní potřeby se změnily 🔄</string>
+    <string name="uninstall_reason_other_custom">Jiný důvod 📝</string>
+    <string name="uninstall_feedback_hint">Napište svůj komentář…</string>
+    <string name="uninstall_hint_write_reason">Zde uveďte svůj důvod…</string>
+    <string name="uninstall_support_info">Potřebujete pomoci? Napište nám: wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">Děkujeme za vyzkoušení CyberShield.</string>
+    <string name="uninstall_keep_grinding">Mnoho úspěchů! Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">ZRUŠIT</string>
+    <string name="uninstall_btn_confirm">ODINSTALOVAT</string>
+    <string name="uninstall_footer_note">Mrzí nás, že odcházíte. Bylo nám ctí chránit váš digitální svět. Zůstaňte v bezpečí, WeZdRaGoN. 😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">SPOUŠTĚČE</string>
+    <string name="title_failed_attempts">Limit neúspěšných pokusů</string>
+    <string name="title_break_in">Detekce vniknutí</string>
+    <string name="desc_break_in">Provést akci při odemknutí po neúspěšných pokusech</string>
+    <string name="title_experimental">Experimentální funkce</string>
+    <string name="desc_experimental">Blokování nabídky napájení a panelu oznámení</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">ZACHYCENÍ DAT</string>
+    <string name="title_camera_select">Výběr fotoaparátu</string>
+    <string name="camera_front">Přední (Selfie)</string>
+    <string name="camera_back">Zadní</string>
+    <string name="camera_both">Oba fotoaparáty</string>
+    <string name="title_record_video">Nahrát krátké video</string>
+    <string name="desc_record_video">Nahrát videoklip se zvukem namísto pouhé fotografie</string>
+    <string name="title_gps_tracking">GPS souřadnice</string>
+    <string name="desc_gps_tracking">Přesné určení polohy přes FusedLocationProvider</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">ODESÍLÁNÍ DAT</string>
+    <string name="title_email_delivery">E-mailové upozornění</string>
+    <string name="desc_email_delivery">Odesílání fotografie a polohy přes SMTP</string>
+    <string name="title_recipient_email">Cílový e-mail</string>
+    <string name="title_telegram_bot">Telegram bot</string>
+    <string name="desc_telegram_bot">Okamžité odeslání důkazů přes Bot API</string>
+    <string name="title_gdrive">Záloha na Google Disk</string>
+    <string name="desc_gdrive">Automatické nahrávání důkazů do cloudu</string>
+    <string name="title_sms_delivery">Nouzová SMS (Offline)</string>
+    <string name="desc_sms_delivery">Odeslání souřadnic bez připojení k internetu</string>
+    <string name="title_sim_alert">Upozornění na výměnu SIM karty</string>
+    <string name="desc_sim_alert">Odeslat SMS z nové SIM a upozornění na Telegram</string>
+    <string name="title_emergency_1">Nouzové číslo 1</string>
+    <string name="title_emergency_2">Nouzové číslo 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">REAKCE ZAŘÍZENÍ</string>
+    <string name="title_alarm_sound">Zvukový alarm</string>
+    <string name="desc_alarm_sound">Spuštění sirény na maximální hlasitost při vniknutí</string>
+    <string name="title_fake_home">Falešná domovská obrazovka</string>
+    <string name="desc_fake_home">Zobrazení falešné obrazovky pro zmatení vetřelce</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">ZABEZPEČENÍ APLIKACE</string>
+    <string name="title_lock_type">Typ zámku</string>
+    <string name="title_biometrics">Biometrické odemykání</string>
+    <string name="desc_biometrics">Rychlé odemknutí otiskem prstu</string>
+    <string name="title_stealth">Režim utajení</string>
+    <string name="desc_stealth">Skrýt ikonu v seznamu aplikací</string>
+    <string name="title_stealth_mode">Režim utajení</string>
+    <string name="desc_stealth_mode">Skrýt ikonu v seznamu aplikací</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">SYSTÉM A OSTATNÍ</string>
+    <string name="title_language">Jazyk aplikace</string>
+    <string name="title_app_language">Jazyk aplikace</string>
+    <string name="title_user_guide">Uživatelská příručka a FAQ</string>
+    <string name="desc_user_guide">Instrukce, oprávnění a řešení problémů</string>
+    <string name="title_help_guide">Uživatelská příručka a FAQ</string>
+    <string name="desc_help_guide">Instrukce, oprávnění a řešení problémů</string>
+    <string name="title_uninstall">Odinstalovat CyberShield</string>
+    <string name="desc_uninstall">Odebrat práva správce a aplikaci smazat</string>
+    <string name="uninstall_prompt">Oprávnění správce budou před odinstalací vypnuta. Pokračovat?</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">O aplikaci</string>
+    <string name="about_rate_app">Ohodnotit aplikaci</string>
+    <string name="about_share_app">Sdílet aplikaci</string>
+    <string name="about_terms">Podmínky použití</string>
+    <string name="about_privacy_policy">Zásady ochrany osobních údajů</string>
+    <string name="about_open_source">Open source licence</string>
+    <string name="btn_about_rate">★   OHODNOTIT APLIKACI</string>
+    <string name="btn_about_share">🔗   SDÍLET APLIKACI</string>
+    <string name="btn_about_website">🌐   NAVŠTÍVIT WEBOVÉ STRÁNKY</string>
+    <string name="btn_about_terms">📄   PODMÍNKY POUŽITÍ</string>
+    <string name="btn_about_privacy">🛡️   ZÁSADY OCHRANY OSOBNÍCH ÚDAJŮ</string>
+    <string name="btn_about_open_source">📦   OPEN SOURCE KNIHOVNY</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">Zpět</string>
+    <string name="exp_toolbar_title">Experimentální funkce</string>
+    <string name="exp_warning_title">Upozornění</string>
+    <string name="exp_warning_desc">Tyto funkce mohou vyžadovat speciální oprávnění pro usnadnění přístupu.</string>
+    <string name="exp_block_power_title">Blokovat nabídku napájení</string>
+    <string name="exp_block_power_desc">Zabránit vypnutí na zamykací obrazovce</string>
+    <string name="exp_block_qs_title">Blokovat rychlá nastavení</string>
+    <string name="exp_block_qs_desc">Zabránit stažení oznamovacího panelu</string>
+    <string name="msg_protection_disabled">Ochrana vypnuta</string>
+    <string name="msg_blocking_disabled">Blokování vypnuto</string>
+    <string name="msg_auth_failed">Ověření selhalo</string>
+    <string name="dialog_accessibility_title">Vyžadováno usnadnění přístupu</string>
+    <string name="dialog_accessibility_desc">Povolte službu CyberShield v nastavení usnadnění přístupu.</string>
+    <string name="btn_goto_settings">Nastavení</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">Nápověda a podpora</string>
+    <string name="help_screen_title">❓ ČASTO KLADENÉ DOTAZY (FAQ)</string>
+    <string name="help_contact_title">Kontakt a technická podpora</string>
+    <string name="help_contact_subtitle">Potřebujete poradit? Napište nám: wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ Proč jsou vyžadována oprávnění správce?</string>
+    <string name="faq_admin_answer">Jsou nutná pro zachycení neúspěšných pokusů a okamžité uzamčení zařízení.</string>
+    <string name="faq_camera_title">❓ Jaký to má vliv na baterii?</string>
+    <string name="faq_camera_answer">Aplikace běží na pozadí s minimální spotřebou energie bez vybíjení baterie.</string>
+    <string name="faq_multi_title">❓ Co se stane při zadání nesprávného PINu nebo vzoru?</string>
+    <string name="faq_multi_answer">Aplikace okamžitě zaznamená chybu a aktivuje bezpečnostní protokoly s odesláním důkazů.</string>
+    <string name="help_pattern_lock_title">Nastavení zabezpečení a obrazovky</string>
+    <string name="help_pattern_lock_desc">🔒   NASTAVENÍ ZABEZPEČENÍ A OBRAZOVKY</string>
+    <string name="help_revoke_google_title">Propojené aplikace Google</string>
+    <string name="help_revoke_google_desc">🌐   PROPOJENÉ APLIKACE GOOGLE</string>
+    <string name="btn_google_settings">💳   PŘEDPLATNÉ A PLATBY GOOGLE PLAY</string>
+    <string name="faq_reboot_title">❓ Lze zařízení vypnout, když je uzamčené?</string>
+    <string name="faq_reboot_answer">CyberShield brání neoprávněnému přístupu k nabídce napájení i panelu oznámení při uzamčené obrazovce.</string>
+    <string name="help_battery_opt_desc">🔋   OPTIMALIZACE BATERIE (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">Co dělat v případě zapomenutého hesla?</string>
+    <string name="help_forgot_pass_desc">Použijte svůj klíč pro obnovení nebo potvrzenou e-mailovou adresu.</string>
+    <string name="help_delete_data_title">Mazání dat a soukromí</string>
+    <string name="help_delete_data_desc">Veškeré pořízené fotografie a protokoly zůstávají uloženy výhradně lokálně v zařízení.</string>
+    <string name="faq_internet_title">Je připojení k internetu povinné?</string>
+    <string name="faq_internet_answer">Nikoliv, základní ochrana a zaznamenávání událostí pracují zcela offline.</string>
+    <string name="faq_ios_title">❓ Existuje verze pro iOS?</string>
+    <string name="faq_ios_answer">CyberShield byl navržen výhradně pro Android kvůli využití hlubokých systémových oprávnění.</string>
+    <string name="faq_contact_title">✉️   KONTAKT A TECHNICKÁ PODPORA</string>
+    <string name="faq_contact_answer">Potřebujete pomoc? Napište nám: wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   KOPÍROVAT ID UŽIVATELE (Billing ID)</string>
+    <string name="help_user_id_subtitle">Při kontaktu s technickou podporou uveďte tento identifikátor.</string>
+    <string name="err_no_email_app">Nebyla nalezena žádná e-mailová aplikace</string>
+    <string name="err_no_browser_app">Nebyl nalezen žádný webový prohlížeč</string>
+    <string name="toast_billing_copied">Fakturační ID bylo zkopírováno!</string>
+    <string name="email_uninstall_subject">Zpětná vazba k odinstalaci CyberShield</string>
+    <string name="email_uninstall_body_intro">Důvody odinstalace zadané uživatelem:</string>
+    <string name="email_support_subject">Žádost o podporu CyberShield [%1$s]</string>
+    <string name="website_label">Webové stránky</string>
+    <string name="faq_uninstall_title">❓ Jak aplikaci bezpečně odinstalovat?</string>
+    <string name="faq_uninstall_answer">Před smazáním aplikace je nutné nejprve v jejím nastavení vypnout oprávnění správce zařízení.</string>
+    <string name="smart_tracking_title">Chytré sledování</string>
+    <string name="smart_tracking_desc">Hlasitý alarm (i přes SMS), GPS sledování a upozornění na výměnu SIM karty.</string>
+</resources>
+

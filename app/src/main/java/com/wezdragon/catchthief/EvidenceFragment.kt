@@ -1,6 +1,7 @@
 package com.wezdragon.catchthief
 
 import android.app.AlertDialog
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
@@ -8,13 +9,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.wezdragon.catchthief.databinding.FragmentEvidenceBinding
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -22,41 +23,68 @@ import java.util.Locale
 
 class EvidenceFragment : Fragment() {
 
-    private lateinit var recyclerView: RecyclerView
-    private lateinit var tvEvidenceCount: TextView
-    private lateinit var tvEmptyState: TextView
-    private lateinit var btnClearEvidence: Button
+    private var _binding: FragmentEvidenceBinding? = null
+    private val binding get() = _binding!!
 
     private val evidenceFiles = mutableListOf<File>()
-    private lateinit var fileAdapter: CyberEvidenceAdapter
+    private var fileAdapter: CyberEvidenceAdapter? = null
+
+    private fun getActiveLangCode(ctx: Context = requireContext()): String {
+        val saved = OnboardingPrefsHelper.getSelectedLanguage(ctx)
+        if (saved.isNotBlank()) return saved
+        val temp = ctx.getSharedPreferences("wezdragon_onboarding_runtime", Context.MODE_PRIVATE)
+            .getString("temp_selected_language", "el")
+        return temp?.takeIf { it.isNotBlank() } ?: "el"
+    }
+
+    private fun isGreek(ctx: Context = requireContext()): Boolean {
+        return getActiveLangCode(ctx).lowercase(Locale.ROOT).startsWith("el")
+    }
+
+    private fun tr(resName: String, elFallback: String, enFallback: String): String {
+        val ctx = context ?: return if (isGreek()) elFallback else enFallback
+        val resId = ctx.resources.getIdentifier(resName, "string", ctx.packageName)
+        if (resId != 0) {
+            val str = ctx.getString(resId)
+            if (str.isNotBlank()) return str
+        }
+        return if (isGreek(ctx)) elFallback else enFallback
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        val view = inflater.inflate(R.layout.fragment_evidence, container, false)
-        recyclerView = view.findViewById(R.id.rvEvidenceList)
-        tvEvidenceCount = view.findViewById(R.id.tvEvidenceCount)
-        tvEmptyState = view.findViewById(R.id.tvEmptyState)
-        btnClearEvidence = view.findViewById(R.id.btnClearEvidence)
-        return view
+    ): View {
+        _binding = FragmentEvidenceBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        recyclerView.layoutManager = LinearLayoutManager(requireContext())
-        fileAdapter = CyberEvidenceAdapter(evidenceFiles, { file ->
-            openFile(file)
-        }, { file ->
-            confirmDeleteFile(file)
-        })
-        recyclerView.adapter = fileAdapter
+        binding.rvEvidenceList.layoutManager = LinearLayoutManager(requireContext())
+        val activeLocale = Locale.forLanguageTag(getActiveLangCode())
+        val adapter = CyberEvidenceAdapter(
+            files = evidenceFiles,
+            locale = activeLocale,
+            onItemClick = { file -> openFile(file) },
+            onItemLongClick = { file -> confirmDeleteFile(file) }
+        )
+        fileAdapter = adapter
+        binding.rvEvidenceList.adapter = adapter
 
-        btnClearEvidence.setOnClickListener {
+        binding.btnClearEvidence.setOnClickListener {
             if (evidenceFiles.isEmpty()) {
-                Toast.makeText(requireContext(), "Ο φάκελος πειστηρίων είναι ήδη άδειος", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    requireContext(),
+                    tr(
+                        "toast_evidence_already_empty",
+                        "Ο φάκελος πειστηρίων είναι ήδη άδειος",
+                        "Evidence folder is already empty"
+                    ),
+                    Toast.LENGTH_SHORT
+                ).show()
                 return@setOnClickListener
             }
             confirmClearAll()
@@ -67,14 +95,18 @@ class EvidenceFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        (activity as? MainActivity)?.let {
+            SecurityPreferences(it).resetFailedAttempts()
+        }
         loadEvidenceFiles()
     }
 
     private fun loadEvidenceFiles() {
+        val ctx = context ?: return
+        val currentBinding = _binding ?: return
         evidenceFiles.clear()
-        
-        // Φάκελος όπου αποθηκεύει το EvidenceCaptureEngine
-        val evidenceDir = File(requireContext().filesDir, "evidence")
+
+        val evidenceDir = File(ctx.filesDir, "evidence")
         if (evidenceDir.exists()) {
             val files = evidenceDir.listFiles()?.filter { it.isFile && it.length() > 0 }
             if (files != null) {
@@ -84,20 +116,24 @@ class EvidenceFragment : Fragment() {
 
         evidenceFiles.sortByDescending { it.lastModified() }
 
-        tvEvidenceCount.text = "${evidenceFiles.size} αρχεία καταγεγραμμένα"
-        tvEmptyState.visibility = if (evidenceFiles.isEmpty()) View.VISIBLE else View.GONE
-        recyclerView.visibility = if (evidenceFiles.isEmpty()) View.GONE else View.VISIBLE
+        val recordedLabel = tr(
+            "evidence_files_recorded",
+            "αρχεία καταγεγραμμένα",
+            "files recorded"
+        )
+        currentBinding.tvEvidenceCount.text = "${evidenceFiles.size} $recordedLabel"
+        currentBinding.tvEmptyState.visibility = if (evidenceFiles.isEmpty()) View.VISIBLE else View.GONE
+        currentBinding.rvEvidenceList.visibility = if (evidenceFiles.isEmpty()) View.GONE else View.VISIBLE
 
-        if (::fileAdapter.isInitialized) {
-            fileAdapter.notifyDataSetChanged()
-        }
+        fileAdapter?.notifyDataSetChanged()
     }
 
     private fun openFile(file: File) {
+        val ctx = context ?: return
         try {
             val uri: Uri = FileProvider.getUriForFile(
-                requireContext(),
-                "${requireContext().packageName}.fileprovider",
+                ctx,
+                "${ctx.packageName}.fileprovider",
                 file
             )
             val intent = Intent(Intent.ACTION_VIEW).apply {
@@ -105,36 +141,65 @@ class EvidenceFragment : Fragment() {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
             startActivity(intent)
-        } catch (e: Exception) {
-            Toast.makeText(requireContext(), "Δεν βρέθηκε κατάλληλη εφαρμογή προβολής", Toast.LENGTH_SHORT).show()
+        } catch (_: Exception) {
+            Toast.makeText(
+                ctx,
+                tr(
+                    "toast_no_viewer_app",
+                    "Δεν βρέθηκε κατάλληλη εφαρμογή προβολής",
+                    "No suitable viewer app found"
+                ),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
     private fun confirmDeleteFile(file: File) {
-        AlertDialog.Builder(requireContext(), android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("Διαγραφή Πειστηρίου")
-            .setMessage("Θέλετε να διαγραφεί το αρχείο ${file.name};")
-            .setPositiveButton("Διαγραφή") { _, _ ->
+        val ctx = context ?: return
+        val msgPrefix = tr(
+            "dialog_delete_file_message",
+            "Θέλετε να διαγραφεί το αρχείο",
+            "Do you want to delete the file"
+        )
+        AlertDialog.Builder(ctx, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(tr("dialog_delete_file_title", "Διαγραφή Πειστηρίου", "Delete Evidence"))
+            .setMessage("$msgPrefix ${file.name};")
+            .setPositiveButton(tr("btn_delete", "Διαγραφή", "Delete")) { _, _ ->
                 if (file.delete()) {
                     loadEvidenceFiles()
-                    Toast.makeText(requireContext(), "Το αρχείο διαγράφηκε", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        ctx,
+                        tr("toast_file_deleted", "Το αρχείο διαγράφηκε", "File deleted"),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
-            .setNegativeButton("Άκυρο", null)
+            .setNegativeButton(tr("btn_cancel", "Άκυρο", "Cancel"), null)
             .show()
     }
 
     private fun confirmClearAll() {
-        AlertDialog.Builder(requireContext(), android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("Εκκαθάριση Όλων")
-            .setMessage("Θα διαγραφούν οριστικά όλα τα καταγεγραμμένα πειστήρια. Συνέχεια;")
-            .setPositiveButton("Εκκαθάριση") { _, _ ->
-                val evidenceDir = File(requireContext().filesDir, "evidence")
-                evidenceDir.listFiles()?.forEach { it.delete() }
+        val ctx = context ?: return
+        AlertDialog.Builder(ctx, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(tr("dialog_clear_all_title", "Εκκαθάριση Όλων", "Clear All"))
+            .setMessage(
+                tr(
+                    "dialog_clear_all_message",
+                    "Θα διαγραφούν οριστικά όλα τα καταγεγραμμένα πειστήρια. Συνέχεια;",
+                    "All recorded evidence will be permanently deleted. Continue?"
+                )
+            )
+            .setPositiveButton(tr("btn_clear", "Εκκαθάριση", "Clear")) { _, _ ->
+                val evidenceDir = File(ctx.filesDir, "evidence")
+                evidenceDir.listFiles()?.filter { it.isFile }?.forEach { it.delete() }
                 loadEvidenceFiles()
-                Toast.makeText(requireContext(), "Όλα τα πειστήρια διαγράφηκαν", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    ctx,
+                    tr("toast_all_evidence_deleted", "Όλα τα πειστήρια διαγράφηκαν", "All evidence deleted"),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
-            .setNegativeButton("Άκυρο", null)
+            .setNegativeButton(tr("btn_cancel", "Άκυρο", "Cancel"), null)
             .show()
     }
 
@@ -148,8 +213,17 @@ class EvidenceFragment : Fragment() {
         }
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding?.btnClearEvidence?.setOnClickListener(null)
+        _binding?.rvEvidenceList?.adapter = null
+        fileAdapter = null
+        _binding = null
+    }
+
     class CyberEvidenceAdapter(
         private val files: List<File>,
+        private val locale: Locale,
         private val onItemClick: (File) -> Unit,
         private val onItemLongClick: (File) -> Unit
     ) : RecyclerView.Adapter<CyberEvidenceAdapter.ViewHolder>() {
@@ -170,7 +244,8 @@ class EvidenceFragment : Fragment() {
 
         override fun onBindViewHolder(holder: ViewHolder, position: Int) {
             val file = files[position]
-            val dateStr = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault()).format(Date(file.lastModified()))
+            val dateStr = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", locale)
+                .format(Date(file.lastModified()))
             val sizeKb = file.length() / 1024
 
             val name = file.name.lowercase(Locale.ROOT)
@@ -191,6 +266,6 @@ class EvidenceFragment : Fragment() {
             }
         }
 
-        override fun getItemCount() = files.size
+        override fun getItemCount(): Int = files.size
     }
 }

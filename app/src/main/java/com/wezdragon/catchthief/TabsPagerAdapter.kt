@@ -1,28 +1,21 @@
 package com.wezdragon.catchthief
 
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentManager
-import androidx.fragment.app.FragmentPagerAdapter
+import androidx.fragment.app.FragmentActivity
+import androidx.viewpager2.adapter.FragmentStateAdapter
 
-class TabsPagerAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
+class TabsPagerAdapter(
+    fragmentActivity: FragmentActivity
+) : FragmentStateAdapter(fragmentActivity) {
 
-    override fun getItem(position: Int): Fragment {
+    override fun getItemCount(): Int = 3
+
+    override fun createFragment(position: Int): Fragment {
         return when (position) {
-            0 -> SettingsFragment()
-            1 -> EvidenceFragment()
-            else -> SettingsFragment()
-        }
-    }
-
-    override fun getCount(): Int {
-        return 2
-    }
-
-    override fun getPageTitle(position: Int): CharSequence? {
-        return when (position) {
-            0 -> "Ρυθμίσεις"
-            1 -> "Αρχείο Πειστηρίων"
-            else -> ""
+            0 -> HomeFragment()
+            1 -> SettingsFragment()
+            2 -> EvidenceFragment()
+            else -> HomeFragment()
         }
     }
 }

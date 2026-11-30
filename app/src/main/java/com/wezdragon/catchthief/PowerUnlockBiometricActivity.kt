@@ -1,7 +1,7 @@
 package com.wezdragon.catchthief
 
 import android.accessibilityservice.AccessibilityService
-import android.content.Intent // Προστεθηκε το import
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
@@ -22,7 +22,6 @@ class PowerUnlockBiometricActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Προβολή πάνω από την οθόνη κλειδώματος
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
@@ -30,8 +29,8 @@ class PowerUnlockBiometricActivity : AppCompatActivity() {
             @Suppress("DEPRECATION")
             window.addFlags(
                 WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON or
-                WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
+                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON or
+                    WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD
             )
         }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -72,7 +71,7 @@ class PowerUnlockBiometricActivity : AppCompatActivity() {
                 if (!isFinishing && !isDestroyed) {
                     try {
                         biometricsManager.authenticate(this)
-                    } catch (e: Exception) {
+                    } catch (_: Exception) {
                         isAuthenticating = false
                     }
                 }

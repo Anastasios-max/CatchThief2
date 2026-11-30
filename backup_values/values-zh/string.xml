@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CyberShield</string>
+
+    <!-- General / Buttons / Common -->
+    <string name="btn_ok">确定</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_copy">复制</string>
+    <string name="btn_clear_logs">清除</string>
+    <string name="not_set">未设置</string>
+    <string name="toast_saved">已保存</string>
+    <string name="copied_to_clipboard">已复制到剪贴板</string>
+    <string name="share_via">分享方式</string>
+    <string name="share_text">使用 CyberShield 保护您的设备：https://play.google.com/store/apps/details?id=%1$s</string>
+    <string name="share_text_prefix">使用 CyberShield 保护您的设备：</string>
+    <string name="msg_device_monitored">设备正处于监控中！</string>
+
+    <!-- Device Admin Receiver & Dialogs -->
+    <string name="device_admin_label">CyberShield 管理员</string>
+    <string name="device_admin_description">启用设备管理器权限以检测解锁失败的尝试。</string>
+    <string name="device_admin_active">已激活</string>
+    <string name="device_admin_inactive">已停用</string>
+    <string name="device_admin_desc">防盗保护与远程安全指令。</string>
+    <string name="dialog_admin_enabled_msg">激活已完成。您的系统现已全面受到保护，防止未经授权的访问。\n\n如果您以后想要卸载 CyberShield，必须先在此处停用管理员权限。</string>
+
+    <!-- Status Fragment -->
+    <string name="status_enabled">已开启</string>
+    <string name="status_disabled">已关闭</string>
+    <string name="btn_help">帮助</string>
+    <string name="btn_uninstall_app">卸载 CyberShield</string>
+    <string name="admin_explanation">需要设备管理器权限以提供保护功能。</string>
+    <string name="admin_disable_warning">停用设备管理器权限将暂停所有保护服务。</string>
+
+    <!-- Logs Fragment -->
+    <string name="empty_logs_state">未找到任何事件日志</string>
+    <string name="logs_show_toggle">显示日志</string>
+    <string name="column_single">1 列</string>
+    <string name="columns_multiple">%d 列</string>
+    <string name="title_layout_selection">显示布局</string>
+
+    <!-- Uninstall Dialog & Activity -->
+    <string name="uninstall_title">非常遗憾 🥺</string>
+    <string name="uninstall_subtitle">您为什么要卸载此应用程序？</string>
+    <string name="uninstall_reason_prompt">您为什么要移除 CyberShield 的保护？</string>
+    <string name="uninstall_feedback_prompt">请告诉我们如何改善对您数字世界的保护：</string>
+    <string name="uninstall_reason_1">我不再需要它了</string>
+    <string name="uninstall_reason_2">PRO 版本太昂贵</string>
+    <string name="uninstall_reason_3">广告太多</string>
+    <string name="uninstall_reason_4">无法正常工作</string>
+    <string name="uninstall_reason_5">其他原因</string>
+
+    <string name="uninstall_reason_not_needed">我不再需要它了</string>
+    <string name="uninstall_reason_expensive">PRO 版本太昂贵</string>
+    <string name="uninstall_reason_ads">广告太多</string>
+    <string name="uninstall_reason_not_working">无法正常工作</string>
+    <string name="uninstall_reason_other">其他原因</string>
+    <string name="uninstall_support_note">需要帮助？联系我们：wezdragon.security@gmail.com</string>
+
+    <string name="uninstall_reason_device_use">设备使用受限 📱</string>
+    <string name="uninstall_reason_alt_method">倾向于其他安全防护方式 🔐</string>
+    <string name="uninstall_reason_incompatibility">与系统设置不兼容</string>
+    <string name="uninstall_reason_needs_changed">安全防护需求发生变化 🔄</string>
+    <string name="uninstall_reason_other_custom">其他原因 📝</string>
+    <string name="uninstall_feedback_hint">欢迎留下您的宝贵建议…</string>
+    <string name="uninstall_hint_write_reason">在此处输入您的原因…</string>
+    <string name="uninstall_support_info">需要帮助？联系我们：wezdragon.security@gmail.com</string>
+    <string name="uninstall_thanks">感谢您体验 CyberShield。</string>
+    <string name="uninstall_keep_grinding">祝您一切顺利！Keep grinding. 🥊</string>
+    <string name="uninstall_btn_cancel">取消</string>
+    <string name="uninstall_btn_confirm">卸载</string>
+    <string name="uninstall_footer_note">很遗憾与您告别。保护您的数字世界是我们的荣幸。请时刻保持安全，WeZdRaGoN。😎🛡️</string>
+
+    <!-- Settings: Triggers -->
+    <string name="title_section_triggers">触发条件</string>
+    <string name="title_failed_attempts">错误尝试次数阈值</string>
+    <string name="title_break_in">闯入侦测</string>
+    <string name="desc_break_in">在多次尝试失败后一旦解锁成功即执行操作</string>
+    <string name="title_experimental">实验性功能</string>
+    <string name="desc_experimental">锁定电源关机菜单和通知面板</string>
+
+    <!-- Settings: Data Capture -->
+    <string name="title_section_capture">数据抓取</string>
+    <string name="title_camera_select">相机选择</string>
+    <string name="camera_front">前置（自拍）</string>
+    <string name="camera_back">后置</string>
+    <string name="camera_both">双向拍摄</string>
+    <string name="title_record_video">录制简短视频</string>
+    <string name="desc_record_video">录制带声音的简短视频片段代替静态照片</string>
+    <string name="title_gps_tracking">GPS 坐标</string>
+    <string name="desc_gps_tracking">通过 FusedLocationProvider 精确获取设备位置</string>
+
+    <!-- Settings: Data Delivery -->
+    <string name="title_section_delivery">数据发送</string>
+    <string name="title_email_delivery">电子邮件警报</string>
+    <string name="desc_email_delivery">通过 SMTP 发送抓拍照片和位置信息</string>
+    <string name="title_recipient_email">接收方邮箱</string>
+    <string name="title_telegram_bot">Telegram 机器人</string>
+    <string name="desc_telegram_bot">通过 Bot API 瞬间发送抓拍照片和视频证据</string>
+    <string name="title_gdrive">Google Drive 备份</string>
+    <string name="desc_gdrive">自动将取证媒体上传至云端储存</string>
+    <string name="title_sms_delivery">紧急短信（离线）</string>
+    <string name="desc_sms_delivery">在无网络连接状态下通过短信发送坐标</string>
+    <string name="title_sim_alert">SIM 卡更换警报</string>
+    <string name="desc_sim_alert">从新卡发送警报短信并同步推送 Telegram</string>
+    <string name="title_emergency_1">紧急联系号码 1</string>
+    <string name="title_emergency_2">紧急联系号码 2</string>
+
+    <!-- Settings: Device Response -->
+    <string name="title_section_response">设备响应</string>
+    <string name="title_alarm_sound">警报声音</string>
+    <string name="desc_alarm_sound">侦测到入侵时以最大音量触发警报警笛</string>
+    <string name="title_fake_home">虚拟桌面伪装</string>
+    <string name="desc_fake_home">显示虚假桌面以迷惑入侵者</string>
+
+    <!-- Settings: App Security -->
+    <string name="title_section_security">应用安全</string>
+    <string name="title_lock_type">锁定类型</string>
+    <string name="title_biometrics">生物识别解锁</string>
+    <string name="desc_biometrics">通过指纹快速验证解锁</string>
+    <string name="title_stealth">隐形模式</string>
+    <string name="desc_stealth">在应用抽屉中隐藏图标</string>
+    <string name="title_stealth_mode">隐形模式</string>
+    <string name="desc_stealth_mode">在应用抽屉中隐藏图标</string>
+
+    <!-- Settings: System & Misc -->
+    <string name="title_section_system">系统与其他</string>
+    <string name="title_language">应用语言</string>
+    <string name="title_app_language">应用语言</string>
+    <string name="title_user_guide">使用指南与常见问题</string>
+    <string name="desc_user_guide">说明、必要权限与故障排除指南</string>
+    <string name="title_help_guide">使用指南与常见问题</string>
+    <string name="desc_help_guide">说明、必要权限与故障排除指南</string>
+    <string name="title_uninstall">卸载 CyberShield</string>
+    <string name="desc_uninstall">撤销设备管理员权限并移除应用</string>
+    <string name="uninstall_prompt">卸载前将先停用管理员权限。是否继续？</string>
+
+    <!-- About Activity -->
+    <string name="btn_about">关于</string>
+    <string name="about_rate_app">评价应用</string>
+    <string name="about_share_app">分享应用</string>
+    <string name="about_terms">使用条款</string>
+    <string name="about_privacy_policy">隐私政策</string>
+    <string name="about_open_source">开源许可声明</string>
+    <string name="btn_about_rate">★   评价应用程序</string>
+    <string name="btn_about_share">🔗   分享应用程序</string>
+    <string name="btn_about_website">🌐   访问官方网站</string>
+    <string name="btn_about_terms">📄   使用条款说明</string>
+    <string name="btn_about_privacy">🛡️   隐私保护政策</string>
+    <string name="btn_about_open_source">📦   开源代码库</string>
+
+    <!-- Experimental Activity -->
+    <string name="exp_toolbar_back">返回</string>
+    <string name="exp_toolbar_title">实验性功能</string>
+    <string name="exp_warning_title">注意事项</string>
+    <string name="exp_warning_desc">这些高级功能可能需要系统无障碍辅助功能权限支持。</string>
+    <string name="exp_block_power_title">拦截电源菜单</string>
+    <string name="exp_block_power_desc">阻止在屏幕锁定时关机或重启</string>
+    <string name="exp_block_qs_title">拦截快捷设置面板</string>
+    <string name="exp_block_qs_desc">阻止下拉访问顶部通知栏和快捷开关</string>
+    <string name="msg_protection_disabled">保护已关闭</string>
+    <string name="msg_blocking_disabled">拦截已关闭</string>
+    <string name="msg_auth_failed">身份验证失败</string>
+    <string name="dialog_accessibility_title">需要无障碍权限</string>
+    <string name="dialog_accessibility_desc">请在系统无障碍设置中开启 CyberShield 服务。</string>
+    <string name="btn_goto_settings">前往设置</string>
+
+    <!-- Help Activity -->
+    <string name="help_title">帮助与支持</string>
+    <string name="help_screen_title">❓ 常见问题解答 (FAQ)</string>
+    <string name="help_contact_title">联系与技术支持</string>
+    <string name="help_contact_subtitle">需要帮助？发邮件至：wezdragon.security@gmail.com</string>
+    <string name="faq_admin_title">❓ 为什么必须授予设备管理器权限？</string>
+    <string name="faq_admin_answer">这是捕获屏幕解锁失败尝试并在必要时立即重新锁定设备的核心权限。</string>
+    <string name="faq_camera_title">❓ 这会对电池续航产生影响吗？</string>
+    <string name="faq_camera_answer">应用以低能耗在后台待机运行，不会造成异常电量消耗。</string>
+    <string name="faq_multi_title">❓ 输错密码或图案时会发生什么？</string>
+    <string name="faq_multi_answer">应用会立刻静默记录此次违规行为，拍摄照片并按照设定的协议发送取证信息。</string>
+    <string name="help_pattern_lock_title">安全与屏幕设置</string>
+    <string name="help_pattern_lock_desc">🔒   安全与屏幕锁设置</string>
+    <string name="help_revoke_google_title">已关联的 Google 应用</string>
+    <string name="help_revoke_google_desc">🌐   已连接的 GOOGLE 应用</string>
+    <string name="btn_google_settings">💳   GOOGLE PLAY 订阅与支付</string>
+    <string name="faq_reboot_title">❓ 设备锁定状态下能被强行关机吗？</string>
+    <string name="faq_reboot_answer">CyberShield 能阻止锁屏状态下非法的关机呼出和下拉通知栏动作。</string>
+    <string name="help_battery_opt_desc">🔋   电池优化设置 (DontKillMyApp)</string>
+    <string name="btn_open_dontkillmyapp">DontKillMyApp</string>
+    <string name="help_forgot_pass_title">忘记密码该怎么办？</string>
+    <string name="help_forgot_pass_desc">请使用预设的恢复密钥或已验证的安全邮箱找回。</string>
+    <string name="help_delete_data_title">数据清理与隐私保障</string>
+    <string name="help_delete_data_desc">所有抓取的照片和日志都仅保存在您的手机本地存储中。</string>
+    <string name="faq_internet_title">必须保持网络连接吗？</string>
+    <string name="faq_internet_answer">不需要，基础的防盗抓拍、本地报警和日志记录均可完全离线运行。</string>
+    <string name="faq_ios_title">❓ 是否提供 iOS 版本？</string>
+    <string name="faq_ios_answer">CyberShield 专为 Android 底层权限机制打造，目前没有 iOS 版本。</string>
+    <string name="faq_contact_title">✉️   联系与技术支持</string>
+    <string name="faq_contact_answer">需要帮助？联系我们：wezdragon.security@gmail.com</string>
+    <string name="help_user_id_title">📋   复制用户 ID (Billing ID)</string>
+    <string name="help_user_id_subtitle">联系技术支持时请提供此标识码以便核查。</string>
+    <string name="err_no_email_app">未找到邮件客户端应用</string>
+    <string name="err_no_browser_app">未找到网页浏览器</string>
+    <string name="toast_billing_copied">账单 ID 已复制！</string>
+    <string name="email_uninstall_subject">关于 CyberShield 的卸载反馈</string>
+    <string name="email_uninstall_body_intro">用户填写的卸载原因：</string>
+    <string name="email_support_subject">CyberShield 支持请求 [%1$s]</string>
+    <string name="website_label">官方网站</string>
+    <string name="faq_uninstall_title">❓ 如何安全地卸载此应用？</string>
+    <string name="faq_uninstall_answer">在卸载之前，必须先在应用或系统设置中停用设备管理器权限。</string>
+   
+   <string name="smart_tracking_title">智能追踪</string>
+   <string name="smart_tracking_desc">强力警报（支持短信触发）、GPS定位及更换SIM卡报警提示。</string>
+
+	
+	</resources>

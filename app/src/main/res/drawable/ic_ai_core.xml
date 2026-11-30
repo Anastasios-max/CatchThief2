@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Shield -->
+    <path
+        android:pathData="M24,2 L42,8 L42,22 C42,33.5 34.5,41.5 24,46 C13.5,41.5 6,33.5 6,22 L6,8 Z"
+        android:fillColor="#0A1E38"
+        android:strokeColor="#00D2FF"
+        android:strokeWidth="1.8"/>
+    <!-- Eye -->
+    <path
+        android:pathData="M13,24 C17,18.5 21,16.5 24,16.5 C27,16.5 31,18.5 35,24 C31,29.5 27,31.5 24,31.5 C21,31.5 17,29.5 13,24 Z"
+        android:fillColor="#00FF66"
+        android:strokeColor="#EAFBFF"
+        android:strokeWidth="0.8"/>
+    <!-- Pupil - κύκλος με path, ΟΧΙ με circle -->
+    <path
+        android:pathData="M24,20.8 a3.2,3.2 0 1,0 0.0001,0"
+        android:fillColor="#071326"/>
+    <!-- Iris dot - κύκλος με path -->
+    <path
+        android:pathData="M24,22.6 a1.4,1.4 0 1,0 0.0001,0"
+        android:fillColor="#00D2FF"/>
+    <!-- Scan line -->
+    <path
+        android:pathData="M10,10 L38,10"
+        android:strokeColor="#FF1744"
+        android:strokeWidth="1.2"/>
+</vector>

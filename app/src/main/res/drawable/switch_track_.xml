@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Switch track - θα αντικατασταθεί στο Kotlin με ON/OFF -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FFC00000" />
+    <corners android:radius="999dp" />
+</shape>

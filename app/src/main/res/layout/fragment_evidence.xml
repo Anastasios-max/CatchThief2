@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout 
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#050C14">
+    android:background="#050811">
 
-    <!-- Header Bar -->
+    <!-- TOP HEADER: TITLE + CLEAR ACTION -->
     <LinearLayout
         android:id="@+id/layoutHeader"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="14dp"
+        android:background="@drawable/bg_gold_glass"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="20dp"
-        android:paddingBottom="12dp"
+        android:padding="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -25,15 +26,18 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:minWidth="0dp"
             android:orientation="vertical">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.05"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-black"
+                android:maxLines="1"
                 android:text="ΑΡΧΕΙΟ ΠΕΙΣΤΗΡΙΩΝ"
-                android:textColor="#00D2FF"
-                android:textSize="18sp"
+                android:textColor="#00E5FF"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -41,57 +45,88 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
                 android:text="0 αρχεία καταγεγραμμένα"
-                android:textColor="#90A4AE"
-                android:textSize="12sp" />
+                android:textColor="#F5D061"
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <Button
             android:id="@+id/btnClearEvidence"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:backgroundTint="#20BC171C"
+            android:layout_height="38dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_transparent_gold"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
             android:text="ΕΚΚΑΘΑΡΙΣΗ"
-            android:textColor="#FF5252"
+            android:textColor="#FF2A55"
             android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <View
-        android:id="@+id/dividerLine"
-        android:layout_width="0dp"
-        android:layout_height="1dp"
-        android:background="#2000D2FF"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/layoutHeader" />
-
-    <!-- RecyclerView για τη λίστα πειστηρίων -->
+    <!-- RECYCLER VIEW FOR EVIDENCE ITEMS -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvEvidenceList"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="12dp"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/dividerLine" />
+        app:layout_constraintTop_toBottomOf="@id/layoutHeader" />
 
-    <!-- Κείμενο όταν ο φάκελος είναι άδειος -->
-    <TextView
+    <!-- EMPTY STATE CARD (SHOWN WHEN 0 EVIDENCE FILES) -->
+    <LinearLayout
         android:id="@+id/tvEmptyState"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:background="@drawable/bg_gold_glass"
         android:gravity="center"
-        android:text="🛡️ Δεν έχουν καταγραφεί πειστήρια.\nΤο σύστημα παρακολουθεί ενεργά."
-        android:textColor="#546E7A"
-        android:textSize="14sp"
+        android:orientation="vertical"
+        android:padding="24dp"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/dividerLine" />
+        app:layout_constraintTop_toBottomOf="@id/layoutHeader">
+
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:contentDescription="Κατάσταση Προστασίας"
+            android:src="@drawable/ic_shield_on" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="sans-serif-black"
+            android:gravity="center"
+            android:text="Καμία Εισβολή Δεν Εντοπίστηκε"
+            android:textColor="#00FF66"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:text="Το CyberShield AI επιτηρεί αθόρυβα τη συσκευή σας.\nΌλες οι φωτογραφίες, τα βίντεο και οι συντεταγμένες GPS εισβολέων θα εμφανιστούν εδώ."
+            android:textColor="#CBD5E1"
+            android:textSize="12sp" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
